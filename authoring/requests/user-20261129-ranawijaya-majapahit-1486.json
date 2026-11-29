@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:ranawijaya-majapahit-1486:v1",
+  "person": {
+    "canonical_name_en": "Girindrawardhana Dyah Ranawijaya",
+    "display_name_ko": "기린드라와르다나 라나위자야",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Majapahit Empire",
+    "display_name_ko": "마자파힛 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "60338aff-3760-559d-a237-f48cb6cec711"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": 1486,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1486,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Petak and Jiyu (Trailokyapuri) inscriptions in 1486 securely attest the king Girindrawardhana Dyah Ranawijaya and his claim to Majapahit, Janggala and Kediri. This is a directly attested reign point only, not an assertion that accession and death occurred in 1486. The proposed wider regnal chronology and identification with later rulers are disputed. Reuse Majapahit Empire; do not assert complete restoration of its former territory."
+  },
+  "sources": [
+    {
+      "title": "Dinasti Girindrawardhana Dyah Ranawijaya dalam Kajian Prasasti Petak Tahun 1486 M. — Avatara",
+      "canonical_url": "https://ejournal.unesa.ac.id/index.php/avatara/article/view/41606",
+      "citation_text": "Study of Petak and Trailokyapuri inscriptions confirms the historical late Majapahit ruler named in 1486.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Tampuk Pemerintahan Kerajaan Majapahit — Direktori Majapahit",
+      "canonical_url": "https://direktorimajapahit.id/halaman/tampuk-pemerintahan-kerajaan-majapahit",
+      "citation_text": "Lists Girindrawardhana Dyah Ranawijaya in the late Majapahit royal succession and locates the later centre at Daha.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_disposition",
+    "evidence": "Existing polity UUID reused; no new spatial claim."
+  },
+  "review_context": {
+    "task": "Explicit user-approved batch 2026-11-29; six new historical rulers only.",
+    "production_screen": "Exact and key alternate Person searches zero; existing exact Polity reused where present. Protected preflight mandatory.",
+    "namuwiki_index_evidence": "Indexed Majapahit Empire article mentions Ranawijaya and Girindrawardhana; no independently titled exact person document surfaced.",
+    "apply_gate": "One independent request per Person; existing Raden Patah, Bolkiah and non-timeline Prabu Siliwangi untouched."
+  }
+}

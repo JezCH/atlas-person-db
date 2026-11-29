@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:dewaraja-luwu-1495-1520:v1",
+  "person": {
+    "canonical_name_en": "Dewaraja",
+    "display_name_ko": "데와라자",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Luwu",
+    "display_name_ko": "루우 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Datu",
+    "role_display_name_ko": "다투",
+    "start_year": 1495,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1520,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Ian Caldwell identifies Dewaraja (also To Sangerreng, Datu Sangaria, Datu Kellali) as a securely externally attested early ruler of Luwu in Wajo and Bone chronicles, with reconstructed reign c.1495–c.1520. Both boundaries approximate; other scholarly chronologies differ. Archaeological evidence identifies Malangke as the historical elite centre on the Gulf of Bone. Do not assign the later capital Palopo to this reign."
+  },
+  "sources": [
+    {
+      "title": "Ian Caldwell — A solution to conflicting traditions of Luwu's early rulers",
+      "canonical_url": "https://www.oxis.org/resources-3/pre-islamic-chronologies/la-kilo.pdf",
+      "citation_text": "Explicitly dates Dewaraja c.1495–c.1520, identifies independent chronicles and Malangke-based polity.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Ian Caldwell — Pre-Islamic chronologies",
+      "canonical_url": "https://www.oxis.org/resources-3/pre-islamic-chronologies/chronologies.pdf",
+      "citation_text": "Identifies Dewaraja as the least questionable pre-Islamic ruler of Luwu and discusses Bone and Wajo chronicles.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "South Sulawesi, Gulf of Bone, Malangke historical centre; Caldwell archaeological and chronicle synthesis supports Southeast Asia broad static display region. No precise borders or canonical place-function asserted; exact UUID binding follows canonical creation."
+  },
+  "review_context": {
+    "task": "Explicit user-approved batch 2026-11-29; six new historical rulers only.",
+    "production_screen": "Exact and key alternate Person searches zero; existing exact Polity reused where present. Protected preflight mandatory.",
+    "namuwiki_index_evidence": "Indexed 술라웨시섬 article mentions Dewaraja and 1495–1520; no exact independent person page found.",
+    "apply_gate": "One independent request per Person; existing Raden Patah, Bolkiah and non-timeline Prabu Siliwangi untouched."
+  }
+}
