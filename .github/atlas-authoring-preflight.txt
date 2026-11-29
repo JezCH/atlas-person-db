@@ -1,1 +1,3 @@
-apply authoring/requests/selected62-remaining30-20261018-hitchcock.json
+preflight authoring/requests/selected62-remaining30-20261018-titian.json
+preflight authoring/requests/selected62-remaining30-20261018-duchamp.json
+preflight authoring/requests/selected62-remaining30-20261018-kandinsky.json
