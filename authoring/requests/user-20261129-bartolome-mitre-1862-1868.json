@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:bartolome-mitre-1862-1868:v1",
+  "person": {
+    "canonical_name_en": "Bartolomé Mitre",
+    "display_name_ko": "바르톨로메 미트레",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Argentina",
+    "display_name_ko": "아르헨티나",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "ac181549-e327-4982-93b5-2c411ad2bc9d"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1862,
+    "start_month": 10,
+    "start_day": 12,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1868,
+    "end_month": 10,
+    "end_day": 12,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Constitutional President of unified Argentina, 12 October 1862–12 October 1868. Official Casa Rosada biography notes leave March 1865–January 1868 to command the Paraguayan War; legal term retained, not continuous personal exercise."
+  },
+  "sources": [
+    {
+      "title": "Casa Rosada — Bartolomé Mitre (1862–1868)",
+      "canonical_url": "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47121-bartolome-mitre-1862-1868",
+      "citation_text": "Official dates and wartime leave.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Casa Rosada — Bartolomé Mitre (1821–1906)",
+      "canonical_url": "https://www.casarosada.gob.ar/la-casa-rosada/bustos-presidenciales/50506-bartolome-mitre-1821-1906",
+      "citation_text": "Official biography identifies first constitutional president of unified Argentina and death in 1906.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "바르톨로메 미트레",
+      "url": "https://namu.wiki/w/%EB%B0%94%EB%A5%B4%ED%86%A8%EB%A1%9C%EB%A9%94%20%EB%AF%B8%ED%8A%B8%EB%A0%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing polity reused, no new spatial assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved 2026-11-29 batch following historical review",
+    "production_screen": "Exact names/aliases rechecked against Production, zero matching target identities.",
+    "namuwiki_index_evidence": "Exact independent Korean title confirmed on public indexed NamuWiki mirror."
+  }
+}
