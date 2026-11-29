@@ -68,10 +68,10 @@
     "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
     "namuwiki_evidence_url": "https://namu.moe/w/%ED%8B%B0%EC%B9%98%EC%95%84%EB%85%B8%20%EB%B2%A0%EC%B2%BC%EB%A6%AC%EC%98%A4",
     "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
-    "apply_gate": "Exact existing polity and original immutable request ID; fresh protected preflight required before canonical apply; no new polity.",
+    "apply_gate": "Protected read-only batch preflight; legacy immutable request ID is not allowlisted for automatic batch continuation. Separate governed apply only after exact READY evidence. No new polity or ID.",
     "source_draft_pr": 2549,
     "preflight_required": true,
-    "auto_continue_after_preflight": true,
+    "auto_continue_after_preflight": false,
     "existing_polity_identity_checked_at": "2026-11-29"
   }
 }
