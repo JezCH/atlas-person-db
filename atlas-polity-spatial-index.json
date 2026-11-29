@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-11-25T07:01:00.000Z",
+  "generated_at": "2026-11-29T01:38:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -1245,7 +1245,9 @@
     "19f3323f-b5aa-497f-8d39-985d2a0578f9": "americas",
     "2d8b9f4b-b738-4641-9241-29553605cdcb": "africa",
     "c9ed5e1f-525f-454b-ae63-a51a607d49aa": "europe",
-    "ca7411ae-7b36-4c74-9cc5-751fbaf26386": "east-asia"
+    "ca7411ae-7b36-4c74-9cc5-751fbaf26386": "east-asia",
+    "6e0ec6b6-0a77-4dee-bec7-c5f20be40ef1": "southeast-asia",
+    "f7d7ba75-c968-456d-89fe-32aeeeba3b74": "southeast-asia"
   },
   "place_function_records": [
     {
@@ -2902,6 +2904,8 @@
     "2d8b9f4b-b738-4641-9241-29553605cdcb": "east-africa",
     "c9ed5e1f-525f-454b-ae63-a51a607d49aa": "balkans",
     "ca7411ae-7b36-4c74-9cc5-751fbaf26386": "china",
+    "6e0ec6b6-0a77-4dee-bec7-c5f20be40ef1": "maritime-southeast-asia",
+    "f7d7ba75-c968-456d-89fe-32aeeeba3b74": "maritime-southeast-asia",
     "00ec4b0c-6002-5791-825c-43465632102d": "north-india-ganges",
     "4c3e50cb-d76c-4b7c-b611-222849404142": "eastern-central-asia-steppe",
     "5247c9c0-ca50-452b-9e5a-d7e5585f096d": "western-europe",
