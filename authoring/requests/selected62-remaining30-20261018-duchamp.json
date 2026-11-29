@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:selected62-remaining30-20261018:duchamp:representative:v1",
+  "person": {
+    "canonical_name_en": "Marcel Duchamp",
+    "display_name_ko": "마르셀 뒤샹",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-18",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Artist",
+    "role_display_name_ko": "미술가",
+    "start_year": 1917,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1917,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "New York submission of Fountain to the Society of Independent Artists in 1917; it was rejected, not exhibited there as an accepted work. Museum attribution is followed without declaring alternative attribution debate resolved. Identity review: Historical artist, not his R. Mutt signature as another Person; Rrose Sélavy is his artistic persona."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Getty CONA — Fountain",
+      "canonical_url": "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700008411",
+      "citation_text": "Records Duchamp’s submission of the urinal in April 1917 to the exhibition at Grand Central Palace, New York."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-18",
+      "document_title": "마르셀 뒤샹",
+      "url": "https://namu.wiki/w/%EB%A7%88%EB%A5%B4%EC%85%80%20%EB%92%A4%EC%83%B9"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity binding; protected preflight must verify canonical Person/alias/Activity/Place state. No new coordinates or polity."
+  },
+  "review_context": {
+    "task": "#2545 approved 62; reaffirmed by user 2026-11-29 (12 artists)",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "PUBLIC_IDENTITY_NO_NAME_MATCH_20261129; protected preflight mandatory",
+    "identity_review": "Historical artist, not his R. Mutt signature as another Person; Rrose Sélavy is his artistic persona.",
+    "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A7%88%EB%A5%B4%EC%85%80%20%EB%92%A4%EC%83%B9",
+    "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
+    "apply_gate": "Protected read-only batch preflight; legacy immutable request ID is not allowlisted for automatic batch continuation. Separate governed apply only after exact READY evidence. No new polity or ID.",
+    "source_draft_pr": 2549,
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}
