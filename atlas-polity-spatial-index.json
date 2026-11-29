@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-11-25T07:01:00.000Z",
+  "generated_at": "2026-11-29T01:38:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -1245,7 +1245,9 @@
     "19f3323f-b5aa-497f-8d39-985d2a0578f9": "americas",
     "2d8b9f4b-b738-4641-9241-29553605cdcb": "africa",
     "c9ed5e1f-525f-454b-ae63-a51a607d49aa": "europe",
-    "ca7411ae-7b36-4c74-9cc5-751fbaf26386": "east-asia"
+    "ca7411ae-7b36-4c74-9cc5-751fbaf26386": "east-asia",
+    "6e0ec6b6-0a77-4dee-bec7-c5f20be40ef1": "southeast-asia",
+    "f7d7ba75-c968-456d-89fe-32aeeeba3b74": "southeast-asia"
   },
   "place_function_records": [
     {
@@ -2949,7 +2951,9 @@
     "e1548cb1-f89d-538b-9fb2-bad02ad87f8e": "japan",
     "e3ca4f3c-3504-4830-b141-f4cdd0157763": "himalayas",
     "f67af5a4-a2f5-492d-9220-92fe401bc167": "western-siberia",
-    "46534f7e-9247-5644-b5ad-9525c3d4f5d6": "japan"
+    "46534f7e-9247-5644-b5ad-9525c3d4f5d6": "japan",
+    "6e0ec6b6-0a77-4dee-bec7-c5f20be40ef1": "maritime-southeast-asia",
+    "f7d7ba75-c968-456d-89fe-32aeeeba3b74": "maritime-southeast-asia"
   },
   "activity_spatial_overrides": [
     {
