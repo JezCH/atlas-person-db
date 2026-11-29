@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:rasmus-berthelsen-1861-1874:v1",
+  "person": {
+    "canonical_name_en": "Rasmus Berthelsen",
+    "display_name_ko": "라스무스 베르텔센",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kalaallit (West Greenland Inuit)",
+    "display_name_ko": "칼라알리트(서부 그린란드 이누이트)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Newspaper editor",
+    "role_display_name_ko": "신문 편집장",
+    "start_year": 1861,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1874,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Rasmus Berthelsen (1827–1901), Greenlandic educator, poet and first editor of Atuagagdliutit. Library of Congress specifies editor 1861–1874. West Greenland community context, not a sovereign polity or government role."
+  },
+  "sources": [
+    {
+      "title": "Library of Congress — Atuagagdliutit: The First Inuit Newspaper Published in Greenland",
+      "canonical_url": "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/",
+      "citation_text": "Specifies Greenlandic editor Rasmus Bertelsen 1861–1874.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Dansk Biografisk Leksikon — Rasmus Berthelsen",
+      "canonical_url": "https://biografiskleksikon.lex.dk/Rasmus_Berthelsen",
+      "citation_text": "Biographical identity, dates and educational/editorial work.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "IWGIA — Indigenous World 2021: Kalaallit Nunaat",
+      "canonical_url": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland",
+      "citation_text": "Ethnographically distinguishes West Greenland Kalaallit, East Greenland Tunumiit and northern Inughuit. Community identity, not a sovereign state.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "West Greenland Inuit regional community, not an independent state; broad North America display placement, no territorial geometry. Exact canonical UUID binding after creation."
+  },
+  "review_context": {
+    "task": "User explicitly approved 2026-11-29 batch following historical review",
+    "production_screen": "Exact names/aliases rechecked against Production, zero matching target identities.",
+    "namuwiki_index_evidence": "Public index search on English and Korean names, including aliases, returned no independent exact person document."
+  }
+}

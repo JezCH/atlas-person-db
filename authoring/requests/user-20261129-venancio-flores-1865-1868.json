@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:venancio-flores-1865-1868:v1",
+  "person": {
+    "canonical_name_en": "Venancio Flores",
+    "display_name_ko": "베난시오 플로레스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Uruguay",
+    "display_name_ko": "우루과이",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "6c530241-e104-4fe8-8320-8fad5a34f5cc"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Provisional Governor",
+    "role_display_name_ko": "임시정부 수반",
+    "start_year": 1865,
+    "start_month": 2,
+    "start_day": 20,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1868,
+    "end_month": 2,
+    "end_day": 15,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Venancio Flores Barrios (1808–1868) governed as Gobernador Provisorio, 20 February 1865 to 15 February 1868. Colorado leader; not a separate state. Earlier 1854–1855 term distinct and outside this approved war-era Activity."
+  },
+  "sources": [
+    {
+      "title": "Uruguayan Army historical studies — Flores, Venancio",
+      "canonical_url": "https://uuee.ejercito.mil.uy/eehh/2024/11/22/flores-venancio-brigadier-general/",
+      "citation_text": "Official military biography confirms provisional governorship and transfer of power on 15 February 1868.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Uruguay heads of state — Archontology",
+      "canonical_url": "https://archontology.org/nations/uruguay/00_1830_1919_state.php",
+      "citation_text": "Chronology distinguishes Flores's earlier presidency and 1865–1868 provisional government.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "베난시오 플로레스",
+      "url": "https://namu.wiki/w/%EB%B2%A0%EB%82%9C%EC%8B%9C%EC%98%A4%20%ED%94%8C%EB%A1%9C%EB%A0%88%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing polity reused, no new spatial assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved 2026-11-29 batch following historical review",
+    "production_screen": "Exact names/aliases rechecked against Production, zero matching target identities.",
+    "namuwiki_index_evidence": "Exact independent Korean title confirmed on public indexed NamuWiki mirror."
+  }
+}
