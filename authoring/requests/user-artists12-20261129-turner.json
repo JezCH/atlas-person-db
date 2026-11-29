@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:turner:representative:v1",
+  "person": {
+    "canonical_name_en": "Joseph Mallord William Turner",
+    "display_name_ko": "조지프 말로드 윌리엄 터너",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1844,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1844,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "J. M. W. Turner (1775–1851). Rain, Steam, and Speed — The Great Western Railway exhibited at the Royal Academy in London in 1844; representative public milestone, not a claim that he invented Impressionism."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Gallery — Rain, Steam, and Speed catalogue",
+      "canonical_url": "https://www.nationalgallery.org.uk/paintings/catalogues/egerton-2000/rain-steam-and-speed-the-great-western-railway",
+      "citation_text": "Scholarly catalogue documents the 1844 Royal Academy exhibition."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Gallery — Joseph Mallord William Turner",
+      "canonical_url": "https://www.nationalgallery.org.uk/artists/joseph-mallord-william-turner",
+      "citation_text": "Artist biography gives 1775–1851 and London artistic career."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "조지프 말로드 윌리엄 터너",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%A7%80%ED%94%84%20%EB%A7%90%EB%A1%9C%EB%93%9C%20%EC%9C%8C%EB%A6%AC%EC%97%84%20%ED%84%B0%EB%84%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%A1%B0%EC%A7%80%ED%94%84%20%EB%A7%90%EB%A1%9C%EB%93%9C%20%EC%9C%8C%EB%A6%AC%EC%97%84%20%ED%84%B0%EB%84%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}
