@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:al-kindi:representative:v1",
+  "person": {
+    "canonical_name_en": "Al-Kindi",
+    "display_name_ko": "알킨디",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Abbasid Caliphate",
+    "display_name_ko": "아바스 칼리파국",
+    "existing_id": "3f39d4f6-eda9-544a-9cbb-32fc30213eab",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Philosopher",
+    "role_display_name_ko": "철학자",
+    "start_year": 833,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 842,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "c.800–870; representative approximate interval of philosophical career under al-Mu'tasim (833–842), to whom On First Philosophy was dedicated; not exact composition dates."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanford Encyclopedia of Philosophy — al-Kindi",
+      "canonical_url": "https://plato.stanford.edu/entries/al-kindi/",
+      "citation_text": "Identifies Baghdad education, peak of philosophical career under al-Mu'tasim and dedication of On First Philosophy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "알 킨디",
+      "url": "https://namu.wiki/w/%EC%95%8C%20%ED%82%A8%EB%94%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical Person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%20%ED%82%A8%EB%94%94",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

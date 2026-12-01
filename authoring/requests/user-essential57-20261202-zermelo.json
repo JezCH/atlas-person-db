@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:zermelo:representative:v1",
+  "person": {
+    "canonical_name_en": "Ernst Zermelo",
+    "display_name_ko": "에른스트 체르멜로",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician and set theorist",
+    "role_display_name_ko": "수학자·집합론 연구자",
+    "start_year": 1908,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1908,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1871–1953; published axiomatic system of set theory in 1908 during Göttingen career. Later Zermelo–Fraenkel refinements are distinct."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Ernst Zermelo",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Zermelo/",
+      "citation_text": "Records 1908 axiomatic publication and lifespan."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Beginnings of set theory",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Beginnings_of_set_theory/",
+      "citation_text": "Places his 1908 axiomatization in history of set theory."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed searches for 에른스트 체르멜로, Ernst Zermelo and set theory returned 체르멜로 정리 and related references, not independent exact Person page.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
