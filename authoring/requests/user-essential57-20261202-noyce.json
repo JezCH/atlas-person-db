@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:noyce:representative:v1",
+  "person": {
+    "canonical_name_en": "Robert Noyce",
+    "display_name_ko": "로버트 노이스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Electronics engineer and inventor",
+    "role_display_name_ko": "전자공학자·발명가",
+    "start_year": 1959,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1959,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1927–1990; practical monolithic integrated circuit concept at Fairchild Semiconductor, 1959, building on Hoerni planar process. Distinct from Kilby's independently developed 1958 working circuit."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Computer History Museum — Robert Noyce conceives the idea for a practical integrated circuit",
+      "canonical_url": "https://www.computerhistory.org/tdih/january/23/",
+      "citation_text": "Dates the Fairchild research director's practical integrated circuit concept to January 1959."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Computer History Museum — Integrated Circuit Inventor Noyce Dies",
+      "canonical_url": "https://www.computerhistory.org/tdih/june/3/",
+      "citation_text": "Confirms 1990 death and separate integrated-circuit development by Noyce and Kilby."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "로버트 노이스",
+      "url": "https://namu.wiki/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20%EB%85%B8%EC%9D%B4%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID verified in bounded live catalog. No invented Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened 2026-12-02 KST; no matching target (Thomson surname hit was William Thomson, Lord Kelvin). Protected preflight remains authoritative.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20%EB%85%B8%EC%9D%B4%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
