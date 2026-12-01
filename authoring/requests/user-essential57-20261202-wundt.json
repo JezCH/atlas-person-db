@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:wundt:representative:v1",
+  "person": {
+    "canonical_name_en": "Wilhelm Wundt",
+    "display_name_ko": "빌헬름 분트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Experimental psychologist",
+    "role_display_name_ko": "실험심리학자",
+    "start_year": 1879,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1879,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1832–1920; 1879 founding of experimental psychology laboratory at Leipzig."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Leipzig — Institute of Psychology named for Wilhelm Wundt",
+      "canonical_url": "https://www.uni-leipzig.de/newsdetail/artikel/institut-fuer-psychologie-traegt-offiziell-den-namen-wilhelm-wundt-2021-11-26",
+      "citation_text": "Identifies founding of psychology institute in 1879 at Leipzig."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Leipzig — Wilhelm Wundt commemorated",
+      "canonical_url": "https://www.uni-leipzig.de/newsdetail/artikel/universitaet-leipzig-ehrt-wilhelm-wundt-2020-08-24-1",
+      "citation_text": "Documents Leipzig appointment and 1879 founding."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "빌헬름 분트",
+      "url": "https://namu.wiki/w/%EB%B9%8C%ED%97%AC%EB%A6%84%20%EB%B6%84%ED%8A%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B9%8C%ED%97%AC%EB%A6%84%20%EB%B6%84%ED%8A%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
