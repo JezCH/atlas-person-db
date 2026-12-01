@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:de-broglie:representative:v1",
+  "person": {
+    "canonical_name_en": "Louis de Broglie",
+    "display_name_ko": "루이 드 브로이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "French Third Republic",
+    "display_name_ko": "프랑스 제3공화국",
+    "existing_id": "3d72277f-c92e-476c-8174-804f700d10cc",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Theoretical physicist",
+    "role_display_name_ko": "이론물리학자",
+    "start_year": 1924,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1924,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1892–1987; 1924 doctoral thesis on quantum theory formulates matter-wave theory in Paris. Representative publication/defence year, not entire career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Louis de Broglie",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Broglie/",
+      "citation_text": "Dates the doctoral thesis on electron waves to 1924 and records lifespan."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "루이 드 브로이",
+      "url": "https://namu.wiki/w/%EB%A3%A8%EC%9D%B4%20%EB%93%9C%20%EB%B8%8C%EB%A1%9C%EC%9D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID confirmed in live catalog; no fabricated Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened; no matching target. Protected canonical duplicate preflight still required.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A3%A8%EC%9D%B4%20%EB%93%9C%20%EB%B8%8C%EB%A1%9C%EC%9D%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
