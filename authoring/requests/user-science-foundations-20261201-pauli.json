@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:pauli:representative:v1",
+  "person": {
+    "canonical_name_en": "Wolfgang Pauli",
+    "display_name_ko": "볼프강 파울리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Weimar Republic",
+    "display_name_ko": "바이마르 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7594c57e-0b32-49d6-84d0-f65cd46f759e"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1925,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1925,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1900–1958; Hamburg; 1925 formulation of exclusion principle, not the 1945 Nobel award year."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "ETH Library — Wolfgang Pauli (1900–1958)",
+      "canonical_url": "https://library.ethz.ch/en/collections-and-archives/short-portraits/pauli-wolfgang.html",
+      "citation_text": "1900–1958; Hamburg; 1925 formulation of exclusion principle, not the 1945 Nobel award year."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nobel Prize — Wolfgang Pauli facts",
+      "canonical_url": "https://www.nobelprize.org/prizes/physics/1945/pauli/facts/",
+      "citation_text": "1900–1958; Hamburg; 1925 formulation of exclusion principle, not the 1945 Nobel award year."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "볼프강 에른스트 파울리",
+      "url": "https://namu.wiki/w/%EB%B3%BC%ED%94%84%EA%B0%95%20%EC%97%90%EB%A5%B8%EC%8A%A4%ED%8A%B8%20%ED%8C%8C%EC%9A%B8%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B3%BC%ED%94%84%EA%B0%95%20%EC%97%90%EB%A5%B8%EC%8A%A4%ED%8A%B8%20%ED%8C%8C%EC%9A%B8%EB%A6%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

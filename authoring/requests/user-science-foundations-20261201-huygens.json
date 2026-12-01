@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:huygens:representative:v1",
+  "person": {
+    "canonical_name_en": "Christiaan Huygens",
+    "display_name_ko": "크리스티안 하위헌스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Dutch Republic",
+    "display_name_ko": "네덜란드 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "ca23bccc-7651-4ced-8f1a-8cb0d3fc629f"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician and physicist",
+    "role_display_name_ko": "수학자·물리학자",
+    "start_year": 1657,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1657,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1629–1695; De ratiociniis in ludo aleae (1657), foundational probability treatise; mechanics, wave optics, astronomy, and clock design. Representative publication, not a patent-date assertion."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Christiaan Huygens",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Huygens/",
+      "citation_text": "1629–1695; De ratiociniis in ludo aleae (1657), foundational probability treatise; mechanics, wave optics, astronomy, and clock design. Representative publication, not a patent-date assertion."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "크리스티안 하위헌스",
+      "url": "https://namu.wiki/w/%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8B%B0%EC%95%88%20%ED%95%98%EC%9C%84%ED%97%8C%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8B%B0%EC%95%88%20%ED%95%98%EC%9C%84%ED%97%8C%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}
