@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:goethe:iphigenia-rome-1787:v1",
+  "person": {
+    "canonical_name_en": "Johann Wolfgang von Goethe",
+    "display_name_ko": "요한 볼프강 폰 괴테",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-19",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Papal States",
+    "display_name_ko": "교황령",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "8b9861de-251a-4713-b976-1fdb7d757450"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet and dramatist",
+    "role_display_name_ko": "시인·극작가",
+    "start_year": 1787,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1787,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative documented literary activity: in his Italian journey letter from Rome dated 6 January 1787, Goethe states that the verse version of Iphigenia in Tauris is finished. This is not the full creative career or an attribution of Faust publication to Rome. The earlier approved Faust 1808 activity draft remains deferred pending exact Saxe-Weimar polity reconciliation."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Goethe — Letters from Switzerland and Travels in Italy (Rome, 6 January 1787)",
+      "canonical_url": "https://www.gutenberg.org/files/53205/53205-h/53205-h.htm",
+      "citation_text": "In the Rome entry dated January 6, 1787, Goethe reports Iphigenia is finished, documenting the literary work in Rome."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-19",
+      "document_title": "요한 볼프강 폰 괴테",
+      "url": "https://namu.wiki/w/%EC%9A%94%ED%95%9C%20%EB%B3%BC%ED%94%84%EA%B0%95%20%ED%8F%B0%20%EA%B4%B4%ED%85%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing Papal States identity checked by live polity catalog; documented literary activity in Rome, no new coordinates or surrogate polity. Faust 1808 draft #2549 remains a separate activity, not a separate person."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 #1375 comment 7316407120",
+    "registration_state": "FRESH_PROTECTED_PREFLIGHT_REQUIRED",
+    "identity_review": "Reuses approved Goethe Person identity and reviewed NamuWiki link from #2549; independently sourced alternative representative activity because the exact Saxe-Weimar polity is not in the live catalog.",
+    "apply_gate": "Normal protected Authoring preflight, READY-only apply."
+  }
+}
