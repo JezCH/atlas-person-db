@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:harvey:representative:v1",
+  "person": {
+    "canonical_name_en": "William Harvey",
+    "display_name_ko": "윌리엄 하비",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of England",
+    "display_name_ko": "잉글랜드 왕국",
+    "existing_id": "d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physician and physiologist",
+    "role_display_name_ko": "의사·생리학자",
+    "start_year": 1628,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1628,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1578–1657; representative year of De motu cordis, publication of circulation discovery after research in England; the book was printed in Frankfurt, not asserted to have been printed in England."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal College of Physicians Museum — Ceaseless motion",
+      "canonical_url": "https://history.rcp.ac.uk/exhibitions/past-exhibitions/ceaseless-motion-experimentations-circulation",
+      "citation_text": "Dates publication of circulation discovery in De motu cordis to 1628 after years of research."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal College of Physicians Museum — Timeline",
+      "canonical_url": "https://history.rcp.ac.uk/timeline",
+      "citation_text": "Identifies Harvey's lifespan and Frankfurt 1628 publication."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Repeated indexed 윌리엄 하비, William Harvey and 혈액순환 searches found 의학사 and 하비 disambiguation entries only; unrelated William Harvey Carney excluded. No independent exact physician page verified.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
