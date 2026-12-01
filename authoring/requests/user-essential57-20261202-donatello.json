@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:donatello:representative:v1",
+  "person": {
+    "canonical_name_en": "Donatello",
+    "display_name_ko": "도나텔로",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Florence",
+    "display_name_ko": "피렌체 공화국",
+    "existing_id": "00626a6e-afee-5830-8b0d-c08999857e82",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Sculptor",
+    "role_display_name_ko": "조각가",
+    "start_year": 1440,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_year": 1440,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "c.1386–1466; bronze David, representative approximate date c.1440, not an exact completion year; dating debated, Florence and Medici patronage. Distinct from the fictional namesake."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Victoria and Albert Museum — Donatello's David",
+      "canonical_url": "https://www.vam.ac.uk/articles/donatellos-david",
+      "citation_text": "Dates bronze David to about 1435–40 or later, Florence."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museo Omero — Donatello's David",
+      "canonical_url": "https://museoomero.it/en/opere/david/",
+      "citation_text": "Dates the work about 1440, produced before departure for Padua."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "도나텔로",
+      "url": "https://namu.wiki/w/%EB%8F%84%EB%82%98%ED%85%94%EB%A1%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID confirmed in live catalog; no fabricated Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened; no matching target. Protected canonical duplicate preflight still required.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EB%8F%84%EB%82%98%ED%85%94%EB%A1%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

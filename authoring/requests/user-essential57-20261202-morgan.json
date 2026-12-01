@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:morgan:representative:v1",
+  "person": {
+    "canonical_name_en": "Thomas Hunt Morgan",
+    "display_name_ko": "토머스 헌트 모건",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Geneticist and experimental zoologist",
+    "role_display_name_ko": "유전학자·실험동물학자",
+    "start_year": 1910,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1910,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1866–1945; 1910 Columbia University fruit-fly research on sex-linked inheritance, demonstrating the role of chromosomes."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Arizona State University — Sex Limited Inheritance in Drosophila",
+      "canonical_url": "https://embryo.asu.edu/pages/sex-limited-inheritance-drosophila-1910-thomas-hunt-morgan",
+      "citation_text": "Identifies Morgan's 1910 Columbia experiment on sex-linked inheritance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Columbia University — Thomas Hunt Morgan",
+      "canonical_url": "https://c250.columbia.edu/c250_celebrates/remarkable_columbians/thomas_hunt_morgan.html",
+      "citation_text": "Records lifespan, Columbia position and genetics contributions."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "토머스 헌트 모건",
+      "url": "https://namu.wiki/w/%ED%86%A0%EB%A8%B8%EC%8A%A4%20%ED%97%8C%ED%8A%B8%20%EB%AA%A8%EA%B1%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%86%A0%EB%A8%B8%EC%8A%A4%20%ED%97%8C%ED%8A%B8%20%EB%AA%A8%EA%B1%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

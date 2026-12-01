@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-charles-lindbergh-20261202:v1",
+  "person": {
+    "canonical_name_en": "Charles Lindbergh",
+    "display_name_ko": "찰스 린드버그",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Aviator",
+    "role_display_name_ko": "비행사",
+    "start_year": 1927,
+    "start_month": 5,
+    "start_day": 20,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1927,
+    "end_month": 5,
+    "end_day": 21,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Charles Augustus Lindbergh (1902–1974) completed the first solo nonstop transatlantic flight from New York to Paris on 20–21 May 1927 in the Spirit of St. Louis. This representative event is the first SOLO nonstop crossing, not the first Atlantic crossing by any aircraft. The Smithsonian documents subsequent promotion of commercial aviation; this record is a representative flight activity, not his entire career or political endorsement. The exploration domain and Aviator role are consistent with the existing Amelia Earhart record."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian National Air and Space Museum — Understanding Charles Lindbergh",
+      "canonical_url": "https://airandspace.si.edu/stories/editorial/understanding-charles-lindbergh",
+      "citation_text": "Identifies the first solo nonstop Atlantic flight on 20–21 May 1927, later aviation advocacy, and controversial political views."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museum of Flight Digital Collections — Charles A. Lindbergh",
+      "canonical_url": "https://digitalcollections.museumofflight.org/nodes/view/30851",
+      "citation_text": "Authority biography gives life dates 4 February 1902–26 August 1974 and the 1927 flight."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian National Air and Space Museum — Ryan NYP Spirit of St. Louis",
+      "canonical_url": "https://airandspace.si.edu/collection-objects/ryan-nyp-spirit-st-louis-charles-lindbergh/nasm_A19280021000",
+      "citation_text": "Aircraft collection entry records the first solo nonstop Atlantic flight."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "찰스 린드버그",
+      "url": "https://namu.wiki/w/%EC%B0%B0%EC%8A%A4%20%EB%A6%B0%EB%93%9C%EB%B2%84%EA%B7%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse current Production polity ID and existing spatial disposition. No new coordinates or geometry inferred."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical coverage gap review, second batch; individual consistency rationale: Existing Wright brothers and Amelia Earhart establish the relevance of pioneering aviation; the 1927 first solo nonstop Atlantic crossing is an independent milestone.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2,324 live canonical Person identities and registered names; no match for candidate identity after spelling/alias review.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding identity; not used as a historical authority",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%B0%B0%EC%8A%A4%20%EB%A6%B0%EB%93%9C%EB%B2%84%EA%B7%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

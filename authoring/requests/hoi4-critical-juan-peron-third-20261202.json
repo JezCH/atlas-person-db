@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-juan-peron-third-20261202:v1",
+  "person": {
+    "canonical_name_en": "Juan Perón",
+    "display_name_ko": "후안 페론",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Argentina",
+    "display_name_ko": "아르헨티나",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "ac181549-e327-4982-93b5-2c411ad2bc9d"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1973,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1974,
+    "end_month": 7,
+    "end_day": 1,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Juan Domingo Perón returned to the Argentine presidency in 1973 and served until his death on 1 July 1974. This is distinct from his 1946–1955 tenure; no presidency is asserted during exile. The start is recorded at year granularity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Casa Rosada — Juan Domingo Perón III (1973–1974)",
+      "canonical_url": "https://www.casarosada.gob.ar/informacion/actividad-oficial/36342-juan-domingo-peron-iii-1973-1974",
+      "citation_text": "Official third presidential period."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Casa Rosada — Juan Domingo Perón (1895–1974)",
+      "canonical_url": "https://www.casarosada.gob.ar/la-casa-rosada/bustos-presidenciales/50907-juan-domingo-peron-1895-1974",
+      "citation_text": "Official biography documents three terms 1946–1952, 1952–1955, and 1973–1974."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Casa Rosada — Juan Domingo Perón I",
+      "canonical_url": "https://www.casarosada.gob.ar/nuestro-pais/presidentes/93-nuestro-pais/presidentes/47102-juan-domingo-peron-i-1946-1952",
+      "citation_text": "Official presidential profile and death date."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "후안 페론",
+      "url": "https://namu.wiki/w/%ED%9B%84%EC%95%88%20%ED%8E%98%EB%A1%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing polity identity and its established placement; no newly inferred coordinates. Protected preflight required."
+  },
+  "review_context": {
+    "task": "User requested strict HOI4 historical coverage gap review and registration; selected after comparison with currently registered peers.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity projection 2321 Persons; canonical names and Korean names reviewed, no matching identity.",
+    "namuwiki_evidence_method": "Indexed independent mirror title and matching historical identity",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%9B%84%EC%95%88%20%ED%8E%98%EB%A1%A0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

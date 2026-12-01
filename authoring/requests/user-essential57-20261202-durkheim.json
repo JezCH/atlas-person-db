@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:durkheim:representative:v1",
+  "person": {
+    "canonical_name_en": "Émile Durkheim",
+    "display_name_ko": "에밀 뒤르켐",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "French Third Republic",
+    "display_name_ko": "프랑스 제3공화국",
+    "existing_id": "3d72277f-c92e-476c-8174-804f700d10cc",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Sociologist",
+    "role_display_name_ko": "사회학자",
+    "start_year": 1895,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1895,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1858–1917; publication of Rules of Sociological Method in 1895; representative contribution to formal sociology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "OpenStax — The History of Sociology",
+      "canonical_url": "https://openstax.org/books/introduction-sociology-2e/pages/1-2-the-history-of-sociology",
+      "citation_text": "Identifies Durkheim's 1895 book and role in establishing sociology."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oregon State University — Rules of Method (1895)",
+      "canonical_url": "https://open.oregonstate.education/sociologicaltheory/chapter/rules-of-method/",
+      "citation_text": "Records Paris 1895 publication of Les Règles de la Méthode Sociologique."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "에밀 뒤르켐",
+      "url": "https://namu.wiki/w/%EC%97%90%EB%B0%80%20%EB%92%A4%EB%A5%B4%EC%BC%90"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%97%90%EB%B0%80%20%EB%92%A4%EB%A5%B4%EC%BC%90",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

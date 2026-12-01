@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:hubble:representative:v1",
+  "person": {
+    "canonical_name_en": "Edwin Hubble",
+    "display_name_ko": "에드윈 허블",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Astronomer",
+    "role_display_name_ko": "천문학자",
+    "start_year": 1929,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1929,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1889–1953; 1929 publication of the empirical distance–recession relation based on galaxy observations. Not exclusive attribution of expansion theory; Lemaître's independent 1927 work and earlier velocity observations are distinct."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NASA Science — Edwin Hubble",
+      "canonical_url": "https://science.nasa.gov/people/edwin-hubble/",
+      "citation_text": "Describes galaxy distance and recession relationship as a 1929 observational milestone."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NASA Science — Hubble Constant and Tension",
+      "canonical_url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/",
+      "citation_text": "Identifies 1929 observational evidence for expansion."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "에드윈 허블",
+      "url": "https://namu.wiki/w/%EC%97%90%EB%93%9C%EC%9C%88%20%ED%97%88%EB%B8%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID verified in bounded live catalog. No invented Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened 2026-12-02 KST; no matching target (Thomson surname hit was William Thomson, Lord Kelvin). Protected preflight remains authoritative.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%97%90%EB%93%9C%EC%9C%88%20%ED%97%88%EB%B8%94",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

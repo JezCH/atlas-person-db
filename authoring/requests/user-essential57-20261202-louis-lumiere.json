@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:louis-lumiere:representative:v1",
+  "person": {
+    "canonical_name_en": "Louis Lumière",
+    "display_name_ko": "루이 뤼미에르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "French Third Republic",
+    "display_name_ko": "프랑스 제3공화국",
+    "existing_id": "3d72277f-c92e-476c-8174-804f700d10cc",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Film pioneer and cinematograph co-inventor",
+    "role_display_name_ko": "영화 선구자·시네마토그래프 공동 개발자",
+    "start_year": 1895,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1895,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1864–1948; 1895 joint cinematograph patent and early public screenings of films in France. Does not assert single-handed invention of cinema or first paid film screening worldwide."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "German Patent and Trade Mark Office — Lumière's cinematograph",
+      "canonical_url": "https://www.dpma.eu/english/our_office/publications/milestones/inventionsthatmadehistory/lumiere/index.html",
+      "citation_text": "Documents joint patent application in February 1895 and December screenings."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Institut Lumière — Le Cinématographe Lumière",
+      "canonical_url": "https://www.institut-lumiere.org/le-cinematographe-lumiere",
+      "citation_text": "Records several 1895 projections before the December commercial show."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed 루이 뤼미에르, Louis Lumière searches yielded joint article 뤼미에르 형제, not independent exact Person page. Group article is not linked as individual.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

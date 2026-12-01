@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-reza-shah-pahlavi-20261202:v1",
+  "person": {
+    "canonical_name_en": "Reza Shah Pahlavi",
+    "display_name_ko": "레자 샤 팔라비",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Imperial State of Iran",
+    "display_name_ko": "이란 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Shah",
+    "role_display_name_ko": "샤",
+    "start_year": 1925,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1941,
+    "end_month": 9,
+    "end_day": 16,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Reza Shah (Reza Khan, 1878–1944, birth-year variation in references) founded the Pahlavi dynasty after the Qajar monarchy's termination in 1925. His authoritarian rule involved substantial administrative, military, educational, legal and social reforms and ended in abdication on 16 September 1941 during the Anglo-Soviet intervention. Year granularity at accession avoids conflating election, oath and coronation. Distinct from his son Mohammad Reza Pahlavi (existing Person) and grandson Reza Pahlavi (born 1960); the latter is not the subject."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — IRAN ii. IRANIAN HISTORY (2) Islamic period (page 5)",
+      "canonical_url": "https://www.iranicaonline.org/articles/iran-ii2-islamic-period-page-5/",
+      "citation_text": "Historical synthesis identifies the Qajar termination, Constituent Assembly election of Reza Khan as shah in December 1925 and modernization under his reign."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — ANGLO-IRANIAN RELATIONS iii. Pahlavi period",
+      "canonical_url": "https://www.iranicaonline.org/articles/anglo-iranian-relations-iii/",
+      "citation_text": "Documents the reign 1925–1941, centralization and abdication on 16 September 1941."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopedia of Islam and the Muslim World — Reza Shah (1878–1944)",
+      "canonical_url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/reza-shah-1878-1944",
+      "citation_text": "Identifies the founder and first shah of the Pahlavi dynasty, death year 1944 and abdication on 16 September 1941."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "레자 샤 팔라비",
+      "url": "https://namu.wiki/w/%EB%A0%88%EC%9E%90%20%EC%83%A4%20%ED%8C%94%EB%9D%BC%EB%B9%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse current Production polity ID and existing spatial disposition. No new coordinates or geometry inferred."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical coverage gap review, second batch; individual consistency rationale: Existing Mohammad Reza Pahlavi activity begins on the founder's abdication date; founder must be a distinct Person.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2,324 live canonical Person identities and registered names; no match for candidate identity after spelling/alias review.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding identity; not used as a historical authority",
+    "namuwiki_evidence_url": "https://seore.org/w/%EB%A0%88%EC%9E%90%20%EC%83%A4%20%ED%8C%94%EB%9D%BC%EB%B9%84?from=%ED%8C%94%EB%9D%BC%EB%B9%84+1%EC%84%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

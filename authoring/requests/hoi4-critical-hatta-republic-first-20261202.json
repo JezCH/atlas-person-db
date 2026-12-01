@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-hatta-republic-first-20261202:v1",
+  "person": {
+    "canonical_name_en": "Mohammad Hatta",
+    "display_name_ko": "모하마드 하타",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Indonesia",
+    "display_name_ko": "인도네시아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "2682c74a-3404-42be-93ae-9bcc5875a3b0"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Vice President",
+    "role_display_name_ko": "부통령",
+    "start_year": 1945,
+    "start_month": 8,
+    "start_day": 18,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1949,
+    "end_month": 12,
+    "end_day": 27,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Mohammad Hatta (1902–1980) co-proclaimed Indonesian independence with Sukarno and became vice president on 18 August 1945. He also headed the republican cabinet from 1948 and negotiated the Dutch transfer of sovereignty. The activity is bounded at the 27 December 1949 federal transfer, consistently with the existing Sukarno polity chronology; it does not claim Hatta personally held the presidency."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Library of Indonesia — Wakil Presiden (Mohammad Hatta)",
+      "canonical_url": "https://dev-kepustakaanpresiden.perpusnas.go.id/presiden/soekarno/wakil-presiden",
+      "citation_text": "Records Hatta's 1902–1980 life, joint declaration of independence on 17 August 1945, first vice-presidency 18 August 1945–1 December 1956, cabinet leadership during the federal transition, and his role in the 1949 sovereignty negotiations."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Archives of Indonesia — Pusat Studi Arsip Statis Kepresidenan",
+      "canonical_url": "https://pusdipres.anri.go.id/presidenpedia",
+      "citation_text": "Records Hatta's first vice-presidency and federal cabinet service."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Columbia Encyclopedia — Hatta, Mohammad",
+      "canonical_url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/hatta-mohammad",
+      "citation_text": "Independent biography gives life dates, joint proclamation, 1949–50 premiership and 1950–56 vice presidency."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "모하맛 하타",
+      "url": "https://namu.wiki/w/%EB%AA%A8%ED%95%98%EB%A7%9B%20%ED%95%98%ED%83%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse current Production polity ID and existing spatial disposition. No new coordinates or geometry inferred."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical coverage gap review, second batch; individual consistency rationale: Sukarno already has the three polity phases; Hatta was a co-proclaimer and independent diplomatic and constitutional actor, not merely a subordinate.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2,324 live canonical Person identities and registered names; no match for candidate identity after spelling/alias review.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding identity; not used as a historical authority",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%AA%A8%ED%95%98%EB%A7%9B%20%ED%95%98%ED%83%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

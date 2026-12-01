@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:selected62-remaining30-20261018:koch:representative:v1",
+  "person": {
+    "canonical_name_en": "Robert Koch",
+    "display_name_ko": "로베르트 코흐",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-18",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Bacteriologist",
+    "role_display_name_ko": "세균학자",
+    "start_year": 1882,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1882,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Berlin announcement of the tuberculosis pathogen in 1882; not a claim that all infectious disease was resolved or a separate Activity per experiment. Identity review: Heinrich Hermann Robert Koch (1843–1910); not politician or business namesakes."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Robert Koch Institute — Robert Koch, founder of microbiology",
+      "canonical_url": "https://www.rki.de/EN/Institute/The-RKI/History/Robert-Koch/Robert_Koch_en.html",
+      "citation_text": "Institute history records his 24 March 1882 lecture announcing the tuberculosis pathogen at the Berlin Institute for Physiology."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-18",
+      "document_title": "로베르트 코흐",
+      "url": "https://namu.wiki/w/%EB%A1%9C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%BD%94%ED%9D%90"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed through live catalog 2026-12-02 KST. No fabricated place or coordinates; spatial placement determined by canonical writer/runtime."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit user selection (#1375 comment 7316407120); source draft #2549",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Earlier public Runtime displayed-name screening, no tested English-name match; canonical duplicate preflight required.",
+    "identity_review": "Heinrich Hermann Robert Koch (1843–1910); not politician or business namesakes.",
+    "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A1%9C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%BD%94%ED%9D%90",
+    "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
+    "apply_gate": "Explicit user approval supersedes former draft-only restriction. Normal main-push governed writer preflight; only eligible requests applied. Preserve immutable request ID. Require canonical readback and Runtime verification.",
+    "source_draft_pr": 2549,
+    "existing_polity_identity_checked_at": "2026-12-02",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
+  }
+}

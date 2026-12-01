@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:zu-chongzhi:representative:v1",
+  "person": {
+    "canonical_name_en": "Zu Chongzhi",
+    "display_name_ko": "조충지",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Liu Song",
+    "display_name_ko": "유송",
+    "existing_id": "79908a81-2633-50c2-a0ed-294c3c8e6153",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician and astronomer",
+    "role_display_name_ko": "수학자·천문학자",
+    "start_year": 462,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 462,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "429–501; submitted Daming calendar to Liu Song emperor in 462; also famous for high precision approximation of pi. Calendar proposal rather than later adoption in 510."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Zu Chongzhi",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Zu_Chongzhi/",
+      "citation_text": "Records lifespan, Liu Song context and 462 calendar proposal."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "China Culture — Zu Chongzhi",
+      "canonical_url": "https://en.chinaculture.org/focus/focus/2010expo_en/2010-05/21/content_380187.htm",
+      "citation_text": "Describes pi, astronomy and Daming calendar of 462."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed 조충지, 祖沖之 and Liu Song/남제 mathematician searches yielded dynasty/official-list mentions including 구지, not an independent exact Person page.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
