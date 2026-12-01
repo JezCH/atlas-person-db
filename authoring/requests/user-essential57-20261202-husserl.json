@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:husserl:representative:v1",
+  "person": {
+    "canonical_name_en": "Edmund Husserl",
+    "display_name_ko": "에드문트 후설",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Philosopher",
+    "role_display_name_ko": "철학자",
+    "start_year": 1900,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1901,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1859–1938; publication of Logical Investigations in 1900–1901, key founding text of phenomenology. Halle and Göttingen academic context in German Empire."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanford Encyclopedia of Philosophy — Edmund Husserl",
+      "canonical_url": "https://plato.stanford.edu/entries/husserl/",
+      "citation_text": "Identifies Logical Investigations (1900–01) as development of phenomenological analysis."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Internet Encyclopedia of Philosophy — Edmund Husserl",
+      "canonical_url": "https://iep.utm.edu/husserl/",
+      "citation_text": "Describes Logical Investigations and development of Husserl's philosophical program."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "에드문트 후설",
+      "url": "https://namu.wiki/w/%EC%97%90%EB%93%9C%EB%AC%B8%ED%8A%B8%20%ED%9B%84%EC%84%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID confirmed in live catalog; no fabricated Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened; no matching target. Protected canonical duplicate preflight still required.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%97%90%EB%93%9C%EB%AC%B8%ED%8A%B8%20%ED%9B%84%EC%84%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:sophocles:representative:v1",
+  "person": {
+    "canonical_name_en": "Sophocles",
+    "display_name_ko": "소포클레스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Athens",
+    "display_name_ko": "아테네",
+    "existing_id": "12eecff6-48de-5bce-b9d0-443d9e019a58",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Tragic playwright",
+    "role_display_name_ko": "비극작가",
+    "start_year": -468,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": -468,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "c.496–406 BCE; first victory at Athenian City Dionysia in 468 BCE, historically bounded representative theatrical milestone. Calendar year convention, not exact day or date of surviving play."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Wiley Encyclopedia — Sophocles (ca. 495/6–406 BCE)",
+      "canonical_url": "https://onlinelibrary.wiley.com/doi/10.1002/9781118474396.wbept0961",
+      "citation_text": "Records Sophocles' first City Dionysia victory in 468 BCE and lifespan."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "King's College London — Who was Sophocles?",
+      "canonical_url": "https://kvl.cch.kcl.ac.uk/THEATRON/biographys/biosophocles.html",
+      "citation_text": "Confirms first dramatic victory in 468 BCE at Athens."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "소포클레스",
+      "url": "https://namu.wiki/w/%EC%86%8C%ED%8F%AC%ED%81%B4%EB%A0%88%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID confirmed in live catalog; no fabricated Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened; no matching target. Protected canonical duplicate preflight still required.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%86%8C%ED%8F%AC%ED%81%B4%EB%A0%88%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
