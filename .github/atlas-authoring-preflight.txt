@@ -1,1 +1,6 @@
-apply authoring/requests/user-selected-20261027-paul-gerhardt-brandenburg.json
+preflight authoring/requests/selected62-remaining30-20261018-koch.json
+preflight authoring/requests/selected62-remaining30-20261018-wittgenstein.json
+preflight authoring/requests/selected62-remaining30-20261018-weber.json
+preflight authoring/requests/selected62-remaining30-20261018-basho.json
+preflight authoring/requests/selected62-remaining30-20261018-eisenstein.json
+preflight authoring/requests/user-core40-20261019-goethe-faust-part-one-1808.json
