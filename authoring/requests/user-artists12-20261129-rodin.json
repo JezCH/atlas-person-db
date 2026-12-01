@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:rodin:representative:v1",
+  "person": {
+    "canonical_name_en": "Auguste Rodin",
+    "display_name_ko": "오귀스트 로댕",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "French Third Republic",
+    "display_name_ko": "프랑스 제3공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "3d72277f-c92e-476c-8174-804f700d10cc"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Sculptor",
+    "role_display_name_ko": "조각가",
+    "start_year": 1880,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1880,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Auguste Rodin (1840–1917), French sculptor, not the namesake racehorse. French state commissioned The Gates of Hell in 1880; representative commission milestone, not a claim the work was completed or cast in 1880."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Musée Rodin — Rodin's life, 1840–2015",
+      "canonical_url": "https://www.musee-rodin.fr/en/resources/rodin-life/1840-2015",
+      "citation_text": "The museum documents the French state commission for The Gates of Hell in 1880."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Musée Rodin Meudon — The Gates of Hell",
+      "canonical_url": "https://www.meudon.musee-rodin.fr/en/musee/collections/oeuvres/porte-de-lenfer-meudon",
+      "citation_text": "Museum describes the 1880 commission and posthumous bronze casting."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "오귀스트 로댕",
+      "url": "https://namu.wiki/w/%EC%98%A4%EA%B7%80%EC%8A%A4%ED%8A%B8%20%EB%A1%9C%EB%8C%95"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%98%A4%EA%B7%80%EC%8A%A4%ED%8A%B8%20%EB%A1%9C%EB%8C%95",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

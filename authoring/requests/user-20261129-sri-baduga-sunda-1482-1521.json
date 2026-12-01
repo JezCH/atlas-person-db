@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:sri-baduga-sunda-1482-1521:v1",
+  "person": {
+    "canonical_name_en": "Sri Baduga Maharaja",
+    "display_name_ko": "스리 바두가 마하라자",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Sunda Kingdom",
+    "display_name_ko": "순다 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": 1482,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1521,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "The Batutulis and Kebantenan inscriptions attest Sri Baduga Maharaja, associated with Ratu Jaya Dewata and the king at Pakuan Pajajaran. Gunawan and Griffiths tentatively reconstruct the reign as c.1482–1521; both boundaries approximate. Often identified with the legendary Prabu Siliwangi, but the traditional figure's exact identification remains disputed; preserve existing non-timeline Person and do not merge identities. Western Java is the reviewed broad spatial region, with Pakuan Pajajaran the historical royal centre; no invented geometry."
+  },
+  "sources": [
+    {
+      "title": "Aditia Gunawan and Arlo Griffiths — Old Sundanese Inscriptions: Renewing the Philological Approach, Archipel 101 (2021), 131–208",
+      "canonical_url": "https://doi.org/10.4000/archipel.2365",
+      "citation_text": "Direct epigraphic study identifies the king in Pakuan and tentatively accepts 1482–1521 as the reign.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Indonesia Travel — 반둥의 역사 유적지 11곳과 그 뒤에 숨겨진 독특한 이야기",
+      "canonical_url": "https://www.indonesia.travel/kr/ko/travel-ideas/heritage/tempat-bersejarah-di-bandung",
+      "citation_text": "Official tourism account identifies Sri Baduga as a ruler of Sunda Pajajaran in the late 15th and early 16th centuries; discusses traditional identification with Prabu Siliwangi.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Western Java, Pakuan Pajajaran (modern Bogor); broad southeast-asia static display placement reviewed using Gunawan and Griffiths 2021. No canonical place-function or geometry asserted; exact UUID binding follows canonical creation."
+  },
+  "review_context": {
+    "task": "Explicit user-approved batch 2026-11-29; six new historical rulers only.",
+    "production_screen": "Exact and key alternate Person searches zero; existing exact Polity reused where present. Protected preflight mandatory.",
+    "namuwiki_index_evidence": "Indexed queries for 스리 바두가, 스리 바두가 마하라자, 실리왕이, Sri Baduga Maharaja and Sunda produced no independently titled exact historical Person document.",
+    "apply_gate": "One independent request per Person; existing Raden Patah, Bolkiah and non-timeline Prabu Siliwangi untouched."
+  }
+}

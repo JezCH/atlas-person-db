@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:dedekind:representative:v1",
+  "person": {
+    "canonical_name_en": "Richard Dedekind",
+    "display_name_ko": "리하르트 데데킨트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician",
+    "role_display_name_ko": "수학자",
+    "start_year": 1872,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1872,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1831–1916; Braunschweig; Stetigkeit und irrationale Zahlen (1872), real numbers via cuts, also ideals and algebraic number theory."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Richard Dedekind",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/",
+      "citation_text": "1831–1916; Braunschweig; Stetigkeit und irrationale Zahlen (1872), real numbers via cuts, also ideals and algebraic number theory."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "리하르트 데데킨트",
+      "url": "https://namu.wiki/w/%EB%A6%AC%ED%95%98%EB%A5%B4%ED%8A%B8%20%EB%8D%B0%EB%8D%B0%ED%82%A8%ED%8A%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A6%AC%ED%95%98%EB%A5%B4%ED%8A%B8%20%EB%8D%B0%EB%8D%B0%ED%82%A8%ED%8A%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

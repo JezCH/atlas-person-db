@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:helmholtz:representative:v1",
+  "person": {
+    "canonical_name_en": "Hermann von Helmholtz",
+    "display_name_ko": "헤르만 폰 헬름홀츠",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Prussia",
+    "display_name_ko": "프로이센 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "a5982b52-4f13-53c3-93f6-3cfe5075d630"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist and physiologist",
+    "role_display_name_ko": "물리학자·생리학자",
+    "start_year": 1847,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1847,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1821–1894; Über die Erhaltung der Kraft (1847), mathematical generalization of conservation of energy in Prussia; not its sole discoverer."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Hermann von Helmholtz",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Helmholtz/",
+      "citation_text": "1821–1894; Über die Erhaltung der Kraft (1847), mathematical generalization of conservation of energy in Prussia; not its sole discoverer."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "헤르만 폰 헬름홀츠",
+      "url": "https://namu.wiki/w/%ED%97%A4%EB%A5%B4%EB%A7%8C%20%ED%8F%B0%20%ED%97%AC%EB%A6%84%ED%99%80%EC%B8%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%97%A4%EB%A5%B4%EB%A7%8C%20%ED%8F%B0%20%ED%97%AC%EB%A6%84%ED%99%80%EC%B8%A0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

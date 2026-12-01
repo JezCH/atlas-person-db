@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:rubens:representative:v1",
+  "person": {
+    "canonical_name_en": "Peter Paul Rubens",
+    "display_name_ko": "페테르 파울 루벤스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Duchy of Brabant",
+    "display_name_ko": "브라반트 공국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "956bb8b0-e60f-490b-9ca7-878ab900a306"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1611,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1614,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Peter Paul Rubens (1577–1640); creation of Descent from the Cross altarpiece for Antwerp Cathedral, 1611–1614. Antwerp lay in the Duchy of Brabant within the Southern Netherlands under Albert and Isabella; active_in is territorial artistic activity, not a claim of independent sovereign status or Spanish citizenship."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Antwerp Cathedral — Rubens, The Descent from the Cross",
+      "canonical_url": "https://www.dekathedraal.be/en/rubens-descent-cross",
+      "citation_text": "Cathedral identifies Rubens's altarpiece and dates it 1611–1614."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Rubenshuis — Biography of Rubens",
+      "canonical_url": "https://rubenshuis.be/en/stories/biography-rubens",
+      "citation_text": "Municipal museum documents Rubens as court painter to Albert and Isabella, rulers of the Southern Netherlands."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopædia Britannica (1911) — Brabant (duchy)",
+      "canonical_url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Brabant_%28duchy%29",
+      "citation_text": "Historical geographic account connects Antwerp with Brabant and Brabant with the Habsburg Netherlands."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "페테르 파울 루벤스",
+      "url": "https://namu.wiki/w/%ED%8E%98%ED%85%8C%EB%A5%B4%20%ED%8C%8C%EC%9A%B8%20%EB%A3%A8%EB%B2%A4%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%8E%98%ED%85%8C%EB%A5%B4%20%ED%8C%8C%EC%9A%B8%20%EB%A3%A8%EB%B2%A4%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

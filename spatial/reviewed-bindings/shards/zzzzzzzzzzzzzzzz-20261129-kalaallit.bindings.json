@@ -1,0 +1,13 @@
+{
+  "schema": "atlas-reviewed-spatial-bindings/v1",
+  "shard_id": "zzzzzzzzzzzzzzzz-20261129-kalaallit",
+  "baseline": "Production canonical Kalaallit (West Greenland Inuit) UUID 91357c31-5939-484f-8e3e-9e34c5b6664a, Authoring Apply 46229340555. West Greenland distinct ethnographic community, not sovereign country; IWGIA Indigenous World 2021 and Nuuk Art Museum historical account in user-approved registration manifests. Existing Greenland/Inughuit bindings use americas/north-america. Broad display only; no territorial geometry.",
+  "reviewed_at": "2026-11-29T05:31:00.000Z",
+  "bindings": [
+    {
+      "polity_id": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+      "region_code": "americas",
+      "subregion_code": "north-america"
+    }
+  ]
+}

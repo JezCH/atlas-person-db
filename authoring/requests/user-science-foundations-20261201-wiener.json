@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:wiener:representative:v1",
+  "person": {
+    "canonical_name_en": "Norbert Wiener",
+    "display_name_ko": "노버트 위너",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician",
+    "role_display_name_ko": "수학자",
+    "start_year": 1948,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1948,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1894–1964; MIT mathematician; Cybernetics (1948), interdisciplinary feedback, communication and control."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Science Museum Group — Norbert Wiener",
+      "canonical_url": "https://collection.sciencemuseumgroup.org.uk/people/ap28721/wiener-norbert",
+      "citation_text": "1894–1964; MIT mathematician; Cybernetics (1948), interdisciplinary feedback, communication and control."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MIT News — Prodigy of probability",
+      "canonical_url": "https://news.mit.edu/2011/timeline-wiener-0119",
+      "citation_text": "1894–1964; MIT mathematician; Cybernetics (1948), interdisciplinary feedback, communication and control."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "노버트 위너",
+      "url": "https://namu.wiki/w/%EB%85%B8%EB%B2%84%ED%8A%B8%20%EC%9C%84%EB%84%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%85%B8%EB%B2%84%ED%8A%B8%20%EC%9C%84%EB%84%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

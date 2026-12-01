@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:delacroix:representative:v1",
+  "person": {
+    "canonical_name_en": "Eugène Delacroix",
+    "display_name_ko": "외젠 들라크루아",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1831,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1831,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Eugène Delacroix (1798–1863). Paris Salon exhibition of Liberty Leading the People in 1831, painted in 1830 in response to July Revolution. France during July Monarchy; no invented separate polity or conflation with depicted event."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Musée du Louvre — Le 28 juillet 1830. La Liberté guidant le peuple",
+      "canonical_url": "https://collections.louvre.fr/en/ark%3A/53355/cl010065872",
+      "citation_text": "Collection provenance records the 1831 Salon and state acquisition."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Metropolitan Museum of Art — Study of Bodies, Liberty Leading the People",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/459974",
+      "citation_text": "Artist dates 1798–1863; finished work painted 1830 and exhibited at Salon the following year."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "외젠 들라크루아",
+      "url": "https://namu.wiki/w/%EC%99%B8%EC%A0%A0%20%EB%93%A4%EB%9D%BC%ED%81%AC%EB%A3%A8%EC%95%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%99%B8%EC%A0%A0%20%EB%93%A4%EB%9D%BC%ED%81%AC%EB%A3%A8%EC%95%84",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

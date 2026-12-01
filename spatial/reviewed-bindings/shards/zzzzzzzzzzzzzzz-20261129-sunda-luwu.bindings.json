@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-bindings/v1",
+  "shard_id": "zzzzzzzzzzzzzzz-20261129-sunda-luwu",
+  "baseline": "2026-11-29 exact Production Person/Polity readback after Authoring Apply 46211816834 and Runtime 46212010150; Sri Baduga Maharaja in Sunda (western Java, Pakuan Pajajaran), Dewaraja in Luwu (southern Sulawesi, Malangke). Source evidence in the two corresponding approved manifests; broad stable maritime Southeast Asia, no new territorial or capital geometry.",
+  "reviewed_at": "2026-11-29T01:38:00.000Z",
+  "bindings": [
+    {
+      "polity_id": "6e0ec6b6-0a77-4dee-bec7-c5f20be40ef1",
+      "region_code": "southeast-asia",
+      "subregion_code": "maritime-southeast-asia"
+    },
+    {
+      "polity_id": "f7d7ba75-c968-456d-89fe-32aeeeba3b74",
+      "region_code": "southeast-asia",
+      "subregion_code": "maritime-southeast-asia"
+    }
+  ]
+}
