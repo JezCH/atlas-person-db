@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:mccarthy:representative:v1",
+  "person": {
+    "canonical_name_en": "John McCarthy",
+    "display_name_ko": "존 매카시",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Computer scientist and AI researcher",
+    "role_display_name_ko": "컴퓨터과학자·인공지능 연구자",
+    "start_year": 1958,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1958,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1927–2011; Lisp invention in 1958, as dated by Stanford. Representative research milestone."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanford Report — John McCarthy",
+      "canonical_url": "https://news.stanford.edu/stories/2011/10/stanfords-john-mccarthy-seminal-figure-artificial-intelligence-dies-84",
+      "citation_text": "Records death, AI contributions and Lisp invention in 1958."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Computer History Museum — John McCarthy",
+      "canonical_url": "https://computerhistory.org/profile/john-mccarthy/",
+      "citation_text": "Describes his 1958 development of Lisp."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "존 매카시",
+      "url": "https://namu.wiki/w/%EC%A1%B4%20%EB%A7%A4%EC%B9%B4%EC%8B%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A1%B4%20%EB%A7%A4%EC%B9%B4%EC%8B%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
