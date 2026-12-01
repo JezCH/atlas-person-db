@@ -17,7 +17,8 @@
     "canonical_name_en": "German Empire",
     "display_name_ko": "독일 제국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38"
   },
   "activity": {
     "relation_type": "active_in",
@@ -56,17 +57,21 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "NEEDS_PREFLIGHT. Source-reviewed historical location/context only; exact canonical Person/alias/Polity/Activity/Place state is unknown. No live requests permitted during quota suspension. Reuse exact existing identities; no invented UUIDs, coordinates or surrogate cultural Polities."
+    "evidence": "Existing canonical polity UUID confirmed through live catalog 2026-12-02 KST. No fabricated place or coordinates; spatial placement determined by canonical writer/runtime."
   },
   "review_context": {
-    "task": "#2545 approved 62, remaining 30 after #2543/#2544/#2546",
-    "registration_state": "NEEDS_PREFLIGHT",
-    "draft_only": true,
-    "production_screen": "NOT_PERFORMED_USER_PROHIBITED",
+    "task": "USER-ESSENTIAL57-20261202 explicit user selection (#1375 comment 7316407120); source draft #2549",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Earlier public Runtime displayed-name screening, no tested English-name match; canonical duplicate preflight required.",
     "identity_review": "Heinrich Hermann Robert Koch (1843–1910); not politician or business namesakes.",
     "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
     "namuwiki_evidence_url": "https://namu.moe/w/%EB%A1%9C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%BD%94%ED%9D%90",
     "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
-    "apply_gate": "DRAFT / DO NOT MERGE OR APPLY. Fresh semantic duplicate and exact historical Polity preflight required; source review is not proof of DB absence. No PHFC /36 factual coverage score claimed."
+    "apply_gate": "Explicit user approval supersedes former draft-only restriction. Normal main-push governed writer preflight; only eligible requests applied. Preserve immutable request ID. Require canonical readback and Runtime verification.",
+    "source_draft_pr": 2549,
+    "existing_polity_identity_checked_at": "2026-12-02",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
   }
 }
