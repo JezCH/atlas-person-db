@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-joseph-kasa-vubu-20261203:v1",
+  "person": {
+    "canonical_name_en": "Joseph Kasa-Vubu",
+    "display_name_ko": "조제프 카사부부",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Democratic Republic of the Congo",
+    "display_name_ko": "콩고 민주 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1960,
+    "start_month": 6,
+    "start_day": 30,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1965,
+    "end_month": 11,
+    "end_day": 24,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Joseph Kasa-Vubu (d. 24 March 1969; sources differ on birth year) was the founding president of the independent Republic of the Congo (Léopoldville). He was elected 24 June and sworn 27 June 1960, before the independent state took effect on 30 June. His presidency ended with Mobutu's coup on 24 November 1965. This uses the independent-state boundary rather than assigning independent presidency before independence. Existing Democratic Republic of the Congo identity and temporal designation reused; not Republic of the Congo (Brazzaville). His disputes with Prime Minister Lumumba and the secession crisis are historically distinct."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Présidence de la République démocratique du Congo — Joseph Kasa-Vubu",
+      "canonical_url": "https://www.presidence.cd/ancien-president-infos/2",
+      "citation_text": "Official biography identifies first president at independence on 30 June 1960 and subsequent political crisis."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology — Congo (Kinshasa): Heads of State",
+      "canonical_url": "https://archontology.org/nations/congo_k/00_1960_td_s.php",
+      "citation_text": "Independent-state presidential interval 30 June 1960–24 November 1965; election and oath distinguished."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Africana — Kasa-Vubu, Joseph",
+      "canonical_url": "https://encyclopaediaafricana.com/kasa-vubu-joseph/",
+      "citation_text": "Independent biographical synthesis of nationalism, first presidency and death in 1969."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "조제프 카사부부",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%A0%9C%ED%94%84%20%EC%B9%B4%EC%82%AC%EB%B6%80%EB%B6%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized continued strict HOI4 roster gap review. Lumumba, Tshombe and Mobutu are registered under the same Congolese polity. Its first presidency is a necessary independent part of that institutional and conflict history.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Targeted English and Korean Person searches; no matching Person. Existing polity catalog and relevant peer activities reviewed.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A1%B0%EC%A0%9C%ED%94%84%20%EC%B9%B4%EC%82%AC%EB%B6%80%EB%B6%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}
