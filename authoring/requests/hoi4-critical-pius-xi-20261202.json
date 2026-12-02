@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-pius-xi-20261202:v1",
+  "person": {
+    "canonical_name_en": "Pius XI",
+    "display_name_ko": "비오 11세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Vatican City",
+    "display_name_ko": "바티칸 시국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "c45984c8-0ced-4e3f-bbf5-2376fa1c6250"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "term",
+    "role": "Pope and Sovereign",
+    "role_display_name_ko": "교황 겸 국가원수",
+    "start_year": 1929,
+    "start_month": 6,
+    "start_day": 7,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1939,
+    "end_month": 2,
+    "end_day": 10,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Pius XI (Achille Ratti, 1857–1939) became Pope in 1922. His negotiations with the Italian government culminated in the Lateran Treaty, signed in February 1929 and effective upon exchange of ratifications on 7 June 1929, establishing sovereign Vatican City. This activity begins with the new polity's sovereignty, not the earlier pontificate. He died on 10 February 1939. The religion domain and Pope and Sovereign role match the existing John Paul II model."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Pontifical Academy of Sciences — Pius XI",
+      "canonical_url": "https://www.pas.va/en/magisterium/pius-xi.html",
+      "citation_text": "Life dates, pontificate and negotiation of the Lateran Treaty."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Holy See — Motu Proprio of Pius XI",
+      "canonical_url": "https://www.vatican.va/content/pius-xi/en/motu_proprio.index.html",
+      "citation_text": "Fundamental Law of Vatican City on 7 June 1929."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology — Pius XI",
+      "canonical_url": "https://www.archontology.org/nations/vatican_city/sovereigns/pius11.php",
+      "citation_text": "Entry establishes effective sovereignty on 7 June 1929 on exchange of ratifications."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian National Postal Museum — Pontificate of Pius XI",
+      "canonical_url": "https://postalmuseum.si.edu/exhibition/international-philately-europe-southern-europe-vatican-city/pontificate-of-pius-xi-1922",
+      "citation_text": "Independent institutional account of Lateran Accords and death on 10 February 1939."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "비오 11세",
+      "url": "https://namu.wiki/w/%EB%B9%84%EC%98%A4%2011%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. John Paul II and Pius IX registered. Pius XI's establishment of modern Vatican sovereignty is independent and foundational.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2390 canonical live identities; reviewed no matching English/Korean identity or material variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%B9%84%EC%98%A4%2011%EC%84%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
