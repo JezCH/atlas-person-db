@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-muhammad-naguib-restored-20261203:v1",
+  "person": {
+    "canonical_name_en": "Muhammad Naguib",
+    "display_name_ko": "무함마드 나기브",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Egypt",
+    "display_name_ko": "이집트 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "b0996783-df13-4b40-baa5-d5864af3c5f5"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1954,
+    "start_month": 2,
+    "start_day": 27,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1954,
+    "end_month": 11,
+    "end_day": 14,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Muhammad Naguib (1901–1984), first President of Egypt and Free Officers leader. Reinstated as President on 27 February 1954, confirmed by contemporary diplomatic reporting on 28 February; removed on 14 November 1954 per Egyptian official chronology (announcement dates differ in US reporting). The gap in February is not represented as continuous office. Existing Republic of Egypt polity reused, not the later Arab Republic."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Egypt State Information Service — Mohamed Naguib",
+      "canonical_url": "https://sis.gov.eg/en/egypt/egyptian-figures/mohamed-naguib",
+      "citation_text": "Official chronology of first presidency from 18 June 1953 and removal on 14 November 1954."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1952–54, document 1290",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1952-54v09p2/d1290",
+      "citation_text": "Contemporary report of acceptance of resignation announced on 25 February 1954; resignation submitted three days earlier."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1952–54, document 1293",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1952-54v09p2/d1293",
+      "citation_text": "28 February report confirms return as president."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Washington Post — Gen. Mohammed Naguib, First President of Egypt",
+      "canonical_url": "https://www.washingtonpost.com/archive/local/1984/08/30/gen-mohammed-naguib-first-president-of-egypt/29e1236c-63cf-4340-b009-2e459c40ee08/",
+      "citation_text": "Independent obituary, death 28 August 1984, sacking and reinstatement in 1954."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "무함마드 나기브",
+      "url": "https://namu.wiki/w/%EB%AC%B4%ED%95%A8%EB%A7%88%EB%93%9C%20%EB%82%98%EA%B8%B0%EB%B8%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing polity reused; no geometry asserted."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Bounded Person search and polity catalog reviewed 2026-12-03; no matching Person.",
+    "namuwiki_evidence_method": "Indexed category explicitly lists exact Person document; indexed president list confirms same identity; direct mirror unavailable.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EB%B6%84%EB%A5%98%3A%EC%9D%B4%EC%A7%91%ED%8A%B8%EC%9D%98%20%EA%B5%B0%EC%9D%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}
