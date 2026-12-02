@@ -104,7 +104,8 @@
     "display_name_ko": "곤사우베스 지아스",
     "lookup_names": [
       "Goncalves Dias",
-      "곤사우베스 지아스"
+      "곤사우베스 지아스",
+      "Gonçalves Dias"
     ],
     "representative_domain": "culture",
     "priority": "A",
@@ -152,7 +153,8 @@
     "display_name_ko": "카렌 블릭센",
     "lookup_names": [
       "Karen Blixen",
-      "카렌 블릭센"
+      "카렌 블릭센",
+      "Isak Dinesen"
     ],
     "representative_domain": "culture",
     "priority": "A",
