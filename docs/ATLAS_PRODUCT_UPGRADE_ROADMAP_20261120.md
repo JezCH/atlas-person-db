@@ -706,3 +706,74 @@ Executed actual Python package with fresh instance per case:
 LOC EDTF specification https://www.loc.gov/standards/datetime/ (search result and official indexed examples, full find request inaccessible), also https://www.loc.gov/standards/datetime/edtf.html : uncertain/approximate/unspecified date components and open vs unknown interval boundary distinct, levels 0–2. Useful exchange semantics only; EDTF date representation does not resolve historical calendar regime, period semantics or evidence certainty. Unicode CLDR UTS35 dates https://unicode.org/reports/tr35/tr35-dates.html describes cyclic names and leap month markers; display/localization data is not proof of historical conversion. Preserve original source literal, precision and provenance; source date representation -> reviewed normalized canonical boundary -> derived layout ordinal is distinct from confidence and assertion identity. No year zero in ATLAS authority; external year encoding must be validated, not generalize Wikidata/Cliopatria/EDTF conversions. No new date-standard dependency or database.
 **Adoption priority:** fix or verify exact null-boundary heuristic risk through existing authorized CORE maintenance when relevant; reuse existing date/identity contracts; strengthen Korean source-date evidence with strict calendar conversion at research time. Original ZIP and raw bulk files remain blocked. No actual production incidence measured, no historical date fact changed, no code/test/CI/Production changes. External library execution evidence and synthetic arithmetic evidence retained with exact versions, inputs, outputs and source locators.
 
+### Follow-up research 13 — executable identity-detector regression evidence and bounded external reconciliation (2026-12-03 KST)
+
+**Research only.** P14 PARKED_BY_USER, existing CORE/P10/P13 boundaries, writer and approval gates unchanged. Existing PR #2924 open, head 19261e4455200be7a0f9d311900638cea9948ef6 before this append. Actual mounted directory inspection: prior 10th research Markdown and historical TXT files, no ZIP/GeoJSON/XML/CSV. No repeated inaccessible archive download. This unit resolves previous research 11/12's uncertainty about *actual detector execution*, rather than repeating arithmetic examples. No data import, production read/write, CI, main merge, dependency install or code modification.
+
+#### A. Executed original ATLAS source in isolated JavaScript environment
+Fetched exact default-branch source, confirmed returned blob IDs match prior audits:
+- server/atlas-duplicate-detector.js cd59e53773da775959bb59722ee038875aea9935
+- server/atlas-activity-semantic-key-v2.js a6eccbbc435307b5310b98c3281dad8a493d9d34
+- server/atlas-ongoing-activity.js 8141981b8915664fe44d784f17704c2f3fecd69a
+- contracts/stage2-domain-contract.v1.json 7f1347315b7b047355ddd04bc0e36e57780cd37e
+
+Executed the **unmodified fetched JS source** through a restricted CommonJS loader in Code Mode V8, allowing only those dependencies and an isolated test adapter for node:crypto. This runtime has no Node crypto; adapter returns a deterministic placeholder hash solely to enable execution of non-hash logic. Not a SHA256 implementation, not suitable for production, not proof of real fingerprint correctness, persistence, transaction, production environment or live-data impact. No source file rewritten, no third-party code executed. All fixtures fictional, valid synthetic UUIDs, two preferred names "Synthetic same name" locale en, same known polity/relation/role/period basis unless noted. Year precision Gregorian, exact certainty, all-null unknown boundary components; chronology_status reviewed unless specified. Each row passed actual semantic.readiness() in all seven cases.
+
+| Case | A interval | B interval | Actual confidence | Actual chronology/context signal |
+|---|---|---|---:|---|
+| Known overlap control | 1500–1520 | 1510–1530 | 0.97 | SAME_POLITY_OVERLAP (expected) |
+| Unknown CE end | 1500–unknown | 1510–1520 | 0.71 | SAME_POLITY, CHRONOLOGY_SEPARATION 1510 years (invalid certainty) |
+| Unknown BCE end | -200–unknown | -50–-40 | 0.97 | SAME_POLITY_OVERLAP (unsupported) |
+| Ongoing verified overlap | 2000–ongoing, as-of 2025-01-01 | 2010–2020 | 0.71 | SAME_POLITY, CHRONOLOGY_SEPARATION 2010 years (contradicts verified bounds) |
+| Unknown CE start | unknown–1520 | 1300–1310 | 0.97 | SAME_POLITY_OVERLAP (unsupported) |
+| Both polity/relation absent | 1500–1520 | 1510–1530 | 0.97 | SAME_POLITY_OVERLAP (no polity association to compare) |
+| Known separation control | 1500–1520 | 1700–1720 | 0.71 | SAME_POLITY, CHRONOLOGY_SEPARATION 180 years (expected as nomination signal) |
+
+All candidate output also contained EXACT_NAME, FOLDED_NAME, TOKEN_SET_NAME and P10_SEMANTIC_PROFILE. Reported 0.71/0.97 are detector heuristic scores, **not match probabilities**. Five boundary/association cases demonstrate invalid or unsupported context signals; the two controls behave as intended. Unknown bound does not mean guaranteed overlap or disjointness; other evidence may establish one. Ongoing verified-through date is evidence of interval extent through that date, not a terminal end date. No real person inferred, no actual production reviewed decision shown erroneous.
+- Actual name-cluster execution: 12 synthetic persons, each preferred name "동명이인", locale ko, no activities -> 66 candidates; 13 synthetic persons same name -> 0 candidates. Confirms per-name index cutoff, not all external identities or actual production omissions. Explicit required pairs/other name indexes can nominate independently.
+- Root cause confirmed at component intersection: validatedActivityMap coerces unknown start to 0 via Number, preserves null end but <= and Math.max coerce it; String(null) treats missing polity IDs as equal. semantic readiness explicitly accepts all-null unknown and ongoing; loadDetectorInput (review-service blob 2588685c19221c93b08e9fd41346d0d617c518d1 per research 12) includes chronology_status but not ongoing_as_of/source_locator. As-of should be carried for temporal evidence, not added to canonical semantic key. Reuse existing provenance validation and no-year-zero ordinal. Existing fingerprint includes semantic profile but not verified-through date; investigate impact of evidence changes rather than assume all fingerprints stale.
+
+#### B. Reproducibility notes — exact fixture shape and procedure
+Load four source files above (verify blobs), execute CommonJS with real Node SHA256 in a proper local checkout for final regression, then use:
+```js
+const id = n => `00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
+const names = [1,2].map(n => ({
+  person_id:id(n), name:"Synthetic same name", locale:"en", is_preferred:true
+}));
+function row(n,s,e,opts={}) {
+  const r = {id:id(n+100),person_id:id(n),polity_id:id(10),
+    relation_type_id:id(11),role_id:id(12),period_basis_id:id(13),
+    chronology_status:"reviewed"};
+  for (const [p,y] of [["activity_start",s],["activity_end",e]]) {
+    r[p]=y;
+    for (const [k,v] of Object.entries({
+      month:null,day:null,granularity:y==null?null:"year",
+      calendar:y==null?null:"gregorian",certainty:y==null?null:"exact"
+    })) r[p+"_"+k]=v;
+  }
+  return {...r,...opts};
+}
+const cases = [
+  ["known CE overlap",row(1,1500,1520),row(2,1510,1530)],
+  ["unknown CE end",row(1,1500,null),row(2,1510,1520)],
+  ["unknown BCE end",row(1,-200,null),row(2,-50,-40)],
+  ["ongoing verified overlap",row(1,2000,null,{chronology_status:"ongoing",
+    ongoing_as_of:"2025-01-01"}),row(2,2010,2020)],
+  ["unknown CE start",row(1,null,1520),row(2,1300,1310)],
+  ["both null polity",row(1,1500,1520,{polity_id:null,relation_type_id:null}),
+    row(2,1510,1530,{polity_id:null,relation_type_id:null})],
+  ["known nonoverlap",row(1,1500,1520),row(2,1700,1720)]
+];
+// for each case: semantic.readiness(a/b); detector.detectPersonDuplicateCandidates({names,activities:[a,b]})
+// cluster: Array.from({length:n},(_,i)=>({person_id:id(i+1),name:"동명이인",locale:"ko",is_preferred:true}))
+```
+The real module logic was executed this run, but the fixture is documented, not a newly committed executable test. In any approved maintenance unit, use existing tests/atlas-duplicate-detector.test.mjs and P13A/ongoing tests, genuine crypto, read-only snapshot counts by unknown/ongoing/null-polity and candidate-signal type, compare before/after candidate and reviewed-decision impact. Verify relation-specific meaning and exact evidence. No blanket revalidation or reopening closed work based solely on synthetic results. If approved, minimum sufficient fix: tagged temporal bounds, preserve null associations, derive definite overlap/separation only from known compatible evidence, distinguish UNKNOWN from false, preserve exact semantic keys and identity review. For observed disjoint activity intervals don't substitute broad envelope as simultaneous presence. A years-between-active-periods heuristic is not proof of distinct people. Do not silently change detector confidence threshold or version; if evidence semantics change, handle existing evidence fingerprints and version gates through authorized process.
+
+#### C. Professional entity reconciliation standards and bounded candidate generation
+- W3C Entity Reconciliation Community Group published v0.2 https://www.w3.org/community/reports/reconciliation/CG-FINAL-specs-0.2-20230410/ ; 1.0 draft https://reconciliation-api.github.io/specs/1.0-draft/ is draft, not stable adopted contract. OpenRefine official https://openrefine.org/docs/technical-reference/reconciliation-api and https://openrefine.org/docs/manual/reconciling/ describe query name + type + property constraints, candidates with individual features and human judgment. v0.2 permits a service to return entities outside requested types, so validate entity kind on our side, do not blindly accept top score or service match=true. Provider-local identifiers require namespace. OpenRefine distinguishes proposed candidate and actual judgment (https://openrefine.org/docs/manual/expressions/); adopt this concept via existing ATLAS reviewed-candidate and duplicate review, not new UI/service. "new" or "none" in external matching does not authorize new Person. Raw external names and source IDs remain intact, validated match only to canonical UUID. Exact ID conflicts (research 08) and Korean homonyms/aliases (10/11) mandatory examples. Do not send private ATLAS data or credentials to third-party reconciliation services, no external query/installation conducted.
+- Splink official docs https://moj-analytical-services.github.io/splink/topic_guides/blocking/blocking_rules.html and https://moj-analytical-services.github.io/splink/api_docs/blocking_analysis.html ; tutorial https://moj-analytical-services.github.io/splink/demos/tutorials/03_Blocking.html. Multiple blocking rules, union and dedup pair nominations, marginal/cumulative comparison counts, largest blocks. Transfer measurement and candidate coverage, not probabilistic scoring model or dependency. Existing detector already has strict/folded/token blocks; use targeted secondary blocks for oversized groups (exact source namespace+ID candidates, literal script alias, compatible observed period with precision, place/role) and existing reviewed requirement nomination. No single mandatory birth year/region restriction because missing or conflicting historical facts would exclude legitimate identities; unresolved large block gets explicit review disposition instead of silent disappearance. Evaluate recall on independently reviewed true pairs and false candidates/denominator; union count rather than sum rules; log omitted clusters and no-data fallback, assess marginal value per comparison and reviewer time. Do not optimize for candidate count reduction alone. No real corpus or performance benchmark, no Splink training, no new dependencies.
+- OWL-Time W3C Recommendation https://www.w3.org/TR/owl-time/ defines temporal entities and interval topology including before/after/overlap/contains/meets, separate temporal reference system; useful vocabulary for evidence distinction. Allen-style known interval relations are not automatically established for unknown or uncertain bounds. ATLAS existing inclusive date contract differs from some strict interval semantics at exact endpoints; choose documented current semantics, avoid importing interval algebra wholesale or introducing RDF. Treat query "possible overlap" distinct from "proven overlap"; a missing date is not zero, open-infinite, current time or presumed instant. No calendar conversion by ontology. Previous EDTF, source calendar and strict lunar conversion guidance retained.
+
+#### D. Scope and adoption priority
+This run provides executable regression evidence for a specific internal candidate-generation issue and a concrete external reconciliation method for future historical datasets. Prioritize verifying and addressing under existing authorized maintenance scope before introducing bulk imports, rather than creating a replacement identity engine. Existing Person/Activity/Source contracts, reviewed aliases, candidate ledger, fingerprint/readback and P14 approval stay intact. Need genuine local Node/production-like regression and read-only authorized data impact measurement before deciding correction scope. Original video ZIP, raw latest Cliopatria, domestic raw files remain unavailable; no claim recovered. No full integration, feature code changes, actual historical fact changes, production tests or deployment.
+
