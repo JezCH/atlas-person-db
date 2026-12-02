@@ -41,15 +41,15 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Ministry of Foreign Affairs of Algeria — History of Algeria",
-      "canonical_url": "https://www.mfa.gov.dz/discover-algeria/history-of-algeria",
-      "citation_text": "Official independence and election timeline."
+      "title": "The Guardian — Ahmed Ben Bella obituary",
+      "canonical_url": "https://www.theguardian.com/world/2012/apr/11/ahmed-ben-bella",
+      "citation_text": "Independent biographical account of election in September 1963, removal June 1965 and death."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "The Guardian — Ahmed Ben Bella obituary",
-      "canonical_url": "https://www.theguardian.com/world/2012/apr/11/ahmed-ben-bella",
-      "citation_text": "Independent biography, election September 1963 and removal June 1965."
+      "title": "US Office of the Historian — FRUS 1964–68, Volume XXIV, Persons",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1964-68v24/persons",
+      "citation_text": "Official diplomatic chronology identifies presidency until overthrow in June 1965."
     }
   ],
   "external_references": {
@@ -72,6 +72,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%84%EB%A9%94%EB%93%9C%20%EB%B2%A4%20%EB%B2%A8%EB%9D%BC",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

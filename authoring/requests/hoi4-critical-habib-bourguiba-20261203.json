@@ -41,21 +41,21 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Habib Bourguiba Foundation — Biography",
-      "canonical_url": "https://www.bourguiba.com/language/en/biography/",
-      "citation_text": "Independence, monarchy abolition and presidency 1957–1987."
+      "title": "Habib Bourguiba Foundation — First Republic, July 25, 1957",
+      "canonical_url": "https://www.bourguiba.com/language/en/portfolio_page/first-republic-july-25-1957/",
+      "citation_text": "Establishment of republic and first presidency on 25 July 1957."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Habib Bourguiba Foundation — Timeline",
-      "canonical_url": "https://www.bourguiba.com/language/en/timeline/",
-      "citation_text": "Proclamation of republic on 25 July 1957 and removal chronology."
+      "title": "Université de Sherbrooke, Perspective monde — Bourguiba, biographie",
+      "canonical_url": "https://perspective.usherbrooke.ca/bilan/servlet/BMBiographie?codeAnalyse=34",
+      "citation_text": "Presidency from designation on 25 July 1957 through 7 November 1987."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Encyclopedia.com — Habib Bourguiba",
-      "canonical_url": "https://encyclopedia-loadbalancer-1-1782916326.us-west-2.elb.amazonaws.com/people/history/north-african-history-biographies/habib-bourguiba",
-      "citation_text": "Independent biography, first president 1957–87 and death 2000."
+      "title": "Oxford Research Encyclopedia — Habib Bourguiba",
+      "canonical_url": "https://academic.oup.com/reference/62361/reference-article-abstract/554573257",
+      "citation_text": "Scholarly account of independence and state-building, removal in November 1987."
     }
   ],
   "external_references": {
@@ -78,6 +78,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%98%EB%B9%84%EB%B8%8C%20%EB%B6%80%EB%A5%B4%EA%B8%B0%EB%B0%94",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

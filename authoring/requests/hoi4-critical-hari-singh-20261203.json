@@ -25,8 +25,8 @@
     "role": "Maharaja",
     "role_display_name_ko": "마하라자",
     "start_year": 1925,
-    "start_month": null,
-    "start_day": null,
+    "start_month": 9,
+    "start_day": 23,
     "start_certainty": "exact",
     "start_calendar": "gregorian",
     "end_year": 1949,
@@ -36,32 +36,26 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Hari Singh (1895–1961) became Maharaja of Jammu and Kashmir in 1925, signed the Instrument of Accession to India in October 1947 amid disputed circumstances, and transferred effective rule to his son Karan Singh as regent by proclamation on 20 June 1949. This is the effective authority period, not a claim that formal title ended in 1949 or that accession resolved the Kashmir dispute. Distinct from the existing medieval Kingdom of Kashmir (Didda, 958–1003). No modern border or territorial sovereignty asserted."
+    "notes": "Hari Singh (1895–1961) became Maharaja of Jammu and Kashmir in 1925, signed the Instrument of Accession to India in October 1947 amid disputed circumstances, and transferred effective rule to his son Karan Singh as regent by proclamation on 20 June 1949. This is the effective authority period, not a claim that formal title ended in 1949 or that accession resolved the Kashmir dispute. Distinct from the existing medieval Kingdom of Kashmir (Didda, 958–1003). No modern border or territorial sovereignty asserted. ODNB establishes accession 23 September 1925; judgment confirms 20 June 1949 power transfer."
   },
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
       "title": "Oxford Dictionary of National Biography — Singh, Sir Hari (1895–1961)",
       "canonical_url": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/582689901",
-      "citation_text": "Biographical identity and maharaja of Jammu and Kashmir."
+      "citation_text": "Biography and succession on 23 September 1925."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Harbans Singh — A Modern History of Jammu and Kashmir, Volume One: The Troubled Years of Maharaja Hari Singh (1925–1949)",
-      "canonical_url": "https://books.google.com/books/about/A_Modern_History_of_Jammu_and_Kashmir_Vo.html?id=7PwZ0AEACAAJ",
-      "citation_text": "Scholarly monograph of period of rule and exile in 1949."
+      "title": "Bhupinder Singh Sodhi and Others v Union of India and Others, 16 July 2015",
+      "canonical_url": "https://indiankanoon.org/doc/31689774/",
+      "citation_text": "Judgment records 20 June 1949 proclamation entrusting governing powers to Karan Singh; formal title not thereby claimed to end."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "South Asian History and Culture — A Hindu Sovereignty’s Kashmiri Muslims",
-      "canonical_url": "https://www.tandfonline.com/doi/abs/10.1080/23801883.2025.2478106",
-      "citation_text": "Proclamation appointing Karan Singh regent dated 20 June 1949."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Instrument of Accession of Jammu and Kashmir",
-      "canonical_url": "https://ikashmir.net/historicaldocuments/kashmiraccession.html",
-      "citation_text": "Text of accession instrument identifying ruler and state; not a claim of modern territorial sovereignty."
+      "title": "Manohar Lal Kapur — Maharaja Hari Singh, 1895–1961",
+      "canonical_url": "https://openlibrary.org/books/OL952517M/Maharaja_Hari_Singh_1895-1961",
+      "citation_text": "Bibliographic record of biography covering his 1925–1949 rule."
     }
   ],
   "external_references": {
@@ -83,6 +77,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9E%A0%EB%AC%B4%20%EC%B9%B4%EC%8A%88%EB%AF%B8%EB%A5%B4%20%EC%99%95%EA%B5%AD",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

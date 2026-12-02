@@ -43,13 +43,19 @@
       "source_type": "web_bibliographic_reference",
       "title": "Islam Museum — Mohammed V of Morocco",
       "canonical_url": "https://www.islam.museum/en/person/mohammed-v-of-morocco/",
-      "citation_text": "Independence, 1957 title transition, death 26 February 1961."
+      "citation_text": "Sultan until 1957, king thereafter until death on 26 February 1961."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Department of State — Morocco background note",
+      "canonical_url": "https://2009-2017.state.gov/outofdate/bgn/morocco/26472.htm",
+      "citation_text": "Return from exile, 2 March 1956 independence and royal succession in 1961."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "University of California Press — Human Rights and Reform: Morocco",
       "canonical_url": "https://pub-ucpec2-prd.cdlib.org/ucpressebooks/view?anchor.id=0&brand=ucpress&chunk.id=d0e2453&doc.view=content&docId=ft2t1nb1vf&toc.depth=100",
-      "citation_text": "Restored sultan, independence and modern monarchy's formation."
+      "citation_text": "Academic account of independence and formation of modern monarchy."
     }
   ],
   "external_references": {
@@ -72,6 +78,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%AA%A8%ED%95%98%EB%A9%94%EB%93%9C%205%EC%84%B8",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

@@ -43,13 +43,19 @@
       "source_type": "web_bibliographic_reference",
       "title": "Encyclopaedia Iranica — DĀWŪD KHAN, MOḤAMMAD",
       "canonical_url": "https://www.iranicaonline.org/articles/dawud-khan/",
-      "citation_text": "1973 republic proclamation and 1978 overthrow."
+      "citation_text": "Biography, proclamation of republic and 1978 overthrow."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1969–76, document 4",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4",
+      "citation_text": "Contemporary 17 July 1973 report of abolition of monarchy and proclamation of republic."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "Islam Museum — Mohammad Daoud Khan",
       "canonical_url": "https://www.islam.museum/en/person/mohammed-daoud-khan/",
-      "citation_text": "Life dates and first republican presidency."
+      "citation_text": "Life dates and death on 28 April 1978."
     }
   ],
   "external_references": {
@@ -72,6 +78,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%AA%A8%ED%95%98%EB%A7%88%EB%93%9C%20%EB%8B%A4%EC%9A%B0%EB%93%9C%20%EC%B9%B8",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

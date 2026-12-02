@@ -44,25 +44,31 @@
       "source_type": "web_bibliographic_reference",
       "title": "Egypt State Information Service — Mohamed Naguib",
       "canonical_url": "https://sis.gov.eg/en/egypt/egyptian-figures/mohamed-naguib",
-      "citation_text": "Official chronology of first presidency from 18 June 1953 and removal on 14 November 1954."
+      "citation_text": "Official chronology; removal on 14 November 1954."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "US Office of the Historian — FRUS 1952–54, document 1290",
       "canonical_url": "https://history.state.gov/historicaldocuments/frus1952-54v09p2/d1290",
-      "citation_text": "Contemporary report of acceptance of resignation announced on 25 February 1954; resignation submitted three days earlier."
+      "citation_text": "Contemporary report of acceptance of resignation announced on 25 February 1954."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "US Office of the Historian — FRUS 1952–54, document 1293",
       "canonical_url": "https://history.state.gov/historicaldocuments/frus1952-54v09p2/d1293",
-      "citation_text": "28 February report confirms return as president."
+      "citation_text": "28 February report confirms reinstatement as President."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Washington Post — Gen. Mohammed Naguib, First President of Egypt",
-      "canonical_url": "https://www.washingtonpost.com/archive/local/1984/08/30/gen-mohammed-naguib-first-president-of-egypt/29e1236c-63cf-4340-b009-2e459c40ee08/",
-      "citation_text": "Independent obituary, death 28 August 1984, sacking and reinstatement in 1954."
+      "title": "Archontology — Egypt: Heads of State 1953–1958",
+      "canonical_url": "https://archontology.org/nations/egypt/00_1953_58_s.php",
+      "citation_text": "Office vacant 25–27 February 1954; two distinct presidential tenures."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1952–54, document 1370",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1952-54v09p2/d1370",
+      "citation_text": "15 November 1954 diplomatic report on removal; distinguishes reporting date from Egyptian official date."
     }
   ],
   "external_references": {
@@ -81,10 +87,11 @@
     "task": "User-authorized strict HOI4 gap registration",
     "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
     "production_screen": "Bounded Person search and polity catalog reviewed 2026-12-03; no matching Person.",
-    "namuwiki_evidence_method": "Indexed category explicitly lists exact Person document; indexed president list confirms same identity; direct mirror unavailable.",
+    "namuwiki_evidence_method": "Indexed military category explicitly lists exact Person document; independent indexed Egyptian presidents list confirms identity. Direct article retrieval not verified.",
     "namuwiki_evidence_url": "https://d.namu.moe/w/%EB%B6%84%EB%A5%98%3A%EC%9D%B4%EC%A7%91%ED%8A%B8%EC%9D%98%20%EA%B5%B0%EC%9D%B8",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

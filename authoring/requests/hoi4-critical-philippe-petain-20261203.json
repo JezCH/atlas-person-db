@@ -42,21 +42,15 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Université de Perpignan — Actes constitutionnels du Gouvernement de Vichy",
-      "canonical_url": "https://mjp.univ-perp.fr/france/co1940.htm",
-      "citation_text": "Constitutional acts establish assumption of head-of-state functions on 11 July 1940."
+      "title": "Archontology — Biography of Pétain, Philippe",
+      "canonical_url": "https://archontology.org/nations/france/france_vichy1/petain.php",
+      "citation_text": "Assumption of Chef de l’État functions 11 July 1940 and forced departure from Vichy 20 August 1944; death established."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "United States Holocaust Memorial Museum — France",
       "canonical_url": "https://encyclopedia.ushmm.org/content/en/article/france",
-      "citation_text": "Vichy authority, collaboration and persecution."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Archontology — Biography of Pétain, Philippe",
-      "canonical_url": "https://www.archontology.org/nations/france/france_vichy1/petain.php",
-      "citation_text": "Assumption on 11 July 1940 and forced departure from Vichy on 20 August 1944; life dates."
+      "citation_text": "Institutional history of Vichy, collaboration and antisemitic persecution."
     }
   ],
   "external_references": {
@@ -79,6 +73,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

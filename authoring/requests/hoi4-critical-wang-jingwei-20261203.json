@@ -41,21 +41,27 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1940, document 349",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1940v04/d349",
+      "citation_text": "Contemporary dispatch reporting establishment of Wang's Nanjing government on 30 March 1940."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1940, document 477",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1940v04/d477",
+      "citation_text": "Contemporary dispatch distinguishing formal chairmanship from earlier acting chairmanship in November 1940."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
       "title": "Journal of Chinese History — From Traitor to Martyr: Drawing Lessons from the Death and Burial of Wang Jingwei, 1944",
       "canonical_url": "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/from-traitor-to-martyr-drawing-lessons-from-the-death-and-burial-of-wang-jingwei-1944/5CE4BC20333BEBB8CBDAC55BC816FF45",
-      "citation_text": "Scholarly account of regime and death."
+      "citation_text": "Scholarly account of Wang's regime and death in 1944."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "The Second World War — Wang Jingwei’s government in Nanjing (30 March 1940)",
-      "canonical_url": "https://thesecondwar.pl/en/wang-jingweis-government-in-nanjing",
-      "citation_text": "Establishment 30 March 1940 and death 10 November 1944."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Modern Asian Studies — Beyond Repression and Resistance: Worker agency and corporatism in occupied Nanjing",
-      "canonical_url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/beyond-repression-and-resistance-worker-agency-and-corporatism-in-occupied-nanjing/94ECC7999EF3B51E4568AE28E1C7022A",
-      "citation_text": "Distinct regime's administrative sphere under Japanese occupation."
+      "title": "Chronicles of Modern China — Wang Jingwei (1883–1944)",
+      "canonical_url": "https://www.cmcarchive.org/figures/wang-jingwei",
+      "citation_text": "Biographical chronology, start of government 30 March 1940 and death 10 November 1944."
     }
   ],
   "external_references": {
@@ -78,6 +84,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%99%95%EC%A7%95%EC%9B%A8%EC%9D%B4",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }

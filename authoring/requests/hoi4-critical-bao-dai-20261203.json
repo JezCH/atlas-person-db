@@ -42,27 +42,21 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "University of Quebec at Montreal — BẢO ĐẠI (1913–1997)",
+      "title": "UQAM — Bảo Đại (Nguyễn Phúc Vĩnh Thụy, Jean-Robert, 1913–1997)",
       "canonical_url": "https://indochine.uqam.ca/en/historical-dictionary/106-bo-i-nguyn-phuc-vnh-thy-jean-robert-19131997.html",
-      "citation_text": "Scholarly biography, abdication 1945, subsequent State of Vietnam and replacement in 1955."
+      "citation_text": "Historical biography, associated state created by 8 March 1949 accords, replaced as head of state in 1955."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "US Office of the Historian — FRUS 1949, document 63",
-      "canonical_url": "https://history.state.gov//historicaldocuments/frus1949v07p1/d63",
-      "citation_text": "Contemporary communication from Bao Dai as Chief of State in 1949."
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1949v07p1/d63",
+      "citation_text": "Contemporary letter of Bảo Đại as Chief of State of Vietnam."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Diplomatic History — Staging Democracy: South Vietnam's 1955 Referendum to Depose Bao Dai",
-      "canonical_url": "https://academic.oup.com/dh/article-abstract/30/4/671/364999",
-      "citation_text": "Independent scholarship on 23 October 1955 referendum and deposition."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "US Office of the Historian — Vietnam country relations",
-      "canonical_url": "https://history.state.gov/countries/vietnam/1000",
-      "citation_text": "Identifies the 1949 associated state and its 1955 reorganization as Republic of Vietnam."
+      "title": "US Office of the Historian — FRUS 1955–57, document 278",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1955-57v01/d278",
+      "citation_text": "Contemporary diplomatic report of October 23 referendum and proclamation of republic."
     }
   ],
   "external_references": {
@@ -85,6 +79,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%B0%94%EC%98%A4%EB%8B%A4%EC%9D%B4%20%ED%99%A9%EC%A0%9C",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
   }
 }
