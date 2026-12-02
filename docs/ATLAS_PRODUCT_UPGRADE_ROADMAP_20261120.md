@@ -527,3 +527,116 @@ Conditional future: institution, office, works, kinship, scholarly relations and
 Rights disposition: AKS/NIKH permissive catalogue label candidate, FactGrid CC0 indexed terms verify before programmatic use, Crossref open bibliographic metadata (not full text), VIAF ODC-BY attribution, CBDB NC-SA/custom restrictive public access HOLD, PASE individual NC reference only, PBW/SNAP per source terms. No code/data transfer from CBDB or PASE, no commercial entitlement assumed. No current standalone release boundary inference from latest SQLite manifest.
 Remaining: raw original video archive, raw latest Cliopatria, AKS/NIKH actual files and record-level validation, exact CBDB standalone dataset volume and written permission if required, FactGrid live terms and query, PBW/SNAP asset rights, actual approved comparison and integration. Do not describe research as implementation. Prior Korean GIS and temporal findings retained; new focus is current core research bottleneck, not P14 activation.
 
+### Follow-up research 10 — recovered original Korean source audit (2026-12-02 KST; recovery 2026-12-03)
+
+Recovery note: GitHub access restored; preceding PR head verified abcda02bdb7c6d33e9afb58972d2830805c824f8. The following original record is retained unchanged in substance, including its historical failure status, which refers to the previous run. Original mounted UTF-8 file 14,244 bytes, SHA256 b80fbd96a7092b91b9a50e0bd5bb54978cc60cb00acbe971eda98a94a6628e6f. Source text recovered in full (109 lines; trailing newline restored). No code or production changes.
+
+# ATLAS 외부 기술 통합 연구 10차 — 국내 사료의 실제 레코드 대조와 등록 근거 검증
+
+- 조사일: 2026-12-02 KST
+- 대상: JezCH/atlas-person-db, 기존 연구 PR #2924, `docs/ATLAS_PRODUCT_UPGRADE_ROADMAP_20261120.md`의 후속 연구 10차
+- 상태: 연구 기록 로컬 파일 저장 완료. GitHub 도구 연속 3회 시간 초과로 원격 반영 미실시. 마지막 확인된 9차 커밋 `abcda02bdb7c6d33e9afb58972d2830805c824f8`는 이전 대화 기록이며 이번 현재 HEAD를 확인하지 못했다. 원격 복구 시 최신 파일을 다시 읽고 중복·변경을 확인한 다음 이 섹션을 추가한다. 이전 연구를 덮어쓰지 않는다.
+- 기존 범위 유지: P14 보류 및 기존 등록 승인 조건 유지. 데이터베이스 변경, 코드 설치·복제, 원격 PR/배포, 계정 생성 없음.
+
+## 1. 국내 공개 원본 확보 상태 재검증
+
+| 공급원 | 정확한 원본 식별 | 확인 결과 | 적용 조건 |
+|---|---|---|---|
+| 한국학중앙연구원 한국역대인명정보 | https://www.data.go.kr/data/15052748/fileData.do | 20200923 XML, 2025-06-09 카탈로그 수정일, 국한문 혼용, 무료, 이용허락범위 제한 없음 | 실제 XML을 받으면 원본 해시와 구조, 인물 ID, 출전 연결, 누락·중복 검증. 현재 파일 미확보 |
+| 표준 카탈로그 | https://www.data.go.kr/catalog/15052748/fileData.json | XML 파일에 대한 schema.org 메타데이터. 실제 인물 레코드가 아님 | 카탈로그의 전체 행 1은 인물 수로 해석 금지 |
+| 국사편찬위원회 한국근현대인물자료 | https://www.data.go.kr/data/15053626/fileData.do | 직접 열린 페이지는 20221103판, UTF-8 CSV, 무료, 이용허락범위 제한 없음. 검색 색인에는 20260831판 표기 | 최신 파일의 실제 다운로드·해시·행 수 확인 전 버전 확정 금지. 생성 API는 가입 및 활용 신청 필요. 파일은 로그인 없이 다운로드 가능하다고 안내 |
+| 교육데이터 활용·지원 서비스 | https://data.edmgr.kr/dataView.do?id=www-data-go-kr-data-filedata-15052748 및 https://data.edmgr.kr/dataView.do?id=www-data-go-kr-data-filedata-15053626 | 검색 색인에 파일명 표시, 직접 열기는 실패 | 대체 다운로드 경로로 아직 검증되지 않음 |
+
+원본 파일이 연결된 다운로드 버튼은 텍스트 브라우저에서 실제 파일 URL로 노출되지 않았다. /mnt/data 전체 파일 검사에서 XML/CSV/ZIP/SQLite/GeoJSON 원본은 없었다. 기존 MoneyMasteryHub ZIP 및 최신 Cliopatria ZIP도 여전히 미확보. 원본 스키마를 추정하여 작성하거나 벌크 등록하지 않는다. 국내 파일의 이용허락 표시를 연계된 이미지·번역·원문 전체에 확대 적용하지 않는다.
+
+## 2. 실제 레코드로 동명이인 판별 검증
+
+국사편찬위원회 한국사데이터베이스에서 두 인물 레코드를 직접 열어 확인했다. 모두 동일한 한글 검색어에 해당하지만 원문 한자, 생애·사회적 활동, 자료 ID가 다르다.
+
+| 항목 | A | B |
+|---|---|---|
+| 자료 ID | im_101_01024 | im_101_01025 |
+| 이름 | 김구(金久) | 김구(金九) |
+| 생애 근거 | 인명록마다 1917-06-26, 1915년, 1917-06-21로 기록 | 인명록에 1947년 73세, 1949년 73세 등 서로 다른 연령 기록 |
+| 활동 | 실업·교육 관련 인명록 | 독립운동·대한민국임시정부 관련 인명록 |
+| 출전 예 | 건국십년 966 및 1126, 대한연감 4288년판 631, 민국인사 22 | 조선연감1947 360, 조선연감1948 458, 민국인사 23 |
+| 원본 | https://db.history.go.kr/id/im_101_01024 | https://db.history.go.kr/id/im_101_01025 |
+
+보조 확인: 한국민족문화대백과사전 https://encykorea.aks.ac.kr/Article/E0008753 (최종 수정 2025-02-06)에서는 金九의 생몰연대를 1876~1949, 이칭을 金龜·金昌洙·白凡·圓宗으로 기록. 이 기록은 학술적 2차 자료이고 그 자체로 모든 원전의 정확성을 보증하지 않는다. 원문 인명록에서 확인한 각 주장은 인용된 출전의 주장이지 ATLAS 확정 사실이 아니다. 본 단위는 인물 평가/신규 등록 판정이나 DB 내 UUID 대조를 수행하지 않았다.
+
+### 실제 적용 결정
+
+- 한글명, 영문 표기, 정규화된 canonical_key 또는 한자명 하나만으로 동일 인물 확정 금지.
+- 자료 제공자 namespace + 자료 ID를 출처 식별자로 보존. 외부 자료 ID가 ATLAS Person UUID와 같다는 가정 금지. 다른 원전의 동일 인물 주장과 동명이인 분리 검토.
+- 본명·이칭·자·호·한자 이체자·개명과 관련 연대를 함께 비교. 이름 일치와 동일인 판단을 별도 단계로 유지. 반대로 金龜와 金九처럼 한자가 다르더라도 실제 별칭/개명일 수 있으므로 한자 불일치만으로 자동 분리하지 않는다.
+- 생년월일 후보가 3개 존재하면 원전별 값을 보존하며, 단순 다수결/첫 번째 값/최신 인명록으로 확정하지 않는다. 연도만 있는 자료에 1월 1일 추가 금지. 세는나이/만 나이의 불명확성과 기록 시점을 검토하지 않은 역산 금지.
+- 인명록에 제시된 여러 출전이 같은 선행 자료에서 파생되었을 수 있으므로 출전 개수와 독립적인 증거 개수를 구분.
+- 직업·현직·주소·출신/본적/본관·출생지를 별개 의미로 다룬다. 근현대 자료의 불필요한 주소 등 개인 정보는 수집·공개하지 않는다.
+
+## 3. 실제 역사 기록 내 연대 충돌 검증
+
+같은 백범 김구(金九)의 상하이 망명 시점도 공식 데이터베이스에 실린 자료 간에 차이가 확인된다.
+
+| 출처 | 관찰한 기록 | 근거의 범위 |
+|---|---|---|
+| 근현대인물자료 im_101_01025 | 조선연감1948 p.458 및 대한민국인사록 p.23에 1923년 상하이 망명 | 인명록의 전기 서술. 동시대 직위 자료와 대조 필요 |
+| 한국민족문화대백과사전 E0008753 | 1919년 3·1운동 직후 상하이로 망명, 초대 경무국장 | 학술 백과의 전기 서술. 연도 수준 참고 |
+| 대한민국임시정부자료집 ij_092_0010_00050 | 조선민족운동연감, 대한민국 원년(1919) 주요사건. 내무부 직원 명부(원년 12월 말 현재)의 경무국장 金九 행에 원년 8월 12일 표기(검색 색인 확인) | 실제 페이지 직접 열었으나 해당 표 전체와 날짜 열의 의미는 아직 검증하지 못함. 날짜를 임명일로 확정 금지 |
+| 대한민국임시정부자료집 ij_012_0020_00190 | 검색 색인에 1919년 상하이 및 경무국장 기록 | 직접 페이지 확인, 해당 본문 문구 검색 실패. 추가 원문 확인 필요 |
+| 대한민국임시정부자료집 ij_025_0040_00010 | 검색 결과에 1919년 3월 26일 위원 피선 및 경무국장 임명이라는 회고 서술 | 검색 결과에 보이는 기록일 뿐, 실제 임명 문서 및 원전 판본 미검증. 다른 기록과 날짜 의미 대조 필요 |
+
+정확 URL: https://db.history.go.kr/id/ij_092_0010_00050 ; https://db.history.go.kr/id/ij_012_0020_00190 ; https://db.history.go.kr/id/ij_025_0040_00010 .
+
+**판정:** 1923년 망명 서술은 1919년 망명·직위 기록과 불일치하는 후보로 분류한다. 이를 자동 수정하지 않는다. 상하이 도착·단체 조직·직위 임명·실제 취임·명부 기준일·퇴임은 서로 다른 사건이므로 날짜가 다르다는 이유만으로 같은 필드에 합치지 않는다. 정확한 직위 시작일은 원전 판본과 날짜 열 의미를 확인한 뒤에만 확정한다. 1919년이라는 더 강한 후보가 있다고 해서 날짜를 무단으로 3월 26일 또는 8월 12일로 정밀화하지 않는다.
+
+## 4. 국사편찬위원회의 실제 인용 시스템 활용
+
+- 공식 도움말: https://db.history.go.kr/main/help.do
+- 실제 상세 페이지에 HOI 식별자와 인용 안내가 존재. `/id/{자료ID}` 형태의 주소로 원전 및 편찬 자료를 연결할 수 있음.
+- 인용 항목: 저자/편자, 기사명, 자료명, 판본/권·페이지, URL, 자료 ID, 열람일. 편찬 사료집과 그 안의 원 사료를 구별하고 동일 사료의 전재·번역·인용 관계 보존.
+- 근현대 인명록은 한 화면에서 필드별 출전을 번호로 연결하고 있음. 파싱 시 번호를 해당 필드의 출전으로만 연결하고, 페이지 하단 참고문헌 전체를 모든 주장에 붙이지 않는다. 한 페이지의 여러 인명록은 각각 다른 출전·연도·정밀도를 가진다.
+- 디지털 원문 URL은 자료의 위치이며, 해당 기록이 실제 역사적 사실이라는 인증이나 사이트 전체의 재사용 허락이 아니다. 외부 웹페이지 전체를 복제하기보다 허용되는 사실 요약과 정확한 근거 위치를 저장.
+- 이체자·유의어 확장 검색(한국역사용어시소러스), 제목/본문/저편자/발수신자/대상기간/자료 종류 필터를 실제 화면에서 확인. 검색 후보 발굴에 활용하되 검색 확장이 identity merge의 근거가 되지는 않음. 시소러스 원본 파일/라이선스는 미검증.
+
+## 5. 기존 ATLAS의 적용 지점과 경계
+
+이전 연구에서 확인한 실제 ATLAS 파일(이번 GitHub 접속 실패로 최신 상태 재검증하지 못함):
+- `server/atlas-reviewed-candidate-service.js`: 검토 revision, payload hash, 승인·HOLD·중복 상태.
+- `server/atlas-reviewed-person-registration-aliases.js`: 검토된 이름 연결, 대표 기본값.
+- `server/atlas-registration-coordinator.js`: 해당 작업에 필요한 등록 의무 및 writer 책임 검증.
+- `server/atlas-source-service.js` 및 `scripts/atlas-source-url-semantic-audit.mjs`: 기존 Source/locator/URL 검토 권한. URL 일치만으로 Source 합치지 않음.
+- `server/atlas-correction-source-citation-v2-service.js`: 제한된 인용문 수정에만 사용. 날짜/인물/활동 수정에 유용하지 않음.
+- `atlas-polity-dossier-view.js`, 기존 Activity/Source 조회: 근거의 의미와 기간 구분. 기존 사용자 확정 대표분야·정치체·역사적 중요도 판정 유지.
+
+프로젝트에 제공된 `등록과정 전수검토.txt`와 `프로젝트 미완료 작업 정리.txt` 직접 확인: 과거 등록 흐름에서 날짜 정밀도/역법/unknown/ongoing/대표분야/공간/Compile→Runtime 단계가 별도 의무였으며, 2026-11-17 정리에서는 CORE와 Domain v2를 종결로 기록하고 레거시 knowledge 대신 science를 명시했다. 오래된 파일의 미완료 판정을 현재 작업 재개 근거로 삼지 않는다. 새 데이터 수집 시스템을 만들기 전에 현행 canonical authoring과 승인 범위 확인. 기존 소스/인물/관계 관리 기능 재사용.
+
+### 제안하는 최소 단위: 한 주장에 정확한 사료 위치를 연결한 후보 묶음
+
+신규 DB 스키마가 아니라 현재 연구/검토 자료에 적용할 필드 제안:
+- 대상 후보: namespace, 외부 ID, 원문 이름·별칭, ATLAS UUID 후보(미확정이면 비워 둠).
+- 사료: 기존 Source UUID 후보, 판본, 권/페이지, HOI, 정확 URL, 필드/표/행 locator, 열람일.
+- 주장: 의미 유형(출생, 본관, 재임, 임명, 활동, 저술 등), 원문 값의 간결한 기록, 정밀도, 달력/역법, 시간 범위, 기록 시점, 상충 근거, 근거 독립성.
+- 판정: identity 후보·conflict·hold·duplicate·reviewed acceptance를 별도 관리. 현재 등록 권한과 canonical writer를 거치지 않은 후보는 공개 사실이 아님.
+
+### 검증용 실제 반례와 기대 결과
+
+1. im_101_01024 vs im_101_01025: 한글 동일 → 별개 후보 유지, 자동 병합 금지.
+2. 金九 vs 金龜: 한자 다름 → 별칭 근거 조사, 자동 분리 금지.
+3. im_101_01024의 서로 다른 생년월일 3개: 모든 출전별 후보 보존, 무단 확정 금지.
+4. im_101_01025의 망명 연도 1923 vs 백과 1919: 상충 검토, 기존 정식 데이터 무단 수정 금지.
+5. 1919년 직원 명부 날짜: 표 열 의미 미확정 → 임명일/취임일로 승격하지 않음.
+6. 인명록 연령: 원문 연령과 기준 연도 보존, 나이 체계 검토 전 생년 역산 금지.
+7. 동일한 편찬 페이지의 출전 복수: 필드별 정확한 인용, 독립 사료 개수는 별도 검토.
+
+이 반례는 실제 외부 레코드를 근거로 만든 검증 명세이지 ATLAS 테스트 실행 또는 코드 수정 결과가 아니다. 새 테스트/DB/자동화 도입은 하지 않았다.
+
+## 6. 적용 우선순위와 다음 행동 조건
+
+- 당장 활용 가능: 현재 승인된 인물 조사에서 HOI/원전 출전/한자·별칭/정밀도와 상충 사료를 보존하는 기존 조사 방식 강화.
+- 원본 파일 확보 시: AKS XML 및 NIKH CSV 해시·버전·실제 행 수·인코딩·누락·외부 ID·출전 구조를 검사한 뒤 제한된 승인 대상과 대조. XML 외부 엔티티/DTD 비활성, 데이터 규모 제한, CSV 인코딩/구분자/셀 수식 처리 등 안전 파싱. 파일을 아직 얻지 못했으므로 컬럼/인물 수/일치율을 가정하지 않는다.
+- 향후 승인 후: 실제 리뷰 결과에서 반복 병목이 확인될 때만 자동 후보 분류·원문 위치 연결·출전 단위 diff를 기존 시스템에 통합. 새로운 경쟁 DB, 원문 전체 복제, 등록 규모 목표, 인물 평가 기준 변경, P14 재개 금지.
+- GitHub 복구 시: PR #2924 최신 HEAD와 연구 원장 확인 후 이번 기록을 추가/연결하고 원격 커밋 및 내용 재조회로 검증. 이 작업은 아직 수행되지 않았다.
+
+## 7. 조사 한계
+
+원본 XML·CSV·최초 영상 스킬 ZIP 미확보, NIKH 인명록은 실제 레코드 열람 완료, 임정 자료는 직접 열람/검색 색인 근거를 구별, 정확 관직 임명일 미확정, GitHub 도구 3회 시간 초과(도구 목록 조회 2회 및 PR 조회 1회), 현재 저장소 HEAD와 DB 상태 미확인. 이번 결과는 독립적인 연구 원장 추가용 로컬 문서이며 원격 저장 완료·기능 구현 완료를 의미하지 않는다.
