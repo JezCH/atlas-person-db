@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Warren Buffett",
+    "display_name_ko": "워런 버핏",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "commerce",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "modern_state",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Investor",
+    "role_display_name_ko": "투자가",
+    "start_year": 1956,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 2026,
+    "end_month": 9,
+    "end_day": 18,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative professional span from founding his investment partnership in 1956 to retiring as Berkshire Hathaway chairman on September 18, 2026. He took control of Berkshire in 1965, stepped down as CEO at the end of 2025, and became chairman emeritus in September 2026. This is not a lifespan or a claim that all investing ceased upon retirement. Warren Edward Buffett was born August 30, 1930 in Omaha, Nebraska, and died December 1, 2026, aged 96, as confirmed by Berkshire Hathaway; death location and cause not established here. Known for long-term value investing, building Berkshire Hathaway and major philanthropy."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus (December 1, 2026)",
+      "canonical_url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+      "citation_text": "Company confirms death on December 1, 2026 aged 96, takeover in 1965 and retirement as chairman in September 2026."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Warren Buffett Fast Facts — CNN, September 18, 2026",
+      "canonical_url": "https://kesq.com/news/national-world/cnn-national/2026/09/18/warren-buffett-fast-facts-5/",
+      "citation_text": "Investment partnership began in 1956; chairman retirement announced September 18, 2026."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Warren Buffett obituary — The Guardian, December 2, 2026",
+      "canonical_url": "https://www.theguardian.com/business/2026/dec/02/warren-buffett-obituary",
+      "citation_text": "Full name, birth August 30, 1930, death December 1, 2026; investing career and philanthropy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "워렌 버핏",
+      "url": "https://namu.wiki/w/%EC%9B%8C%EB%A0%8C%20%EB%B2%84%ED%95%8F"
+    }
+  }
+}
