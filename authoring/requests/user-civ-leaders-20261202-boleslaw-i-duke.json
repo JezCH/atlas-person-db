@@ -42,15 +42,15 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Ohio State University — The Piast Dynasty",
-      "canonical_url": "https://u.osu.edu/poland/history/piast-poland/",
-      "citation_text": "Identifies the rule of Bolesław I from 992 to 1025 and the Piast state's territorial development."
+      "title": "Royal Castle in Warsaw — Bolesław I the Brave",
+      "canonical_url": "https://www.kolekcja.zamek-krolewski.pl/en/obiekt-1449-boleslaw-i-brave",
+      "citation_text": "Museum identifies Bolesław as Piast duke from 992 to 1025 and crowned king in 1025."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Polish Academy of Sciences — On the Alleged Coronation in the Year 1000",
-      "canonical_url": "https://journals.pan.pl/Content/136285/04-06_Jasinski_EN.pdf",
-      "citation_text": "Scholarly study dates Bolesław's reign 992–1025 and discusses the coronation chronology."
+      "title": "Polish Academy of Sciences — Stanisław Suchodolski, A New/Old Coin Type of Bolesław I the Brave, and a Hoard That Was Not There",
+      "canonical_url": "https://journals.pan.pl/Content/123941/PDF/2022-01-WNUM-07-Suchodolski.pdf",
+      "citation_text": "Scholarly numismatic article identifies Bolesław I as Prince of Poland in 992–1025."
     }
   ],
   "external_references": {
@@ -69,6 +69,7 @@
     "task": "User explicitly approved registration after historical candidate review on 2026-12-02.",
     "production_screen": "Exact existing Person 8d1fad1a-ccb3-4473-96ce-cdf28ffc059c; current Activity King 1025 only; exact NamuWiki state reused.",
     "preflight_required": true,
-    "auto_continue_after_preflight": false
+    "auto_continue_after_preflight": false,
+    "source_recheck": "Replaced inaccessible source references with independently indexed institutional and scholarly sources before merge, 2026-12-03 KST."
   }
 }
