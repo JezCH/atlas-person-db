@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-civ-leaders-20261202:ukki-vainamoinen:v1",
+  "person": {
+    "canonical_name_en": "Ukki Väinämöinen",
+    "display_name_ko": "우키 배이내뫼이넨",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "East Karelian insurgent authority",
+    "display_name_ko": "동카렐리야 봉기 세력",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "role": "Ideological leader of the East Karelian uprising",
+    "role_display_name_ko": "동카렐리야 봉기 이념적 지도자",
+    "period_basis": "general_activity",
+    "start_year": 1921,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1922,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Vaseli Levonen (Vasily Leontievich Sidorov, 1855 or 1856–1942), known as Ukki Väinämöinen, was a member of the Karelian insurgent leadership during the 1921–1922 uprising. This polity label denotes the organized insurgent authority, not a sovereign state, a monarch's reign or the entirety of Karelia. The interval represents documented uprising activity; the exact office boundaries are not asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Karjalan Sivistysseura — Karjalan Heimo 1999, 9–10",
+      "canonical_url": "https://sampo.karjalansivistysseura.fi/sites/default/files/KH_1999_9-10.pdf",
+      "citation_text": "Identifies Vasili Levonen (Väinämöinen) among the Karelian uprising leaders and the October 1921 decision for armed action."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Finnish Heritage Agency — Conflicts in Karelia",
+      "canonical_url": "https://www.museovirasto.fi/en/collection-and-information-services/the_picture_collections/whats-on/articles-in-kamera-magazine-2019/conflicts-in-karelia",
+      "citation_text": "Documents the 1921–1922 expedition and the organized Karelian Forest Guerrillas."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "St Petersburg State Library — Ukki Väinämöinen",
+      "canonical_url": "https://www.gbs.spb.ru/ru/search/detail/?id=d92e113e8f3247aee220181bf62b78b4",
+      "citation_text": "Identifies the historical person, aliases, death in 1942, and leadership in the 1921 Karelian uprising."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oulun Reserviupseerikerho — Heimosotien historia 1918–1922",
+      "canonical_url": "https://www.oruk.fi/2017/08/21/heimosotien-historia-1918-1922/",
+      "citation_text": "Describes Levonen and Jalmari Takkinen leading the East Karelian uprising of 1921–1922."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "New insurgent authority in northeastern East Karelia; reviewed geographical context but no exact historical geometry or anchor asserted."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration after historical candidate review on 2026-12-02.",
+    "production_screen": "Bounded Production person searches and alias checks on 2026-12-02.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "namuwiki_evidence_method": "External indexed searches in Korean (우키, 배이내뫼이넨, 베이네뫼이넨, 레보넨, 카렐리야 봉기) and Latin aliases returned no independent exact NamuWiki person document; unrelated Kalevala character excluded."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-civ-leaders-20261202:nguyen-hue:v1",
+  "person": {
+    "canonical_name_en": "Nguyễn Huệ",
+    "display_name_ko": "꽝쭝",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Đại Việt",
+    "display_name_ko": "대월",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "0723204f-d766-475b-9b8a-67fcdda9425b"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "role": "Emperor",
+    "role_display_name_ko": "황제",
+    "period_basis": "reign",
+    "start_year": 1788,
+    "start_month": 12,
+    "start_day": 22,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1792,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Nguyễn Huệ (also Nguyễn Văn Huệ, Quang Trung) was emperor of the Tây Sơn dynasty from his coronation at Mount Bân on 22 December 1788 until his death in 1792. Đại Việt is reused as the existing historical polity identity; Tây Sơn identifies the ruling dynasty and rival authority, not an assertion of uninterrupted exclusive control of all Vietnam. Birth year differs between museum sources and is not asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Vietnam National Museum of History — Documents of Quang Trung",
+      "canonical_url": "https://baotanglichsu.vn/vi/Articles/3101/18710/van-ban-quang-trung-luu-giu-tai-bao-tang-lich-su-quoc-gia.html",
+      "citation_text": "Identifies Nguyễn Huệ as Emperor Quang Trung of the Tây Sơn dynasty, 1788–1792, with documents from his reign."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Vietnam National Museum of History — Quang Trung and the victory of 1789",
+      "canonical_url": "https://baotanglichsu.vn/vi/Articles/3097/15721/ky-niem-225-nam-1789-2014-hoang-de-quang-trung-nguyen-hue-djai-pha-quan-xam-luoc-man-thanh.html",
+      "citation_text": "Dates his coronation to 22 December 1788 and identifies his 1789 campaign."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fitzwilliam Museum — Nguyen Hue",
+      "canonical_url": "https://data.fitzmuseum.cam.ac.uk/id/agent/agent-187178",
+      "citation_text": "Identifies the ruler Nguyen Hue under the title Quang Trung, 1788–1792."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "document_title": "꽝쭝",
+      "url": "https://namu.wiki/w/%EA%BD%9D%EC%AD%9D",
+      "checked_at": "2026-12-02"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing Đại Việt polity UUID reused; no invented geometry."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration after historical candidate review on 2026-12-02.",
+    "production_screen": "Bounded Production person searches and alias checks on 2026-12-02.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%BD%9D%EC%AD%9D?from=%EC%9D%91%EC%9A%B0%EC%98%8C%ED%9B%84%EC%97%90",
+    "queue_candidate_id": "gplist3-20260921-016"
+  },
+  "registration_candidate_id": "gplist3-20260921-016"
+}
