@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-amanullah-khan-20261202:v1",
+  "person": {
+    "canonical_name_en": "Amanullah Khan",
+    "display_name_ko": "아마눌라 칸",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Afghanistan",
+    "display_name_ko": "아프가니스탄 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": 1926,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1929,
+    "end_month": 1,
+    "end_day": 14,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Amanullah secured Afghanistan's independence in foreign affairs in 1919 as emir and pursued constitutional and social reforms. The selected activity is only his tenure as king, beginning in 1926 and ending with his formal abdication on 14 January 1929; later attempted rescission and rival claims are not included. Sources disagree on his exact death year (1960/1961); death is established, and no disputed birth/death date is written. Existing Kingdom of Afghanistan identity reused; the 1919–1926 emirate phase is not assigned to the kingdom."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — AMĀNALLĀH",
+      "canonical_url": "https://www.iranicaonline.org/articles/amanallah-1892-1961-ruler-of-afghanistan-1919-29-first-with-the-title-of-amir-and-from-1926-on-with-that-of-shah/",
+      "citation_text": "Independent scholarly biography establishes the transition from emir to shah in 1926 and reform programme."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — AFGHANISTAN x. Political History",
+      "canonical_url": "https://www.iranicaonline.org/articles/afghanistan-x-political-history/",
+      "citation_text": "Political history establishes independence context and the abdication on 14 January 1929."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Islam Museum — Amanullah Khan",
+      "canonical_url": "https://www.islam.museum/en/person/amanullah-khan/",
+      "citation_text": "Independent biographical account confirms emirate and royal phases and abdication; documents death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hansard — British Policy, 20 February 1929",
+      "canonical_url": "https://api.parliament.uk//historic-hansard/commons/1929/feb/20/british-policy",
+      "citation_text": "Contemporary parliamentary account distinguishes formal abdication and later rescission claim."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "아마눌라 칸",
+      "url": "https://namu.wiki/w/%EC%95%84%EB%A7%88%EB%88%8C%EB%9D%BC%20%EC%B9%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Mohammad Zahir Shah is registered; Amanullah's independence and reform programme and establishment of the royal phase are distinct.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity catalog and targeted English-name/alias search reviewed; no matching canonical Person found; protected preflight required.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%84%EB%A7%88%EB%88%8C%EB%9D%BC%20%EC%B9%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
