@@ -48,21 +48,15 @@
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Encyclopaedia Iranica — AFGHANISTAN x. Political History",
-      "canonical_url": "https://www.iranicaonline.org/articles/afghanistan-x-political-history/",
-      "citation_text": "Political history establishes independence context and the abdication on 14 January 1929."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Islam Museum — Amanullah Khan",
-      "canonical_url": "https://www.islam.museum/en/person/amanullah-khan/",
-      "citation_text": "Independent biographical account confirms emirate and royal phases and abdication; documents death."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
       "title": "Hansard — British Policy, 20 February 1929",
       "canonical_url": "https://api.parliament.uk//historic-hansard/commons/1929/feb/20/british-policy",
       "citation_text": "Contemporary parliamentary account distinguishes formal abdication and later rescission claim."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Otago Daily Times — King Amanullah, 16 January 1929",
+      "canonical_url": "https://paperspast.natlib.govt.nz/newspapers/ODT19290116.2.50",
+      "citation_text": "Contemporary reporting dated 14 January confirms abdication in favor of Inayatullah, supported by official confirmation."
     }
   ],
   "external_references": {
@@ -85,6 +79,7 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%84%EB%A7%88%EB%88%8C%EB%9D%BC%20%EC%B9%B8",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-02"
+    "existing_polity_identity_checked_at": "2026-12-02",
+    "source_collision_resolution": "Prior protected preflight run 46841731819 blocked this request with HUMAN_AUTHORING_SOURCE_CANONICAL_URL_ASSERTION_COLLISION:2; no Person/Activity was committed. Retained independently reviewed Iranica biography and parliamentary evidence, substituted an independent contemporary National Library of New Zealand newspaper record; no overwrite of existing canonical Source."
   }
 }
