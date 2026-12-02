@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-zhang-xueliang-20261202:v1",
+  "person": {
+    "canonical_name_en": "Zhang Xueliang",
+    "display_name_ko": "장쉐량",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of China",
+    "display_name_ko": "중화민국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "71bb422d-a182-5615-9eec-d00d92994155"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Nationalist General",
+    "role_display_name_ko": "국민당 장군",
+    "start_year": 1936,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1936,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Zhang Xueliang (1901–2001), also Chang Hsueh-liang or Peter Chang, was a Chinese military leader and a principal participant with Yang Hucheng in the 1936 Xi'an Incident. The incident helped precipitate a shift toward cooperation between the Nationalists and Communists against Japan; the subsequent United Front was a wider process, not his achievement alone. This is a representative event-year activity in the Republic of China, not an assertion of territorial sovereignty over the Northeastern Army or of a complete career interval."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Columbia University Libraries — Peter Chang Papers, Jewels in Her Crown",
+      "canonical_url": "https://exhibitions.library.columbia.edu/exhibits/show/jewels/themes/east_asian/35",
+      "citation_text": "Archival exhibition identifies life dates, variant names and Xi'an involvement."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museum of Flight Archives — Zhang, Xueliang, 1901–2001",
+      "canonical_url": "https://archives.museumofflight.org/agents/people/3707",
+      "citation_text": "Independent archival authority record confirms identity and Xi'an Incident."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "State Council Information Office — The Xi'an Incident",
+      "canonical_url": "https://english.scio.gov.cn/m/featured/chinakeywords/2022-07/13/content_78321975.htm",
+      "citation_text": "Chinese official historical account of Zhang and Yang's roles; used with independent archival evidence."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "장쉐량",
+      "url": "https://namu.wiki/w/%EC%9E%A5%EC%89%90%EB%9F%89"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territory claim."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Chiang Kai-shek and Mao are registered; Zhang's role in the political-military transition of 1936 is distinct.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2385 live canonical identities; no matching canonical name, Korean name or reviewed variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9E%A5%EC%89%90%EB%9F%89",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
