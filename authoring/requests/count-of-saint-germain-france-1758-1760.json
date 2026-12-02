@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Count of Saint-Germain",
+    "display_name_ko": "생제르맹 백작",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of France",
+    "display_name_ko": "프랑스 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Alchemist",
+    "role_display_name_ko": "연금술사",
+    "start_year": 1758,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1760,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative French court-associated activity: laboratory at Chambord in 1758, Parisian society, and involvement in peace overtures in the Netherlands in spring 1760 before flight to England. The interval is not a claim of continuous presence in France or formal diplomatic office. Also a composer, musician and experimenter in dyes and metal alloys; his later work under Carl of Hesse (1779–1784) is distinct. Birth date, birthplace and original identity are unknown (1712 is only one hypothesis); documented death on 27 February 1784 in Eckernförde, burial in St Nicolai Church. The comital title is the name under which he was known, not evidence of a verified hereditary title. Immortality, supernatural transmutation and uncorroborated travel stories are not historical assertions. Distinct from French general Claude Louis, comte de Saint-Germain (1707–1778). Representative domain science reflects historically documented chemical experimentation, not alleged supernatural powers."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museum Eckernförde — Abenteurer: Der Graf von St. Germain",
+      "canonical_url": "https://www.museum-eckernfoerde.de/das-museum/unsere-sammlung/eckernfoerder-koepfe/abenteurer-der-graf-von-st-germain/",
+      "citation_text": "Museum chronology records the Chambord laboratory in 1758, Dutch peace negotiations and flight in spring 1760, patronage by Carl of Hesse in 1779–1784, documented death in Eckernförde on 27 February 1784 and burial in St Nicolai Church. Origin remains unproven; 1712 is tentative."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "British Library Archives and Manuscripts Catalogue — Add MS 6818",
+      "canonical_url": "https://searcharchives.bl.uk/catalog/040-003442882",
+      "citation_text": "Indexed catalogue description identifies contemporary accounts of peace overtures from France by Count St Germain and events at the French court; catalogue index reviewed, full manuscript not inspected."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gustav Berthold Volz — Der Graf von Saint-Germain: Das Leben eines Alchimisten (1923)",
+      "canonical_url": "https://www.gutenberg.org/files/68838/old/68838-h/68838-h.htm",
+      "citation_text": "Historical documentary compilation includes the 1779–1784 Schleswig/Eckernförde period and 1784 municipal proclamation concerning his death and estate."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "생 제르맹",
+      "url": "https://namu.wiki/w/%EC%83%9D%20%EC%A0%9C%EB%A5%B4%EB%A7%B9"
+    }
+  }
+}
