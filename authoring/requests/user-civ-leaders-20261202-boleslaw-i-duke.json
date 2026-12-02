@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-civ-leaders-20261202:boleslaw-i-duke:v1",
+  "person": {
+    "canonical_name_en": "Bolesław I the Brave",
+    "display_name_ko": "볼레스와프 1세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Early Piast State",
+    "display_name_ko": "초기 피아스트 국가",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "c6a9be73-8769-4b74-a066-c29555f508ba"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "role": "Duke",
+    "role_display_name_ko": "공작",
+    "period_basis": "reign",
+    "start_year": 992,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1025,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Bolesław I succeeded Mieszko I in 992 as ruler of the early Piast state and held the ducal title until his coronation as King of Poland in 1025. The existing 1025 royal Activity is unchanged; shared boundary year reflects the title transition, not simultaneous whole-year rule. Exact coronation day not asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Castle in Warsaw — Bolesław I the Brave",
+      "canonical_url": "https://www.kolekcja.zamek-krolewski.pl/en/obiekt-1449-boleslaw-i-brave",
+      "citation_text": "Museum identifies Bolesław as Piast duke from 992 to 1025 and crowned king in 1025."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Polish Academy of Sciences — Stanisław Suchodolski, A New/Old Coin Type of Bolesław I the Brave, and a Hoard That Was Not There",
+      "canonical_url": "https://journals.pan.pl/Content/123941/PDF/2022-01-WNUM-07-Suchodolski.pdf",
+      "citation_text": "Scholarly numismatic article identifies Bolesław I as Prince of Poland in 992–1025."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "document_title": "볼레스와프 1세 흐로브리",
+      "url": "https://namu.wiki/w/%EB%B3%BC%EB%A0%88%EC%8A%A4%EC%99%80%ED%94%84%201%EC%84%B8%20%ED%9D%90%EB%A1%9C%EB%B8%8C%EB%A6%AC",
+      "checked_at": "2026-09-27"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse current Early Piast State polity of Mieszko I; no invented geometry."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration after historical candidate review on 2026-12-02.",
+    "production_screen": "Exact existing Person 8d1fad1a-ccb3-4473-96ce-cdf28ffc059c; current Activity King 1025 only; exact NamuWiki state reused.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "source_recheck": "Replaced inaccessible source references with independently indexed institutional and scholarly sources before merge, 2026-12-03 KST."
+  }
+}
