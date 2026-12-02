@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-alcide-de-gasperi-20261202:v1",
+  "person": {
+    "canonical_name_en": "Alcide De Gasperi",
+    "display_name_ko": "알치데 데 가스페리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Italy",
+    "display_name_ko": "이탈리아",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1946,
+    "start_month": 7,
+    "start_day": 13,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1953,
+    "end_month": 8,
+    "end_day": 17,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Alcide De Gasperi (1881–1954) led Italian postwar reconstruction and helped build European integration. The selected activity covers the second through eighth consecutive De Gasperi cabinets under the Republic, 13 July 1946–17 August 1953, as recorded by the Italian Chamber of Deputies. His first cabinet began in December 1945 and straddled the monarchy-republic transition; that earlier activity is not assigned to the Republic here."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "European Union — Alcide De Gasperi, EU pioneer",
+      "canonical_url": "https://european-union.europa.eu/principles-countries-history/history-eu/eu-pioneers/alcide-de-gasperi_en",
+      "citation_text": "Postwar reconstruction and pioneering European integration, premiership 1945–1953."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Italian Chamber of Deputies — Alcide De Gasperi",
+      "canonical_url": "https://storia.camera.it/deputato/alcide-de-gasperi-18810403/",
+      "citation_text": "Official cabinet chronology, II–VIII cabinets 13 July 1946–17 August 1953."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Italian Presidency — Alcide De Gasperi biography",
+      "canonical_url": "https://archivio.quirinale.it/aspr/presidente/biografia/alcide-de-gasperi",
+      "citation_text": "Republican government, monarchy transition and European policy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "알치데 데 가스페리",
+      "url": "https://namu.wiki/w/%EC%95%8C%EC%B9%98%EB%8D%B0%20%EB%8D%B0%20%EA%B0%80%EC%8A%A4%ED%8E%98%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Adenauer registered; the Italian founding contribution to postwar European integration is distinct.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2390 canonical live identities; reviewed no matching English/Korean identity or material variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%8C%EC%B9%98%EB%8D%B0%20%EB%8D%B0%20%EA%B0%80%EC%8A%A4%ED%8E%98%EB%A6%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

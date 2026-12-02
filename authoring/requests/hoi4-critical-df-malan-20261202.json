@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-df-malan-20261202:v1",
+  "person": {
+    "canonical_name_en": "D. F. Malan",
+    "display_name_ko": "다니엘 프랑수아 말란",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "South Africa",
+    "display_name_ko": "남아프리카 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1948,
+    "start_month": 6,
+    "start_day": 4,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1954,
+    "end_month": 11,
+    "end_day": 30,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Daniel François Malan (1874–1959) led the National Party government after the 1948 election and institutionalized apartheid, building on earlier racial segregation. The existing South Africa identity has a Union of South Africa designation for 1910–1961; this activity therefore belongs to the Union phase, not the post-1961 republic. Official presidency chronology establishes the term, correcting a conflicting summary ending in 1953."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Presidency of South Africa — History",
+      "canonical_url": "https://www.thepresidency.gov.za/history",
+      "citation_text": "Official prime-ministerial chronology: 4 June 1948–30 November 1954."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kronos — An ageing anachronism: D.F. Malan as prime minister, 1948–1954",
+      "canonical_url": "https://scielo.org.za/scielo.php?pid=S0259-01902010000100005&script=sci_arttext",
+      "citation_text": "Scholarly analysis of the first apartheid cabinet and political tenure."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of African Christian Biography — Malan, Daniel Francois",
+      "canonical_url": "https://dacb.org/stories/southafrica/malan-daniel2/",
+      "citation_text": "Life dates 1874–1959 and premiership 1948–1954."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "다니엘 프랑수아 말란",
+      "url": "https://namu.wiki/w/%EB%8B%A4%EB%8B%88%EC%97%98%20%ED%94%84%EB%9E%91%EC%88%98%EC%95%84%20%EB%A7%90%EB%9E%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Verwoerd and Mandela are registered. Malan's institutionalization of apartheid precedes Verwoerd and cannot be replaced by either.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2390 canonical live identities; reviewed no matching English/Korean identity or material variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%8B%A4%EB%8B%88%EC%97%98%20%ED%94%84%EB%9E%91%EC%88%98%EC%95%84%20%EB%A7%90%EB%9E%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

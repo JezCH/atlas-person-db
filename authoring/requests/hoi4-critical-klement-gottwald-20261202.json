@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-klement-gottwald-20261202:v1",
+  "person": {
+    "canonical_name_en": "Klement Gottwald",
+    "display_name_ko": "클레멘트 고트발트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Czechoslovakia",
+    "display_name_ko": "체코슬로바키아",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "ce86963f-5c1c-4b78-816e-b52e3fb20fee"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1948,
+    "start_month": 6,
+    "start_day": 14,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1953,
+    "end_month": 3,
+    "end_day": 14,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Klement Gottwald (1896–1953) was the Czechoslovak Communist Party leader and prime minister during the February 1948 takeover, then elected President on 14 June 1948. His presidency institutionalized the communist dictatorship and ended with his death on 14 March 1953. Representative Activity is the presidential tenure only."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Prague Castle — Klement Gottwald",
+      "canonical_url": "https://www.hrad.cz/en/president-of-the-cr/former-presidents/klement-gottwald",
+      "citation_text": "Official biography and dictatorship after 1948, presidency from 14 June 1948."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Czech Chamber of Deputies — Presidenti republiky",
+      "canonical_url": "https://www.psp.cz/eknih/1948ns/rejstrik/preziden.htm",
+      "citation_text": "Parliamentary record of election/oath 14 June 1948 and death 14 March 1953."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Government of the Czech Republic — Klement Gottwald",
+      "canonical_url": "https://vlada.gov.cz/cz/clenove-vlady/historie-minulych-vlad/rejstrik-predsedu-vlad/klement-gottwald-442",
+      "citation_text": "Official government biography documenting political career and regime."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "클레멘트 고트발트",
+      "url": "https://namu.wiki/w/%ED%81%B4%EB%A0%88%EB%A9%98%ED%8A%B8%20%EA%B3%A0%ED%8A%B8%EB%B0%9C%ED%8A%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Masaryk and Havel registered; communist takeover and early regime leadership are distinct.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2390 canonical live identities; reviewed no matching English/Korean identity or material variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%81%B4%EB%A0%88%EB%A9%98%ED%8A%B8%20%EA%B3%A0%ED%8A%B8%EB%B0%9C%ED%8A%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

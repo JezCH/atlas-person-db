@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-paul-henri-spaak-20261202:v1",
+  "person": {
+    "canonical_name_en": "Paul-Henri Spaak",
+    "display_name_ko": "폴앙리 스파크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Belgium",
+    "display_name_ko": "벨기에",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "ff5f5bfa-2f12-442c-9621-d2d71c94382f"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Foreign Minister",
+    "role_display_name_ko": "외무장관",
+    "start_year": 1957,
+    "start_month": 3,
+    "start_day": 25,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1957,
+    "end_month": 3,
+    "end_day": 25,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Paul-Henri Spaak (1899–1972), Belgian prime minister and foreign minister, a major European integration negotiator. On 25 March 1957 he signed the EEC and Euratom treaties at Rome for Belgium after leading the preparatory work. This is a representative treaty activity, not a full tenure or assertion that the signature alone created European integration. His committee leadership and negotiating work distinguish him from merely ceremonial signatories."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "European Union — Paul-Henri Spaak, EU pioneer",
+      "canonical_url": "https://european-union.europa.eu/principles-countries-history/history-eu/eu-pioneers/paul-henri-spaak_en",
+      "citation_text": "Benelux plans and leadership in formulating the Treaty of Rome."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NATO History — Belgium and NATO",
+      "canonical_url": "https://www.nato.int/en/about-us/nato-history/history-by-theme/my-country-and-nato/belgium-and-nato",
+      "citation_text": "Documents the 25 March 1957 signature of EEC and Euratom treaties in Rome in his capacity as Belgian foreign minister."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "European Parliament — The continuing battle: memoirs of a European",
+      "canonical_url": "https://www.europarl.europa.eu/100books/en/detail/86/the-continuing-battle-memoirs-of-a-european-1936-1966?info=en",
+      "citation_text": "Life dates and key role in formulating the Treaties of Rome."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "폴앙리 스파크",
+      "url": "https://namu.wiki/w/%ED%8F%B4%EC%95%99%EB%A6%AC%20%EC%8A%A4%ED%8C%8C%ED%81%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Adenauer registered. Spaak's Benelux and Rome treaty negotiating roles are distinct from national government leadership.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2390 canonical live identities; reviewed no matching English/Korean identity or material variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%8F%B4%EC%95%99%EB%A6%AC%20%EC%8A%A4%ED%8C%8C%ED%81%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

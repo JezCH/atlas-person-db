@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-edvard-benes-restored-20261202:v1",
+  "person": {
+    "canonical_name_en": "Edvard Beneš",
+    "display_name_ko": "에드바르트 베네시",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Czechoslovakia",
+    "display_name_ko": "체코슬로바키아",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "ce86963f-5c1c-4b78-816e-b52e3fb20fee"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1945,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1948,
+    "end_month": 6,
+    "end_day": 7,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Restored domestic presidential tenure after the return from exile in 1945; Prague Castle records reinstatement on 28 October 1945 and re-election in June 1946. Year granularity avoids conflating the restored government, return to Prague, parliamentary confirmation and legal continuity claims. He resigned on 7 June 1948 following the communist takeover. Exile presidency is not merged into this territorial activity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Prague Castle — Edvard Benes",
+      "canonical_url": "https://www.hrad.cz/en/president-of-the-cr/former-presidents/edvard-benes",
+      "citation_text": "Official presidential biography records election on 18 December 1935, abdication 5 October 1938, return and reinstatement in 1945, resignation 7 June 1948."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oxford University Press — The Life of Edvard Beneš 1884–1948: Czechoslovakia in Peace and War",
+      "canonical_url": "https://academic.oup.com/book/27567",
+      "citation_text": "Independent scholarly biography of state formation, foreign policy and presidency."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Czech Ministry of Foreign Affairs — Edvard Beneš",
+      "canonical_url": "https://mzv.gov.cz/jnp/cz/o_ministerstvu/historie_a_osobnosti_ceske_diplomacie/ministri_a_ministerstvo_v_historii/edvard_benes_120_let_od_narozeni.html",
+      "citation_text": "Official diplomatic history records state-building and the 1938 crisis and 1945 return."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "에드바르트 베네시",
+      "url": "https://namu.wiki/w/%EC%97%90%EB%93%9C%EB%B0%94%EB%A5%B4%ED%8A%B8%20%EB%B2%A0%EB%84%A4%EC%8B%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Masaryk and Havel already registered; Beneš's role in founding diplomacy, the Munich crisis and restored postwar government is distinct.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2390 canonical live identities; reviewed no matching English/Korean identity or material variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%97%90%EB%93%9C%EB%B0%94%EB%A5%B4%ED%8A%B8%20%EB%B2%A0%EB%84%A4%EC%8B%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
