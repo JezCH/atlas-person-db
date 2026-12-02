@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-abdulmecid-ii-20261203:v1",
+  "person": {
+    "canonical_name_en": "Abdülmecid II",
+    "display_name_ko": "압뒬메지트 2세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Turkey",
+    "display_name_ko": "튀르키예",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "28448862-277d-4738-9fb4-7f51a9e4c03a"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "term",
+    "role": "Caliph",
+    "role_display_name_ko": "칼리프",
+    "start_year": 1923,
+    "start_month": 10,
+    "start_day": 29,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1924,
+    "end_month": 3,
+    "end_day": 3,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Republican-period portion of the last Ottoman caliph's tenure, not a secular reign. Elected in November 1922 after abolition of the sultanate (sources differ on the precise election day); Republic proclaimed 29 October 1923; caliphate abolished 3 March 1924. This activity starts at the republican transition, not at initial election. Earlier 1922–1923 association remains to be reviewed against the historical polity boundary."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "TDV İslâm Ansiklopedisi — Abdülmecid Efendi",
+      "canonical_url": "https://islamansiklopedisi.org.tr/abdulmecid-efendi",
+      "citation_text": "Election, ceremonial religious office, abolition and death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Islam Museum — Abdülmecid II",
+      "canonical_url": "https://www.islam.museum/en/khulafa/abdulmecid-ii/",
+      "citation_text": "Caliphate tenure and abolition on 3 March 1924."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "압뒬메지트 2세",
+      "url": "https://namu.wiki/w/%EC%95%95%EB%92%AC%EB%A9%94%EC%A7%80%ED%8A%B8%202%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity identity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized HOI4 candidate gap review; historically independent role supported by cited evidence; full PHFC cell audit not asserted.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03: 2,403 current canonical identity records screened by normalized English and Korean name variants, no matching identity found.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%95%EB%92%AC%EB%A9%94%EC%A7%80%ED%8A%B8%202%EC%84%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}

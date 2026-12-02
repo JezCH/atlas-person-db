@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-qazi-muhammad-20261203:v1",
+  "person": {
+    "canonical_name_en": "Qazi Muhammad",
+    "display_name_ko": "카지 무함마드",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Mahabad",
+    "display_name_ko": "마하바드 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "66723072-bd24-4f03-ac3f-80eb968be25c"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1946,
+    "start_month": 1,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1946,
+    "end_month": 12,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "President of the short-lived Republic of Mahabad. The public proclamation on 22 January 1946 is distinguished from differing accounts of the governmental foundation and appointment. Surrender/collapse in December 1946 ends the represented state activity; his execution in March 1947 is not the end of the presidency. No territorial claims beyond the existing polity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — Azerbaijan V: History from 1941 to 1947",
+      "canonical_url": "https://www.iranicaonline.org/articles/azerbaijan-v/",
+      "citation_text": "Historical context of the collapse and surrender in December 1946."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Institut kurde de Paris — Qazi Muhammed",
+      "canonical_url": "https://www.institutkurde.org/en/info/79-years-ago-president-of-the-republic-of-kurdistan-qazi-muhammed-was-execu-1232552530",
+      "citation_text": "Proclamation on 22 January 1946 and execution on 31 March 1947."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — Hemin Mokriani",
+      "canonical_url": "https://www.iranicaonline.org/articles/hemin-mokriani/",
+      "citation_text": "Republic of Kurdistan chronology January–December 1946."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-03",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity identity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized HOI4 candidate gap review; historically independent role supported by cited evidence; full PHFC cell audit not asserted.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03: 2,403 current canonical identity records screened by normalized English and Korean name variants, no matching identity found.",
+    "namuwiki_evidence_method": "Targeted Korean title and alias search; exact independent document not located",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A7%88%ED%95%98%EB%B0%94%EB%93%9C%20%EA%B3%B5%ED%99%94%EA%B5%AD",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}
