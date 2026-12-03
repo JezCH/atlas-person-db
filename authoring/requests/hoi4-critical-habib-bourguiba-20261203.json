@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-habib-bourguiba-20261203:v1",
+  "person": {
+    "canonical_name_en": "Habib Bourguiba",
+    "display_name_ko": "하비브 부르기바",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Tunisia",
+    "display_name_ko": "튀니지",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1957,
+    "start_month": 7,
+    "start_day": 25,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1987,
+    "end_month": 11,
+    "end_day": 7,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Bourguiba (1903–2000) led the independence movement and became first president on proclamation of the republic 25 July 1957; removed 7 November 1987. Tunisia identity for the republican phase, not presidency during 1956–1957 monarchy. Essential independence and institution-building gap."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Habib Bourguiba Foundation — First Republic, July 25, 1957",
+      "canonical_url": "https://www.bourguiba.com/language/en/portfolio_page/first-republic-july-25-1957/",
+      "citation_text": "Establishment of republic and first presidency on 25 July 1957."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Université de Sherbrooke, Perspective monde — Bourguiba, biographie",
+      "canonical_url": "https://perspective.usherbrooke.ca/bilan/servlet/BMBiographie?codeAnalyse=34",
+      "citation_text": "Presidency from designation on 25 July 1957 through 7 November 1987."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oxford Research Encyclopedia — Habib Bourguiba",
+      "canonical_url": "https://academic.oup.com/reference/62361/reference-article-abstract/554573257",
+      "citation_text": "Scholarly account of independence and state-building, removal in November 1987."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "하비브 부르기바",
+      "url": "https://namu.wiki/w/%ED%95%98%EB%B9%84%EB%B8%8C%20%EB%B6%80%EB%A5%B4%EA%B8%B0%EB%B0%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03 bounded Production Person search absent; polity catalog alternative stems checked.",
+    "namuwiki_evidence_method": "Exact indexed mirror Person title/identity verified",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%98%EB%B9%84%EB%B8%8C%20%EB%B6%80%EB%A5%B4%EA%B8%B0%EB%B0%94",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-mohammad-daoud-khan-20261203:v1",
+  "person": {
+    "canonical_name_en": "Mohammad Daoud Khan",
+    "display_name_ko": "모하마드 다우드 칸",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Afghanistan",
+    "display_name_ko": "아프가니스탄 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1973,
+    "start_month": 7,
+    "start_day": 17,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1978,
+    "end_month": 4,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Daoud Khan (1909–1978) abolished monarchy on 17 July 1973 and proclaimed the republic with himself as president. Overthrown and killed in April 1978; month precision avoids conflating coup and death dates. Constitutional rupture distinct from the kingdom and later Islamic State. Earlier premiership under Zahir Shah not included."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — DĀWŪD KHAN, MOḤAMMAD",
+      "canonical_url": "https://www.iranicaonline.org/articles/dawud-khan/",
+      "citation_text": "Biography, proclamation of republic and 1978 overthrow."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1969–76, document 4",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4",
+      "citation_text": "Contemporary 17 July 1973 report of abolition of monarchy and proclamation of republic."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Islam Museum — Mohammad Daoud Khan",
+      "canonical_url": "https://www.islam.museum/en/person/mohammed-daoud-khan/",
+      "citation_text": "Life dates and death on 28 April 1978."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "모하마드 다우드 칸",
+      "url": "https://namu.wiki/w/%EB%AA%A8%ED%95%98%EB%A7%88%EB%93%9C%20%EB%8B%A4%EC%9A%B0%EB%93%9C%20%EC%B9%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03 bounded Production Person search absent; polity catalog alternative stems checked.",
+    "namuwiki_evidence_method": "Exact indexed mirror Person title/identity verified",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%AA%A8%ED%95%98%EB%A7%88%EB%93%9C%20%EB%8B%A4%EC%9A%B0%EB%93%9C%20%EC%B9%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}

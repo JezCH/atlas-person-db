@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-bela-kun-20261203:v1",
+  "person": {
+    "canonical_name_en": "Béla Kun",
+    "display_name_ko": "쿤 벨러",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Hungarian Soviet Republic",
+    "display_name_ko": "헝가리 소비에트 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "People's Commissar for Foreign Affairs",
+    "role_display_name_ko": "외무인민위원",
+    "start_year": 1919,
+    "start_month": 3,
+    "start_day": 21,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1919,
+    "end_month": 8,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Béla Kun (1886–1938/1939 in older accounts) led the Hungarian Soviet Republic proclaimed 21 March 1919. Formal title Commissar for Foreign Affairs, not president or prime minister; regime fell August 1919. Distinct constitutional rupture between two kingdom identities per ATLAS hungary-regime-family."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "YIVO Encyclopedia of Jews in Eastern Europe — Kun, Béla",
+      "canonical_url": "https://encyclopedia.yivo.org/article/1605",
+      "citation_text": "Proclamation of Hungarian Soviet Republic 21 March 1919, commissariat for foreign affairs, fall in August and death in 1938."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "쿤 벨러",
+      "url": "https://namu.wiki/w/%EC%BF%A4%20%EB%B2%A8%EB%9F%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03 bounded Production Person search absent; polity catalog alternative stems checked.",
+    "namuwiki_evidence_method": "Exact indexed mirror Person title/identity verified",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%BF%A4%20%EB%B2%A8%EB%9F%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}

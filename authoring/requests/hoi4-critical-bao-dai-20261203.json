@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-bao-dai-20261203:v1",
+  "person": {
+    "canonical_name_en": "Bảo Đại",
+    "display_name_ko": "바오다이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Vietnam",
+    "display_name_ko": "베트남 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "4d6cea58-b611-47ba-96c4-b51c7bed1400"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Chief of State",
+    "role_display_name_ko": "국가원수",
+    "start_year": 1949,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1955,
+    "end_month": 10,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Bảo Đại (1913–1997) abdicated as emperor in 1945 and became Chief of State of the State of Vietnam in 1949, within the French Union. He was removed following the disputed October 1955 referendum. This is NOT an emperor's reign or a presidency of the Republic; the existing Republic of Vietnam identity already uses State of Vietnam as a temporal designation for 1954–1955. US diplomatic history identifies the 1949 state as reorganized in 1955. Reuse that identity rather than create a duplicate; its existing designation starts in 1954 and requires a separately reviewed extension to 1949. No change to that designation in this manifest. Month/year granularity avoids conflating accords, effective establishment and referendum/formal proclamation."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UQAM — Bảo Đại (Nguyễn Phúc Vĩnh Thụy, Jean-Robert, 1913–1997)",
+      "canonical_url": "https://indochine.uqam.ca/en/historical-dictionary/106-bo-i-nguyn-phuc-vnh-thy-jean-robert-19131997.html",
+      "citation_text": "Historical biography, associated state created by 8 March 1949 accords, replaced as head of state in 1955."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1949, document 63",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1949v07p1/d63",
+      "citation_text": "Contemporary letter of Bảo Đại as Chief of State of Vietnam."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1955–57, document 278",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1955-57v01/d278",
+      "citation_text": "Contemporary diplomatic report of October 23 referendum and proclamation of republic."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "바오다이 황제",
+      "url": "https://namu.wiki/w/%EB%B0%94%EC%98%A4%EB%8B%A4%EC%9D%B4%20%ED%99%A9%EC%A0%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing polity reused; no geometry asserted."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Bounded Person search and polity catalog reviewed 2026-12-03; no matching Person.",
+    "namuwiki_evidence_method": "Exact indexed Person document title and identity.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%B0%94%EC%98%A4%EB%8B%A4%EC%9D%B4%20%ED%99%A9%EC%A0%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}
