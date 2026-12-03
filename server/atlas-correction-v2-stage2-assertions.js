@@ -206,10 +206,31 @@ function normalizePolitySourceLinkOperation(raw, index) {
   }
   const polity_id = requireUuid(link.polity_id, `CORRECTION_V2_${label}_POLITY_ID_INVALID`);
   const source_id = requireUuid(link.source_id, `CORRECTION_V2_${label}_SOURCE_ID_INVALID`);
-  const canonicalUrl = String(raw?.exact_after?.source_canonical_url || "").trim();
-  if (!/^https:\/\/[^\s]+$/.test(canonicalUrl)) throw new Error(`CORRECTION_V2_${label}_SOURCE_URL_REQUIRED`);
-  if (Object.keys(raw.exact_after).sort().join(",") !== "link,source_canonical_url") {
-    throw new Error(`CORRECTION_V2_${label}_UNSUPPORTED_AFTER_FIELDS`);
+  const after = raw.exact_after;
+  const repository = after.source_repository_identity;
+  let sourceEvidence;
+  if (repository !== undefined) {
+    if (Object.keys(after).sort().join(",") !== "link,source_canonical_url,source_repository_identity" ||
+        after.source_canonical_url !== null || !repository || typeof repository !== "object" ||
+        Array.isArray(repository) || Object.keys(repository).sort().join(",") !== "bytes,sha256,source_key,source_type" ||
+        repository.source_type !== "repository_dataset" ||
+        typeof repository.source_key !== "string" || !repository.source_key.startsWith("repository-source:") ||
+        typeof repository.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(repository.sha256) ||
+        !repository.source_key.endsWith(":" + repository.sha256) ||
+        !Number.isSafeInteger(repository.bytes) || repository.bytes <= 0) {
+      throw new Error(`CORRECTION_V2_${label}_REPOSITORY_SOURCE_IDENTITY_REQUIRED`);
+    }
+    sourceEvidence = { source_canonical_url:null, source_repository_identity:{
+      source_type:repository.source_type, source_key:repository.source_key,
+      sha256:repository.sha256, bytes:repository.bytes
+    } };
+  } else {
+    const canonicalUrl = String(after.source_canonical_url || "").trim();
+    if (!/^https:\/\/[^\s]+$/.test(canonicalUrl)) throw new Error(`CORRECTION_V2_${label}_SOURCE_URL_REQUIRED`);
+    if (Object.keys(after).sort().join(",") !== "link,source_canonical_url") {
+      throw new Error(`CORRECTION_V2_${label}_UNSUPPORTED_AFTER_FIELDS`);
+    }
+    sourceEvidence = { source_canonical_url:canonicalUrl };
   }
   const absent = raw?.exact_before?.link_absent;
   if (!absent || typeof absent !== "object" || Array.isArray(absent) ||
@@ -223,14 +244,19 @@ function normalizePolitySourceLinkOperation(raw, index) {
     type:"assert_polity_source_link",
     decision_id:String(raw.decision_id || ""),
     exact_before:{ link_absent:{ polity_id, source_id } },
-    exact_after:{ link:{ polity_id, source_id }, source_canonical_url:canonicalUrl }
+    exact_after:{ link:{ polity_id, source_id }, ...sourceEvidence }
   };
 }
 
-async function loadPolitySourceLink(client, polityId, sourceId, { forUpdate = false } = {}) {
+function repositorySourceIdentity(row) {
+  return { source_type:row.source_type, source_key:row.source_key,
+    sha256:row.sha256, bytes:row.bytes == null ? null : Number(row.bytes) };
+}
+
+async function loadPolitySourceLink(client, polityId, sourceId, { forUpdate = false, repositoryIdentity = false } = {}) {
   const found = await client.query(`
     select ps.polity_id::text as polity_id, ps.source_id::text as source_id,
-           s.canonical_url as source_canonical_url
+           s.canonical_url as source_canonical_url, s.source_type, s.source_key, s.sha256, s.bytes
       from atlas_v2.polity_sources ps
       join atlas_v2.sources s on s.id=ps.source_id
      where ps.polity_id=$1::uuid and ps.source_id=$2::uuid
@@ -240,7 +266,8 @@ async function loadPolitySourceLink(client, polityId, sourceId, { forUpdate = fa
   const row = found.rows[0];
   return {
     link:{ polity_id:String(row.polity_id).toLowerCase(), source_id:String(row.source_id).toLowerCase() },
-    source_canonical_url:row.source_canonical_url
+    source_canonical_url:row.source_canonical_url,
+    ...(repositoryIdentity ? { source_repository_identity:repositorySourceIdentity(row) } : {})
   };
 }
 
@@ -248,10 +275,14 @@ async function assertPolitySourceLinkPrerequisites(client, operation) {
   const { polity_id, source_id } = operation.exact_after.link;
   const polity = await client.query("select id::text from atlas_v2.polities where id=$1::uuid for update", [polity_id]);
   if (polity.rowCount !== 1) throw new Error("CORRECTION_V2_POLITY_SOURCE_POLITY_MISSING");
-  const source = await client.query("select id::text,canonical_url from atlas_v2.sources where id=$1::uuid for update", [source_id]);
+  const source = await client.query("select id::text,canonical_url,source_type,source_key,sha256,bytes from atlas_v2.sources where id=$1::uuid for update", [source_id]);
   if (source.rowCount !== 1) throw new Error("CORRECTION_V2_POLITY_SOURCE_SOURCE_MISSING");
   if (source.rows[0].canonical_url !== operation.exact_after.source_canonical_url) {
     throw new Error("CORRECTION_V2_POLITY_SOURCE_CANONICAL_URL_DRIFT");
+  }
+  if (operation.exact_after.source_repository_identity &&
+      !exactEqual(repositorySourceIdentity(source.rows[0]), operation.exact_after.source_repository_identity)) {
+    throw new Error("CORRECTION_V2_POLITY_SOURCE_REPOSITORY_IDENTITY_DRIFT");
   }
 }
 
@@ -436,7 +467,9 @@ async function insertStage2AssertionBundle(client, operation) {
 async function verifyStage2AssertionApplied(client, operation) {
   if (operation.type === "assert_polity_source_link") {
     const { polity_id, source_id } = operation.exact_after.link;
-    const actual = await loadPolitySourceLink(client, polity_id, source_id, { forUpdate:true });
+    const actual = await loadPolitySourceLink(client, polity_id, source_id, {
+      forUpdate:true, repositoryIdentity:!!operation.exact_after.source_repository_identity
+    });
     if (!exactEqual(actual, operation.exact_after)) throw new Error(`CORRECTION_V2_REPLAY_POLITY_SOURCE_DRIFT:${operation.decision_id}`);
     return;
   }
