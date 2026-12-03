@@ -337,7 +337,17 @@ async function assertPreflight(client, operation) {
   }
   const references = await loadReferenceCounts(client, operation.expected_polity.id);
   if (references.external_reference_total !== 0) {
-    throw new Error(`CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT:${operation.expected_polity.id}`);
+    const error = new Error(`CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT:${operation.expected_polity.id}`);
+    // Protected correction transport may report only nonzero external reference
+    // identifiers and counts. Never include referenced rows or credentials.
+    error.polity_retirement_reference_diagnostics = Object.freeze({
+      polity_id: operation.expected_polity.id,
+      external_reference_total: references.external_reference_total,
+      references: Object.freeze(references.references
+        .filter(ref => ref.classification !== "owned" && ref.count > 0)
+        .map(ref => Object.freeze({ reference_key:ref.reference_key, count:ref.count })))
+    });
+    throw error;
   }
   if (references.external_reference_total !== operation.expected_external_reference_total) {
     throw new Error(`CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCE_TOTAL_DRIFT:${operation.expected_polity.id}`);
