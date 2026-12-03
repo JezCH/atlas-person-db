@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:hoi4-critical-abdul-ghaffar-khan-20261203:v1",
+  "request_id": "authoring:hoi4-critical-abdul-ghaffar-khan-20261203:v2",
   "person": {
     "canonical_name_en": "Abdul Ghaffar Khan",
     "display_name_ko": "압둘 가파르 칸",
@@ -21,7 +21,7 @@
     "existing_id": "82203ec1-60b7-5f5c-bab2-9b8df1fd8040"
   },
   "activity": {
-    "relation_type": "opposes",
+    "relation_type": "active_in",
     "period_basis": "general_activity",
     "role": "Leader of Khudai Khidmatgar",
     "role_display_name_ko": "후다이 키드마트가르 지도자",
@@ -37,7 +37,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Representative anti-colonial nonviolent movement activity within the British Raj from the founding of Khudai Khidmatgar in 1929 to independence/partition in 1947. This is not a state office, a claim of sovereignty, or the end of his subsequent political activism in Pakistan."
+    "notes": "Representative anti-colonial nonviolent movement activity within the British Raj from the founding of Khudai Khidmatgar in 1929 to independence/partition in 1947. This is not a state office, a claim of sovereignty, or the end of his subsequent political activism in Pakistan. Primary relation active_in denotes documented activity within the British Raj; opposition to colonial rule is explicit in the historical notes, not a governmental role. Protected preflight of v1 returned HUMAN_AUTHORING_PRIMARY_OPPOSES_FORBIDDEN before any write."
   },
   "sources": [
     {
@@ -57,6 +57,18 @@
       "title": "UPI — Last of India-Pakistan towering giants dies",
       "canonical_url": "https://www.upi.com/Archives/1988/01/20/Last-of-India-Pakistan-towering-giants-dies/8545569653200/",
       "citation_text": "Contemporaneous report of death in 1988."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Nehru Archive — Campaign Against Abdul Ghaffar Khan (2 July 1942)",
+      "canonical_url": "https://nehruarchive.in/documents/campaign-against-abdul-ghaffar-khan-2-july-1942-no48l",
+      "citation_text": "Contemporary statement identifies him as leader of the Khudai Khidmatgars and describes their nonviolent resistance to British government."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "International Center on Nonviolent Conflict — The Khudai Khidmatgar (Servants of God) Movement",
+      "canonical_url": "https://www.nonviolent-conflict.org/khudai-khidmatgar-servants-god-movement-badshah-khan-northwest-frontier-british-india-1933-1937/",
+      "citation_text": "Founded in 1929, led by Khan Abdul Ghaffar Khan; mobilization in British India's Northwest Frontier Province through partition."
     }
   ],
   "external_references": {
@@ -79,6 +91,8 @@
     "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%B9%B8%20%EC%95%95%EB%91%98%20%EA%B0%80%ED%8C%8C%EB%A5%B4%20%EC%B9%B8",
     "preflight_required": true,
     "auto_continue_after_preflight": false,
-    "existing_polity_identity_checked_at": "2026-12-03"
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "previous_request": "authoring:hoi4-critical-abdul-ghaffar-khan-20261203:v1",
+    "preflight_blocker": "Run 47003897828: blocked before mutation; corrected only primary relation and added independent/primary evidence. No bypass."
   }
 }
