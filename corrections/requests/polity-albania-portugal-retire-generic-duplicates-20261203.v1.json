@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:albania-portugal-generic-duplicates:2026-12-03:v1",
+  "release_order": 2967,
+  "evidence": {
+    "user_direction": "Country-first normalization and removal of redundant unreferenced polity identities, preserving historical distinctions and evidence.",
+    "applied_pr": 2966,
+    "production_run": 47073631428,
+    "artifact": 15702903257,
+    "readback": "Modern activities relinked; redundant generic identities have no activities, direct sources or governance. Historical survivors retain 17 and 3 activities respectively, prior temporal labels and redirects; Portugal retains four direct source links. New bounded monarchy designations committed. Preserve survivor UUIDs and canonical keys."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "portugal-generic-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "15dc2169-3792-4290-8112-31b65bc7677e",
+        "canonical_key": "Portugal",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Portugal",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "포르투갈",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "albania-generic-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "3effbb4f-e8f8-412e-9c94-231e070d019e",
+        "canonical_key": "Albania",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "d8ff4c80-e0a5-4257-aa94-ce27f3e6a9ab",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Albania",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "알바니아",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
