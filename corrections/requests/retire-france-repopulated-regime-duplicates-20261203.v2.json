@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:france-repopulated-regime-duplicates:2026-12-03:v1",
+  "release_order": 2954,
+  "evidence": {
+    "user_direction": "이 원칙에 따라 변경해야할것들을 전부 변경하는 작업을 하자 구조적으로 제대로 수정하고 이로 인해 아무 연결이 없어진 정치체들은 제대로 삭제하고. 그래 저장하고 이 원칙대로 전부 모두 싹다 고칠거야 계속해.",
+    "correction_prs": [
+      2952,
+      2953
+    ],
+    "production_run": 47061669238,
+    "artifact": 15697244981,
+    "readback": "2026-12-03: both redundant live rows have zero public Activities, direct sources and governance periods; two preferred names each. France 59, French Republic 24 Activities. All 13 original UUIDs read on accepted destination; global 2835 Activities, 4509 Activity Source links unchanged. Previously reviewed temporal regime designations on survivor retained; Cauchy cross-boundary display falls back to France, not a loss of original chronology. Exact protected retirement dry-run must prove every external reference zero and expected owned references exactly two. No unrelated retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-france-regime-duplicate-20261203-1",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "7e090994-f196-4957-8295-dcfa08c53fba",
+        "canonical_key": "Kingdom of France",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of France",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "프랑스 왕국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-france-regime-duplicate-20261203-2",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "3d72277f-c92e-476c-8174-804f700d10cc",
+        "canonical_key": "French Third Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "French Third Republic",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "프랑스 제3공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
