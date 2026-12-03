@@ -182,7 +182,17 @@
   }
 
   function sourceHtml(source) {
-    const display = source?.display_reference || source?.citation_text || source?.title || source?.canonical_url || "출처";
+    const title = String(source?.title ?? "").trim();
+    const citation = String(source?.citation_text ?? "").trim();
+    const display = String(source?.display_reference ?? "").trim() || citation || title || String(source?.canonical_url ?? "").trim() || "출처";
+    // A display reference is not a substitute for the canonical title or the
+    // assertion's citation. Preserve distinct evidence without repeating text.
+    const referenceDetails = [
+      title && title !== display ? ["자료 제목", title] : null,
+      citation && citation !== display && citation !== title ? ["인용", citation] : null
+    ].filter(Boolean).map(([label, value]) =>
+      `<small class="person-source-bibliography">${label}: ${escapeHtml(value)}</small>`
+    ).join("");
     const url = safeHttpUrl(source?.canonical_url);
     const locator = source?.locator ? `<small>위치: ${escapeHtml(source.locator)}</small>` : "";
     const type = source?.source_type ? `<span class="person-source-type">${escapeHtml(metaLabel("source_type", source.source_type, "출처 유형 확인 필요"))}</span>` : "";
@@ -194,7 +204,7 @@
       source?.external_identifier ? `식별자: ${source.external_identifier}` : null
     ].filter(Boolean);
     const bibliographyHtml = bibliography.length ? `<small class="person-source-bibliography">${escapeHtml(bibliography.join(" · "))}</small>` : "";
-    return `<li class="person-source-item"><div>${type}${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(display)}</a>` : `<span>${escapeHtml(display)}</span>`}</div>${bibliographyHtml}${locator}</li>`;
+    return `<li class="person-source-item"><div>${type}${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(display)}</a>` : `<span>${escapeHtml(display)}</span>`}</div>${referenceDetails}${bibliographyHtml}${locator}</li>`;
   }
 
   function sourceListHtml(sources) {
