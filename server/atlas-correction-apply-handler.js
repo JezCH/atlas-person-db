@@ -70,10 +70,10 @@ function requireExecutionPlan(raw) {
   // Polity-Source linking is a reviewed non-destructive assertion-only unit.
   if (raw.operations.length === 0) {
     const assertions = raw.stage2_assertions;
-    const allowed = new Set(["assert_source", "assert_governance_context", "assert_governance_period", "assert_polity_designation", "assert_polity_source_link"]);
+    const allowed = new Set(["assert_source", "assert_governance_context", "assert_governance_period", "assert_polity_designation", "assert_polity_source_link", "relink_polity_designation"]);
     if (!Array.isArray(assertions) || assertions.length === 0 ||
         !assertions.every((item) => allowed.has(item?.type)) ||
-        !assertions.some((item) => item?.type === "assert_governance_context" || item?.type === "assert_governance_period" || item?.type === "assert_polity_designation" || item?.type === "assert_polity_source_link")) {
+        !assertions.some((item) => item?.type === "assert_governance_context" || item?.type === "assert_governance_period" || item?.type === "assert_polity_designation" || item?.type === "assert_polity_source_link" || item?.type === "relink_polity_designation")) {
       throw new Error("CORRECTION_V2_EXECUTION_PLAN_ASSERTION_ONLY_SCOPE_INVALID");
     }
   }
