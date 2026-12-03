@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_canada_australia_repository_source_conservation_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_EXISTING_SOURCE_LINK_CONSERVATION_BEFORE_RETIREMENT",
+  "release_order": 2957,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 country-first normalization and explicit orphan deletion approval; #2955 applied; #2956 canonical writer extension merged after full CI.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_existing_polity_sources": true,
+    "preserve_existing_activity_source_links": true,
+    "no_polity_delete_or_retire": true,
+    "no_activity_rewrite_or_relink": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47061669238/artifacts/15697244981",
+    "relink_apply": "https://github.com/JezCH/atlas-person-db/actions/runs/47063720290",
+    "relink_artifact": 15699280674,
+    "public_before": "Both redundant rows retain one direct repository dataset reference pending retirement; both survivors have zero direct sources and nine Activities. Existing Source catalog identifies this exact UUID/key/hash/bytes; the same Source UUID remains cited by transferred Laurier and Curtin Activities. Preserve the direct associations too, before deleting old rows.",
+    "writer_merge_sha": "ad3495ba8f2181247991aa8a0034cd0b227ffe22"
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_source_link",
+      "decision_id": "country-first-repository-provenance-1",
+      "exact_before": {
+        "link_absent": {
+          "polity_id": "5ccea541-37b7-4fd3-bbce-90f4ed388dc8",
+          "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450"
+        }
+      },
+      "exact_after": {
+        "link": {
+          "polity_id": "5ccea541-37b7-4fd3-bbce-90f4ed388dc8",
+          "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450"
+        },
+        "source_canonical_url": null,
+        "source_repository_identity": {
+          "source_type": "repository_dataset",
+          "source_key": "repository-source:pending-records-supplement-3.json:8e9ddc2a2a5623dee0703ab6e6fb30630a026c1cf23e0c150f2265d5b0bf455c",
+          "sha256": "8e9ddc2a2a5623dee0703ab6e6fb30630a026c1cf23e0c150f2265d5b0bf455c",
+          "bytes": 10061
+        }
+      }
+    },
+    {
+      "type": "assert_polity_source_link",
+      "decision_id": "country-first-repository-provenance-2",
+      "exact_before": {
+        "link_absent": {
+          "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+          "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450"
+        }
+      },
+      "exact_after": {
+        "link": {
+          "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+          "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450"
+        },
+        "source_canonical_url": null,
+        "source_repository_identity": {
+          "source_type": "repository_dataset",
+          "source_key": "repository-source:pending-records-supplement-3.json:8e9ddc2a2a5623dee0703ab6e6fb30630a026c1cf23e0c150f2265d5b0bf455c",
+          "sha256": "8e9ddc2a2a5623dee0703ab6e6fb30630a026c1cf23e0c150f2265d5b0bf455c",
+          "bytes": 10061
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "expected_canonical_delta": {
+    "polity_sources": 2,
+    "persons": 0,
+    "polities": 0,
+    "activities": 0,
+    "activity_sources": 0,
+    "sources": 0
+  }
+}
