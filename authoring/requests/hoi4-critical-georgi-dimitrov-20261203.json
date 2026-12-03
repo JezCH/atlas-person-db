@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-georgi-dimitrov-20261203:v1",
+  "person": {
+    "canonical_name_en": "Georgi Dimitrov",
+    "display_name_ko": "게오르기 디미트로프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Bulgaria",
+    "display_name_ko": "불가리아",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "4dc91fb5-3bc5-47fa-a692-1fd8cdc2a3fd"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1946,
+    "start_month": 11,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1949,
+    "end_month": 7,
+    "end_day": 2,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Georgi Dimitrov (1882–1949) led the Communist International in 1935–1943 and became prime minister of the People's Republic of Bulgaria in November 1946 until his death on 2 July 1949. The activity denotes his Bulgarian premiership, not the Comintern office. Reuse the existing Bulgaria country identity (distinct from the pre-1946 kingdom); People's Republic is the historical state form, and a formal temporal designation remains a separately reviewed metadata task. The selection reflects institutional transition and international communist organization, not endorsement of his regime."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Yale University Press — The Diary of Georgi Dimitrov, 1933–1949",
+      "canonical_url": "https://www.jstor.org/stable/j.ctt5vm576",
+      "citation_text": "Scholarly edition establishes Comintern leadership 1935–1943, first communist premiership and death in 1949."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopedia.com — Dimitrov, Georgi (1882–1949)",
+      "canonical_url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dimitrov-georgi-1882-1949",
+      "citation_text": "Independent historical synthesis identifies election to premiership in November 1946 and death 2 July 1949."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Council of Ministers of Bulgaria — History",
+      "canonical_url": "https://gov.bg/en/About-Bulgaria/HISTORY/tabsss1",
+      "citation_text": "Official history distinguishes People's Republic from monarchy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "게오르기 디미트로프",
+      "url": "https://namu.wiki/w/%EA%B2%8C%EC%98%A4%EB%A5%B4%EA%B8%B0%20%EB%94%94%EB%AF%B8%ED%8A%B8%EB%A1%9C%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized continued strict HOI4 roster gap review. The Bulgarian kingdom is represented; the postwar communist state transition and Dimitrov's leadership of the Comintern are not represented by earlier monarchs.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Targeted English and Korean Person searches; no matching Person. Existing polity catalog and relevant peer activities reviewed.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EA%B2%8C%EC%98%A4%EB%A5%B4%EA%B8%B0%20%EB%94%94%EB%AF%B8%ED%8A%B8%EB%A1%9C%ED%94%84",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}
