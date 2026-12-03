@@ -289,7 +289,14 @@ test("any live external reference blocks retirement and rolls back before delete
   const service = createCorrectionPolityRetireV2Service({ client });
   await assert.rejects(
     () => service.execute(manifest(), { dryRun: false }),
-    /CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT/
+    error => {
+      assert.equal(error.message, `CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT:${POLITY_ID}`);
+      assert.deepEqual(error.polity_retirement_reference_diagnostics, {
+        polity_id:POLITY_ID, external_reference_total:1,
+        references:[{reference_key:"atlas_v2.person_politics_v2.polity_id",count:1}]
+      });
+      return true;
+    }
   );
   assert.equal(client.state.deleted, false);
   assert.equal(client.statements.some(({ sql }) => /^\s*delete from atlas_v2\.polities/i.test(sql)), false);
