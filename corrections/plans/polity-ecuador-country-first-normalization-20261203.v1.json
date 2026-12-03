@@ -1,0 +1,181 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_ecuador_formal_name_normalization_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_THREE_SAME_STATE_ACTIVITY_RELINKS",
+  "release_order": 2962,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 country-first user-approved whole population normalization; exact authenticated 1176-Polity baseline and current public readback.",
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47065151135/artifacts/15698962664",
+    "baseline_digest": "sha256:51a1b197963c35c935a6f530081d69563fcc373183e89c513907666c58a25d31",
+    "history": [
+      "https://history.state.gov/countries/ecuador",
+      "https://archivo.asambleanacional.gob.ec/index.php/actas-1830?sf_culture=es",
+      "https://doi.org/10.1215/00182168-44.4.503"
+    ],
+    "decision": "The independent Ecuadorian state established in 1830 is the historical referent of Republic of Ecuador. Office of the Historian explicitly identifies 1832 recognition by letter to President Flores; Ecuadorian constituent archive elects Flores president of the state in 1830. State/republic name variation and constitutional changes do not establish a new state. Do not conflate Gran Colombia or colonial Quito. Current stable Ecuador UUID has no Activities, direct Sources or governance; old Republic UUID has exactly three Flores terms, no direct Sources/governance. Preserve all three distinct original terms and three source pairs to the original national library authority, no invented exact day or formal name starting date. Old name preserved through reviewed retirement redirect, only after zero-external-reference proof."
+  },
+  "operations": [
+    {
+      "case_id": "country-first-ecuador-1",
+      "type": "rewrite_activity",
+      "activity_id": "aeb1e92f-a3c7-4fd9-aa84-622295d3e880",
+      "baseline_before": {
+        "person_id": "7470798e-9910-43ce-8e88-8d3759a83fd0",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1830,
+        "activity_end": 1834,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a059470d-3985-4a0c-a3b0-e1de2f47e2f6",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "aeb1e92f-a3c7-4fd9-aa84-622295d3e880",
+        "person_id": "7470798e-9910-43ce-8e88-8d3759a83fd0",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1830,
+        "activity_end": 1834,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "57123aad-b06f-46c1-8b42-d213e36abfa0",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1830,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1834,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "case_id": "country-first-ecuador-2",
+      "type": "rewrite_activity",
+      "activity_id": "43c84c35-95d2-4a1d-8d0e-42c797305d14",
+      "baseline_before": {
+        "person_id": "7470798e-9910-43ce-8e88-8d3759a83fd0",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1839,
+        "activity_end": 1843,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a059470d-3985-4a0c-a3b0-e1de2f47e2f6",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "43c84c35-95d2-4a1d-8d0e-42c797305d14",
+        "person_id": "7470798e-9910-43ce-8e88-8d3759a83fd0",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1839,
+        "activity_end": 1843,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "57123aad-b06f-46c1-8b42-d213e36abfa0",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1839,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1843,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "case_id": "country-first-ecuador-3",
+      "type": "rewrite_activity",
+      "activity_id": "c8bf8e94-7d4f-4267-9134-b1a6904138a7",
+      "baseline_before": {
+        "person_id": "7470798e-9910-43ce-8e88-8d3759a83fd0",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1843,
+        "activity_end": 1845,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a059470d-3985-4a0c-a3b0-e1de2f47e2f6",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "c8bf8e94-7d4f-4267-9134-b1a6904138a7",
+        "person_id": "7470798e-9910-43ce-8e88-8d3759a83fd0",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1843,
+        "activity_end": 1845,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "57123aad-b06f-46c1-8b42-d213e36abfa0",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1843,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1845,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 3,
+    "original_normalized_activity_source_pairs_preserved": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
