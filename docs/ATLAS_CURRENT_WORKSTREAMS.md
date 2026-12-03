@@ -10,7 +10,7 @@
 | UI-01~07/VIS-00~07 | 기존 2단 인물표·무초상 모바일·비교 초점·History·정치체 검색·Dashboard 등에서 **최신 SHA로 미수용된 화면만** 검사/수정. 정보완전성 Main/Admin 포함 | [#1896](https://github.com/JezCH/atlas-person-db/issues/1896) |
 | Source 정합성 | Edward VIII Bahamas/Charles I/Richard III의 원래 Source claim 손상 exact-before correction; 동일 URL 83군/197 UUID 자동 병합 금지 | [#2478](https://github.com/JezCH/atlas-person-db/issues/2478) |
 | Place·시대별 중심지 | 20 Places/27 Sources/23 Function 원본의 현재 존재·Source 승인/일부 상충 확인; 이미 존재하는 exact Place writer 재사용. 미승인 canonical write 금지 | [#2476](https://github.com/JezCH/atlas-person-db/issues/2476) |
-| Polity | 역사 identity seed 마지막 확인 67/75 종결·8 검토(오래된 10월 값). 일본 live 3/tombstone 3은 사용자 명확한 승인 필요 | [#1895](https://github.com/JezCH/atlas-person-db/issues/1895) · [#2479](https://github.com/JezCH/atlas-person-db/issues/2479) |
+| Polity | **2026-12-03 사용자 승인: 국가 중심 전수 정규화 및 정비로 생긴 무참조 중복 실제 삭제.** [현행 판정·완료 계약](#country-first-polity-policy-20261203). 75 seed는 부분 원장; 전체 최신 population 대상. 일본 live/tombstone 별도 게이트 유지 | [#1895](https://github.com/JezCH/atlas-person-db/issues/1895) · [#2479](https://github.com/JezCH/atlas-person-db/issues/2479) |
 | 사용자 선택 등록 | 62등록/14대기·작가60등록/15대기·YouTube48·오래된94 draft 및 개별 등록의 **겹침을 현재 Person/alias/ledger로 판정**. 승인 subset만 Apply→Compile→readback; #2570 HOLD | [#1375](https://github.com/JezCH/atlas-person-db/issues/1375) · [#1374](https://github.com/JezCH/atlas-person-db/issues/1374) · [#2545](https://github.com/JezCH/atlas-person-db/issues/2545) · [#2619](https://github.com/JezCH/atlas-person-db/issues/2619) |
 | 레거시 역사성·Spatial | 실제 잔여 factual correction·비연대표/uncertain 판정; 신화·전설 제거 33명 과거 감사는 **삭제 승인 아님**. 역사 장소와 화면 label 분리 | Person/Polity/Place 해당 owner |
 | 자동개발/안전/기능 은퇴 | 이미 병합된 #2780/#2782 재실행 금지, 실제 독립 개발 종결을 측정. 402는 과거; 비용 보호 지속, FOT 공격적 재조사는 기존 사용자 제외 지시 유지. YouTube 전용 DB 잔여 read-only만 | [#2627](https://github.com/JezCH/atlas-person-db/issues/2627) · [#2603](https://github.com/JezCH/atlas-person-db/issues/2603) · [#2499](https://github.com/JezCH/atlas-person-db/issues/2499) · [#2594](https://github.com/JezCH/atlas-person-db/issues/2594) |
@@ -55,6 +55,18 @@ Actual Codex patch → validated commit → Draft [#2568](https://github.com/Jez
 ## 2. Active workstreams
 
 ### A. Polity identity / continuity cleanup — #1895
+
+<a id="country-first-polity-policy-20261203"></a>
+#### 2026-12-03 국가 중심 정치체 전수 정규화 — 현행 사용자 승인 및 실행 계약
+
+사용자 지시(2026-12-03): “이 원칙에 따라 변경해야할것들을 전부 변경하는 작업을 하자 구조적으로 제대로 수정하고 이로 인해 아무 연결이 없어진 정치체들은 제대로 삭제하고”; 후속 “그래 저장하고 이 원칙대로 전부 모두 싹다 고칠거야 계속해”. 본 기준은 기존 75 seed 외 신규/기존 전체 Polity 및 재발 방지에 적용한다. 아래 과거 snapshot은 당시 증거이며 새로운 전체 완료율이 아니다.
+
+- 국가/독립적 통치 정치체를 중심으로 정체성을 판정한다. 동일 국가의 국호·공식명·왕조·헌정 형태·정권은 원칙적으로 기존 국가 UUID의 시대별 명칭 또는 governance context/period에 표현한다. 망명정부는 국가 연속성·실제 영토 통치 여부를 구별한다. 실질 독립 통치체·분열·국가 창설·단절·복국·급격한 핵심 영토/통치 기반 상실 등은 역사 근거로 별도 판정하며 이름·정권 교체·현대 국경만으로 자동 병합하지 않는다. 정치적 자치/독립을 실질 행사한 비국가·원주민·저항 정치체를 일괄 배제하지 않는다. 군대·정당·운동·기업·사건·민족·지역이라는 명칭만으로 국가도 아니라고 단정하지 않고 실제 통치 구조 및 기존 인물 활동 맥락을 검토한다. 단순 조직·사건은 별도 맥락으로 보존하고 주권/통치 활동을 허위로 재귀속하지 않는다.
+- 현재 normalized UUID/authoring DB, Runtime, sources/locators, temporal names, governance, identity/dependency, Place/territory 및 기타 FK를 확인한다. 기존 canonical writer와 exact-before, rollback dry-run, atomic transaction을 사용한다. Activity UUID/역할/관계/날짜 정밀도/원본 출처/notes는 의미상 필요한 별도 정정 외 보존한다. 혼합 소유는 필요 시 source-backed split. 새 스키마나 임의 relation code가 필요한 경우 기존 표현 방법 우선 확인; 근거 없이 생성 금지.
+- 사용자 승인 범위: **이번 정규화 때문에 불필요해져 모든 외부 참조가 0인 중복 Polity의 실제 삭제**. 각 survivor/소유 evidence를 검증하고 보존·이전한 뒤 기존 retire_polity_if_orphan을 사용한다. 단순 no-Activity, 이전부터 고아, 유효한 독립 국가 또는 관계/출처가 남은 정치체는 일괄 삭제 금지. 이름/UUID 퇴역 기록과 survivor redirect를 보존하고 신규 등록의 재생성 여부를 검증한다. 이미 삭제한 국가를 새 이름으로 다시 생성하지 않는다. 별도 #2479 일본 live/tombstone 정합성, #2547 DO NOT MERGE, P14 geometry, 다른 작업의 승인/HOLD는 이 일반 승인으로 해제하지 않는다.
+- 완료: 역사적 판정 → 필요한 실제 canonical 변경 → Runtime 및 source 보존 검증 → 정비로 생긴 불필요 UUID 퇴역/삭제 → public/authoring postcondition 확인. 후보 추출, PR, 문서, CI만으로 완료 아님. 기존 검토가 끝난 대상도 새로운 Activity가 재연결되었으면 현재 상태를 정비한다. 전체 최신 census에서 모든 UUID를 판정하고 미해결은 구체적인 근거/계약 장애를 남긴다. 독립 단위는 검증된 배치로 처리한다. 
+- 기준 증거: 2026-12-03 공개 1,183 Polity/2,835 Activity/22 no-Activity. #2950/#2951 망명정부 2 Activity 재연결 및 2 Polity 실제 삭제(1,181); #2952 최초 dry-run 거부, #2953 정확 UUID 수정 후 [Production run 47061669238](https://github.com/JezCH/atlas-person-db/actions/runs/47061669238) committed=true; 프랑스 13 Activity 재연결, 2,835 Activity/4,509 source links 보존; 기존 왕국/제3공화국 0 Activities. 이번 branch에 해당 두 중복 퇴역 요청 포함, 적용 전 삭제 완료라고 쓰지 않는다. 현재 실적/다음 대상은 [#1895](https://github.com/JezCH/atlas-person-db/issues/1895) 최신 checkpoint를 사용한다.
+
 
 **Registry snapshot: 75 total / 67 terminal / 8 `REVIEW_REQUIRED`** (2026-10-11, after independent Mongol successor KEEP_SEPARATE and fully applied/replayed Swedish period FIXED). This is the tracked seed ledger, **not** a guarantee that all live Polity identities have been audited.
 
