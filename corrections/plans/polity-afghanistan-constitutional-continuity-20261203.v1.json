@@ -1,0 +1,202 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_afghanistan_1926_1978_continuity_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_SAME_COUNTRY_CONSTITUTIONAL_TRANSITION",
+  "release_order": 2969,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first whole-polity normalization #1895; 1973 change of regime not state extinction.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47074528471/artifacts/15703416430",
+    "baseline_digest": "sha256:934a7eec43b128cc27eaaf200d9f256e22a76a85e03517a49a1e92a25a637b37",
+    "sources": [
+      "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4",
+      "https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/abs/fall-of-the-afghan-monarchy-in-1973/083E171481EDCD20DF05D0F8DD451370",
+      "https://www.iranicaonline.org/articles/constitutional-history-of-afghanistan/",
+      "https://www.iranicaonline.org/articles/dawud-khan/"
+    ],
+    "decision": "Retain Kingdom UUID, preserve two existing royal activities; transfer Daoud presidency with all three original source pairs and precise dates. Replace obsolete constitutional-rupture-as-separate-polity sentence in notes. Add two reviewed historical state-form designations using existing normalized sources. After protected live proof retire Republic UUID and rename survivor Afghanistan. Islamic State/Massoud and post-1978 identities not adjudicated here."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "afghanistan-daoud-same-country",
+      "activity_id": "ec8e9480-0a14-456d-84ce-46e22e511e5c",
+      "baseline_before": {
+        "person_id": "b6cff78d-d054-4e2d-8e25-f66240fd0821",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1973,
+        "activity_end": 1978,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+        "source_count": 3
+      },
+      "after": {
+        "activity_id": "ec8e9480-0a14-456d-84ce-46e22e511e5c",
+        "person_id": "b6cff78d-d054-4e2d-8e25-f66240fd0821",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1973,
+        "activity_end": 1978,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1973,
+          "month": 7,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1978,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Daoud Khan (1909–1978) abolished monarchy on 17 July 1973 and proclaimed the republic with himself as president. Overthrown and killed in April 1978; month precision avoids conflating coup and death dates. Constitutional transition from monarchy to republic within the same Afghan state; the later Islamic State remains separately reviewed. Earlier premiership under Zahir Shah not included.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "afghanistan-state-form-eb317fab-1ee9-4fa0-97ea-2afbf0188f68",
+      "exact_before": {
+        "designation_absent_id": "eb317fab-1ee9-4fa0-97ea-2afbf0188f68"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "eb317fab-1ee9-4fa0-97ea-2afbf0188f68",
+          "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+          "designation_type": "state_form",
+          "valid_from_year": 1926,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1973,
+          "valid_to_month": 7,
+          "valid_to_day": 17,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Bounded royal state-form interval from Amanullah's assumption of the shah title in 1926 to abolition of monarchy on 17 July 1973. The 1929 dynastic interruption is not a separate sovereign state. Preserve precise existing reign intervals. Shared transition day does not imply a unique label for an ambiguous boundary."
+        },
+        "names": [
+          {
+            "id": "56a52d06-807d-4210-b30e-8b19a36df6ae",
+            "polity_designation_id": "eb317fab-1ee9-4fa0-97ea-2afbf0188f68",
+            "locale": "en",
+            "name": "Kingdom of Afghanistan",
+            "is_preferred": true
+          },
+          {
+            "id": "4d5a6ca9-16b7-4a6d-9f3a-70874fb10b28",
+            "polity_designation_id": "eb317fab-1ee9-4fa0-97ea-2afbf0188f68",
+            "locale": "ko",
+            "name": "아프가니스탄 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "eb317fab-1ee9-4fa0-97ea-2afbf0188f68",
+            "source_id": "f9ecdfcc-05ef-4e8f-85f8-d607daf9242e",
+            "source_locator_key": "https://www.iranicaonline.org/articles/amanallah-1892-1961-ruler-of-afghanistan-1919-29-first-with-the-title-of-amir-and-from-1926-on-with-that-of-shah/"
+          },
+          {
+            "polity_designation_id": "eb317fab-1ee9-4fa0-97ea-2afbf0188f68",
+            "source_id": "8f90eb4d-f0fb-459a-8cc4-feb4fa4f0dde",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "afghanistan-state-form-e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+      "exact_before": {
+        "designation_absent_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+          "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+          "designation_type": "state_form",
+          "valid_from_year": 1973,
+          "valid_from_month": 7,
+          "valid_from_day": 17,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1978,
+          "valid_to_month": 4,
+          "valid_to_day": null,
+          "valid_to_granularity": "month",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Bounded republican state-form interval from the 17 July 1973 proclamation until the April 1978 overthrow. Preserve month precision; no invented exact day. Later state forms are outside this correction."
+        },
+        "names": [
+          {
+            "id": "7fb998e7-9349-4839-af36-09ea15160351",
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "locale": "en",
+            "name": "Republic of Afghanistan",
+            "is_preferred": true
+          },
+          {
+            "id": "5f9d873f-a607-49ab-8f66-faa728f80b24",
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "locale": "ko",
+            "name": "아프가니스탄 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "source_id": "8f90eb4d-f0fb-459a-8cc4-feb4fa4f0dde",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4"
+          },
+          {
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "source_id": "fe3dfd3f-df7c-437f-a69e-acb0082513d9",
+            "source_locator_key": "https://www.iranicaonline.org/articles/dawud-khan/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 3,
+    "designation_additions": 2,
+    "designation_source_links": 4,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
