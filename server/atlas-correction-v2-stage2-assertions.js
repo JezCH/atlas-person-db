@@ -8,6 +8,7 @@ const STAGE2_ASSERTION_TYPES = new Set([
   "assert_governance_context",
   "assert_governance_period",
   "assert_polity_designation",
+  "relink_polity_designation",
   "assert_polity_identity_relation",
   "assert_polity_source_link"
 ]);
@@ -309,6 +310,15 @@ function normalizeStage2AssertionOperation(raw, index) {
     if (absent !== bundle.period.id) throw new Error(`CORRECTION_V2_${label}_PERIOD_ID_MISMATCH`);
     return { type, decision_id: String(raw.decision_id || ""), exact_before: { period_absent_id: absent }, exact_after: bundle };
   }
+  if (type === "relink_polity_designation") {
+    const before = normalizeDesignationBundle(raw.exact_before, `${label}_BEFORE`);
+    const after = normalizeDesignationBundle(raw.exact_after, `${label}_AFTER`);
+    if (before.designation.polity_id === after.designation.polity_id ||
+        !exactEqual({ ...before, designation:{ ...before.designation, polity_id:after.designation.polity_id } }, after)) {
+      throw new Error(`CORRECTION_V2_${label}_DESIGNATION_OWNER_ONLY_REQUIRED`);
+    }
+    return { type, decision_id:String(raw.decision_id || ""), exact_before:before, exact_after:after };
+  }
   if (type === "assert_polity_designation") {
     const bundle = normalizeDesignationBundle(raw.exact_after, `${label}_DESIGNATION`);
     const absent = requireUuid(raw?.exact_before?.designation_absent_id, `CORRECTION_V2_${label}_DESIGNATION_ABSENT_ID_INVALID`);
@@ -396,7 +406,48 @@ function exactEqual(left, right) {
   return JSON.stringify(canonical(left)) === JSON.stringify(canonical(right));
 }
 
+// Same conservative year/month/day boundary semantics as temporal Activity reads.
+// Do not move a designation onto a destination with an overlapping designation:
+// that would introduce ambiguous labels. Review such collisions separately.
+async function assertDesignationDestinationClear(client, designation) {
+  const overlap = await client.query(`
+    select id::text from atlas_v2.polity_designations
+    where polity_id=$1::uuid and id<>$2::uuid
+      and (valid_from_year is null or $3::integer is null or
+           (valid_from_year,coalesce(valid_from_month,1),coalesce(valid_from_day,1))
+           <= ($3::integer,coalesce($4::integer,12),coalesce($5::integer,31)))
+      and (valid_to_year is null or $6::integer is null or
+           (valid_to_year,coalesce(valid_to_month,12),coalesce(valid_to_day,31))
+           >= ($6::integer,coalesce($7::integer,1),coalesce($8::integer,1)))
+    order by id for update`, [
+    designation.polity_id, designation.id,
+    designation.valid_to_year, designation.valid_to_month, designation.valid_to_day,
+    designation.valid_from_year, designation.valid_from_month, designation.valid_from_day
+  ]);
+  if (overlap.rowCount) throw new Error(`CORRECTION_V2_DESIGNATION_DESTINATION_OVERLAP:${designation.id}`);
+}
+
+async function assertDesignationRelinkBefore(client, operation) {
+  const before = operation.exact_before;
+  const after = operation.exact_after;
+  const polityIds = [before.designation.polity_id, after.designation.polity_id].sort();
+  const owners = await client.query(
+    "select id::text from atlas_v2.polities where id=any($1::uuid[]) order by id for update", [polityIds]);
+  if (!exactEqual(owners.rows.map(row=>String(row.id).toLowerCase()), polityIds)) {
+    throw new Error("CORRECTION_V2_DESIGNATION_OWNER_NOT_FOUND");
+  }
+  const actual = await loadDesignationBundle(client, before.designation.id, { forUpdate:true });
+  if (!exactEqual(actual, before)) {
+    throw new Error(`CORRECTION_V2_DESIGNATION_EXACT_BEFORE_DRIFT:${operation.decision_id}`);
+  }
+  await assertDesignationDestinationClear(client, after.designation);
+}
+
 async function assertStage2AssertionAbsent(client, operation) {
+  if (operation.type === "relink_polity_designation") {
+    await assertDesignationRelinkBefore(client, operation);
+    return;
+  }
   if (operation.type === "assert_polity_source_link") {
     const { polity_id, source_id } = operation.exact_after.link;
     await assertPolitySourceLinkPrerequisites(client, operation);
@@ -427,6 +478,17 @@ async function assertStage2AssertionAbsent(client, operation) {
 }
 
 async function insertStage2AssertionBundle(client, operation) {
+  if (operation.type === "relink_polity_designation") {
+    const before = operation.exact_before.designation;
+    const after = operation.exact_after.designation;
+    // Recheck overlap at write time, including earlier operations in this batch.
+    await assertDesignationDestinationClear(client, after);
+    const result = await client.query(
+      "update atlas_v2.polity_designations set polity_id=$1::uuid where id=$2::uuid and polity_id=$3::uuid",
+      [after.polity_id, before.id, before.polity_id]);
+    if (result.rowCount !== 1) throw new Error("CORRECTION_V2_DESIGNATION_RELINK_COUNT_DRIFT");
+    return;
+  }
   if (operation.type === "assert_polity_source_link") {
     const { polity_id, source_id } = operation.exact_after.link;
     const result = await client.query("insert into atlas_v2.polity_sources(polity_id,source_id) values($1::uuid,$2::uuid)", [polity_id, source_id]);
@@ -465,6 +527,13 @@ async function insertStage2AssertionBundle(client, operation) {
 }
 
 async function verifyStage2AssertionApplied(client, operation) {
+  if (operation.type === "relink_polity_designation") {
+    const after = operation.exact_after;
+    const actual = await loadDesignationBundle(client, after.designation.id, { forUpdate:true });
+    if (!exactEqual(actual, after)) throw new Error(`CORRECTION_V2_REPLAY_DESIGNATION_RELINK_DRIFT:${operation.decision_id}`);
+    await assertDesignationDestinationClear(client, after.designation);
+    return;
+  }
   if (operation.type === "assert_polity_source_link") {
     const { polity_id, source_id } = operation.exact_after.link;
     const actual = await loadPolitySourceLink(client, polity_id, source_id, {
@@ -484,6 +553,7 @@ async function verifyStage2AssertionApplied(client, operation) {
 
 function stage2AssertionCountDelta(operation) {
   const delta = { sources:0, polity_sources:0, governance_contexts:0, governance_context_names:0, governance_periods:0, governance_sources:0, designations:0, designation_names:0, designation_sources:0, identity_relations:0, identity_relation_sources:0 };
+  if (operation.type === "relink_polity_designation") return delta;
   if (operation.type === "assert_polity_source_link") {
     delta.polity_sources = 1;
   } else if (operation.type === "assert_source") {
@@ -513,7 +583,7 @@ function stage2AssertionIdentity(operation) {
   if (operation.type === "assert_source") return { id:operation.exact_after.source.id, source_links:[], name_ids:[] };
   if (operation.type === "assert_governance_context") return { id:operation.exact_after.context.id, source_links:[], name_ids:operation.exact_after.names.map((name) => name.id) };
   if (operation.type === "assert_governance_period") return { id:operation.exact_after.period.id, source_links:operation.exact_after.source_links, name_ids:[] };
-  if (operation.type === "assert_polity_designation") return { id:operation.exact_after.designation.id, source_links:operation.exact_after.source_links, name_ids:operation.exact_after.names.map((name) => name.id) };
+  if (operation.type === "assert_polity_designation" || operation.type === "relink_polity_designation") return { id:operation.exact_after.designation.id, source_links:operation.exact_after.source_links, name_ids:operation.exact_after.names.map((name) => name.id) };
   return { id:operation.exact_after.relation.id, source_links:operation.exact_after.source_links, name_ids:[] };
 }
 
