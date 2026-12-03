@@ -1,0 +1,102 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:country-formal-name-canada-australia-liberia:2026-12-03:v1",
+  "release_order": 2958,
+  "evidence": {
+    "user_direction": "정치체 국가 중심 전수 정규화 및 이로 인해 아무 연결이 없어진 불필요 중복 정치체 삭제 승인, 2026-12-03.",
+    "relink": {
+      "pr": 2955,
+      "run": 47063720290,
+      "artifact": 15699280674
+    },
+    "direct_source_conservation": {
+      "pr": 2957,
+      "run": 47064534623,
+      "artifact": 15697783006,
+      "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450",
+      "verified": "Both survivor direct links asserted with exact repository-dataset source UUID/type/key/hash/bytes; canonical polity_sources 255→257 before retiring original two duplicate associations. Public readback confirms one existing dataset reference on both survivors."
+    },
+    "readback": "All three duplicate rows now zero Activities and zero governance periods; 2 preferred names each, two with one owned direct Source whose exact Source is preserved on survivor and original transferred Activities. Canada 9/Australia 9/Liberia 3; original 10 Activity UUIDs, all dates/roles/notes/12 normalized source links retained. Full before/after Activity comparison detected only owner/label changes; total 2835 Activities/4509 normalized activity Source links. Protected retirement writer must independently prove exact owned and zero external references. No unrelated orphan deletion; Commonwealth of Liberia stays separate."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-formal-name-duplicate-20261203-1",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "06c93d4f-be9b-571d-83ea-92c4ec63d7f5",
+        "canonical_key": "Dominion of Canada",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "5ccea541-37b7-4fd3-bbce-90f4ed388dc8",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Dominion of Canada",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "캐나다 자치령",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 3,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-formal-name-duplicate-20261203-2",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "f8a00e62-8a19-5a92-be07-b012ad9325ac",
+        "canonical_key": "Commonwealth of Australia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Commonwealth of Australia",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "오스트레일리아 연방",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 3,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-formal-name-duplicate-20261203-3",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "2ca2fd4c-1d68-4771-beb7-706e4f53370b",
+        "canonical_key": "Republic of Liberia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "5037f747-2d30-4479-b321-6f01b5cba162",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Republic of Liberia",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "라이베리아 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
