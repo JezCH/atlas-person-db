@@ -40,6 +40,8 @@ permissions:
 
 concurrency:
   group: atlas-authoring-production
+  # Preserve pending canonical writes; never supersede an approved push.
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -146,6 +148,33 @@ jobs:
             # SSS+ Person batch 01 registration 2026-09-24: refresh Runtime after 8 committed Authoring Activities await Runtime projection.
             # It may also be used to record a no-content-change Runtime activation for activation-history verification.
             changed_for_audit="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" --)"
+            # Bounded recovery for the cancelled #2939 push. Only on the commit
+            # introducing this recovery marker; do not sweep staged approvals.
+            if [[ "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]] &&
+               ! git show "${{ github.event.before }}:.github/workflows/atlas-authoring-apply.yml" | grep -q 'ATLAS_RECOVERY_2939_V1'; then
+              # ATLAS_RECOVERY_2939_V1
+              recovery_sha=da3e1af9aa6b9a9e4253ae8c0c067bb2e5bf948c
+              git merge-base --is-ancestor "$recovery_sha" "$GITHUB_SHA"
+              for manifest in \
+                authoring/requests/hoi4-critical-ahmed-ben-bella-20261203.json \
+                authoring/requests/hoi4-critical-alexander-kerensky-20261203.json \
+                authoring/requests/hoi4-critical-bao-dai-20261203.json \
+                authoring/requests/hoi4-critical-bela-kun-20261203.json \
+                authoring/requests/hoi4-critical-habib-bourguiba-20261203.json \
+                authoring/requests/hoi4-critical-hari-singh-20261203.json \
+                authoring/requests/hoi4-critical-khorloogiin-choibalsan-20261203.json \
+                authoring/requests/hoi4-critical-mohammad-daoud-khan-20261203.json \
+                authoring/requests/hoi4-critical-mohammed-v-morocco-20261203.json \
+                authoring/requests/hoi4-critical-muhammad-naguib-first-20261203.json \
+                authoring/requests/hoi4-critical-muhammad-naguib-restored-20261203.json \
+                authoring/requests/hoi4-critical-philippe-petain-20261203.json \
+                authoring/requests/hoi4-critical-wang-jingwei-20261203.json
+              do
+                [[ "$(git rev-parse "$recovery_sha:$manifest")" == "$(git rev-parse "$GITHUB_SHA:$manifest")" ]] || { echo "Recovery manifest drift: $manifest" >&2; exit 1; }
+                printf '%s\n' "$manifest" >> /tmp/atlas-candidates.txt
+              done
+            fi
+
             # Do not trigger the all-approved bulk audit for mixed workflow
             # fixes: that is expensive and unrelated to a Runtime handoff fix.
             if [[ ! -s /tmp/atlas-candidates.txt && "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]]; then
