@@ -146,3 +146,35 @@ test("authenticated correction transport, reviewed release gate and activity-fre
   const invalid = { ...plan, stage2_assertions:[{type:"assert_source"}] };
   assert.throws(() => requireExecutionPlan(invalid), /ASSERTION_ONLY_SCOPE_INVALID/);
 });
+
+test("repository dataset link uses exact existing UUID, source key, hash and bytes with no fabricated URL", async () => {
+  const hash = "a".repeat(64);
+  const identity = {source_type:"repository_dataset", source_key:"repository-source:fixture.json:"+hash, sha256:hash, bytes:123};
+  const value = raw();
+  value.exact_after.source_canonical_url = null;
+  value.exact_after.source_repository_identity = identity;
+  const operation = assertions.normalizeStage2AssertionOperation(value, 1);
+  assert.deepEqual(operation.exact_after.source_repository_identity, identity);
+  const fixture = ({linked=false, changes={}} = {}) => ({
+    async query(sql) {
+      if (/from atlas_v2\.polities/i.test(sql)) return {rowCount:1,rows:[{id:POLITY}]};
+      if (/from atlas_v2\.sources where id/i.test(sql)) return {rowCount:1,rows:[{id:SOURCE,canonical_url:null,...identity,...changes}]};
+      if (/from atlas_v2\.polity_sources ps/i.test(sql)) return {rowCount:linked?1:0,rows:linked?[{polity_id:POLITY,source_id:SOURCE,source_canonical_url:null,...identity,...changes}]:[]};
+      throw new Error("Unexpected SQL: "+sql);
+    }
+  });
+  await assertions.assertStage2AssertionAbsent(fixture(),operation);
+  await assertions.verifyStage2AssertionApplied(fixture({linked:true}),operation);
+  for (const changes of [{sha256:"b".repeat(64)},{bytes:124},{source_key:"wrong"},{source_type:"academic_reference"}]) {
+    await assert.rejects(()=>assertions.assertStage2AssertionAbsent(fixture({changes}),operation), /REPOSITORY_IDENTITY_DRIFT/);
+    await assert.rejects(()=>assertions.verifyStage2AssertionApplied(fixture({linked:true,changes}),operation), /REPLAY_POLITY_SOURCE_DRIFT/);
+  }
+  for (const changed of [{bytes:0},{sha256:"not-a-hash"},{source_type:"web_bibliographic_reference"},{source_key:"wrong"}]) {
+    const invalid = {...value, exact_after:{...value.exact_after,source_repository_identity:{...identity,...changed}}};
+    assert.throws(()=>assertions.normalizeStage2AssertionOperation(invalid,1),/REPOSITORY_SOURCE_IDENTITY_REQUIRED/);
+  }
+  const noEvidence = raw(); noEvidence.exact_after.source_canonical_url = null;
+  assert.throws(()=>assertions.normalizeStage2AssertionOperation(noEvidence,1),/SOURCE_URL_REQUIRED/);
+  const conflicting = {...value,exact_after:{...value.exact_after,source_canonical_url:URL}};
+  assert.throws(()=>assertions.normalizeStage2AssertionOperation(conflicting,1),/REPOSITORY_SOURCE_IDENTITY_REQUIRED/);
+});
