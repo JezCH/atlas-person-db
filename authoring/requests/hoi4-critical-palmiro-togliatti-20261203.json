@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-palmiro-togliatti-20261203:v1",
+  "person": {
+    "canonical_name_en": "Palmiro Togliatti",
+    "display_name_ko": "팔미로 톨리아티",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Italy",
+    "display_name_ko": "이탈리아",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Member of the Constituent Assembly First Subcommission",
+    "role_display_name_ko": "제헌의회 제1소위원회 위원",
+    "start_year": 1946,
+    "start_month": 7,
+    "start_day": 19,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1948,
+    "end_month": 1,
+    "end_day": 31,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Specific official constitutional role documented by the Chamber of Deputies, not the whole period of party leadership. The First Subcommission worked on citizens' rights and duties. His communist party leadership and 1944 Salerno compromise provide broader context; the constitution was a collective achievement."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Camera dei deputati — Prima Sottocommissione Costituente",
+      "canonical_url": "https://storia.camera.it/organi/prima-sottocommissione-costituente",
+      "citation_text": "Official commission and membership history."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "CNR — Portale delle fonti per la storia della Repubblica italiana: Togliatti",
+      "canonical_url": "https://portalefontirepubblicaitaliana.cnr.it/portal/dettaglio_au.php?id=cp14140&param=Togliatti%2C+Palmiro&sc=persona&type=political-figure",
+      "citation_text": "Life dates and official subcommission membership from 19 July 1946 through 31 January 1948."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "팔미로 톨리아티",
+      "url": "https://namu.wiki/w/%ED%8C%94%EB%AF%B8%EB%A1%9C%20%ED%86%A8%EB%A6%AC%EC%95%84%ED%8B%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity identity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized HOI4 candidate gap review; historically independent role supported by cited evidence; full PHFC cell audit not asserted.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03: 2,403 current canonical identity records screened by normalized English and Korean name variants, no matching identity found.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%8C%94%EB%AF%B8%EB%A1%9C%20%ED%86%A8%EB%A6%AC%EC%95%84%ED%8B%B0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}
