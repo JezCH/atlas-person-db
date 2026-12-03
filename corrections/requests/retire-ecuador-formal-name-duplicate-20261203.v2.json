@@ -1,0 +1,41 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:country-first-ecuador-formal-name:2026-12-03:v1",
+  "release_order": 2963,
+  "evidence": {
+    "user_direction": "2026-12-03 국가 중심 전수 정규화 및 이로 인해 불필요해진 정치체 실제 삭제 승인.",
+    "relink_pr": 2962,
+    "production_apply": 47068258297,
+    "artifact": 15699992300,
+    "readback": "Republic of Ecuador has zero Activities, direct Sources and governance periods. Existing Ecuador holds all three original Flores Activity IDs and distinct terms 1830–34, 1839–43, 1843–45. Canonical total 2835 Activities, 4509 Activity Source links unchanged. Two exact preferred names; protected retirement requires zero external references and exact owned total 2, preserves historical name redirect. No Gran Colombia/colonial Quito or unrelated orphan deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-ecuador-formal-name-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "a059470d-3985-4a0c-a3b0-e1de2f47e2f6",
+        "canonical_key": "Republic of Ecuador",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "57123aad-b06f-46c1-8b42-d213e36abfa0",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Republic of Ecuador",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "에콰도르 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
