@@ -16,7 +16,8 @@
     "canonical_name_en": "Kingdom of France",
     "display_name_ko": "프랑스 왕국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "7e090994-f196-4957-8295-dcfa08c53fba"
   },
   "activity": {
     "relation_type": "active_in",
