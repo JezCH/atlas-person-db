@@ -250,7 +250,8 @@ function createCorrectionApplyHandler({
       const code = String(error?.message || "CORRECTION_APPLY_FAILED");
       const conflict = /COLLISION|DRIFT|MISMATCH|CONFLICT|REQUIRED|UNSUPPORTED|NOT_FOUND|REAPPEARED|INVALID|LIMIT|APPROVED|TARGET|NO_CHANGE|SNAPSHOT|BASELINE/.test(code);
       return json(res, conflict ? 409 : 500, { ok: false, code,
-        ...(Array.isArray(error?.missing_activity_ids) ? { missing_activity_ids: error.missing_activity_ids } : {}) });
+        ...(Array.isArray(error?.missing_activity_ids) ? { missing_activity_ids: error.missing_activity_ids } : {}),
+        ...(code.startsWith("CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT:") && error?.polity_retirement_reference_diagnostics ? { polity_retirement_reference_diagnostics: error.polity_retirement_reference_diagnostics } : {}) });
     } finally {
       if (client && typeof client.end === "function") { try { await client.end(); } catch {} }
     }
