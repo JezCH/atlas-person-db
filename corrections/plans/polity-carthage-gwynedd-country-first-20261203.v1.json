@@ -1,0 +1,147 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_carthage_gwynedd_normalization_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_TWO_SOURCE_BACKED_SAME_STATE_NAME_RELINKS",
+  "release_order": 2960,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 country-first full normalization user approval; authenticated exact baseline artifact 15698962664 + current public detail.",
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "evidence": {
+    "authenticated_baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47065151135/artifacts/15698962664",
+    "baseline_digest": "sha256:51a1b197963c35c935a6f530081d69563fcc373183e89c513907666c58a25d31",
+    "decisions": [
+      {
+        "old": "Carthaginian Republic",
+        "survivor": "Carthage",
+        "source": "https://www.cambridge.org/core/journals/libyan-studies/article/generals-and-judges-command-constitution-and-the-fate-of-carthage/757F46BAE0CA1A08373A15D1E497198F",
+        "rationale": "The article describes Carthage as an imperial republic with distinctive constitutional separation of military and civil executive power; Hamilcar's service is service to Carthage, not a distinct country. No speculative constitution start date; retain old name as retired-name search mapping; Carthaginian Iberia has distinct peripheral command scope and is not included."
+      },
+      {
+        "old": "Kingdom of Gwynedd",
+        "survivor": "Gwynedd",
+        "sources": [
+          "https://biography.wales/article/s-CADW-APC-0591.html",
+          "https://www.biography.wales/article/s-GRUF-APC-1055.html",
+          "https://cadw.gov.wales/visit/best-history/wales-history-map",
+          "https://cadw.gov.wales/visit/places-to-visit/castell-y-bere"
+        ],
+        "rationale": "Historical Gwynedd royal/princely polity, not modern administrative county or entire Wales. Preserve king role and approximate 625–634, no forced precision correction for 633/634 conflict. Cadw historic continuity and Welsh Biography identify rulers of Gwynedd across periods."
+      }
+    ],
+    "source_preservation": "Three exact existing Activity Source ID/locator pairs retained; old polity detail has 0 direct Sources and governance periods each. Carthage already owns one direct repository source; unaffected. Only Activity owner changes; separate protected retirement after readback. New Spain, Sogdian Samarkand and Carthaginian Iberia remain pending independent scope review."
+  },
+  "operations": [
+    {
+      "case_id": "country-first-carthage-gwynedd-1",
+      "type": "rewrite_activity",
+      "activity_id": "d9bf40fa-0ab6-470f-b2ae-0115db59d78c",
+      "baseline_before": {
+        "person_id": "d7baf5f9-04b7-4192-95c6-1b5a36da33f0",
+        "role_id": "f9da19e5-ea62-52d1-a973-e02d4638379d",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -247,
+        "activity_end": -237,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "98543488-2ea6-419a-b650-386daf11c444",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "d9bf40fa-0ab6-470f-b2ae-0115db59d78c",
+        "person_id": "d7baf5f9-04b7-4192-95c6-1b5a36da33f0",
+        "role_id": "f9da19e5-ea62-52d1-a973-e02d4638379d",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -247,
+        "activity_end": -237,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b67c7d6e-7175-5fbe-ad0e-e4cb482dfee4",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -247,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -237,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "case_id": "country-first-carthage-gwynedd-2",
+      "type": "rewrite_activity",
+      "activity_id": "b256447a-f55c-42ff-a62d-509e02071a4b",
+      "baseline_before": {
+        "person_id": "7409aa1e-75aa-49a2-a375-13f85f7920fd",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 625,
+        "activity_end": 634,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "645bd693-a323-4a2c-a5c0-71d72cc0b4e8",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "b256447a-f55c-42ff-a62d-509e02071a4b",
+        "person_id": "7409aa1e-75aa-49a2-a375-13f85f7920fd",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 625,
+        "activity_end": 634,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "6df1530a-9e5c-4b6a-91c9-a5891e953f89",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 625,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 634,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "original_normalized_activity_source_pairs_preserved": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
