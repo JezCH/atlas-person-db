@@ -1,0 +1,41 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:afghanistan-republic-duplicate:2026-12-03:v1",
+  "release_order": 2970,
+  "evidence": {
+    "user_direction": "Country-first normalization, retire only resulting unreferenced duplicates.",
+    "production_pr": 2968,
+    "production_run": 47161942518,
+    "artifact": 15752798999,
+    "readback": "Survivor has three original Activities, with Kingdom label on Amanullah and Zahir, Republic label on Daoud; redundant Republic has zero Activities, direct sources, governance periods. Original 2835 Activities and 4509 source links unchanged."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "afghanistan-republic-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+        "canonical_key": "Republic of Afghanistan",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Republic of Afghanistan",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "아프가니스탄 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
