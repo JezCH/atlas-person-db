@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-savarkar-20261203:v1",
+  "person": {
+    "canonical_name_en": "Vinayak Damodar Savarkar",
+    "display_name_ko": "비나야크 다모다르 사바르카르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "British Raj",
+    "display_name_ko": "영국령 인도",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "82203ec1-60b7-5f5c-bab2-9b8df1fd8040"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "term",
+    "role": "President of the Hindu Mahasabha",
+    "role_display_name_ko": "힌두 마하사바 총재",
+    "start_year": 1937,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1943,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Party presidency, not government of British India. Savarkar formulated Hindutva in 1923 and led the Hindu Mahasabha in 1937–1943; the date granularity is annual. His political nationalism and its exclusionary character are historical context, not an endorsement."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Historical Journal — Glory and Humiliation in the Making of V. D. Savarkar's Hindu Nationalism",
+      "canonical_url": "https://www.cambridge.org/core/journals/historical-journal/article/glory-and-humiliation-in-the-making-of-v-d-savarkars-hindu-nationalism/B196AD5F952FF78DF066CC25E0D058E8",
+      "citation_text": "Political ideology and 1937 leadership."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Paramilitary Organisations in Interwar India",
+      "canonical_url": "https://www.tandfonline.com/doi/abs/10.1080/00856401.2015.1079958",
+      "citation_text": "Election to the Hindu Mahasabha presidency in 1937."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Savarkar Archive — Timeline",
+      "canonical_url": "https://www.savarkararchive.com/timeline",
+      "citation_text": "Life dates and presidency in 1937–1943; archive perspective corroborated by academic sources."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-03",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity identity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized HOI4 candidate gap review; historically independent role supported by cited evidence; full PHFC cell audit not asserted.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03: 2,403 current canonical identity records screened by normalized English and Korean name variants, no matching identity found.",
+    "namuwiki_evidence_method": "Targeted Korean title and alias search; exact independent document not located",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}

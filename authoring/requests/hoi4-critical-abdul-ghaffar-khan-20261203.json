@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-abdul-ghaffar-khan-20261203:v1",
+  "person": {
+    "canonical_name_en": "Abdul Ghaffar Khan",
+    "display_name_ko": "압둘 가파르 칸",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "British Raj",
+    "display_name_ko": "영국령 인도",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "82203ec1-60b7-5f5c-bab2-9b8df1fd8040"
+  },
+  "activity": {
+    "relation_type": "opposes",
+    "period_basis": "general_activity",
+    "role": "Leader of Khudai Khidmatgar",
+    "role_display_name_ko": "후다이 키드마트가르 지도자",
+    "start_year": 1929,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1947,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative anti-colonial nonviolent movement activity within the British Raj from the founding of Khudai Khidmatgar in 1929 to independence/partition in 1947. This is not a state office, a claim of sovereignty, or the end of his subsequent political activism in Pakistan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nehru Archive — Khan, Abdul Ghaffar Khan",
+      "canonical_url": "https://nehruarchive.in/people/khan-abdul-ghaffar-khan",
+      "citation_text": "Life dates, independence movement and leadership."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Peshawar — Pakistan Perspectives",
+      "canonical_url": "https://journal.psc.edu.pk/index.php/pp/article/view/205",
+      "citation_text": "Research on Khudai Khidmatgar and political mobilization."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UPI — Last of India-Pakistan towering giants dies",
+      "canonical_url": "https://www.upi.com/Archives/1988/01/20/Last-of-India-Pakistan-towering-giants-dies/8545569653200/",
+      "citation_text": "Contemporaneous report of death in 1988."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "칸 압둘 가파르 칸",
+      "url": "https://namu.wiki/w/%EC%B9%B8%20%EC%95%95%EB%91%98%20%EA%B0%80%ED%8C%8C%EB%A5%B4%20%EC%B9%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity identity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized HOI4 candidate gap review; historically independent role supported by cited evidence; full PHFC cell audit not asserted.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03: 2,403 current canonical identity records screened by normalized English and Korean name variants, no matching identity found.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%B9%B8%20%EC%95%95%EB%91%98%20%EA%B0%80%ED%8C%8C%EB%A5%B4%20%EC%B9%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}
