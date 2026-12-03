@@ -1,0 +1,41 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:aztec-triple-alliance-duplicate:2026-12-03:v1",
+  "release_order": 2973,
+  "evidence": {
+    "user_direction": "Country-first normalization and physical deletion of resulting unreferenced duplicate polity.",
+    "relink_pr": 2970,
+    "production_apply": 47162945430,
+    "artifact": 15755290709,
+    "readback": "Old Aztec Triple Alliance zero Activities, direct Sources, governance periods; Aztec Empire six Activities with original Isabel Activity UUID, one direct repository source retained; total 2835 Activity and 4509 Activity-source links unchanged. Require exact names, zero external refs, owned count two; preserve retired-name redirect, no member city-state deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "aztec-triple-alliance-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "fba20f6b-31f3-48e4-ae8f-7f3c34298737",
+        "canonical_key": "Aztec Triple Alliance",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "86c66d1b-41bc-5e77-8d6a-dd569014a6ad",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Aztec Triple Alliance",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "아즈텍 삼국동맹",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
