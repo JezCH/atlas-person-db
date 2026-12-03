@@ -19,7 +19,8 @@
     "prior_kingdom_correction": "https://github.com/JezCH/atlas-person-db/pull/2157",
     "prior_republic_correction": "https://github.com/JezCH/atlas-person-db/pull/2166",
     "historical_regime_chronology": "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
-    "preservation": "Existing authoring notes, Activity UUID, exact period, role and every normalized source/locator retained. Sources include Louvre, Musée Rodin, MacTutor, Institut Lumière, French archival and scholarly citations recorded per Activity. Kingdom and Third Republic temporal distinctions remain on the previously accepted destination."
+    "preservation": "Existing authoring notes, Activity UUID, exact period, role and every normalized source/locator retained. Sources include Louvre, Musée Rodin, MacTutor, Institut Lumière, French archival and scholarly citations recorded per Activity. Kingdom and Third Republic temporal distinctions remain on the previously accepted destination.",
+    "authenticated_baseline_artifact": "https://github.com/JezCH/atlas-person-db/actions/runs/47060599828/artifacts/15697367591; downloaded exact Authoring baseline verified all 13 rows, including general_activity ID; fix malformed ID in six before/after fields; previous run 47061137954 dry-run rejected before write."
   },
   "operations": [
     {
@@ -29,7 +30,7 @@
       "baseline_before": {
         "person_id": "ac7111ac-259b-48a4-ab86-8e855052b9b3",
         "role_id": "26fe2fad-f9fb-40c5-8b5c-a0f6d2f7a4e0",
-        "period_basis_id": "b00e85f9-aa05-5bd5-0bc3a2f73d2e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "activity_start": 1758,
         "activity_end": 1760,
         "confidence": "well_established",
@@ -42,7 +43,7 @@
         "activity_id": "edde0ee4-4aea-4423-94fe-d5568de572b1",
         "person_id": "ac7111ac-259b-48a4-ab86-8e855052b9b3",
         "role_id": "26fe2fad-f9fb-40c5-8b5c-a0f6d2f7a4e0",
-        "period_basis_id": "b00e85f9-aa05-5bd5-0bc3a2f73d2e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "activity_start": 1758,
         "activity_end": 1760,
         "confidence": "well_established",
@@ -77,7 +78,7 @@
       "baseline_before": {
         "person_id": "7056c874-1d11-4641-9de7-db961d36a479",
         "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
-        "period_basis_id": "b00e85f9-aa05-5bd5-0bc3a2f73d2e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "activity_start": 1816,
         "activity_end": 1830,
         "confidence": "well_established",
@@ -90,7 +91,7 @@
         "activity_id": "79113ccc-42a8-4f15-b9b0-05a92e02af4b",
         "person_id": "7056c874-1d11-4641-9de7-db961d36a479",
         "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
-        "period_basis_id": "b00e85f9-aa05-5bd5-0bc3a2f73d2e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "activity_start": 1816,
         "activity_end": 1830,
         "confidence": "well_established",
@@ -317,7 +318,7 @@
       "baseline_before": {
         "person_id": "494b3242-c36e-445a-8255-460a1ec429da",
         "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
-        "period_basis_id": "b00e85f9-aa05-5bd5-0bc3a2f73d2e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "activity_start": 1881,
         "activity_end": 1912,
         "confidence": "well_established",
@@ -330,7 +331,7 @@
         "activity_id": "a9a1a703-96fb-41a7-9727-c3b6f93ca576",
         "person_id": "494b3242-c36e-445a-8255-460a1ec429da",
         "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
-        "period_basis_id": "b00e85f9-aa05-5bd5-0bc3a2f73d2e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "activity_start": 1881,
         "activity_end": 1912,
         "confidence": "well_established",
