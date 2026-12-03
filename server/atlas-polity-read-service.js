@@ -258,8 +258,34 @@ order by gp.valid_from_year nulls last,
          gp.id::text
 `;
 
-const POLITY_LIST_SQL = `${POLITY_SELECT_SQL}
-order by coalesce(ko.name, en.name, p.canonical_key, p.id::text), p.id
+// Search-only corpus. No new identity, no restored-live tombstone redirect,
+// and no extra public names/rows. A current live survivor is required.
+const POLITY_LIST_SQL = `
+select base.*, coalesce((
+  select jsonb_agg(distinct search_name)
+  from (
+    select rn.name as search_name
+    from atlas_v2.polity_identity_retirements r
+    join atlas_v2.polity_identity_retirement_names rn
+      on rn.retired_polity_id = r.retired_polity_id
+    where r.survivor_polity_id = base.id::uuid
+      and not exists (select 1 from atlas_v2.polities restored where restored.id = r.retired_polity_id)
+    union
+    select dn.name
+    from atlas_v2.polity_designations pd
+    join atlas_v2.polity_designation_names dn on dn.polity_designation_id = pd.id
+    where pd.polity_id = base.id::uuid
+    union
+    select gn.name
+    from atlas_v2.polity_governance_periods gp
+    join atlas_v2.governance_context_names gn on gn.governance_context_id = gp.governance_context_id
+    where gp.polity_id = base.id::uuid
+  ) historical_names
+), '[]'::jsonb) as historical_search_names
+from (
+${POLITY_SELECT_SQL}
+) base
+order by coalesce(base.preferred_name_ko, base.canonical_name_en, base.canonical_key, base.id), base.id
 `;
 
 // Direct Polity bibliography is deliberately detail-only. The list query
@@ -290,7 +316,7 @@ limit 1
 ) detail
 `;
 
-function filterPolities(polities, query = "") {
+function filterPolities(polities, query = "", historicalNames = new Map()) {
   const normalize = value => String(value || "").normalize("NFKC").trim().toLocaleLowerCase("und").replace(/\s+/gu, " ");
   const needle = normalize(query);
   if (!needle) return polities;
@@ -303,7 +329,7 @@ function filterPolities(polities, query = "") {
       activity.polity_designation_name_en, activity.polity_designation_name_ko,
       activity.relation_code, activity.role_name, activity.role_code, activity.period_basis
     ])
-  ].filter(Boolean).join(" ")).includes(needle));
+  ].filter(Boolean).join(" ")).includes(needle) || (historicalNames.get(polity.id) || []).some(name => normalize(name).includes(needle)));
 }
 
 // A bounded navigation pilot, not a canonical identity, territory or succession edge.
@@ -324,7 +350,9 @@ function navigationCollections(polities) {
 async function readPolities({ client, query = "" } = {}) {
   if (!client || typeof client.query !== "function") throw new Error("PostgreSQL client is required");
   const result = await client.query(POLITY_LIST_SQL);
-  const polities = Object.freeze(filterPolities((result.rows || []).map(row => projectPolity(row, { includeTemporal: false })), query).sort(comparePolities));
+  const rows = result.rows || [];
+  const historicalNames = new Map(rows.map(row => [String(row.id), Array.isArray(row.historical_search_names) ? row.historical_search_names : []]));
+  const polities = Object.freeze(filterPolities(rows.map(row => projectPolity(row, { includeTemporal: false })), query, historicalNames).sort(comparePolities));
   return Object.freeze({ polities, summary: buildSummary(polities), navigation_collections: navigationCollections(polities) });
 }
 

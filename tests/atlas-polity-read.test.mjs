@@ -437,3 +437,23 @@ test('Polity exact UUID detail exposes only directly linked public bibliography,
   assert.equal(Object.hasOwn(list.polities[0],'direct_sources'),false);
   assert.equal(Object.isFrozen(detail.direct_sources),true);
 });
+
+test('country-first search finds historic names without adding identity rows or public aliases', async () => {
+  const row={...polityRow(), historical_search_names:['Polish Government-in-Exile','폴란드 망명정부','Former state form']};
+  const other={...polityRow(),id:'00000000-0000-4000-8000-000000000203',canonical_name_en:'Other state',preferred_name_ko:'다른 국가',names:[],activities:[]};
+  const client={query:async(sql)=>{assert.equal(sql,POLITY_LIST_SQL);return {rows:[row,other]};}};
+  for (const query of ['Polish Government-in-Exile','폴란드 망명정부','Former state form']) {
+    const result=await readPolities({client,query});
+    assert.deepEqual(result.polities.map(p=>p.id),[POLITY_ID]);
+    assert.equal(Object.hasOwn(result.polities[0],'historical_search_names'),false);
+    assert.deepEqual(result.polities[0].names,projectPolity(row).names);
+    assert.equal(result.summary.activity_count,2);
+  }
+  const all=await readPolities({client});
+  assert.equal(all.summary.total_polities,2);
+  assert.match(POLITY_LIST_SQL,/r\.survivor_polity_id = base\.id::uuid/);
+  assert.match(POLITY_LIST_SQL,/not exists \(select 1 from atlas_v2\.polities restored where restored\.id = r\.retired_polity_id\)/);
+  assert.match(POLITY_LIST_SQL,/gp\.polity_id = base\.id::uuid/);
+  assert.match(POLITY_LIST_SQL,/pd\.polity_id = base\.id::uuid/);
+  assert.doesNotMatch(POLITY_DETAIL_SQL,/historical_search_names/);
+});
