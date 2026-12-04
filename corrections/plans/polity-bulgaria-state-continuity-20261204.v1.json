@@ -1,0 +1,198 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_bulgaria_state_continuity_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_SAME_COUNTRY_STATE_FORM_RELINK",
+  "release_order": 2983,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first whole-polity normalization #1895; preserve historical evidence and pre-state resistance separately.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47323840111/artifacts/15836721364",
+    "baseline_digest": "sha256:36950559d3c8c50a318cc3b2364e064370ea41340b4b3da9559e5eb51aec15a0",
+    "sources": [
+      "https://gov.bg/en/About-Bulgaria/HISTORY/tabsss1",
+      "https://www.parliament.bg/en/15",
+      "https://www.mfa.bg/en/about_bulgaria/history",
+      "https://www.archontology.org/nations/bulgaria/01_polity.php",
+      "https://vlevskimuseum-bg.org/en/documentary-heritage/"
+    ],
+    "decision": "The 1878 Bulgarian principality, 1908 independent kingdom and 1946 People's Republic are successive state forms of the restored Bulgarian state, not concurrent independent sovereign entities. The historical kingdom UUID retains existing 1887–1908 principality designation 6c7377a1… and previous retirement redirect (#1229). Relink only Dimitrov's original 1946–1949 premiership to that survivor; add source-linked Kingdom and People's Republic designations, year resolution compatible with existing principality designation. The 1990 formal renaming is distinguished from 1989 political transition. Levski's 1869–1872 active_in activity explicitly denotes pre-state Bulgarian national community and does not assert sovereignty; leave its original UUID and evidence untouched until own-side context and the spatial authoring lifecycle/redirect are safely resolved. No premature deletion or canonical rename; older and Volga Bulgarian identities remain separate."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "bulgaria-dimitrov-same-country",
+      "activity_id": "96aa7dee-49d1-430f-8d9f-16f276a50f61",
+      "baseline_before": {
+        "person_id": "743c1911-d6b3-4f3f-be09-93c10bb4d39c",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1949,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "4dc91fb5-3bc5-47fa-a692-1fd8cdc2a3fd",
+        "source_count": 3
+      },
+      "after": {
+        "activity_id": "96aa7dee-49d1-430f-8d9f-16f276a50f61",
+        "person_id": "743c1911-d6b3-4f3f-be09-93c10bb4d39c",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1949,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "c9c9ed4f-17ff-496a-a2b3-d949c631eb22",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1946,
+          "month": 11,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1949,
+          "month": 7,
+          "day": 2,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Georgi Dimitrov (1882–1949) led the Communist International in 1935–1943 and became prime minister of the People's Republic of Bulgaria in November 1946 until his death on 2 July 1949. The activity denotes his Bulgarian premiership, not the Comintern office. The People's Republic was the historical state form of Bulgaria after the abolition of monarchy in 1946, not a separately existing sovereign country alongside the former kingdom. The selection reflects institutional transition and international communist organization, not endorsement of his regime.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "bulgaria-state-form-e9fef1dc-9498-49d7-9ca4-467cb8638774",
+      "exact_before": {
+        "designation_absent_id": "e9fef1dc-9498-49d7-9ca4-467cb8638774"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e9fef1dc-9498-49d7-9ca4-467cb8638774",
+          "polity_id": "c9c9ed4f-17ff-496a-a2b3-d949c631eb22",
+          "designation_type": "state_form",
+          "valid_from_year": 1908,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1946,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "State-form period from the proclamation of independence in 1908 to abolition of monarchy in 1946. Year precision follows the existing principality designation; the transition year alone does not assert two concurrent governments."
+        },
+        "names": [
+          {
+            "id": "8d65fbd3-3ad7-42cd-b5cd-897ae1675f84",
+            "polity_designation_id": "e9fef1dc-9498-49d7-9ca4-467cb8638774",
+            "locale": "en",
+            "name": "Kingdom of Bulgaria",
+            "is_preferred": true
+          },
+          {
+            "id": "375562eb-c11d-46ae-8767-3fb2c7100289",
+            "polity_designation_id": "e9fef1dc-9498-49d7-9ca4-467cb8638774",
+            "locale": "ko",
+            "name": "불가리아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e9fef1dc-9498-49d7-9ca4-467cb8638774",
+            "source_id": "284b189e-46b5-4444-98e3-834ef1c6b28e",
+            "source_locator_key": "https://gov.bg/en/About-Bulgaria/HISTORY/tabsss1"
+          },
+          {
+            "polity_designation_id": "e9fef1dc-9498-49d7-9ca4-467cb8638774",
+            "source_id": "a028ce3d-167e-4279-8d7d-cfc1aa214292",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Ferdinand_I_of_Bulgaria"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "bulgaria-state-form-c430d3aa-e241-4fa6-b31c-3cdf0d11f185",
+      "exact_before": {
+        "designation_absent_id": "c430d3aa-e241-4fa6-b31c-3cdf0d11f185"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "c430d3aa-e241-4fa6-b31c-3cdf0d11f185",
+          "polity_id": "c9c9ed4f-17ff-496a-a2b3-d949c631eb22",
+          "designation_type": "state_form",
+          "valid_from_year": 1946,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1990,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "State-form name proclaimed in 1946; the 1989 political transition is distinct from formal state renaming to Republic of Bulgaria in November 1990. Year granularity follows existing state-form transition representation. See Archontology Bulgaria Polity Style, citing Official Gazette constitutional amendment."
+        },
+        "names": [
+          {
+            "id": "d4c158fa-7bf9-4adb-97e8-57c286651d23",
+            "polity_designation_id": "c430d3aa-e241-4fa6-b31c-3cdf0d11f185",
+            "locale": "en",
+            "name": "People's Republic of Bulgaria",
+            "is_preferred": true
+          },
+          {
+            "id": "cbe668c5-42be-478d-a0c1-1f71a0ae4fba",
+            "polity_designation_id": "c430d3aa-e241-4fa6-b31c-3cdf0d11f185",
+            "locale": "ko",
+            "name": "불가리아 인민공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "c430d3aa-e241-4fa6-b31c-3cdf0d11f185",
+            "source_id": "284b189e-46b5-4444-98e3-834ef1c6b28e",
+            "source_locator_key": "https://gov.bg/en/About-Bulgaria/HISTORY/tabsss1"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 3,
+    "designation_additions": 2,
+    "designation_source_links": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
