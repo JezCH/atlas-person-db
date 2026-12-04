@@ -1,0 +1,41 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:tenochtitlan-composite-duplicate:2026-12-04:v1",
+  "release_order": 2978,
+  "evidence": {
+    "user_direction": "Explicitly correct Tenochtitlan (Aztec Triple Alliance) composite; delete resulting unnecessary unreferenced duplicate under country-first principle.",
+    "relink_pr": 2975,
+    "production_apply": 47317935279,
+    "artifact": 15831168876,
+    "readback": "Composite has zero Activities, direct sources and governance periods; existing Mexico-Tenochtitlan has three original Activities (Tenoch, Itzcoatl, Tlacaelel). Tlacaelel retains same UUID and two source pairs. Historical 2026-10-11 full reference census artifact 11697859340 had only one canonical and one Runtime Activity reference on this composite, but current zero external reference must be proved by protected writer. Preserve former-name redirect; no Aztec Empire or member city-state deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "tenochtitlan-composite-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "d220add8-7290-4ca9-8bf6-907919f59b4f",
+        "canonical_key": "Mexico-Tenochtitlan (Aztec Triple Alliance)",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "fdd78dc6-d66b-4c33-ad2f-83cde25c6976",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Mexico-Tenochtitlan (Aztec Triple Alliance)",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "멕시코-테노치티틀란(아즈텍 삼국동맹)",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
