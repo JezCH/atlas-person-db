@@ -16,6 +16,9 @@ const {
   createCorrectionManifestV2DispatchService
 } = require("../server/atlas-correction-manifest-v2-dispatch-service.js");
 
+const { verifySpatialRegistrationDisposition } = require("../server/atlas-spatial-registration-disposition-service.js");
+const SPATIAL_REVIEW = Object.freeze({state:"reviewed_hold", evidence:"Original geometry not asserted.", authoring_request_id:"authoring:original:hold:v1"});
+const SPATIAL_TIME = "2026-12-03T00:00:00.123Z";
 const POLITY_ID = "46534f7e-9247-5644-b5ad-9525c3d4f5d6";
 const SURVIVOR_ID = "56534f7e-9247-5644-b5ad-9525c3d4f5d6";
 const POLITY = Object.freeze({
@@ -64,7 +67,7 @@ function manifest(overrides = {}) {
   };
 }
 
-function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
+function fakeClient({ externalReferences = 0, registryReady = true, spatialReview = null } = {}) {
   const state = {
     deleted: false,
     ledger: null,
@@ -72,13 +75,15 @@ function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
     registryReady,
     retirement: null,
     retirementNames: [],
-    txSnapshot: null
+    liveSpatial: spatialReview ? {polity_id:POLITY_ID, ...spatialReview, materialized_at:SPATIAL_TIME} : null,
+    archivedSpatial:null, archiveReady:false, txSnapshot: null
   };
   const statements = [];
 
   const countsFor = (table) => {
     if (state.deleted) return 0;
     if (table === "person_politics_v2") return state.externalReferences;
+    if (table === "spatial_registration_dispositions") return state.liveSpatial ? 1 : 0;
     if (table === "polity_names") return 2;
     if (table === "polity_sources") return 1;
     if (table === "polity_descriptions") return 0;
@@ -99,7 +104,10 @@ function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
           ledger: state.ledger,
           registryReady: state.registryReady,
           retirement: state.retirement ? { ...state.retirement } : null,
-          retirementNames: state.retirementNames.map((row) => ({ ...row }))
+          retirementNames: state.retirementNames.map((row) => ({ ...row })),
+          liveSpatial: state.liveSpatial ? {...state.liveSpatial} : null,
+          archivedSpatial: state.archivedSpatial ? {...state.archivedSpatial} : null,
+          archiveReady:state.archiveReady
         };
         return { rows: [] };
       }
@@ -110,6 +118,9 @@ function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
           state.registryReady = state.txSnapshot.registryReady;
           state.retirement = state.txSnapshot.retirement;
           state.retirementNames = state.txSnapshot.retirementNames;
+          state.liveSpatial = state.txSnapshot.liveSpatial;
+          state.archivedSpatial = state.txSnapshot.archivedSpatial;
+          state.archiveReady = state.txSnapshot.archiveReady;
         }
         state.txSnapshot = null;
         return { rows: [] };
@@ -127,6 +138,32 @@ function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
         return { rows: [] };
       }
 
+      if (lower.includes("to_regclass('atlas_v2.polity_identity_retirement_spatial_dispositions')")) return {rows:[{archive_ready:state.archiveReady}]};
+      if (lower.startsWith("create table if not exists atlas_v2.polity_identity_retirement_spatial_dispositions")) {
+        state.archiveReady=true; return {rows:[]};
+      }
+      if (lower.startsWith("insert into atlas_v2.polity_identity_retirement_spatial_dispositions")) {
+        if (!state.liveSpatial || state.archivedSpatial || !state.retirement?.survivor_polity_id ||
+            state.retirement.review_reason !== params[4] || params[0] !== POLITY_ID ||
+            state.liveSpatial.state !== params[1] || state.liveSpatial.evidence !== params[2] ||
+            state.liveSpatial.authoring_request_id !== params[3]) return {rows:[],rowCount:0};
+        state.archivedSpatial={...state.liveSpatial};
+        return {rows:[{retired_polity_id:POLITY_ID}],rowCount:1};
+      }
+      if (lower.startsWith("delete from atlas_v2.spatial_registration_dispositions")) {
+        if (!state.liveSpatial || !state.archivedSpatial ||
+            JSON.stringify(state.liveSpatial)!==JSON.stringify(state.archivedSpatial)) return {rows:[],rowCount:0};
+        state.liveSpatial=null; return {rows:[{polity_id:POLITY_ID}],rowCount:1};
+      }
+      if (lower.includes("from atlas_v2.polity_identity_retirement_spatial_dispositions a")) {
+        const row=state.deleted && state.retirement?.survivor_polity_id===SURVIVOR_ID &&
+          state.retirement.review_reason===params[1] && params[0]===POLITY_ID ? state.archivedSpatial : null;
+        return {rows:row?[{...row}]:[],rowCount:row?1:0};
+      }
+      if (lower.includes("from atlas_v2.spatial_registration_dispositions") && lower.includes("where polity_id=$1::uuid")) {
+        const row=params[0]===POLITY_ID ? state.liveSpatial : null;
+        return {rows:row?[{...row}]:[],rowCount:row?1:0};
+      }
       if (lower.includes("to_regclass('atlas_v2.correction_manifest_runs')")) {
         return { rows: [{ correction_manifest_runs: "atlas_v2.correction_manifest_runs" }] };
       }
@@ -144,7 +181,7 @@ function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
         return { rows: [], rowCount: 1 };
       }
       if (lower.startsWith("delete from atlas_v2.polities")) {
-        if (state.deleted) return { rows: [], rowCount: 0 };
+        if (state.deleted || state.liveSpatial) return { rows: [], rowCount: 0 };
         state.deleted = true;
         return { rows: [{ ...POLITY }], rowCount: 1 };
       }
@@ -189,8 +226,10 @@ function fakeClient({ externalReferences = 0, registryReady = true } = {}) {
       if (lower.includes("from atlas_v2.polity_names") && lower.includes("where polity_id=$1::uuid")) {
         return { rows: state.deleted ? [] : NAMES.map((row) => ({ ...row })) };
       }
-      if (lower.includes("from pg_constraint con")) return { rows: structuredClone(FK_ROWS) };
-      if (lower.includes("from information_schema.columns c")) return { rows: structuredClone(SEMANTIC_ROWS) };
+      if (lower.includes("from pg_constraint con")) return { rows: structuredClone(spatialReview ? [...FK_ROWS,
+        {source_schema:"atlas_v2",source_table:"spatial_registration_dispositions",source_column:"polity_id",constraint_name:"spatial_registration_dispositions_polity_id_fkey",target_column:"id",source_key_count:1,target_key_count:1}] : FK_ROWS) };
+      if (lower.includes("from information_schema.columns c")) return { rows: structuredClone(spatialReview ? [...SEMANTIC_ROWS,
+        {source_schema:"atlas_v2",source_table:"spatial_registration_dispositions",source_column:"polity_id"}] : SEMANTIC_ROWS) };
       if (lower.startsWith("select count(*)::int as reference_count from \"")) {
         const match = text.match(/from\s+"atlas_v2"\."([^"]+)"/i);
         const table = match?.[1] || "";
@@ -352,4 +391,57 @@ test("v2 dispatch isolates Polity retirement from every other correction family"
   const outcome = await dispatch.execute(manifest(), { dryRun: true });
   assert.equal(outcome.dry_run, true);
   assert.equal(client.state.deleted, false);
+});
+
+function spatialManifest(review = SPATIAL_REVIEW) {
+  return manifest({operation:{review_reason:REVIEW_REASON_SAME_IDENTITY_STATE_FORM,survivor_polity_id:SURVIVOR_ID,expected_spatial_registration_disposition:review}});
+}
+
+test("reviewed hold retirement archives original receipt and replays; dry run restores original", async () => {
+  const client=fakeClient({spatialReview:SPATIAL_REVIEW});
+  const original={required:true,polity_id:POLITY_ID,...SPATIAL_REVIEW,authority:"atlas_v2.spatial_registration_dispositions",materialized:true,materialized_at:SPATIAL_TIME};
+  const service=createCorrectionPolityRetireV2Service({client});
+  const preview=await service.execute(spatialManifest(),{dryRun:true});
+  assert.equal(preview.committed,false);
+  assert.equal(client.state.deleted,false);
+  assert.equal(client.state.archiveReady,false);
+  assert.equal(client.state.archivedSpatial,null);
+  assert.equal(client.state.liveSpatial.authoring_request_id,SPATIAL_REVIEW.authoring_request_id);
+  const result=await service.execute(spatialManifest());
+  assert.equal(result.committed,true);
+  assert.equal(client.state.deleted,true);
+  assert.equal(client.state.liveSpatial,null);
+  assert.deepEqual(result.result.operations[0].archived_spatial_registration_disposition,original);
+  assert.deepEqual(await verifySpatialRegistrationDisposition(client,original),original);
+  assert.equal((await service.execute(spatialManifest())).replay,true);
+  client.state.archivedSpatial.evidence="tampered";
+  await assert.rejects(()=>verifySpatialRegistrationDisposition(client,original),/SPATIAL_REGISTRATION_READBACK_DRIFT/);
+  await assert.rejects(()=>service.execute(spatialManifest()),/CORRECTION_POLITY_RETIRE_SPATIAL_ARCHIVE_DRIFT/);
+});
+
+test("unapproved hold, changed receipt, additional dependencies and non-hold state all fail closed", async () => {
+  const ordinary=manifest({operation:{review_reason:REVIEW_REASON_SAME_IDENTITY_STATE_FORM,survivor_polity_id:SURVIVOR_ID}});
+  for (const [options,input,error] of [
+    [{spatialReview:SPATIAL_REVIEW},ordinary,/EXTERNAL_REFERENCES_PRESENT/],
+    [{spatialReview:{...SPATIAL_REVIEW,evidence:"different"}},spatialManifest(),/SPATIAL_REVIEW_DRIFT/],
+    [{spatialReview:SPATIAL_REVIEW,externalReferences:1},spatialManifest(),/EXTERNAL_REFERENCES_PRESENT/],
+    [{spatialReview:SPATIAL_REVIEW},spatialManifest({...SPATIAL_REVIEW,state:"reviewed_static"}),/SPATIAL_REVIEW_INVALID/]
+  ]) {
+    const client=fakeClient(options);
+    await assert.rejects(()=>createCorrectionPolityRetireV2Service({client}).execute(input),error);
+    assert.equal(client.state.deleted,false);
+    assert.equal(client.state.archivedSpatial,null);
+    assert.notEqual(client.state.liveSpatial,null);
+  }
+});
+
+test("archived original receipt cannot justify replay against a restored polity or a changed timestamp", async () => {
+  const client=fakeClient({spatialReview:SPATIAL_REVIEW});
+  const result=await createCorrectionPolityRetireV2Service({client}).execute(spatialManifest());
+  const snapshot=result.result.operations[0].archived_spatial_registration_disposition;
+  client.state.archivedSpatial.materialized_at="2026-12-04T00:00:00.123Z";
+  await assert.rejects(()=>verifySpatialRegistrationDisposition(client,snapshot),/SPATIAL_REGISTRATION_READBACK_DRIFT/);
+  client.state.archivedSpatial.materialized_at=SPATIAL_TIME;
+  client.state.deleted=false;
+  await assert.rejects(()=>verifySpatialRegistrationDisposition(client,snapshot),/SPATIAL_REGISTRATION_READBACK_MISSING/);
 });
