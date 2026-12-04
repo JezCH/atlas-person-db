@@ -20,7 +20,8 @@ const {
   ensureSpatialRetirementArchive,
   matchesSpatialReview,
   archiveReviewedHoldForRetirement,
-  retiredSpatialRegistrationDisposition
+  retiredSpatialRegistrationDisposition,
+  verifySpatialRegistrationDisposition
 } = require("./atlas-spatial-registration-disposition-service.js");
 const SPATIAL_REVIEW_REFERENCE = "atlas_v2.spatial_registration_dispositions.polity_id";
 
@@ -494,7 +495,18 @@ function createCorrectionPolityRetireV2Service({ client } = {}) {
         if (ledger.manifest_hash !== hash) throw new Error("CORRECTION_REQUEST_ID_COLLISION");
         if (ledger.manifest_schema !== MANIFEST_V2) throw new Error("CORRECTION_LEDGER_SCHEMA_MISMATCH");
         assertReplaySnapshot(ledger.result_snapshot, manifest);
-        for (const operation of manifest.operations) await verifyRetired(client, operation);
+        for (const [index,operation] of manifest.operations.entries()) {
+          await verifyRetired(client, operation);
+          if (operation.expected_spatial_registration_disposition) {
+            const archived = ledger.result_snapshot.operations[index]?.archived_spatial_registration_disposition;
+            if (!archived || archived.polity_id !== operation.expected_polity.id ||
+                !matchesSpatialReview(archived, operation.expected_spatial_registration_disposition) ||
+                archived.materialized_at == null) {
+              throw new Error("CORRECTION_POLITY_RETIRE_SPATIAL_ARCHIVE_LEDGER_DRIFT");
+            }
+            await verifySpatialRegistrationDisposition(client, archived);
+          }
+        }
         if (dryRun) await client.query("rollback"); else await client.query("commit");
         return Object.freeze({
           marker: MARKER_V2,
