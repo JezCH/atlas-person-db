@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:brazil-country-name:2026-12-04:v1",
+  "release_order": 2994,
+  "evidence": {
+    "user_direction": "2026-12-03 country-first whole-polity normalization #1895",
+    "relink_pr": 2991,
+    "relink_production_run": 47353905078,
+    "retirement_pr": 2993,
+    "retirement_production_run": 47357976229,
+    "retirement_artifact": 15853289134,
+    "baseline_digest": "sha256:8dc789632a3480b6cc2e14d4cab47bc4f9137897a18ac074ff1a333d36e03028",
+    "readback": "Protected actual retirement committed=true, duplicate a8b27d54… public 404, old Brazil name search reaches survivor efcd0f70…; survivor has ten original Activities with 2 Empire/8 Brazilian Republic historical labels, direct repository source retained. Latest counts 1163 Polities /2837 Activities /4517 Activity-source pairs include two independent approved registrations. Only preferred names change.",
+    "dependency": "Keep historical designations, existing canonical key, source and redirects intact. Earlier separately gated old-title United States of Brazil row remains untouched."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "brazil-country-name-en",
+      "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+      "locale": "en",
+      "expected_name": "Empire of Brazil",
+      "replacement_name": "Brazil"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "brazil-country-name-ko",
+      "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+      "locale": "ko",
+      "expected_name": "브라질 제국",
+      "replacement_name": "브라질"
+    }
+  ]
+}
