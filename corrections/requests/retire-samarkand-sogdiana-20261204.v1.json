@@ -1,0 +1,48 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:samarkand-sogdiana-duplicate:2026-12-04:v1",
+  "release_order": 2982,
+  "evidence": {
+    "user_direction": "2026-12-03 user-approved country-first full normalization and actual removal of redundancies created by it, only after exact zero external reference validation.",
+    "relink_pr": 2981,
+    "production_apply": 47323234981,
+    "artifact": 15834796673,
+    "baseline_digest": "sha256:9cf87f7e7b405462f39d874dd83a71011aaf3fb26a90e78ed69d0a9d12ea0588",
+    "original_authoring": "authoring/requests/varkhuman-samarkand-sogdiana-c650-c670.json",
+    "historical_sources": [
+      "https://www.iranicaonline.org/articles/afrasiab-ii-wall-paintings-2/",
+      "https://www.iranicaonline.org/articles/dewastic/",
+      "https://www.iranicaonline.org/articles/sogdiana-iii-history-and-archaeology/"
+    ],
+    "readback": "Protected apply committed=true: original Varkhuman activity 6fb5a385-abd4-4297-a005-4267ba5c8d97 moved from duplicate to existing Sogdian Samarkand, source UUID/locator triples and dates/role unchanged; 2835 activities and 4509 source links preserved. Earlier reference census indicated two owned names; require guarded exact current identity, owned names and zero external references at actual dry-run/apply. Preserve old-name redirect; do not assert continuous sovereignty or merge broader Sogdiana. Any extra dependency or mismatch blocks retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "samarkand-sogdiana-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "1a40ac8a-22f0-46b0-937f-50e058b1ed44",
+        "canonical_key": "Samarkand (Sogdiana)",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "768950da-3df8-4041-bc5b-793e80017590",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Samarkand (Sogdiana)",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "사마르칸드(소그디아)",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
