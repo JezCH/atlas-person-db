@@ -1,0 +1,89 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_sogdian_samarkand_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_SAME_LOCAL_POLITY_RELINK",
+  "release_order": 2981,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first full normalization #1895. Existing local historical actor retained, no modern national conflation.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47321140146/artifacts/15834090577",
+    "baseline_digest": "sha256:0d8ebabb7261137b3918e482f219d24aff1bd2bd8b778f7c9e60afcdec04f7fd",
+    "historical_reference_audit": "https://github.com/JezCH/atlas-person-db/actions/runs/38128160741/artifacts/11697859340",
+    "historical_sources": [
+      "https://www.iranicaonline.org/articles/afrasiab-ii-wall-paintings-2/",
+      "https://www.iranicaonline.org/articles/samarqand-i/",
+      "https://www.iranicaonline.org/articles/sogdiana-iii-history-and-archaeology/",
+      "https://www.iranicaonline.org/articles/dewastic/",
+      "https://www.iranicaonline.org/articles/arab-ii/"
+    ],
+    "decision": "Both names refer to the same early medieval Sogdian local kingship of Samarkand, not all Sogdiana. Gurak began ruling circa 710 before the 712 Arab conquest; the historical record attests temporary displacement, contested claims and tributary/subordinate conditions, not creation of a second local polity at his accession. Retain his separately reviewed original activity and uncertainty; identity merge does not assert uninterrupted independent sovereignty or unchanged territory. Select existing unambiguous Sogdian Samarkand UUID; relink Varkhuman's earlier original Activity, all three source pairs, role and approximation unchanged. Revise only the obsolete final naming sentence of notes. Older full reference census showed 2 owned names and only Activity/Runtime refs for both UUIDs; current live zero-external-reference proof still mandatory before retirement. Keep distinct later Samarkand polities and broader Sogdian actors; no new geometry."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "varkhuman-sogdian-samarkand-same-local-identity",
+      "activity_id": "6fb5a385-abd4-4297-a005-4267ba5c8d97",
+      "baseline_before": {
+        "person_id": "c22b8252-c623-4f4a-aff8-20f4d4dfa6f7",
+        "role_id": "1294132c-f141-425c-8437-da5b1378066a",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 650,
+        "activity_end": 670,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1a40ac8a-22f0-46b0-937f-50e058b1ed44",
+        "source_count": 3
+      },
+      "after": {
+        "activity_id": "6fb5a385-abd4-4297-a005-4267ba5c8d97",
+        "person_id": "c22b8252-c623-4f4a-aff8-20f4d4dfa6f7",
+        "role_id": "1294132c-f141-425c-8437-da5b1378066a",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 650,
+        "activity_end": 670,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "768950da-3df8-4041-bc5b-793e80017590",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 650,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 670,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Varkhuman was the Sogdian king/Ikhshid based at Samarkand, not ruler of a single centralized state encompassing every Sogdian principality. Chinese sources recognized him as governor of Samarkand and Sogdiana between 650 and 655 and formally invested him in 658; the conventional reign reconstruction extends to about 670. ATLAS therefore uses the local Sogdian Samarkand polity and approximate endpoints.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
