@@ -15,6 +15,14 @@ const {
   referenceKey
 } = require("./atlas-polity-reference-audit-handler.js");
 const { readCorrectionMigrations } = require("./atlas-correction-migrations.js");
+const {
+  currentSpatialRegistrationDisposition,
+  ensureSpatialRetirementArchive,
+  matchesSpatialReview,
+  archiveReviewedHoldForRetirement,
+  retiredSpatialRegistrationDisposition
+} = require("./atlas-spatial-registration-disposition-service.js");
+const SPATIAL_REVIEW_REFERENCE = "atlas_v2.spatial_registration_dispositions.polity_id";
 
 const OPERATION_TYPE = "retire_polity_if_orphan";
 const REVIEW_REASON = "GOVERNANCE_CONTEXT_DUPLICATE_POLITY";
@@ -96,6 +104,20 @@ function requireOperation(raw, index) {
   const expectedExternal = Number(raw.expected_external_reference_total);
   if (!Number.isInteger(expectedOwned) || expectedOwned < 0) throw new Error("CORRECTION_POLITY_RETIRE_EXPECTED_OWNED_REFERENCE_TOTAL_INVALID");
   if (expectedExternal !== 0) throw new Error("CORRECTION_POLITY_RETIRE_EXPECTED_EXTERNAL_REFERENCE_TOTAL_MUST_BE_ZERO");
+  let spatialReview = null;
+  if (raw.expected_spatial_registration_disposition != null) {
+    const review = raw.expected_spatial_registration_disposition;
+    if (reviewReason !== REVIEW_REASON_SAME_IDENTITY_STATE_FORM || !survivorPolityId ||
+        !review || typeof review !== "object" || Array.isArray(review) ||
+        review.state !== "reviewed_hold" ||
+        typeof review.evidence !== "string" || !review.evidence.trim() ||
+        typeof review.authoring_request_id !== "string" || !review.authoring_request_id.trim()) {
+      throw new Error("CORRECTION_POLITY_RETIRE_SPATIAL_REVIEW_INVALID");
+    }
+    spatialReview = Object.freeze({
+      state: review.state, evidence: review.evidence, authoring_request_id: review.authoring_request_id
+    });
+  }
   return Object.freeze({
     type: OPERATION_TYPE,
     case_id: caseId,
@@ -104,7 +126,8 @@ function requireOperation(raw, index) {
     survivor_polity_id: survivorPolityId,
     expected_preferred_names: requirePreferredNames(raw.expected_preferred_names, index),
     expected_owned_reference_total: expectedOwned,
-    expected_external_reference_total: 0
+    expected_external_reference_total: 0,
+    ...(spatialReview ? { expected_spatial_registration_disposition: spatialReview } : {})
   });
 }
 function requireManifest(raw) {
@@ -336,7 +359,12 @@ async function assertPreflight(client, operation) {
     throw new Error(`CORRECTION_POLITY_RETIRE_REGISTRY_CONFLICT:${operation.expected_polity.id}`);
   }
   const references = await loadReferenceCounts(client, operation.expected_polity.id);
-  if (references.external_reference_total !== 0) {
+  const spatialReview = operation.expected_spatial_registration_disposition;
+  const external = references.references.filter(ref => ref.classification !== "owned" && ref.count > 0);
+  const onlyApprovedSpatialHold = Boolean(spatialReview &&
+    references.external_reference_total === 1 && external.length === 1 &&
+    external[0].reference_key === SPATIAL_REVIEW_REFERENCE && external[0].count === 1);
+  if (references.external_reference_total !== 0 && !onlyApprovedSpatialHold) {
     const error = new Error(`CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT:${operation.expected_polity.id}`);
     // Protected correction transport may report only nonzero external reference
     // identifiers and counts. Never include referenced rows or credentials.
@@ -349,7 +377,13 @@ async function assertPreflight(client, operation) {
     });
     throw error;
   }
-  if (references.external_reference_total !== operation.expected_external_reference_total) {
+  // This narrow opt-in permits one exact hold receipt to be archived before the
+  // actual deletion. Every other external reference remains a hard blocker.
+  if (spatialReview && (!onlyApprovedSpatialHold ||
+      !matchesSpatialReview(await currentSpatialRegistrationDisposition(client, operation.expected_polity.id, { forUpdate:true }), spatialReview))) {
+    throw new Error("CORRECTION_POLITY_RETIRE_SPATIAL_REVIEW_DRIFT");
+  }
+  if (references.external_reference_total - (onlyApprovedSpatialHold ? 1 : 0) !== operation.expected_external_reference_total) {
     throw new Error(`CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCE_TOTAL_DRIFT:${operation.expected_polity.id}`);
   }
   if (references.owned_reference_total !== operation.expected_owned_reference_total) {
@@ -360,6 +394,14 @@ async function assertPreflight(client, operation) {
 
 async function applyOperation(client, operation, prepared, requestId) {
   await recordRetirement(client, operation, prepared, requestId);
+  if (operation.expected_spatial_registration_disposition) {
+    await ensureSpatialRetirementArchive(client);
+    await archiveReviewedHoldForRetirement(client, operation.expected_polity.id, operation.expected_spatial_registration_disposition);
+    const remaining = await loadReferenceCounts(client, operation.expected_polity.id);
+    if (remaining.external_reference_total !== 0 || remaining.owned_reference_total !== prepared.references.owned_reference_total) {
+      throw new Error("CORRECTION_POLITY_RETIRE_POST_ARCHIVE_REFERENCE_DRIFT");
+    }
+  }
   const result = await client.query(
     `delete from atlas_v2.polities
       where id=$1::uuid
@@ -388,6 +430,10 @@ async function verifyRetired(client, operation) {
   };
   for (const [key,value] of Object.entries(expectedRetirement)) {
     if (retirement[key] !== value) throw new Error(`CORRECTION_POLITY_RETIRE_REGISTRY_DRIFT:${operation.expected_polity.id}`);
+  }
+  if (operation.expected_spatial_registration_disposition &&
+      !matchesSpatialReview(await retiredSpatialRegistrationDisposition(client, operation.expected_polity.id), operation.expected_spatial_registration_disposition)) {
+    throw new Error("CORRECTION_POLITY_RETIRE_SPATIAL_ARCHIVE_DRIFT");
   }
   const retirementNames = await loadRetirementNames(client, operation.expected_polity.id);
   const retiredPreferredNames = retirementNames.filter((row) => row.is_preferred === true);
@@ -480,6 +526,9 @@ function createCorrectionPolityRetireV2Service({ client } = {}) {
           preferred_names: before.preferred_names,
           retired_names: before.identity_names,
           reference_snapshot: before.references,
+          ...(operation.expected_spatial_registration_disposition ? {
+            archived_spatial_registration_disposition: await retiredSpatialRegistrationDisposition(client, operation.expected_polity.id)
+          } : {}),
           removed_polity: removed
         }));
       }
