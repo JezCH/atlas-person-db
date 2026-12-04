@@ -1,0 +1,415 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_bohemia_bavaria_continuity_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_TWO_STATE_FORM_CONTINUITY_RELINKS",
+  "release_order": 2974,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first policy #1895, preserving historical continuity and all independent historical actors.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47163696579/artifacts/15755860517",
+    "baseline_digest": "sha256:8ba073079428fccab6db58e23e55986bc3c4a95f95e48a1494e96bc8f92ec635",
+    "decision": "Preserve Bohemia as one historical polity across Premyslid ducal and royal forms (not modern Czechia); preserve Bavaria through ducal/electoral/royal rank change, with sovereign status changes separately described. Bavarian Electorate UUID retains #1965/#1966 designation and old Duchy retirement redirect. Bohemian Kingdom UUID holds seven existing Activities. Transfer Wenceslaus and Ludwig original Activity IDs and all sources, preserve Bavaria's direct repository Source on survivor. Exact protected dry_run required before any writes. After readback retire only redundant zero-reference IDs and rename survivors Bohemia/Bavaria. If a spatial registration disposition remains do not bypass; preserve lifecycle. No other identity or geometry change.",
+    "sources": [
+      "https://mzv.gov.cz/copenhagen/en/briefly_about_the_czech_republic/history/historical_outline.html",
+      "https://www.bayern.landtag.de/parlament/parlamentsgeschichte/",
+      "https://english.radio.cz/document-creating-kings-bohemia-goes-show-prague-8159221",
+      "https://archiv.hdbg.de/napoleon/napoleon_themen_en.php"
+    ]
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "country-continuity-bohemia-bavaria-0",
+      "activity_id": "46642bf9-79df-4cef-b2a7-f7152644e091",
+      "baseline_before": {
+        "person_id": "09948493-40e6-41f6-b60d-bcfe16adca41",
+        "role_id": "6ddf9cc4-25b5-483a-87e1-791c6fdb4047",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 921,
+        "activity_end": 935,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fbbb9fcd-8044-403f-baf9-e8ed5cb3e5c5",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "46642bf9-79df-4cef-b2a7-f7152644e091",
+        "person_id": "09948493-40e6-41f6-b60d-bcfe16adca41",
+        "role_id": "6ddf9cc4-25b5-483a-87e1-791c6fdb4047",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 921,
+        "activity_end": 935,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8ad4036a-5235-4771-a0f6-6dc6d1809eb7",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 921,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 935,
+          "month": 9,
+          "day": 28,
+          "granularity": "day",
+          "certainty": "uncertain",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "country-continuity-bohemia-bavaria-1",
+      "activity_id": "49a58fd7-6c0d-5014-8d44-ef54b7b89256",
+      "baseline_before": {
+        "person_id": "51da879f-ca5d-54bc-8457-802243c366d2",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1864,
+        "activity_end": 1886,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement-3.json:32:bdfd044e02749004",
+        "polity_id": "b209009f-be84-5aee-87a0-3333cc08633e",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "49a58fd7-6c0d-5014-8d44-ef54b7b89256",
+        "person_id": "51da879f-ca5d-54bc-8457-802243c366d2",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1864,
+        "activity_end": 1886,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement-3.json:32:bdfd044e02749004",
+        "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1864,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1886,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "country-continuity-source-0",
+      "exact_before": {
+        "source_absent_id": "d30b0406-25d0-4a8e-8c3b-407cd4c846a8"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d30b0406-25d0-4a8e-8c3b-407cd4c846a8",
+          "source_key": "bibliographic:country-continuity-bohemia-bavaria:20261204:0",
+          "source_type": "official_government_reference",
+          "title": "Historical Outline — Czech Embassy in Copenhagen",
+          "canonical_url": "https://mzv.gov.cz/copenhagen/en/briefly_about_the_czech_republic/history/historical_outline.html",
+          "citation_text": "The Czech diplomatic historical outline records the Golden Bull of Sicily confirming hereditary Bohemian kingship in 1212 and the Bohemian crownlands within the Habsburg monarchy until 1918.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "country-continuity-source-1",
+      "exact_before": {
+        "source_absent_id": "2b4a1266-9747-48f5-a5ea-1b790138fe3b"
+      },
+      "exact_after": {
+        "source": {
+          "id": "2b4a1266-9747-48f5-a5ea-1b790138fe3b",
+          "source_key": "bibliographic:country-continuity-bohemia-bavaria:20261204:1",
+          "source_type": "official_government_reference",
+          "title": "Parlamentsgeschichte — Bayerischer Landtag",
+          "canonical_url": "https://www.bayern.landtag.de/parlament/parlamentsgeschichte/",
+          "citation_text": "The Bavarian parliament's historical account describes Bavaria becoming a kingdom on 1 January 1806, and the constitutional monarchy from 1818 to 1918.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-continuity-2f108241-b730-46ed-8c43-0b8892073708",
+      "exact_before": {
+        "designation_absent_id": "2f108241-b730-46ed-8c43-0b8892073708"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "2f108241-b730-46ed-8c43-0b8892073708",
+          "polity_id": "8ad4036a-5235-4771-a0f6-6dc6d1809eb7",
+          "designation_type": "state_form",
+          "valid_from_year": 921,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 935,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Bounded modeled coverage of the existing Wenceslaus ducal Activity, not the founding or ending dates of the duchy. Preserve the disputed 929/935 death boundary in the original Activity."
+        },
+        "names": [
+          {
+            "id": "a92b623a-5ad2-4c31-b8cb-9c688e044ea2",
+            "polity_designation_id": "2f108241-b730-46ed-8c43-0b8892073708",
+            "locale": "en",
+            "name": "Duchy of Bohemia",
+            "is_preferred": true
+          },
+          {
+            "id": "cff90960-0df4-48c5-b59b-688ff17d6914",
+            "polity_designation_id": "2f108241-b730-46ed-8c43-0b8892073708",
+            "locale": "ko",
+            "name": "보헤미아 공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "2f108241-b730-46ed-8c43-0b8892073708",
+            "source_id": "8c8828bc-2401-407e-9962-eb97dcffa303",
+            "source_locator_key": "https://archiv.radio.cz/en/static/saint-wenceslas-2017"
+          },
+          {
+            "polity_designation_id": "2f108241-b730-46ed-8c43-0b8892073708",
+            "source_id": "b43233b1-31ff-4d02-93d7-f508317405d0",
+            "source_locator_key": "https://www.cambridge.org/core/journals/antiquity/article/archaeology-of-early-medieval-violence-the-mass-grave-at-budec-czech-republic/95D3015BF84B5D88BCF72B474535BA27"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-continuity-f793ff03-de7b-45f1-99b7-02992d739407",
+      "exact_before": {
+        "designation_absent_id": "f793ff03-de7b-45f1-99b7-02992d739407"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "f793ff03-de7b-45f1-99b7-02992d739407",
+          "polity_id": "8ad4036a-5235-4771-a0f6-6dc6d1809eb7",
+          "designation_type": "state_form",
+          "valid_from_year": 1212,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1918,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conservative label interval from the 1212 Golden Bull confirming hereditary royal title until the end of the Habsburg crownland in 1918. Not a claim of a first royal title in 1212 or uninterrupted independent sovereignty. Czechoslovakia and modern Czechia remain distinct."
+        },
+        "names": [
+          {
+            "id": "bc28f589-1a2d-4a6a-b340-f4d1697e4ef1",
+            "polity_designation_id": "f793ff03-de7b-45f1-99b7-02992d739407",
+            "locale": "en",
+            "name": "Kingdom of Bohemia",
+            "is_preferred": true
+          },
+          {
+            "id": "b634be4f-f34b-4407-ab75-f52bcd8dfeb9",
+            "polity_designation_id": "f793ff03-de7b-45f1-99b7-02992d739407",
+            "locale": "ko",
+            "name": "보헤미아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "f793ff03-de7b-45f1-99b7-02992d739407",
+            "source_id": "d30b0406-25d0-4a8e-8c3b-407cd4c846a8",
+            "source_locator_key": "https://mzv.gov.cz/copenhagen/en/briefly_about_the_czech_republic/history/historical_outline.html"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-continuity-d64bda63-835e-493e-998e-35aa3489c5bf",
+      "exact_before": {
+        "designation_absent_id": "d64bda63-835e-493e-998e-35aa3489c5bf"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d64bda63-835e-493e-998e-35aa3489c5bf",
+          "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+          "designation_type": "state_form",
+          "valid_from_year": 1623,
+          "valid_from_month": 2,
+          "valid_from_day": 25,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1805,
+          "valid_to_month": 12,
+          "valid_to_day": 31,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Preserve electoral rank after public investiture of Maximilian I on 25 February 1623. Existing earlier ducal designation is retained unchanged. Does not claim independence from the Holy Roman Empire."
+        },
+        "names": [
+          {
+            "id": "1db8dcce-c19a-43eb-8d76-3174339c8603",
+            "polity_designation_id": "d64bda63-835e-493e-998e-35aa3489c5bf",
+            "locale": "en",
+            "name": "Electorate of Bavaria",
+            "is_preferred": true
+          },
+          {
+            "id": "c7911535-c869-4353-8722-9a472230db45",
+            "polity_designation_id": "d64bda63-835e-493e-998e-35aa3489c5bf",
+            "locale": "ko",
+            "name": "바이에른 선제후국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d64bda63-835e-493e-998e-35aa3489c5bf",
+            "source_id": "026b81b2-2b9e-47d2-8198-97e9cd5cbda1",
+            "source_locator_key": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN%3AElectors"
+          },
+          {
+            "polity_designation_id": "d64bda63-835e-493e-998e-35aa3489c5bf",
+            "source_id": "2b4a1266-9747-48f5-a5ea-1b790138fe3b",
+            "source_locator_key": "https://www.bayern.landtag.de/parlament/parlamentsgeschichte/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-continuity-af5b02a6-24a2-4fb7-9cb2-cd65f0d2ba5b",
+      "exact_before": {
+        "designation_absent_id": "af5b02a6-24a2-4fb7-9cb2-cd65f0d2ba5b"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "af5b02a6-24a2-4fb7-9cb2-cd65f0d2ba5b",
+          "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+          "designation_type": "state_form",
+          "valid_from_year": 1806,
+          "valid_from_month": 1,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1918,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Royal state-form beginning 1 January 1806 and ending in the 1918 revolution; do not equate change in imperial rank/sovereign status with destruction of the existing Bavarian state. No territorial geometry or post-1918 identity assertion."
+        },
+        "names": [
+          {
+            "id": "b7a3cc19-0188-4b9e-85a0-4842fd6111c7",
+            "polity_designation_id": "af5b02a6-24a2-4fb7-9cb2-cd65f0d2ba5b",
+            "locale": "en",
+            "name": "Kingdom of Bavaria",
+            "is_preferred": true
+          },
+          {
+            "id": "27856c95-cf68-4a18-af31-f6e1c1477fe9",
+            "polity_designation_id": "af5b02a6-24a2-4fb7-9cb2-cd65f0d2ba5b",
+            "locale": "ko",
+            "name": "바이에른 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "af5b02a6-24a2-4fb7-9cb2-cd65f0d2ba5b",
+            "source_id": "2b4a1266-9747-48f5-a5ea-1b790138fe3b",
+            "source_locator_key": "https://www.bayern.landtag.de/parlament/parlamentsgeschichte/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_source_link",
+      "decision_id": "bavaria-preserve-direct-repository-source",
+      "exact_before": {
+        "link_absent": {
+          "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+          "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450"
+        }
+      },
+      "exact_after": {
+        "link": {
+          "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+          "source_id": "7f21dc19-2215-57ca-ad50-aab379abf450"
+        },
+        "source_canonical_url": null,
+        "source_repository_identity": {
+          "source_type": "repository_dataset",
+          "source_key": "repository-source:pending-records-supplement-3.json:8e9ddc2a2a5623dee0703ab6e6fb30630a026c1cf23e0c150f2265d5b0bf455c",
+          "sha256": "8e9ddc2a2a5623dee0703ab6e6fb30630a026c1cf23e0c150f2265d5b0bf455c",
+          "bytes": 10061
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "existing_activity_source_pairs_preserved": 3,
+    "new_sources": 2,
+    "new_designations": 4,
+    "new_designation_names": 8,
+    "new_designation_source_links": 6,
+    "direct_source_links_added": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
