@@ -33,6 +33,9 @@ const SURVIVOR = Object.freeze({
   polity_type: "historical_polity",
   historicity: "historical"
 });
+const CONTEXT_REVIEW = Object.freeze({activity_id:"36534f7e-9247-5644-b5ad-9525c3d4f5d6",person_id:"26534f7e-9247-5644-b5ad-9525c3d4f5d6",relation_type_id:"16534f7e-9247-5644-b5ad-9525c3d4f5d6"});
+const CONTEXT_ROW = Object.freeze({...CONTEXT_REVIEW,polity_id:POLITY_ID,primary_polity_id:SURVIVOR_ID,primary_relation_type_id:CONTEXT_REVIEW.relation_type_id,created_at:"2026-08-23 00:00:00.123456+00"});
+const CONTEXT_FK = {source_schema:"atlas_v2",source_table:"person_politics_context_polities",source_column:"polity_id",constraint_name:"person_politics_context_polities_polity_fkey",target_column:"id",source_key_count:1,target_key_count:1};
 const NAMES = Object.freeze([
   Object.freeze({ locale: "en", name: "Tokugawa Shogunate", is_preferred: true }),
   Object.freeze({ locale: "ko", name: "도쿠가와 막부", is_preferred: true })
@@ -67,7 +70,7 @@ function manifest(overrides = {}) {
   };
 }
 
-function fakeClient({ externalReferences = 0, registryReady = true, spatialReview = null } = {}) {
+function fakeClient({ externalReferences = 0, registryReady = true, spatialReview = null, contextRows = [] } = {}) {
   const state = {
     deleted: false,
     ledger: null,
@@ -76,13 +79,14 @@ function fakeClient({ externalReferences = 0, registryReady = true, spatialRevie
     retirement: null,
     retirementNames: [],
     liveSpatial: spatialReview ? {polity_id:POLITY_ID, ...spatialReview, materialized_at:SPATIAL_TIME} : null,
-    archivedSpatial:null, archiveReady:false, txSnapshot: null
+    archivedSpatial:null, archiveReady:false, contextRows:structuredClone(contextRows), txSnapshot: null
   };
   const statements = [];
 
   const countsFor = (table) => {
     if (state.deleted) return 0;
     if (table === "person_politics_v2") return state.externalReferences;
+    if (table === "person_politics_context_polities") return state.contextRows.filter(row=>row.polity_id===POLITY_ID).length;
     if (table === "spatial_registration_dispositions") return state.liveSpatial ? 1 : 0;
     if (table === "polity_names") return 2;
     if (table === "polity_sources") return 1;
@@ -107,7 +111,8 @@ function fakeClient({ externalReferences = 0, registryReady = true, spatialRevie
           retirementNames: state.retirementNames.map((row) => ({ ...row })),
           liveSpatial: state.liveSpatial ? {...state.liveSpatial} : null,
           archivedSpatial: state.archivedSpatial ? {...state.archivedSpatial} : null,
-          archiveReady:state.archiveReady
+          archiveReady:state.archiveReady,
+          contextRows:structuredClone(state.contextRows)
         };
         return { rows: [] };
       }
@@ -121,6 +126,7 @@ function fakeClient({ externalReferences = 0, registryReady = true, spatialRevie
           state.liveSpatial = state.txSnapshot.liveSpatial;
           state.archivedSpatial = state.txSnapshot.archivedSpatial;
           state.archiveReady = state.txSnapshot.archiveReady;
+          state.contextRows = state.txSnapshot.contextRows;
         }
         state.txSnapshot = null;
         return { rows: [] };
@@ -180,8 +186,16 @@ function fakeClient({ externalReferences = 0, registryReady = true, spatialRevie
         };
         return { rows: [], rowCount: 1 };
       }
+      if (lower.includes("from atlas_v2.person_politics_context_polities c") && lower.includes("for update of c,a")) {
+        return {rows:state.contextRows.filter(row=>row.activity_id===params[0] && row.polity_id===params[1] && row.relation_type_id===params[2]).map(row=>({...row}))};
+      }
+      if (lower.startsWith("update atlas_v2.person_politics_context_polities")) {
+        const rows=state.contextRows.filter(row=>row.activity_id===params[0] && row.polity_id===params[2] && row.relation_type_id===params[3]);
+        for(const row of rows) row.polity_id=params[1];
+        return {rows:rows.map(row=>({person_politics_id:row.activity_id})),rowCount:rows.length};
+      }
       if (lower.startsWith("delete from atlas_v2.polities")) {
-        if (state.deleted || state.liveSpatial) return { rows: [], rowCount: 0 };
+        if (state.deleted || state.liveSpatial || state.contextRows.some(row=>row.polity_id===POLITY_ID)) return { rows: [], rowCount: 0 };
         state.deleted = true;
         return { rows: [{ ...POLITY }], rowCount: 1 };
       }
@@ -226,10 +240,10 @@ function fakeClient({ externalReferences = 0, registryReady = true, spatialRevie
       if (lower.includes("from atlas_v2.polity_names") && lower.includes("where polity_id=$1::uuid")) {
         return { rows: state.deleted ? [] : NAMES.map((row) => ({ ...row })) };
       }
-      if (lower.includes("from pg_constraint con")) return { rows: structuredClone(spatialReview ? [...FK_ROWS,
-        {source_schema:"atlas_v2",source_table:"spatial_registration_dispositions",source_column:"polity_id",constraint_name:"spatial_registration_dispositions_polity_id_fkey",target_column:"id",source_key_count:1,target_key_count:1}] : FK_ROWS) };
-      if (lower.includes("from information_schema.columns c")) return { rows: structuredClone(spatialReview ? [...SEMANTIC_ROWS,
-        {source_schema:"atlas_v2",source_table:"spatial_registration_dispositions",source_column:"polity_id"}] : SEMANTIC_ROWS) };
+      if (lower.includes("from pg_constraint con")) return { rows: structuredClone([...FK_ROWS,...(spatialReview ? [
+        {source_schema:"atlas_v2",source_table:"spatial_registration_dispositions",source_column:"polity_id",constraint_name:"spatial_registration_dispositions_polity_id_fkey",target_column:"id",source_key_count:1,target_key_count:1}] : []),...(contextRows.length ? [CONTEXT_FK] : [])]) };
+      if (lower.includes("from information_schema.columns c")) return { rows: structuredClone([...SEMANTIC_ROWS,...(spatialReview ? [
+        {source_schema:"atlas_v2",source_table:"spatial_registration_dispositions",source_column:"polity_id"}] : []),...(contextRows.length ? [{source_schema:CONTEXT_FK.source_schema,source_table:CONTEXT_FK.source_table,source_column:CONTEXT_FK.source_column}] : [])]) };
       if (lower.startsWith("select count(*)::int as reference_count from \"")) {
         const match = text.match(/from\s+"atlas_v2"\."([^"]+)"/i);
         const table = match?.[1] || "";
@@ -444,4 +458,44 @@ test("archived original receipt cannot justify replay against a restored polity 
   client.state.archivedSpatial.materialized_at=SPATIAL_TIME;
   client.state.deleted=false;
   await assert.rejects(()=>verifySpatialRegistrationDisposition(client,snapshot),/SPATIAL_REGISTRATION_READBACK_MISSING/);
+});
+
+function contextManifest(review=CONTEXT_REVIEW) {
+  return manifest({operation:{review_reason:REVIEW_REASON_SAME_IDENTITY_STATE_FORM,survivor_polity_id:SURVIVOR_ID,expected_context_relink:review}});
+}
+test("exact historic context row is moved without deletion, timestamp loss or primary relation change", async()=>{
+  const client=fakeClient({contextRows:[CONTEXT_ROW]});
+  const service=createCorrectionPolityRetireV2Service({client});
+  const preview=await service.execute(contextManifest(),{dryRun:true});
+  assert.equal(preview.committed,false);
+  assert.equal(client.state.deleted,false);
+  assert.deepEqual(client.state.contextRows,[CONTEXT_ROW]);
+  const outcome=await service.execute(contextManifest());
+  assert.equal(outcome.committed,true);
+  assert.equal(client.state.deleted,true);
+  const expected={...CONTEXT_ROW,polity_id:SURVIVOR_ID};
+  assert.deepEqual(client.state.contextRows,[expected]);
+  assert.deepEqual(outcome.result.operations[0].context_relink,{before:CONTEXT_ROW,after:expected});
+  assert.equal((await service.execute(contextManifest())).replay,true);
+  client.state.contextRows[0].created_at="2026-08-24 00:00:00+00";
+  await assert.rejects(()=>service.execute(contextManifest()),/CONTEXT_LEDGER_DRIFT/);
+});
+test("context move requires explicit same-identity opt-in, exact row and absent destination", async()=>{
+  const ordinary=manifest({operation:{review_reason:REVIEW_REASON_SAME_IDENTITY_STATE_FORM,survivor_polity_id:SURVIVOR_ID}});
+  for(const [options,input,error] of [
+    [{contextRows:[CONTEXT_ROW]},ordinary,/EXTERNAL_REFERENCES_PRESENT/],
+    [{contextRows:[CONTEXT_ROW]},manifest({operation:{expected_context_relink:CONTEXT_REVIEW,survivor_polity_id:SURVIVOR_ID}}),/CONTEXT_REVIEW_INVALID/],
+    [{contextRows:[CONTEXT_ROW]},contextManifest({...CONTEXT_REVIEW,person_id:SURVIVOR_ID}),/CONTEXT_REFERENCE_DRIFT/],
+    [{contextRows:[{...CONTEXT_ROW,primary_relation_type_id:POLITY_ID}]},contextManifest(),/CONTEXT_REFERENCE_DRIFT/],
+    [{contextRows:[CONTEXT_ROW,{...CONTEXT_ROW,polity_id:SURVIVOR_ID}]},contextManifest(),/CONTEXT_DESTINATION_COLLISION/],
+    [{contextRows:[CONTEXT_ROW],externalReferences:1},contextManifest(),/EXTERNAL_REFERENCES_PRESENT/],
+    [{contextRows:[CONTEXT_ROW,{...CONTEXT_ROW,activity_id:SURVIVOR_ID}]},contextManifest(),/EXTERNAL_REFERENCES_PRESENT/],
+    [{contextRows:[]},contextManifest(),/CONTEXT_REFERENCE_DRIFT/]
+  ]) {
+    const client=fakeClient(options);
+    await assert.rejects(()=>createCorrectionPolityRetireV2Service({client}).execute(input),error);
+    assert.equal(client.state.deleted,false);
+    assert.deepEqual(client.state.contextRows,options.contextRows);
+    assert.equal(client.state.retirement,null);
+  }
 });
