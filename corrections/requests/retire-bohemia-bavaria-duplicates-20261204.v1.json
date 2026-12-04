@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:bohemia-bavaria-duplicates:2026-12-04:v1",
+  "release_order": 2976,
+  "evidence": {
+    "user_direction": "Country-first normalization and actual removal of resulting unreferenced duplicates.",
+    "relink_pr": 2974,
+    "production_apply": 47313660639,
+    "artifact": 15829078689,
+    "readback": "Bohemia survivor 8 Activities, Duchy 0; Bavaria survivor 3 Activities with prior ducal, electoral, royal period designations and original direct repository Source, redundant Kingdom 0 Activities. Historical 2026-10-11 authenticated audit artifact 11697859340 shows only Activity and Runtime references on the two retiring UUIDs at that checkpoint; current exact zero-external-reference proof still required. All 2835 Activities and 4509 Activity-source links retained."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "bavaria-redundant-form",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "b209009f-be84-5aee-87a0-3333cc08633e",
+        "canonical_key": "Kingdom of Bavaria",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of Bavaria",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "바이에른 왕국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 3,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "bohemia-redundant-form",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "fbbb9fcd-8044-403f-baf9-e8ed5cb3e5c5",
+        "canonical_key": "Duchy of Bohemia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "8ad4036a-5235-4771-a0f6-6dc6d1809eb7",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Duchy of Bohemia",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "보헤미아 공국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
