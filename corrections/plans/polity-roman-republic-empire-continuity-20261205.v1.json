@@ -1,0 +1,934 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_roman_republic_empire_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_ROMAN_REPUBLIC_IMPERIAL_CONTINUITY_RELINK",
+  "release_order": 2999,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Current user-approved country-first whole-population normalization #1895; preserve prior reviewed Roman west/east administrative-territorial separation.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47371706272/artifacts/15857764151",
+    "baseline_digest": "sha256:4a7ee6069bad21ca0656705805aba52efe1a7c1dd353da056633f4c1403a4f33",
+    "sources": [
+      "https://www.metmuseum.org/essays/the-roman-republic",
+      "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d",
+      "https://www.gresham.ac.uk/watch-now/death-rome"
+    ],
+    "decision": "Rome's republican institutions were transformed into the Augustan imperial constitution, conventionally dated 27 BCE; the Roman state continued. Retain Empire UUID because it has 46 existing Activities, five direct repository sources and established 395 administrative-territorial identity model. Roman Republic has 16 Activities and 23 normalized source pairs, all exact fields obtained from downloaded protected baseline A including Caesar legacy key and Antony Julian day boundary. Republic direct source pending-records.json is already present on survivor; verify before retirement. Preserve Spartacus opposes relation, all other role/relation/period/date/notes/source fields. Add Republic and Empire historical state-form labels using conventional 509/27 BCE and 395 CE boundary of this existing operational projection (not a claim the Roman Empire legally ceased in 395). Shared 27 BCE year boundary does not erase full-interval historical distinctions; existing 27 BCE point records need explicit verification, and ambiguous boundary labels must not be guessed. Preserve Western/Eastern Roman, Holy Roman, provincial identities and geometry. No physical deletion in this plan; guarded retirement and preferred-name change follow actual readback."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-00372b24-d833-4c52-a513-78a53ba9adcb",
+      "activity_id": "00372b24-d833-4c52-a513-78a53ba9adcb",
+      "baseline_before": {
+        "person_id": "48886038-9209-425b-b282-76806e74db09",
+        "role_id": "39150c0d-f86f-5a11-bd08-bf229a9bb1d4",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -210,
+        "activity_end": -201,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "00372b24-d833-4c52-a513-78a53ba9adcb",
+        "person_id": "48886038-9209-425b-b282-76806e74db09",
+        "role_id": "39150c0d-f86f-5a11-bd08-bf229a9bb1d4",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -210,
+        "activity_end": -201,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -210,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -201,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-0fb7bdde-df92-4018-b023-543090cf382e",
+      "activity_id": "0fb7bdde-df92-4018-b023-543090cf382e",
+      "baseline_before": {
+        "person_id": "665410da-eace-402f-9b4f-6463ecc6dbe7",
+        "role_id": "d9f42c69-f1a8-41f9-a618-c1c29883b292",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -133,
+        "activity_end": -133,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "0fb7bdde-df92-4018-b023-543090cf382e",
+        "person_id": "665410da-eace-402f-9b4f-6463ecc6dbe7",
+        "role_id": "d9f42c69-f1a8-41f9-a618-c1c29883b292",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -133,
+        "activity_end": -133,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -133,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -133,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-15ccc4dc-c5e7-4cfc-b7c2-686d33005090",
+      "activity_id": "15ccc4dc-c5e7-4cfc-b7c2-686d33005090",
+      "baseline_before": {
+        "person_id": "4cd53cd8-0642-4856-b18c-9c667ff46c2c",
+        "role_id": "d9f42c69-f1a8-41f9-a618-c1c29883b292",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -123,
+        "activity_end": -122,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "15ccc4dc-c5e7-4cfc-b7c2-686d33005090",
+        "person_id": "4cd53cd8-0642-4856-b18c-9c667ff46c2c",
+        "role_id": "d9f42c69-f1a8-41f9-a618-c1c29883b292",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -123,
+        "activity_end": -122,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -123,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -122,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-1e1e972d-874b-5301-aaa6-c32a62b36eae",
+      "activity_id": "1e1e972d-874b-5301-aaa6-c32a62b36eae",
+      "baseline_before": {
+        "person_id": "df38fe8d-ed21-5d88-9ceb-315fcc1aeb40",
+        "role_id": "9832c346-d5bc-5493-bdff-f3202ed98d9a",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -49,
+        "activity_end": -44,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records.json:6:4789a71b289cce50",
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "1e1e972d-874b-5301-aaa6-c32a62b36eae",
+        "person_id": "df38fe8d-ed21-5d88-9ceb-315fcc1aeb40",
+        "role_id": "9832c346-d5bc-5493-bdff-f3202ed98d9a",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -49,
+        "activity_end": -44,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records.json:6:4789a71b289cce50",
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": -49,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -44,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-27f8ca59-80d3-4e52-84c6-370ce06e077c",
+      "activity_id": "27f8ca59-80d3-4e52-84c6-370ce06e077c",
+      "baseline_before": {
+        "person_id": "421a0b12-c0d8-4518-a214-2c61e16e0286",
+        "role_id": "5bc5399e-1e6b-427b-99b9-91dd2e069c74",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -43,
+        "activity_end": -36,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "27f8ca59-80d3-4e52-84c6-370ce06e077c",
+        "person_id": "421a0b12-c0d8-4518-a214-2c61e16e0286",
+        "role_id": "5bc5399e-1e6b-427b-99b9-91dd2e069c74",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -43,
+        "activity_end": -36,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": -43,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -36,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-53580146-2cef-447c-9a71-f4d5749c5c06",
+      "activity_id": "53580146-2cef-447c-9a71-f4d5749c5c06",
+      "baseline_before": {
+        "person_id": "eb1832ae-dfda-4927-8b14-9b6d2fed191c",
+        "role_id": "f40e18c0-2c82-4b55-81ad-b80ac3e808c9",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -63,
+        "activity_end": -63,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "53580146-2cef-447c-9a71-f4d5749c5c06",
+        "person_id": "eb1832ae-dfda-4927-8b14-9b6d2fed191c",
+        "role_id": "f40e18c0-2c82-4b55-81ad-b80ac3e808c9",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -63,
+        "activity_end": -63,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": -63,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -63,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-57ada961-7b6c-433a-92ac-7cded70d73b9",
+      "activity_id": "57ada961-7b6c-433a-92ac-7cded70d73b9",
+      "baseline_before": {
+        "person_id": "fa579f86-856e-404e-9ee3-645d32eed7b8",
+        "role_id": "874108e3-a32a-42d9-90b1-080de7f12594",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -70,
+        "activity_end": -53,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "57ada961-7b6c-433a-92ac-7cded70d73b9",
+        "person_id": "fa579f86-856e-404e-9ee3-645d32eed7b8",
+        "role_id": "874108e3-a32a-42d9-90b1-080de7f12594",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -70,
+        "activity_end": -53,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -70,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -53,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-6c7e0f1c-d843-4b8a-a436-fad247840b31",
+      "activity_id": "6c7e0f1c-d843-4b8a-a436-fad247840b31",
+      "baseline_before": {
+        "person_id": "e727f13f-f80b-42bd-a482-ef9efd87fdac",
+        "role_id": "8bca320e-8625-5c7f-8dea-090398b4b13a",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -73,
+        "activity_end": -71,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "6c7e0f1c-d843-4b8a-a436-fad247840b31",
+        "person_id": "e727f13f-f80b-42bd-a482-ef9efd87fdac",
+        "role_id": "8bca320e-8625-5c7f-8dea-090398b4b13a",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -73,
+        "activity_end": -71,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "5d2d3af6-6e53-5af1-8423-f76c2263afe4",
+        "activity_start_detail": {
+          "year": -73,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -71,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-7706d992-6195-42ee-8762-00552a803c7e",
+      "activity_id": "7706d992-6195-42ee-8762-00552a803c7e",
+      "baseline_before": {
+        "person_id": "cec74919-40c3-4b21-a068-800c7e825a5a",
+        "role_id": "17fe770f-8d4e-4233-975d-c3cd31e05e0b",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -44,
+        "activity_end": -42,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "7706d992-6195-42ee-8762-00552a803c7e",
+        "person_id": "cec74919-40c3-4b21-a068-800c7e825a5a",
+        "role_id": "17fe770f-8d4e-4233-975d-c3cd31e05e0b",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": -44,
+        "activity_end": -42,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": -44,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -42,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-8f1dbd01-3bb5-432d-98ea-42cbe6791d07",
+      "activity_id": "8f1dbd01-3bb5-432d-98ea-42cbe6791d07",
+      "baseline_before": {
+        "person_id": "958b4f03-215e-401e-9b65-d21a63b22d80",
+        "role_id": "eede98de-189b-46b4-b625-d5cec265a363",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -63,
+        "activity_end": -63,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "8f1dbd01-3bb5-432d-98ea-42cbe6791d07",
+        "person_id": "958b4f03-215e-401e-9b65-d21a63b22d80",
+        "role_id": "eede98de-189b-46b4-b625-d5cec265a363",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -63,
+        "activity_end": -63,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -63,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -63,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-9266af29-89bc-4c46-ab00-9fb1ab7a2125",
+      "activity_id": "9266af29-89bc-4c46-ab00-9fb1ab7a2125",
+      "baseline_before": {
+        "person_id": "b146643c-5e7b-483f-a992-4732e84de643",
+        "role_id": "6c4f9131-da51-46f5-9c47-4b7df3a787e9",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -107,
+        "activity_end": -86,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "9266af29-89bc-4c46-ab00-9fb1ab7a2125",
+        "person_id": "b146643c-5e7b-483f-a992-4732e84de643",
+        "role_id": "6c4f9131-da51-46f5-9c47-4b7df3a787e9",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -107,
+        "activity_end": -86,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": -107,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -86,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-94a204a9-e104-4f35-b36f-3c0bf0a473bd",
+      "activity_id": "94a204a9-e104-4f35-b36f-3c0bf0a473bd",
+      "baseline_before": {
+        "person_id": "46d578e8-2b80-4440-a4b9-5fbbd979c38f",
+        "role_id": "d752fb1c-d663-42e5-831d-f66dcf75ca51",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -54,
+        "activity_end": -54,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "94a204a9-e104-4f35-b36f-3c0bf0a473bd",
+        "person_id": "46d578e8-2b80-4440-a4b9-5fbbd979c38f",
+        "role_id": "d752fb1c-d663-42e5-831d-f66dcf75ca51",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -54,
+        "activity_end": -54,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -54,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -54,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-a229facb-70d0-4035-9461-02b31c46ab55",
+      "activity_id": "a229facb-70d0-4035-9461-02b31c46ab55",
+      "baseline_before": {
+        "person_id": "856032ac-3ecf-4ed1-b29a-a68a97a9e1ee",
+        "role_id": "6975a137-a016-42ef-b6c2-5db0c16ed3e7",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": -37,
+        "activity_end": -37,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "a229facb-70d0-4035-9461-02b31c46ab55",
+        "person_id": "856032ac-3ecf-4ed1-b29a-a68a97a9e1ee",
+        "role_id": "6975a137-a016-42ef-b6c2-5db0c16ed3e7",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": -37,
+        "activity_end": -37,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": -37,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -37,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-aa448c87-0256-4bbe-8880-f0cd833bffbb",
+      "activity_id": "aa448c87-0256-4bbe-8880-f0cd833bffbb",
+      "baseline_before": {
+        "person_id": "22a7d731-9edd-48f0-a593-e4167875782b",
+        "role_id": "6c4f9131-da51-46f5-9c47-4b7df3a787e9",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -70,
+        "activity_end": -48,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "aa448c87-0256-4bbe-8880-f0cd833bffbb",
+        "person_id": "22a7d731-9edd-48f0-a593-e4167875782b",
+        "role_id": "6c4f9131-da51-46f5-9c47-4b7df3a787e9",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -70,
+        "activity_end": -48,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -70,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -48,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-b6b1df1d-0b6f-4f07-8d5d-8f15a605ae4f",
+      "activity_id": "b6b1df1d-0b6f-4f07-8d5d-8f15a605ae4f",
+      "baseline_before": {
+        "person_id": "d344743b-be3e-4598-a6db-44a2be020219",
+        "role_id": "312a0392-d8d9-411c-803a-9eaf03506c68",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -82,
+        "activity_end": -79,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "b6b1df1d-0b6f-4f07-8d5d-8f15a605ae4f",
+        "person_id": "d344743b-be3e-4598-a6db-44a2be020219",
+        "role_id": "312a0392-d8d9-411c-803a-9eaf03506c68",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -82,
+        "activity_end": -79,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": -82,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -79,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "roman-republic-continuity-f5896e9b-8e4c-450f-ab84-6aad779ef65a",
+      "activity_id": "f5896e9b-8e4c-450f-ab84-6aad779ef65a",
+      "baseline_before": {
+        "person_id": "c01f85dc-8a5f-43ee-adfc-94f034524a3b",
+        "role_id": "5bc5399e-1e6b-427b-99b9-91dd2e069c74",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -43,
+        "activity_end": -30,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "f5896e9b-8e4c-450f-ab84-6aad779ef65a",
+        "person_id": "c01f85dc-8a5f-43ee-adfc-94f034524a3b",
+        "role_id": "5bc5399e-1e6b-427b-99b9-91dd2e069c74",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": -43,
+        "activity_end": -30,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": -43,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -30,
+          "month": 8,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "julian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "rome-republic-museum-source",
+      "exact_before": {
+        "source_absent_id": "b8331110-b9c3-4865-ac90-41e6ab52a6a7"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b8331110-b9c3-4865-ac90-41e6ab52a6a7",
+          "source_key": "bibliographic:country-continuity-rome-republic:20261205",
+          "source_type": "museum_web",
+          "title": "The Roman Republic — The Metropolitan Museum of Art",
+          "canonical_url": "https://www.metmuseum.org/essays/the-roman-republic",
+          "citation_text": "The museum describes the Republic as Rome's new form of government from 509 BCE, the reform of the Roman state under Octavian, and his receipt of the title Augustus in 27 BCE.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "rome-state-form-5ecc51a5-a21b-4b2e-b055-c11c551e0da7",
+      "exact_before": {
+        "designation_absent_id": "5ecc51a5-a21b-4b2e-b055-c11c551e0da7"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "5ecc51a5-a21b-4b2e-b055-c11c551e0da7",
+          "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+          "designation_type": "state_form",
+          "valid_from_year": -509,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": -27,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conventional republican chronology; 27 BCE Augustan settlement, year-level boundary not a fabricated exact constitutional day."
+        },
+        "names": [
+          {
+            "id": "51846ee8-8dda-45a8-884a-19937d93b1f5",
+            "polity_designation_id": "5ecc51a5-a21b-4b2e-b055-c11c551e0da7",
+            "locale": "en",
+            "name": "Roman Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "f6879b2d-e2eb-4c65-9417-900b1b60f7c1",
+            "polity_designation_id": "5ecc51a5-a21b-4b2e-b055-c11c551e0da7",
+            "locale": "ko",
+            "name": "로마 공화정",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "5ecc51a5-a21b-4b2e-b055-c11c551e0da7",
+            "source_id": "b8331110-b9c3-4865-ac90-41e6ab52a6a7",
+            "source_locator_key": "https://www.metmuseum.org/essays/the-roman-republic"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "rome-state-form-048653b6-f11b-4fd8-a3e7-1a77b627e313",
+      "exact_before": {
+        "designation_absent_id": "048653b6-f11b-4fd8-a3e7-1a77b627e313"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "048653b6-f11b-4fd8-a3e7-1a77b627e313",
+          "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+          "designation_type": "state_form",
+          "valid_from_year": -27,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 395,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conventional Augustan settlement to modeled 395 administrative division. No claim of legal extinction of Roman sovereignty in 395."
+        },
+        "names": [
+          {
+            "id": "0c63badc-2df7-4d76-9893-8bd1bd7d6624",
+            "polity_designation_id": "048653b6-f11b-4fd8-a3e7-1a77b627e313",
+            "locale": "en",
+            "name": "Roman Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "4880e35b-b423-477a-8dbc-5c2f335c7f96",
+            "polity_designation_id": "048653b6-f11b-4fd8-a3e7-1a77b627e313",
+            "locale": "ko",
+            "name": "로마 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "048653b6-f11b-4fd8-a3e7-1a77b627e313",
+            "source_id": "b8331110-b9c3-4865-ac90-41e6ab52a6a7",
+            "source_locator_key": "https://www.metmuseum.org/essays/the-roman-republic"
+          },
+          {
+            "polity_designation_id": "048653b6-f11b-4fd8-a3e7-1a77b627e313",
+            "source_id": "3cc7e308-dbf0-4a9f-8256-5ccbf7de70bb",
+            "source_locator_key": "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 16,
+    "existing_activity_source_pairs_preserved": 23,
+    "designation_additions": 2,
+    "designation_source_links": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
