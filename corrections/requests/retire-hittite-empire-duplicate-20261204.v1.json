@@ -1,0 +1,47 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:hittite-empire-duplicate:2026-12-04:v1",
+  "release_order": 2986,
+  "evidence": {
+    "user_direction": "2026-12-03 user-approved country-first full normalization and actual removal of redundancies created by it, only after exact zero external reference validation.",
+    "relink_pr": 2985,
+    "production_apply": 47332521062,
+    "artifact": 15840015220,
+    "baseline_digest": "sha256:a9cb280accbc4e4665ca0a3adc4f554009d7fea116f0711247a28f55df11301c",
+    "original_authoring": "authoring/requests/suppiluliuma-i-c1344-1322-bce.json",
+    "historical_sources": [
+      "https://www.metmuseum.org/essays/the-hittites",
+      "https://lrc.la.utexas.edu/eieol/hitol/00"
+    ],
+    "readback": "Protected apply committed=true; four original imperial Activities moved to Kingdom survivor, 11 original source links preserved, both historical phase designations created. Public polity search now survivor 6 Activities, duplicate 0; exact duplicate identity and two preferred names read on detail; duplicate direct sources and governance empty. Existing kingdom direct repository source preserved. All 2835 Activities and 4509 Activity-source links preserved. Require exact current zero external reference and owned count in rollback dry run and actual transaction. If any spatial/lifecycle dependency exists, fail closed; do not touch geometry or successor states."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "hittite-empire-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "fc8fc733-d72c-4e87-a202-2732d4e0c8fa",
+        "canonical_key": "Hittite Empire",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Hittite Empire",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "히타이트 제국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
