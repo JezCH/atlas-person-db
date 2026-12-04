@@ -1,0 +1,147 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_hungary_early_principality_continuity_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_RECREATED_PRINCIPALITY_RELINK",
+  "release_order": 2995,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Current country-first normalization #1895 and prior reviewed same-identity decision #1223; maintain separately adjudicated 1918/1920 rupture and Austria-Hungary composite.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47360455436/artifacts/15854420859",
+    "baseline_digest": "sha256:0f5e4f7314d53d4c758246ad80686fc2ab96ea6c279ec3e150ac244d571314d3",
+    "prior_review": 1223,
+    "old_retired_uuid": "09ff1776-171f-435a-a444-4b0463e48137",
+    "sources": [
+      "https://mek.oszk.hu/00000/00056/html/240.htm",
+      "https://mek.oszk.hu/02000/02085/02085.pdf",
+      "https://mek.oszk.hu/02000/02086/02086.htm",
+      "https://www.academia.edu/42058241/Szabados_Gy%C3%B6rgy_The_origins_and_the_transformation_of_the_early_Hungarian_state_Miljan_Suzana_B_Hal%C3%A1sz_%C3%89va_Simon_Alexandru_eds_Reform_and_Renewal_in_Medieval_East_and_Central_Europe_Politics_Law_and_Society_Cluj_Napoca_Zagreb_London_2019_9_30"
+    ],
+    "decision": "Prior #1223 treated the principality and kingdom as one identity and moved Stephen's princely activity to the stable Kingdom UUID; the original principality UUID was retired. Fresh public data now contains a different same-name principality UUID with one Árpád activity. After settlement in the Carpathian Basin the early dynastic polity developed into the Christian kingdom; substantial institutional transformation and coronation around 1000 do not by themselves require another UUID. Literature also describes Stephen as founder of the Christian state; preserve the early principality label, not claim identical institutions. Retain earlier kingdom UUID and direct source; relink Árpád original activity and its two sources. Add only bounded c895–907 display coverage, preserving the existing 997–c1000 designation and avoiding unsupported exact founding dates or overlapping intervals. No deletion until protected apply/readback and all dependencies are assessed, including potential spatial disposition. Examine registration replay and name/tombstone resolution to prevent recurrence. Do not merge separately reviewed 1920 restoration, Croatia or Austria-Hungary. Do not infer geometry."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "hungary-recreated-principality-arpad",
+      "activity_id": "dfbd1118-ef82-4dba-9c36-c333b9275d21",
+      "baseline_before": {
+        "person_id": "00cac15d-d042-4194-bf74-afa7c8db9fe9",
+        "role_id": "5c67b8ac-d83c-4145-bb33-c9aa17966312",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 895,
+        "activity_end": 907,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "d6a72e99-f1f2-42c0-bba3-b8d3207a5f35",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "dfbd1118-ef82-4dba-9c36-c333b9275d21",
+        "person_id": "00cac15d-d042-4194-bf74-afa7c8db9fe9",
+        "role_id": "5c67b8ac-d83c-4145-bb33-c9aa17966312",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 895,
+        "activity_end": 907,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 907,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "hungary-principality-arpad-bounded-coverage",
+      "exact_before": {
+        "designation_absent_id": "0f03cbd9-3fa2-4baf-9db2-eec51bcba016"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "0f03cbd9-3fa2-4baf-9db2-eec51bcba016",
+          "polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+          "designation_type": "state_form",
+          "valid_from_year": 895,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 907,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Bounded modeled coverage of Árpád's existing c.895–907 reign, not the actual founding or dissolution of the principality. Existing Stephen I 997–c.1000 designation retained."
+        },
+        "names": [
+          {
+            "id": "f0013272-77cd-4bd3-ab92-d59d6d6c14bf",
+            "polity_designation_id": "0f03cbd9-3fa2-4baf-9db2-eec51bcba016",
+            "locale": "en",
+            "name": "Principality of Hungary",
+            "is_preferred": true
+          },
+          {
+            "id": "39a2dc70-5e91-4937-b632-24aa52a6c744",
+            "polity_designation_id": "0f03cbd9-3fa2-4baf-9db2-eec51bcba016",
+            "locale": "ko",
+            "name": "헝가리 대공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "0f03cbd9-3fa2-4baf-9db2-eec51bcba016",
+            "source_id": "b1f1fa1b-3ea1-49c4-9baf-f558f03c8a96",
+            "source_locator_key": "https://mek.oszk.hu/00000/00056/html/240.htm"
+          },
+          {
+            "polity_designation_id": "0f03cbd9-3fa2-4baf-9db2-eec51bcba016",
+            "source_id": "4268ba5e-d68b-439d-ae7a-fb43ee66e13f",
+            "source_locator_key": "https://mek.oszk.hu/02000/02085/02085.pdf"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 2,
+    "designation_additions": 1,
+    "designation_source_links": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
