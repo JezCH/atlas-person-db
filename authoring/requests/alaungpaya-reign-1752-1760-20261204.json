@@ -46,9 +46,9 @@
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "UNESCO International Centre for Documentary Heritage — Golden Letter of the Burmese King Alaungphaya to King George II of Great Britain",
-      "canonical_url": "https://www.unescoicdh.org/home/print.php?code1=00000004&code2=00000056&listCnt=10&menukey=272&mod=view&no=40848",
-      "citation_text": "Identifies the Burmese monarch Alaungphaya (1752–1760), also Alaungmintaya/Alaungpaya, and the 1756 diplomatic letter."
+      "title": "UNESCO Memory of the World — The Golden Letter of the Burmese King Alaungphaya to King George II of Great Britain",
+      "canonical_url": "https://www.unesco.org/en/memory-world/golden-letter-burmese-king-alaungphaya-king-george-ii-great-britain",
+      "citation_text": "UNESCO identifies the 1756 royal letter of Burmese King Alaungphaya to George II, contemporary evidence of the monarch and his diplomatic activity."
     },
     {
       "source_type": "web_bibliographic_reference",
@@ -64,5 +64,9 @@
       "document_title": "알라웅파야",
       "url": "https://namu.wiki/w/%EC%95%8C%EB%9D%BC%EC%9B%85%ED%8C%8C%EC%95%BC"
     }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Ma Yi Yi, Burmese Sources for the History of the Konbaung Period 1752–1885 (https://www.cambridge.org/core/journals/journal-of-southeast-asian-history/article/abs/burmese-sources-for-the-history-of-the-konbaung-period-17521885/7D086F4B750FBBD52BA7F870E5E22E98), documents Alaungpaya's 1752 base at Shwebo (Konbaung) and subsequent unification of Burma proper. Live bounded polity searches on 2026-12-04 for Konbaung, Burma and Myanmar showed no existing exact Konbaung Kingdom. No canonical historical display placement or Place-function binding for this new polity has been independently established; explicit reviewed hold preserves registration without inventing coordinates, geometry or historical Place functions."
   }
 }
