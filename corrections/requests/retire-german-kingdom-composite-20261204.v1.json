@@ -1,0 +1,41 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:german-kingdom-composite:2026-12-04:v1",
+  "release_order": 2980,
+  "evidence": {
+    "user_direction": "Whole-population country-first normalization and physical retirement of resulting redundant polity.",
+    "relink_pr": 2978,
+    "production_apply": 47320656524,
+    "artifact": 15833226759,
+    "readback": "Composite Kingdom of Germany (Holy Roman Kingdom) now zero Activities, direct sources and governance periods. Existing Kingdom of Germany has original Rudolf I and Barbara of Cilli Activities; Barbara's separate Holy Roman Empress Activity remains intact. Preserve prior name via retirement redirect, require exact zero external references and exact identity."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "german-kingdom-composite-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "30efce91-95bb-483a-871d-7b4b4c98ab14",
+        "canonical_key": "Kingdom of Germany (Holy Roman Kingdom)",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "665c8579-8e59-4787-bd80-1f208045927a",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of Germany (Holy Roman Kingdom)",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "독일 왕국(로마왕국)",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
