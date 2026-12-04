@@ -1,1 +1,1 @@
-apply authoring/requests/user-selected-20261027-paul-gerhardt-brandenburg.json
+preflight authoring/requests/hoi4-critical-mohammad-daoud-khan-20261203.json
