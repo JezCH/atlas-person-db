@@ -1,0 +1,33 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:libya-country-name:2026-12-05:v1",
+  "release_order": 3017,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "relink_pr": 3013,
+    "retirement_pr": 3014,
+    "retirement_production_run": 47487037239,
+    "artifact": 15918752844,
+    "baseline_digest": "sha256:c5b70124f61bb5762ecc019840aad2cdca9bf94d83db0f949ecf0ab478c3420b",
+    "readback": "Protected #3014 47487037239 committed=true/replay=false, artifact 15918752844. Independently compared before and after: all 2837 Activity rows exactly identical; 4517 source links preserved; 1157 Polities; old Kingdom UUID public 404; survivor 200 with four original activities and correct monarchy, republic and Jamahiriya labels. Preserve all historical designation intervals, canonical key, prior Republic redirect and new Kingdom redirect. Change only neutral preferred names; remove only obsolete retired static binding; survivor Africa/Maghreb-North Africa stays unchanged."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "libya-country-name-en",
+      "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+      "locale": "en",
+      "expected_name": "Libyan Arab Jamahiriya",
+      "replacement_name": "Libya"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "libya-country-name-ko",
+      "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+      "locale": "ko",
+      "expected_name": "리비아 아랍 자마히리야",
+      "replacement_name": "리비아"
+    }
+  ]
+}

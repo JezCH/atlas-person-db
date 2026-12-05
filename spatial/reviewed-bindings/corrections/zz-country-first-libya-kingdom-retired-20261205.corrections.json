@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-libya-kingdom-retired-20261205",
+  "baseline": "9ab311ad8a20d300ad5485d243b256e76b8142b9",
+  "reviewed_at": "2026-12-05T06:09:00.000Z",
+  "changes": [
+    {
+      "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3014 physical retirement committed; public old UUID 404, survivor retains all four Activities. Identical static placement before relink; remove only obsolete retired binding.",
+      "expected": {
+        "kind": "static",
+        "region_code": "africa",
+        "subregion_code": "maghreb-north-africa"
+      }
+    }
+  ]
+}
