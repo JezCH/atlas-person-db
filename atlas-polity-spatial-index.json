@@ -3753,150 +3753,6 @@
       "location_label": "West African Atlantic theatre (representative anchor)"
     },
     {
-      "activity_id": "87ef772c-a363-4b1a-910b-93c2c90c3106",
-      "expected_polity_id": "01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7",
-      "expected_start_year": 1072,
-      "expected_end_year": 1092,
-      "reason": "Malik-Shah I's 1072-1092 reign is the reviewed period in which Isfahan served as the principal Seljuk capital/court anchor. This exact Activity override closes the post-1072 place-function gap without converting the transregional Great Seljuk polity into a static leaf.",
-      "source_refs": [
-        "Encyclopaedia Iranica: MALEKŠĀH — Isfahan can be considered the Seljuq capital during Malik Shah's reign",
-        "Encyclopaedia Iranica: NEẒĀM-AL-MOLK — vizier under Alp Arslan and Malik Shah until 1092"
-      ],
-      "region_code": "west-asia",
-      "subregion_code": "iranian-plateau",
-      "location_label": "Isfahan"
-    },
-    {
-      "activity_id": "ca1b40e3-7854-453c-b34e-c854d8b87f53",
-      "expected_polity_id": "01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7",
-      "expected_start_year": 1040,
-      "expected_end_year": 1063,
-      "reason": "Tughril Beg's 1040-1063 rule used successive Iranian court centers rather than one fixed capital: Nishapur after the 1040 conquest, Ray from the early 1040s, and Isfahan from about 1050. All reviewed centers resolve to the same ATLAS Iranian-plateau leaf, so one exact Activity-level leaf binding preserves the spatial fact without inventing a permanent single capital.",
-      "source_refs": [
-        "Encyclopaedia Iranica: CAPITAL CITIES — after Nishapur in 1040, Great Seljuk capitals shifted to Ray and then Isfahan",
-        "Encyclopaedia Iranica: ISFAHAN — Tughril moved his possessions to Isfahan around 1050 as a permanent residence",
-        "Encyclopaedia Iranica: KĀKUYIDS — Tughril came to Ray in the early 1040s and made it his capital for the following years"
-      ],
-      "region_code": "west-asia",
-      "subregion_code": "iranian-plateau",
-      "location_label": "Nishapur / Ray / Isfahan court sequence"
-    },
-    {
-      "activity_id": "c59b8896-b9a0-4fe2-a512-c9b9313eb907",
-      "expected_polity_id": "01cd1acd-9321-4d25-bc30-4cbd561bcbd5",
-      "expected_start_year": 410,
-      "expected_end_year": 415,
-      "reason": "Athaulf's 410–415 Visigoth kingship remained mobile rather than capital-based. Reviewed chronology places the court/people in Italy through 411, in Gaul from 412 through 414, and in Hispania with Barcelona as the final base in 415. Timeline segments close only this exact Activity and do not convert the mobile Visigoths polity into a static leaf.",
-      "source_refs": [
-        "Cambridge University Press: Barbarian Migrations and the Roman West, 376–568 — Athaulf campaigned in Italy for two years after 410 before crossing the Alps into Gaul",
-        "Cambridge University Press: From Slavery to Feudalism in South-Western Europe — Athaulf and Galla Placidia married at Narbonne on 1 January 414",
-        "Deutsche Biographie: Athaulf — led the Visigoths from Italy to Gaul in 412, later evacuated Narbonne/Bordeaux and moved into Spain; Barcelona became his base before his death in 415"
-      ],
-      "override_mode": "timeline_segments",
-      "segments": [
-        {
-          "start_year": 410,
-          "end_year": 411,
-          "region_code": "europe",
-          "subregion_code": "italy",
-          "location_label": "Italy",
-          "source_refs": [
-            "Cambridge University Press: Barbarian Migrations and the Roman West, 376–568 — Athaulf campaigned in Italy for two years after 410 before crossing the Alps into Gaul"
-          ]
-        },
-        {
-          "start_year": 412,
-          "end_year": 414,
-          "region_code": "europe",
-          "subregion_code": "western-europe",
-          "location_label": "Gaul / Narbonne–Bordeaux",
-          "source_refs": [
-            "Cambridge University Press: From Slavery to Feudalism in South-Western Europe — Athaulf and Galla Placidia married at Narbonne on 1 January 414",
-            "Deutsche Biographie: Athaulf — led the Visigoths from Italy to Gaul in 412, later evacuated Narbonne/Bordeaux and moved into Spain; Barcelona became his base before his death in 415"
-          ]
-        },
-        {
-          "start_year": 415,
-          "end_year": 415,
-          "region_code": "europe",
-          "subregion_code": "iberia",
-          "location_label": "Hispania / Barcelona",
-          "source_refs": [
-            "Deutsche Biographie: Athaulf — led the Visigoths from Italy to Gaul in 412, later evacuated Narbonne/Bordeaux and moved into Spain; Barcelona became his base before his death in 415"
-          ]
-        }
-      ]
-    },
-    {
-      "activity_id": "0420b69a-d48e-449e-a021-04ef74097771",
-      "expected_polity_id": "2612d649-8aa4-4042-b504-60e47c602944",
-      "expected_start_year": 376,
-      "expected_end_year": 380,
-      "reason": "Fritigern's reviewed 376–380 Tervingi activity covers the Lower Danube crossing into Roman Moesia/Thrace and the 378 victory at Adrianople. An Activity-level Balkan anchor closes this mobile migration-war interval without assigning the Tervingi a misleading permanent static leaf.",
-      "source_refs": [
-        "Oxford Classical Dictionary: Fritigern — leader of the Tervingi from c.376 to c.380, pursued asylum inside the Roman Empire and won at Adrianople in 378"
-      ],
-      "region_code": "europe",
-      "subregion_code": "balkans",
-      "location_label": "Lower Danube–Thrace / Adrianople"
-    },
-    {
-      "activity_id": "e100c855-4559-5431-8c72-61909a8da746",
-      "expected_polity_id": "a602213a-dccb-4a23-96c3-e91dfc300a9f",
-      "expected_start_year": 1970,
-      "expected_end_year": 1971,
-      "reason": "Sadat's 15 October 1970–1 September 1971 presidency falls after Syria's 1961 secession, when Egypt alone retained the United Arab Republic name. The Activity is therefore placed in Egypt's Nile Valley while the UAR polity itself remains transregional in the review queue.",
-      "source_refs": [
-        "Encyclopaedia Britannica — Anwar Sadat: president of Egypt from 1970 until 6 October 1981",
-        "United Nations — Egypt membership and state-name history: Egypt retained the United Arab Republic name until 2 September 1971"
-      ],
-      "region_code": "africa",
-      "subregion_code": "nile-valley",
-      "location_label": "Egypt"
-    },
-    {
-      "activity_id": "37ce669c-a43c-4cd2-a1f5-a764f43ff83d",
-      "expected_polity_id": "a1c6b0b4-ca71-420d-8d9f-502dc7914dd7",
-      "expected_start_year": -281,
-      "expected_end_year": -281,
-      "reason": "Berossus's authored c. 281 BCE Babyloniaca-era activity is linked to his Babylonian priestly and historiographic work, before the later and date-uncertain move to Cos. This is an Activity-only Mesopotamia anchor, not a fixed capital or geography for the transregional Seleucid Empire.",
-      "source_refs": [
-        "https://academic.oup.com/edited-volume/61673/chapter-abstract/548510466",
-        "https://www.iranicaonline.org/articles/berossus-babylonian-4th-3rd-century-priest-chronicler-whose-work-has-some-bearing-on-iranian-history/"
-      ],
-      "region_code": "west-asia",
-      "subregion_code": "mesopotamia",
-      "location_label": "Babylon (Berossus's Babylonian priestly and historiographic work)"
-    },
-    {
-      "activity_id": "589e014a-77a4-4f1a-96a1-1d62d22f32a0",
-      "expected_polity_id": "01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7",
-      "expected_start_year": 1135,
-      "expected_end_year": 1136,
-      "reason": "Anvari's c. 1135–1136 first surviving court-poetry attestation belongs to Sultan Sanjar's court, whose courtly seat was at Marv/Merv in western Central Asia. The existing Great Seljuk place-function is only for 1063–1072 and must not be extended without review.",
-      "source_refs": [
-        "https://www.iranicaonline.org/articles/anwari/",
-        "https://www.iranicaonline.org/articles/saljuqs/v-literature/"
-      ],
-      "region_code": "central-asia",
-      "subregion_code": "western-central-asia",
-      "location_label": "Merv / Marv (Sultan Sanjar's court, representative)"
-    },
-    {
-      "activity_id": "99034ac4-c573-45f3-bf41-a3f3b6a8f920",
-      "expected_polity_id": "6539c314-ec29-42e0-a0c2-90991fb9ffd8",
-      "expected_start_year": 1487,
-      "expected_end_year": 1487,
-      "reason": "Jami's 1487 Baharestan-period scholarly and court activity is centered in Herat under the later Timurids. The polity's reviewed Samarkand center covers only 1370–1405; follow the existing Shah Rukh Herat Activity precision precedent without turning the entire Timurid Empire into a fixed polity geography.",
-      "source_refs": [
-        "https://www.iranicaonline.org/articles/jami-i/",
-        "https://www.iranicaonline.org/articles/majd-al-din-%E1%B8%B5%E1%B5%9Bafi/"
-      ],
-      "region_code": "south-asia",
-      "subregion_code": "northwest-south-asia",
-      "location_label": "Herat (Jami and the later Timurid court)"
-    },
-    {
       "activity_id": "00372b24-d833-4c52-a513-78a53ba9adcb",
       "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
       "expected_start_year": -210,
@@ -4135,6 +3991,150 @@
       "region_code": "europe",
       "subregion_code": "italy",
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "87ef772c-a363-4b1a-910b-93c2c90c3106",
+      "expected_polity_id": "01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7",
+      "expected_start_year": 1072,
+      "expected_end_year": 1092,
+      "reason": "Malik-Shah I's 1072-1092 reign is the reviewed period in which Isfahan served as the principal Seljuk capital/court anchor. This exact Activity override closes the post-1072 place-function gap without converting the transregional Great Seljuk polity into a static leaf.",
+      "source_refs": [
+        "Encyclopaedia Iranica: MALEKŠĀH — Isfahan can be considered the Seljuq capital during Malik Shah's reign",
+        "Encyclopaedia Iranica: NEẒĀM-AL-MOLK — vizier under Alp Arslan and Malik Shah until 1092"
+      ],
+      "region_code": "west-asia",
+      "subregion_code": "iranian-plateau",
+      "location_label": "Isfahan"
+    },
+    {
+      "activity_id": "ca1b40e3-7854-453c-b34e-c854d8b87f53",
+      "expected_polity_id": "01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7",
+      "expected_start_year": 1040,
+      "expected_end_year": 1063,
+      "reason": "Tughril Beg's 1040-1063 rule used successive Iranian court centers rather than one fixed capital: Nishapur after the 1040 conquest, Ray from the early 1040s, and Isfahan from about 1050. All reviewed centers resolve to the same ATLAS Iranian-plateau leaf, so one exact Activity-level leaf binding preserves the spatial fact without inventing a permanent single capital.",
+      "source_refs": [
+        "Encyclopaedia Iranica: CAPITAL CITIES — after Nishapur in 1040, Great Seljuk capitals shifted to Ray and then Isfahan",
+        "Encyclopaedia Iranica: ISFAHAN — Tughril moved his possessions to Isfahan around 1050 as a permanent residence",
+        "Encyclopaedia Iranica: KĀKUYIDS — Tughril came to Ray in the early 1040s and made it his capital for the following years"
+      ],
+      "region_code": "west-asia",
+      "subregion_code": "iranian-plateau",
+      "location_label": "Nishapur / Ray / Isfahan court sequence"
+    },
+    {
+      "activity_id": "c59b8896-b9a0-4fe2-a512-c9b9313eb907",
+      "expected_polity_id": "01cd1acd-9321-4d25-bc30-4cbd561bcbd5",
+      "expected_start_year": 410,
+      "expected_end_year": 415,
+      "reason": "Athaulf's 410–415 Visigoth kingship remained mobile rather than capital-based. Reviewed chronology places the court/people in Italy through 411, in Gaul from 412 through 414, and in Hispania with Barcelona as the final base in 415. Timeline segments close only this exact Activity and do not convert the mobile Visigoths polity into a static leaf.",
+      "source_refs": [
+        "Cambridge University Press: Barbarian Migrations and the Roman West, 376–568 — Athaulf campaigned in Italy for two years after 410 before crossing the Alps into Gaul",
+        "Cambridge University Press: From Slavery to Feudalism in South-Western Europe — Athaulf and Galla Placidia married at Narbonne on 1 January 414",
+        "Deutsche Biographie: Athaulf — led the Visigoths from Italy to Gaul in 412, later evacuated Narbonne/Bordeaux and moved into Spain; Barcelona became his base before his death in 415"
+      ],
+      "override_mode": "timeline_segments",
+      "segments": [
+        {
+          "start_year": 410,
+          "end_year": 411,
+          "region_code": "europe",
+          "subregion_code": "italy",
+          "location_label": "Italy",
+          "source_refs": [
+            "Cambridge University Press: Barbarian Migrations and the Roman West, 376–568 — Athaulf campaigned in Italy for two years after 410 before crossing the Alps into Gaul"
+          ]
+        },
+        {
+          "start_year": 412,
+          "end_year": 414,
+          "region_code": "europe",
+          "subregion_code": "western-europe",
+          "location_label": "Gaul / Narbonne–Bordeaux",
+          "source_refs": [
+            "Cambridge University Press: From Slavery to Feudalism in South-Western Europe — Athaulf and Galla Placidia married at Narbonne on 1 January 414",
+            "Deutsche Biographie: Athaulf — led the Visigoths from Italy to Gaul in 412, later evacuated Narbonne/Bordeaux and moved into Spain; Barcelona became his base before his death in 415"
+          ]
+        },
+        {
+          "start_year": 415,
+          "end_year": 415,
+          "region_code": "europe",
+          "subregion_code": "iberia",
+          "location_label": "Hispania / Barcelona",
+          "source_refs": [
+            "Deutsche Biographie: Athaulf — led the Visigoths from Italy to Gaul in 412, later evacuated Narbonne/Bordeaux and moved into Spain; Barcelona became his base before his death in 415"
+          ]
+        }
+      ]
+    },
+    {
+      "activity_id": "0420b69a-d48e-449e-a021-04ef74097771",
+      "expected_polity_id": "2612d649-8aa4-4042-b504-60e47c602944",
+      "expected_start_year": 376,
+      "expected_end_year": 380,
+      "reason": "Fritigern's reviewed 376–380 Tervingi activity covers the Lower Danube crossing into Roman Moesia/Thrace and the 378 victory at Adrianople. An Activity-level Balkan anchor closes this mobile migration-war interval without assigning the Tervingi a misleading permanent static leaf.",
+      "source_refs": [
+        "Oxford Classical Dictionary: Fritigern — leader of the Tervingi from c.376 to c.380, pursued asylum inside the Roman Empire and won at Adrianople in 378"
+      ],
+      "region_code": "europe",
+      "subregion_code": "balkans",
+      "location_label": "Lower Danube–Thrace / Adrianople"
+    },
+    {
+      "activity_id": "e100c855-4559-5431-8c72-61909a8da746",
+      "expected_polity_id": "a602213a-dccb-4a23-96c3-e91dfc300a9f",
+      "expected_start_year": 1970,
+      "expected_end_year": 1971,
+      "reason": "Sadat's 15 October 1970–1 September 1971 presidency falls after Syria's 1961 secession, when Egypt alone retained the United Arab Republic name. The Activity is therefore placed in Egypt's Nile Valley while the UAR polity itself remains transregional in the review queue.",
+      "source_refs": [
+        "Encyclopaedia Britannica — Anwar Sadat: president of Egypt from 1970 until 6 October 1981",
+        "United Nations — Egypt membership and state-name history: Egypt retained the United Arab Republic name until 2 September 1971"
+      ],
+      "region_code": "africa",
+      "subregion_code": "nile-valley",
+      "location_label": "Egypt"
+    },
+    {
+      "activity_id": "37ce669c-a43c-4cd2-a1f5-a764f43ff83d",
+      "expected_polity_id": "a1c6b0b4-ca71-420d-8d9f-502dc7914dd7",
+      "expected_start_year": -281,
+      "expected_end_year": -281,
+      "reason": "Berossus's authored c. 281 BCE Babyloniaca-era activity is linked to his Babylonian priestly and historiographic work, before the later and date-uncertain move to Cos. This is an Activity-only Mesopotamia anchor, not a fixed capital or geography for the transregional Seleucid Empire.",
+      "source_refs": [
+        "https://academic.oup.com/edited-volume/61673/chapter-abstract/548510466",
+        "https://www.iranicaonline.org/articles/berossus-babylonian-4th-3rd-century-priest-chronicler-whose-work-has-some-bearing-on-iranian-history/"
+      ],
+      "region_code": "west-asia",
+      "subregion_code": "mesopotamia",
+      "location_label": "Babylon (Berossus's Babylonian priestly and historiographic work)"
+    },
+    {
+      "activity_id": "589e014a-77a4-4f1a-96a1-1d62d22f32a0",
+      "expected_polity_id": "01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7",
+      "expected_start_year": 1135,
+      "expected_end_year": 1136,
+      "reason": "Anvari's c. 1135–1136 first surviving court-poetry attestation belongs to Sultan Sanjar's court, whose courtly seat was at Marv/Merv in western Central Asia. The existing Great Seljuk place-function is only for 1063–1072 and must not be extended without review.",
+      "source_refs": [
+        "https://www.iranicaonline.org/articles/anwari/",
+        "https://www.iranicaonline.org/articles/saljuqs/v-literature/"
+      ],
+      "region_code": "central-asia",
+      "subregion_code": "western-central-asia",
+      "location_label": "Merv / Marv (Sultan Sanjar's court, representative)"
+    },
+    {
+      "activity_id": "99034ac4-c573-45f3-bf41-a3f3b6a8f920",
+      "expected_polity_id": "6539c314-ec29-42e0-a0c2-90991fb9ffd8",
+      "expected_start_year": 1487,
+      "expected_end_year": 1487,
+      "reason": "Jami's 1487 Baharestan-period scholarly and court activity is centered in Herat under the later Timurids. The polity's reviewed Samarkand center covers only 1370–1405; follow the existing Shah Rukh Herat Activity precision precedent without turning the entire Timurid Empire into a fixed polity geography.",
+      "source_refs": [
+        "https://www.iranicaonline.org/articles/jami-i/",
+        "https://www.iranicaonline.org/articles/majd-al-din-%E1%B8%B5%E1%B5%9Bafi/"
+      ],
+      "region_code": "south-asia",
+      "subregion_code": "northwest-south-asia",
+      "location_label": "Herat (Jami and the later Timurid court)"
     }
   ]
 }
