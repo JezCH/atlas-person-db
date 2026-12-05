@@ -1,0 +1,33 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:new-spain-country-name:2026-12-05:v1",
+  "release_order": 3007,
+  "evidence": {
+    "user_direction": "Current country-first full normalization #1895",
+    "relink_pr": 3005,
+    "retirement_pr": 3006,
+    "retirement_production_run": 47466774421,
+    "artifact": 15909821582,
+    "baseline_digest": "sha256:53130da0b5e638985e5f34032864cf6d513c6ece9eea7940bd1b499771a360c6",
+    "readback": "Protected committed=true, replay=false; polities 1161 to 1160; 2837 Activities, 4517 source links, 2431 Persons. Old UUID public 404, survivor HTTP 200, all 3 exact original Activities and both period designations preserved. Change neutral display name only, retain canonical key, UUID, designation history and retirement redirect; no independent Mexico or Spain merge."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "new-spain-country-name-en",
+      "polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+      "locale": "en",
+      "expected_name": "Viceroyalty of New Spain",
+      "replacement_name": "New Spain"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "new-spain-country-name-ko",
+      "polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+      "locale": "ko",
+      "expected_name": "누에바에스파냐 부왕령",
+      "replacement_name": "누에바에스파냐"
+    }
+  ]
+}
