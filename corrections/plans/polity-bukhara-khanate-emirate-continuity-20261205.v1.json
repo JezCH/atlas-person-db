@@ -1,0 +1,195 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_bukhara_khanate_emirate_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_BUKHARA_KHANATE_EMIRATE_CONTINUITY_RELINK",
+  "release_order": 3024,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first normalization #1895",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "temporal_designation_must_commit_with_activity_relink": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47489199401/artifacts/15919463901",
+    "baseline_digest": "sha256:fbc0436c666e3b4099e20974c6b39e9517b382ba9ebb89917a2423f1d024397d",
+    "decision": "Country-first #1895. Actual downloaded Baseline A 15919463901 sha256:fbc0436c666e3b4099e20974c6b39e9517b382ba9ebb89917a2423f1d024397d. Iranica Bukhara iii and Manghits (https://www.iranicaonline.org/articles/bukhara-iii/ and https://www.iranicaonline.org/articles/manghits/), plus the existing encyclopedia source, establish the Manghits took over the same Bukhara khanate before Shah Murad adopted the emir title in 1785. The core Bukhara state continued despite dynasty/constitutional changes and territorial contractions; no claim of unchanged territory or full independence throughout. Keep older Khanate survivor, already owns original Shaybani activity 1500–1510 (exact year/day preserved). Relink only Shah Murad Activity 1785–c.1800; preserve exact start year and approximate end, role, notes, two exact normalized source links and locators. Both original IDs public 200, no direct sources/governance and one Activity each, no historical labels; identical static central-asia/western-central-asia and no functions/overrides. Add two source-backed state_form designations using existing source IDs, preserve calendar uncertainty and conventional transition year. No merging other Central Asian states or successor people's republic; no deletion or geometry change in this unit. Protected exact before/dry-run, two correct public historical labels and full spatial verification required before retirement."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "bukhara-shah-murad-same-country",
+      "activity_id": "58683390-3011-4105-8ab6-f93187fd240f",
+      "baseline_before": {
+        "person_id": "8b2ce0de-e007-4dad-bca1-1f22f24a0d9d",
+        "polity_id": "5403c578-0c9e-4ddf-9ba9-61e5efecd06d",
+        "role_id": "d7501285-2641-4b16-879b-34db33bf40bf",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1785,
+        "activity_end": 1800,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "8b2ce0de-e007-4dad-bca1-1f22f24a0d9d",
+        "polity_id": "d3a7c1ef-e3bd-4a11-9cce-4c3e7bb7c6b0",
+        "role_id": "d7501285-2641-4b16-879b-34db33bf40bf",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1785,
+        "activity_end": 1800,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "58683390-3011-4105-8ab6-f93187fd240f",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1785,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1800,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "bukhara-state-form-de811c70-8d34-47e1-b1a3-5eb25dbc3001",
+      "exact_before": {
+        "designation_absent_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3001"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "de811c70-8d34-47e1-b1a3-5eb25dbc3001",
+          "polity_id": "d3a7c1ef-e3bd-4a11-9cce-4c3e7bb7c6b0",
+          "designation_type": "state_form",
+          "valid_from_year": 1500,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1785,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Year-level display of the Shibanid/Abu'l-Khayrid successor khanate and later Janid/Manghit government. 1500 marks attested capture of Bukhara and the original Shaybani activity start, not an invented day of formal founding or fixed borders; 1785 is conventional constitutional boundary, with numismatic alternative dating of last nominal khan acknowledged by Iranica."
+        },
+        "names": [
+          {
+            "id": "de811c70-8d34-47e1-b1a3-5eb25dbc3011",
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3001",
+            "locale": "en",
+            "name": "Khanate of Bukhara",
+            "is_preferred": true
+          },
+          {
+            "id": "de811c70-8d34-47e1-b1a3-5eb25dbc3012",
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3001",
+            "locale": "ko",
+            "name": "부하라 칸국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3001",
+            "source_id": "47417fd8-3c24-4ae4-a336-321cc291b36a",
+            "source_locator_key": "https://www.iranicaonline.org/articles/bukhara-iii/"
+          },
+          {
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3001",
+            "source_id": "fcd74b9f-56f4-4301-bdf4-4c7967d961af",
+            "source_locator_key": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bukhara-khanate-and-emirate"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "bukhara-state-form-de811c70-8d34-47e1-b1a3-5eb25dbc3002",
+      "exact_before": {
+        "designation_absent_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3002"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "de811c70-8d34-47e1-b1a3-5eb25dbc3002",
+          "polity_id": "d3a7c1ef-e3bd-4a11-9cce-4c3e7bb7c6b0",
+          "designation_type": "state_form",
+          "valid_from_year": 1785,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1920,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conventional Manghit emirate designation beginning with Shah Murad's assumption of the emir title in 1785, ending with deposition of last emir in 1920. Retained as constitutional/historical label; does not imply uninterrupted full sovereignty, identical borders or denial of Russian protectorate/dependency."
+        },
+        "names": [
+          {
+            "id": "de811c70-8d34-47e1-b1a3-5eb25dbc3013",
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3002",
+            "locale": "en",
+            "name": "Emirate of Bukhara",
+            "is_preferred": true
+          },
+          {
+            "id": "de811c70-8d34-47e1-b1a3-5eb25dbc3014",
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3002",
+            "locale": "ko",
+            "name": "부하라 토후국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3002",
+            "source_id": "47417fd8-3c24-4ae4-a336-321cc291b36a",
+            "source_locator_key": "https://www.iranicaonline.org/articles/bukhara-iii/"
+          },
+          {
+            "polity_designation_id": "de811c70-8d34-47e1-b1a3-5eb25dbc3002",
+            "source_id": "fcd74b9f-56f4-4301-bdf4-4c7967d961af",
+            "source_locator_key": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bukhara-khanate-and-emirate"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 2,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
