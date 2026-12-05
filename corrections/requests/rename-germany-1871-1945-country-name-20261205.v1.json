@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:germany-1871-1945-country-name:2026-12-05:v1",
+  "release_order": 3033,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "retirement_pr": 3031,
+    "retirement_production_run": 47495746311,
+    "artifact": 15923115371,
+    "baseline_digest": "sha256:177d499b5ae2f37616d23dea2f068db14d277b5c16a04105dae4d1a9ea90d626",
+    "readback": "Protected #3031 run 47495746311 committed=true/replay=false, artifact 15923115371 baseline sha256:177d499b5ae2f37616d23dea2f068db14d277b5c16a04105dae4d1a9ea90d626. Actual downloaded Python comparison 15922152860→15923115371: all 2837 Activity rows exactly identical, 4518 Activity-source links preserved (4517 original plus one source-backed Cantor link), 1151 Polities, exact two old UUIDs removed. Public both retired UUIDs 404 and survivor 200 with 39 Activities all correctly labelled (25 German Empire, 6 Weimar Republic, 8 German Reich 1933–1945). #3030 corrected Cantor's original 1870–1897 Halle academic context to direct Prussian jurisdiction; no artificial split, no chronology change. Actual catalog has no collision with Germany (1871–1945)/독일(1871–1945). Use neutral period-scoped Germany rather than regime-specific German Empire, distinguish medieval Germany, FRG/GDR and post-1945 operational state identities without adjudicating postwar legal continuity. Historical designations, canonical key, UUID, retirement evidence and source links preserved. Remove two exact obsolete static Europe/Central Europe mappings only. No geometry mutation."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "germany-1871-1945-country-name-en",
+      "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+      "locale": "en",
+      "expected_name": "German Empire",
+      "replacement_name": "Germany (1871–1945)"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "germany-1871-1945-country-name-ko",
+      "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+      "locale": "ko",
+      "expected_name": "독일 제국",
+      "replacement_name": "독일(1871–1945)"
+    }
+  ]
+}
