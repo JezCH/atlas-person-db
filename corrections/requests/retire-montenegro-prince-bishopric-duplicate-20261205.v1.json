@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:montenegro-prince-bishopric-duplicate:2026-12-05:v1",
+  "release_order": 3019,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "relink_pr": 3016,
+    "production_apply": 47487376323,
+    "artifact": 15918604859,
+    "baseline_digest": "sha256:7885fccbbda1f28fed658f39e7caf4ea62e85ff68833e698fdd645103cfd398f",
+    "readback": "Protected #3016 run 47487376323 committed=true/replay=false. Downloaded Baseline A 15918604859 vs 15918896643: only original Petar II Activity owner changed; all 2837 Activity IDs and all 4517 source/locator links unchanged, date precision and notes preserved. Old Prince-Bishopric UUID public 200 with zero Activities/direct sources/governance, exactly two preferred names. Historical Montenegro survivor public 200 with all three original Activities and correct Prince-Bishopric, Principality and Kingdom labels. Identical Europe/Balkans static placement; no functions or overrides. Require exact two owned refs and zero external refs before retirement. No assertion of continuity with post-2006 state; no geometry change."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "montenegro-prince-bishopric-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "9e475189-82e1-48f1-b4b9-01fe47ac3343",
+        "canonical_key": "Prince-Bishopric of Montenegro",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "71838f1f-0098-4ab1-bbc4-8679f1683c1d",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Prince-Bishopric of Montenegro",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "몬테네그로 주교공국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
