@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T06:04:00.000Z",
+  "generated_at": "2026-12-05T06:09:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -529,7 +529,6 @@
     "cfe1faef-3a82-5b6c-b542-cff2bd667c6c": "europe",
     "d0108e15-f682-44bb-add4-c4ed6f4248c4": "europe",
     "d035cbd8-e7b1-5947-8542-c7dd356d52bb": "east-asia",
-    "d2686b62-0192-40ef-a95a-b3b652b78b39": "africa",
     "d292cfd5-9ef0-418c-b1a0-12ef30aed31d": "americas",
     "d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d": "europe",
     "d4101d4a-5abc-4c5a-ac77-ade74f4a9d95": "east-asia",
@@ -2220,7 +2219,6 @@
     "cf9b08ba-2b53-5f3b-a2b3-8b8d4f519337": "china",
     "d0108e15-f682-44bb-add4-c4ed6f4248c4": "central-europe",
     "d035cbd8-e7b1-5947-8542-c7dd356d52bb": "china",
-    "d2686b62-0192-40ef-a95a-b3b652b78b39": "maghreb-north-africa",
     "d292cfd5-9ef0-418c-b1a0-12ef30aed31d": "mesoamerica",
     "d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d": "britain-ireland",
     "d4101d4a-5abc-4c5a-ac77-ade74f4a9d95": "china",
