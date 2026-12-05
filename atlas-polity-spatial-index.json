@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T04:47:00.000Z",
+  "generated_at": "2026-12-05T05:25:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -434,7 +434,6 @@
     "a90248ce-3f17-41d7-a638-7d842297f79d": "west-asia",
     "aa2811b8-a509-5db2-82e8-5e133d99ae40": "americas",
     "aab6a809-8231-4e0b-9214-4eb076975928": "europe",
-    "abcc7d46-63a2-4ebb-a561-0955a369000a": "west-asia",
     "ac181549-e327-4982-93b5-2c411ad2bc9d": "americas",
     "ac18509d-6239-42e6-971c-42f3fe86d464": "europe",
     "ac1c2c4f-ce3f-54b3-87a2-c460fb28b86e": "africa",
@@ -2131,7 +2130,6 @@
     "a90248ce-3f17-41d7-a638-7d842297f79d": "mesopotamia",
     "aa2811b8-a509-5db2-82e8-5e133d99ae40": "caribbean",
     "aab6a809-8231-4e0b-9214-4eb076975928": "central-europe",
-    "abcc7d46-63a2-4ebb-a561-0955a369000a": "iranian-plateau",
     "ac181549-e327-4982-93b5-2c411ad2bc9d": "south-america",
     "ac18509d-6239-42e6-971c-42f3fe86d464": "iberia",
     "ac1c2c4f-ce3f-54b3-87a2-c460fb28b86e": "west-africa",

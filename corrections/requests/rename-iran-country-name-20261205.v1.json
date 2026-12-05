@@ -1,0 +1,33 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:iran-country-name:2026-12-05:v1",
+  "release_order": 3011,
+  "evidence": {
+    "user_direction": "Current country-first full normalization #1895",
+    "relink_pr": 3008,
+    "retirement_pr": 3009,
+    "retirement_production_run": 47483564037,
+    "artifact": 15917272911,
+    "baseline_digest": "sha256:2cd8c9a3eac9c095eccd0f350fecd72fbf8f09f88764ee06bf391bd6e30ad10a",
+    "readback": "Protected committed=true/replay=false; polities 1160 to 1159; exact comparison of both downloaded Baseline A artifacts proves every one of 2837 Activity rows and 4517 source links/locators unchanged by retirement; 2431 Persons. Old UUID public 404; survivor HTTP 200 all five original Activities, four Imperial and one Islamic Republic historical designations. Preserve UUID, canonical key, prior Iran redirect and historical period names; neutral preferred name only. No earlier dynasty, independent state or geometry merge."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "iran-country-name-en",
+      "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+      "locale": "en",
+      "expected_name": "Imperial State of Iran",
+      "replacement_name": "Iran"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "iran-country-name-ko",
+      "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+      "locale": "ko",
+      "expected_name": "이란 제국",
+      "replacement_name": "이란"
+    }
+  ]
+}
