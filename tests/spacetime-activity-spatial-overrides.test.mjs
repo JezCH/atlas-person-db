@@ -15,7 +15,7 @@ const EXPECTED = new Map([
   ["87ef772c-a363-4b1a-910b-93c2c90c3106", ["01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7", 1072, 1092, "west-asia", "iranian-plateau", "Isfahan"]],
   ["ca1b40e3-7854-453c-b34e-c854d8b87f53", ["01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7", 1040, 1063, "west-asia", "iranian-plateau", "Nishapur / Ray / Isfahan court sequence"]],
   ["c350d83a-ab5e-4c12-a48a-3157fb76509d", ["6539c314-ec29-42e0-a0c2-90991fb9ffd8", 1405, 1447, "south-asia", "northwest-south-asia", "Herat"]],
-  ["747c2472-b051-4412-8f7b-51f551a1ec17", ["68c83ef6-0023-5af9-a6e8-26ccf5b8e116", 1692, 1711, "west-asia", "arabia", "Rustaq"]],
+  ["747c2472-b051-4412-8f7b-51f551a1ec17", ["ac7279b2-da5c-42df-a217-ac60f16106ff", 1692, 1711, "west-asia", "arabia", "Rustaq"]],
   ["b8bd254a-612a-4a21-a625-ddc55ab9b763", ["a81055d7-ed0d-45a6-90c6-738e1a9ba94d", -165, -140, "europe", "eastern-europe", "Pontic steppe (Dnieper–Don)"]],
   ["5060c16c-b79d-42a2-92b0-d3c842fc86b4", ["70aedae1-9544-4e8a-bfd8-6feda3e142c7", 406, 406, "europe", "central-europe", "Rhine frontier (Mainz area)"]],
   ["fc4903bd-ab41-43c9-904d-3a0c0e0126e1", ["857597b9-4554-4eff-9b00-2441c7e09a47", 972, 972, "europe", "eastern-europe", "Dnieper rapids / Khortytsia"]],
