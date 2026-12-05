@@ -1,0 +1,270 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_milan_state_form_boundaries_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_STATE_FORM_BOUNDARY_PRECISION",
+  "release_order": 3036,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; prior Milan Lordship/Duchy continuity decision 20261007, already retired duplicate",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47496517183/artifacts/15922392583",
+    "baseline_digest": "sha256:261e650080a83ef0dadbb583f3ab2a81942e33e74c1e523f99b4725f16d922fe",
+    "decision": "Protected baseline rows and current public detail agree: all three Milan Activities have no designation. Existing 20261007 assertion defines Lordship 1330-03-15 to 1395-05-10 with Gregorian convention. Treccani distinguishes grant of ducal dignity on 1395-05-11 from solemn assumption on 1395-09-05; use already adopted grant boundary and derived previous day, not new chronology for lordship start or Duke death. Treccani Milan general entry documents Ambrosian Republic interruption 1447–1450, Sforza return 1450, Austrian possession and end of duchy 1796. Two separate ducal designation intervals, not continuous through republican interruption; year boundaries 1447 and 1450 approximate, no assertion of exact days or coverage of ambiguous transition-year activities. No Ambrosian Republic entity creation or retroactive Activity ownership claim. Current Beccaria Activity remains unchanged. Before merge verify no conflicting live ducal designations, exact source and count preflight, exact-head review. Neutral preferred Milan name deferred until all three labels are verified in Production."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "milan-1395-office-boundary-7fd09d0b",
+      "activity_id": "7fd09d0b-671a-4277-b18c-f815e65f415d",
+      "baseline_before": {
+        "person_id": "41596e6b-3183-4bf7-b4a6-96d6fbcabd28",
+        "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+        "role_id": "61038584-5468-415a-9853-d49379ad44b2",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1385,
+        "activity_end": 1395,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "41596e6b-3183-4bf7-b4a6-96d6fbcabd28",
+        "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+        "role_id": "61038584-5468-415a-9853-d49379ad44b2",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1385,
+        "activity_end": 1395,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "7fd09d0b-671a-4277-b18c-f815e65f415d",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1385,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1395,
+          "month": 5,
+          "day": 10,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Gian Galeazzo captured Bernabò in 1385 and reunited the Visconti dominion under his sole lordship. The imperial grant of ducal dignity on 11 May 1395 marks the already reviewed legal state-form transition; 10 May is the last day of the preceding modeled Lord office under the existing designation boundary convention. The two Activity UUIDs and one Milan polity identity remain unchanged.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "milan-1395-office-boundary-017af964",
+      "activity_id": "017af964-4093-48ce-ae31-2c8ee8d27258",
+      "baseline_before": {
+        "person_id": "41596e6b-3183-4bf7-b4a6-96d6fbcabd28",
+        "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+        "role_id": "2d2f3b9c-5518-5469-961b-e9e8f2a15870",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1395,
+        "activity_end": 1402,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "41596e6b-3183-4bf7-b4a6-96d6fbcabd28",
+        "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+        "role_id": "2d2f3b9c-5518-5469-961b-e9e8f2a15870",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1395,
+        "activity_end": 1402,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "017af964-4093-48ce-ae31-2c8ee8d27258",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1395,
+          "month": 5,
+          "day": 11,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1402,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Gian Galeazzo received the imperial grant of ducal dignity on 11 May 1395 and solemnly assumed it on 5 September; this Activity uses the legal grant boundary already adopted in the Milan continuity review. He remained Duke until his death in 1402. He had unified the Visconti dominion in 1385. The existing Duke office Activity and same Milan polity identity are preserved.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": [
+          {
+            "source_id": "0db3d406-def5-42ca-bfef-b74ac30a5196",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/gian-galeazzo-visconti_%28Dizionario-di-Storia%29/"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "milan-treccani-state-history-1447-1450-1796",
+      "exact_before": {
+        "source_absent_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b1"
+      },
+      "exact_after": {
+        "source": {
+          "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b1",
+          "source_key": "bibliographic:treccani:milano:ducal-state-periods:20261206",
+          "source_type": "reference_encyclopedia",
+          "title": "Milano — Treccani",
+          "canonical_url": "https://www.treccani.it/enciclopedia/milano/",
+          "citation_text": "Treccani documents the 1395 ducal grant, the Ambrosian Republic after the death of Filippo Maria in 1447, Sforza's return to Milan in 1450, Austrian possession of the duchy and its termination by the French conquest in 1796.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "milan-ducal-phase-3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2",
+      "exact_before": {
+        "designation_absent_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2",
+          "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+          "designation_type": "state_form",
+          "valid_from_year": 1395,
+          "valid_from_month": 5,
+          "valid_from_day": 11,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1447,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Visconti ducal phase through the 1447 republican interruption. Approximate year end is not evidence of day-level boundary."
+        },
+        "names": [
+          {
+            "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b3",
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2",
+            "locale": "en",
+            "name": "Duchy of Milan",
+            "is_preferred": true
+          },
+          {
+            "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b4",
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2",
+            "locale": "ko",
+            "name": "밀라노 공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2",
+            "source_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b1",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/milano/"
+          },
+          {
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b2",
+            "source_id": "0db3d406-def5-42ca-bfef-b74ac30a5196",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/gian-galeazzo-visconti_%28Dizionario-di-Storia%29/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "milan-ducal-phase-3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5",
+      "exact_before": {
+        "designation_absent_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5",
+          "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+          "designation_type": "state_form",
+          "valid_from_year": 1450,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1796,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Restored duchy under Sforza and subsequent dynastic rulers, including Austrian Habsburg jurisdiction in Beccaria's interval, through French conquest. Approximate year-level bounds; no claim of continuous ducal form during 1447–1450."
+        },
+        "names": [
+          {
+            "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b6",
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5",
+            "locale": "en",
+            "name": "Duchy of Milan",
+            "is_preferred": true
+          },
+          {
+            "id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b7",
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5",
+            "locale": "ko",
+            "name": "밀라노 공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5",
+            "source_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b1",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/milano/"
+          },
+          {
+            "polity_designation_id": "3ad3e17d-43d0-4ab3-9d9e-b245e04d32b5",
+            "source_id": "0db3d406-def5-42ca-bfef-b74ac30a5196",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/gian-galeazzo-visconti_%28Dizionario-di-Storia%29/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "activity_temporal_precision_updates": 2,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
