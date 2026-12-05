@@ -56,9 +56,22 @@ test("German polity names are bounded and the FRG Korean name is no longer perio
   );
 });
 
-test("Germany repair requires no Spatial mutation", () => {
+test("September Germany repair required no Spatial mutation; later approved regime retirement preserves the surviving country and distinct FRG", () => {
   assert.equal(plan.result.spatial_mutation_required, false);
-  for (const polityId of [GERMANY, WEIMAR, FRG]) {
+  const retirement = JSON.parse(fs.readFileSync(new URL("../corrections/requests/retire-german-reich-state-form-duplicates-20261205.v1.json", import.meta.url), "utf8"));
+  const survivor = "4203b03f-524f-5466-b718-37b72ae61e38";
+  assert.equal(retirement.review_status, "approved");
+  assert.equal(retirement.operations.length, 2);
+  assert.deepEqual(new Set(retirement.operations.map(op => op.expected_polity.id)), new Set([GERMANY, WEIMAR]));
+  for (const op of retirement.operations) {
+    assert.equal(op.type, "retire_polity_if_orphan");
+    assert.equal(op.survivor_polity_id, survivor);
+    assert.equal(op.expected_external_reference_total, 0);
+    assert.equal(Object.hasOwn(spatial.polity_geography, op.expected_polity.id), false);
+    assert.equal(Object.hasOwn(spatial.polity_subregions, op.expected_polity.id), false);
+  }
+  assert.notEqual(survivor, FRG);
+  for (const polityId of [survivor, FRG]) {
     assert.equal(spatial.polity_geography[polityId], "europe");
     assert.equal(spatial.polity_subregions[polityId], "central-europe");
   }
