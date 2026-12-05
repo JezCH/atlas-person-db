@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T06:09:00.000Z",
+  "generated_at": "2026-12-05T06:15:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -777,7 +777,6 @@
     "8e2a0e63-9115-4236-8632-81f9c1979e80": "oceania",
     "6117ed42-3fff-4aa9-bed0-78e4cc8af970": "americas",
     "7326adc8-b70d-4349-a37e-cfe67200fa03": "south-asia",
-    "f7564dcc-b9b8-4826-b5a2-761d9c1461f7": "europe",
     "2f1c9873-ad68-4e35-b871-99840fcbecbc": "west-asia",
     "b42a54aa-60c3-4559-9364-5f007550d12b": "europe",
     "88defb71-c038-49c7-b744-6f826f441a54": "oceania",
@@ -2464,7 +2463,6 @@
     "8e2a0e63-9115-4236-8632-81f9c1979e80": "pacific-islands",
     "6117ed42-3fff-4aa9-bed0-78e4cc8af970": "north-america",
     "7326adc8-b70d-4349-a37e-cfe67200fa03": "northwest-south-asia",
-    "f7564dcc-b9b8-4826-b5a2-761d9c1461f7": "italy",
     "2f1c9873-ad68-4e35-b871-99840fcbecbc": "arabia",
     "b42a54aa-60c3-4559-9364-5f007550d12b": "western-europe",
     "88defb71-c038-49c7-b744-6f826f441a54": "pacific-islands",
