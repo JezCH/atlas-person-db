@@ -1,0 +1,48 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:lithuania-urbino-country-names:2026-12-06:v1",
+  "release_order": 3037,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "designation_pr": 3034,
+    "production_apply": 47538910947,
+    "artifact": 15940069958,
+    "baseline_digest": "sha256:261e650080a83ef0dadbb583f3ab2a81942e33e74c1e523f99b4725f16d922fe",
+    "readback": "Actual protected apply committed=true, dry_run=false. Downloaded before/after artifacts 15922392583 and 15940069958: all 2837 Activity row objects and all identity catalogs exactly equal, all 4518 Activity source links preserved; +3 designations/+6 designation names/+6 designation source links. Public detail 200 on exact two UUIDs: all nine Lithuania Activities (8 Grand Duchy/1 Kingdom) and both Urbino Activities (2 Duchy) select correct temporal labels. Exact full baseline catalog checked no existing proposed names. Lithuania (pre-Commonwealth) distinguishes the modeled historical identity from the separately retained Republic of Lithuania, Council of Lithuania and Commonwealth; qualifier is not a claim the Grand Duchy disappeared in 1569. Urbino is state identity, not personal lord title or present-day municipality. Preserve canonical keys, UUIDs, all existing temporal designations, source links, role, chronology, geometry. No other mutations."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "lithuania-en",
+      "polity_id": "09d99219-3553-480d-bb56-30a21e535b88",
+      "locale": "en",
+      "expected_name": "Grand Duchy of Lithuania",
+      "replacement_name": "Lithuania (pre-Commonwealth)"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "lithuania-ko",
+      "polity_id": "09d99219-3553-480d-bb56-30a21e535b88",
+      "locale": "ko",
+      "expected_name": "리투아니아 대공국",
+      "replacement_name": "리투아니아(연방 이전)"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "urbino-en",
+      "polity_id": "1f771de0-a4f9-440c-94c0-1a9bb8f83ae0",
+      "locale": "en",
+      "expected_name": "Duchy of Urbino",
+      "replacement_name": "Urbino"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "urbino-ko",
+      "polity_id": "1f771de0-a4f9-440c-94c0-1a9bb8f83ae0",
+      "locale": "ko",
+      "expected_name": "우르비노 공국",
+      "replacement_name": "우르비노"
+    }
+  ]
+}
