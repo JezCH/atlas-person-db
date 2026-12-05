@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3036,
+  "head_sha": "5870b9c9c955af276624ace7cc8b4fa2b393ce7c",
+  "plan_path": "corrections/plans/polity-milan-state-form-boundaries-20261206.v1.json",
+  "batch_id": "country_first_milan_state_form_boundaries_20261206_v1",
+  "activity_ids": [
+    "7fd09d0b-671a-4277-b18c-f815e65f415d",
+    "017af964-4093-48ce-ae31-2c8ee8d27258"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 1,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 1,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 2,
+    "designation_names": 4,
+    "designation_sources": 4,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
