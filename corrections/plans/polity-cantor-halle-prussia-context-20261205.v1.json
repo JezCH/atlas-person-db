@@ -1,0 +1,108 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_cantor_halle_prussian_context_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_PRUSSIA_LOCAL_ACADEMIC_CONTEXT_RELINK",
+  "release_order": 3030,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first #1895, preserve original continuous Activity and distinct Prussia/Reich identity",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47494850266/artifacts/15922420763",
+    "baseline_digest": "sha256:d2e8735cf5aff52dde058b73e59b99427052f7ad2bb32fa16c8f0179ce8d49ac",
+    "decision": "Country-first #1895, German #3027 protected 47494850266 artifact 15922420763 sha256:d2e8735cf5aff52dde058b73e59b99427052f7ad2bb32fa16c8f0179ce8d49ac. Exact downloaded baseline row 6b9bd32a-b64f-4a02-a1ff-daa72772a8eb spans 1870–1897 with academic research at Halle. MacTutor directly documents the April 1870 achievement and ongoing research at Halle; the original Activity is deliberately a continuous major-contribution interval and must not be truncated or split merely to fit the 1871 Reich boundary. Contemporary Encyclopaedia Britannica 9th ed Halle entry identifies city as Prussian Saxony/Merseburg; 1911 edition corroborates (https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Halle). Halle municipal biography https://halle.de/kultur-tourismus/stadtgeschichte/bekannte-persoenlichkeiten/beruehmte-hallenser/details/cantor-georg documents uninterrupted Halle employment 1869–1913. Existing Prussia identity already models scientific activities (Euler, Lagrange, Weierstrass, Helmholtz) and kings/ministers through 1918 separately from Reich; specific jurisdiction for this local academic Activity throughout 1870–1897 is better than artificial split or invented pre-1871 Reich. Same static europe/central-europe and no functions/overrides. Retain original Activity ID, dates, role, relation and original source; append one source-backed jurisdiction explanation and one new source link. Preserve other 39 German activities and all independent states. No new political identity, no physical deletion, no geometry change."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "cantor-halle-prussia-1870-1897",
+      "activity_id": "6b9bd32a-b64f-4a02-a1ff-daa72772a8eb",
+      "baseline_before": {
+        "person_id": "736ea892-31ca-4464-8351-58befe6cd6c2",
+        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1870,
+        "activity_end": 1897,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "736ea892-31ca-4464-8351-58befe6cd6c2",
+        "polity_id": "a5982b52-4f13-53c3-93f6-3cfe5075d630",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1870,
+        "activity_end": 1897,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "6b9bd32a-b64f-4a02-a1ff-daa72772a8eb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1870,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1897,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "At Halle, Cantor solved a uniqueness problem on trigonometric series in 1870, developed set theory and infinite cardinality in the 1870s and 1880s, and continued major set-theoretic publications during the 1890s. The 1897 end is a representative major-contribution boundary, not a claim of retirement or lifetime endpoint. Halle was in the Prussian Province of Saxony throughout the recorded interval; the Kingdom of Prussia remained the direct political jurisdiction across the 1871 formation of the German Empire. ATLAS uses the existing Prussian polity for this continuous local academic activity, not an assertion of an imperial German state in 1870 or separate national sovereignty for Prussia after 1871.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": [
+          {
+            "source_id": "9d6416ae-39c2-4a2d-87ad-cfc9142c7c31",
+            "source_locator_key": "https://en.wikisource.org/wiki/Encyclop%C3%A6dia_Britannica%2C_Ninth_Edition/Halle"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "halle-prussian-saxony-contemporary-reference",
+      "exact_before": {
+        "source_absent_id": "9d6416ae-39c2-4a2d-87ad-cfc9142c7c31"
+      },
+      "exact_after": {
+        "source": {
+          "id": "9d6416ae-39c2-4a2d-87ad-cfc9142c7c31",
+          "source_key": "bibliographic:britannica-9th:halle-prussian-saxony:20261205",
+          "source_type": "reference_work",
+          "title": "Halle — Encyclopaedia Britannica, Ninth Edition",
+          "canonical_url": "https://en.wikisource.org/wiki/Encyclop%C3%A6dia_Britannica%2C_Ninth_Edition/Halle",
+          "citation_text": "The nineteenth-century entry identifies Halle as a city of Prussian Saxony in the Merseburg government district, describing its university and jurisdiction during the period of Cantor's local scientific career.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 1,
+    "new_activity_source_links": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
