@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T07:47:44.000Z",
+  "generated_at": "2026-12-05T15:00:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -212,7 +212,6 @@
     "454a0abe-8160-4ba0-b88b-b5e4674414e4": "oceania",
     "4571d2d1-b475-400f-90d1-195259a69524": "west-asia",
     "45b5c3f2-f28b-42ea-857d-2d3450132dbe": "east-asia",
-    "45ea6210-7f4b-4270-96a3-bec278d65ff9": "africa",
     "46534f7e-9247-5644-b5ad-9525c3d4f5d6": "east-asia",
     "46740a29-a891-5ff8-9804-0f8aba62e71e": "east-asia",
     "4758cbf5-3f11-4f4d-9cce-489a1b17f8e5": "africa",
@@ -1906,7 +1905,6 @@
     "454a0abe-8160-4ba0-b88b-b5e4674414e4": "australasia",
     "4571d2d1-b475-400f-90d1-195259a69524": "anatolia",
     "45b5c3f2-f28b-42ea-857d-2d3450132dbe": "japan",
-    "45ea6210-7f4b-4270-96a3-bec278d65ff9": "west-africa",
     "46740a29-a891-5ff8-9804-0f8aba62e71e": "china",
     "4758cbf5-3f11-4f4d-9cce-489a1b17f8e5": "southern-africa",
     "47f869f7-da91-41f6-b191-093a82c9585c": "iranian-plateau",
