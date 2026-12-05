@@ -1,0 +1,249 @@
+{
+  "schema": "atlas-reviewed-spatial-bindings/v1",
+  "shard_id": "zz-country-first-rome-republic-preserve-20261205",
+  "baseline": "27c07e844f8ae669e2d48f35cbae8f204bbfe17c",
+  "reviewed_at": "2026-12-05T00:52:00.000Z",
+  "bindings": [],
+  "activity_overrides": [
+    {
+      "activity_id": "00372b24-d833-4c52-a513-78a53ba9adcb",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -210,
+      "expected_end_year": -201,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "0fb7bdde-df92-4018-b023-543090cf382e",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -133,
+      "expected_end_year": -133,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "15ccc4dc-c5e7-4cfc-b7c2-686d33005090",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -123,
+      "expected_end_year": -122,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "1e1e972d-874b-5301-aaa6-c32a62b36eae",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -49,
+      "expected_end_year": -44,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "27f8ca59-80d3-4e52-84c6-370ce06e077c",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -43,
+      "expected_end_year": -36,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "53580146-2cef-447c-9a71-f4d5749c5c06",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -63,
+      "expected_end_year": -63,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "57ada961-7b6c-433a-92ac-7cded70d73b9",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -70,
+      "expected_end_year": -53,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "6c7e0f1c-d843-4b8a-a436-fad247840b31",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -73,
+      "expected_end_year": -71,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "7706d992-6195-42ee-8762-00552a803c7e",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -44,
+      "expected_end_year": -42,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "8f1dbd01-3bb5-432d-98ea-42cbe6791d07",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -63,
+      "expected_end_year": -63,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "9266af29-89bc-4c46-ab00-9fb1ab7a2125",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -107,
+      "expected_end_year": -86,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "94a204a9-e104-4f35-b36f-3c0bf0a473bd",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -54,
+      "expected_end_year": -54,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "a229facb-70d0-4035-9461-02b31c46ab55",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -37,
+      "expected_end_year": -37,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "aa448c87-0256-4bbe-8880-f0cd833bffbb",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -70,
+      "expected_end_year": -48,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "b6b1df1d-0b6f-4f07-8d5d-8f15a605ae4f",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -82,
+      "expected_end_year": -79,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "f5896e9b-8e4c-450f-ab84-6aad779ef65a",
+      "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_start_year": -43,
+      "expected_end_year": -30,
+      "reason": "Preserve the reviewed Roman Republic polity-context Italy leaf for this exact original Activity after #2999 same-state relink and #3002 retirement. This is an inherited political-context display anchor, not a claim about the individual's physical whereabouts. Existing imperial temporal capital functions are unchanged.",
+      "source_refs": [
+        "https://github.com/JezCH/atlas-person-db/blob/27c07e844f8ae669e2d48f35cbae8f204bbfe17c/spatial/reviewed-bindings/0000-migrated-baseline.index.json — reviewed Roman Republic europe/italy binding",
+        "https://github.com/JezCH/atlas-person-db/pull/2999 — exact original Activity and same-state identity relink",
+        "https://www.metmuseum.org/essays/the-roman-republic — republican Roman political context"
+      ],
+      "region_code": "europe",
+      "subregion_code": "italy",
+      "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    }
+  ]
+}
