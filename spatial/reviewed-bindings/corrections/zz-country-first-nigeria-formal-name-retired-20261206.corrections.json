@@ -2,7 +2,7 @@
   "schema": "atlas-reviewed-spatial-corrections/v1",
   "correction_id": "zz-country-first-nigeria-formal-name-retired-20261206",
   "baseline": "c842dcfd99f483af68dd425d279d3d439c5c6fbb",
-  "reviewed_at": "2026-12-06T00:00:00.000+09:00",
+  "reviewed_at": "2026-12-05T15:00:00.000Z",
   "changes": [
     {
       "polity_id": "45ea6210-7f4b-4270-96a3-bec278d65ff9",
