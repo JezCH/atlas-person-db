@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:cordoba-reintroduced-caliphate:2026-12-05:v1",
+  "release_order": 3023,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "relink_pr": 3022,
+    "production_apply": 47489199401,
+    "artifact": 15919463901,
+    "baseline_digest": "sha256:fbc0436c666e3b4099e20974c6b39e9517b382ba9ebb89917a2423f1d024397d",
+    "readback": "Protected #3022 run 47489199401 succeeded; exact downloaded Baseline A 15919209536→15919463901 (sha256:fbc0436c666e3b4099e20974c6b39e9517b382ba9ebb89917a2423f1d024397d): identical 2837 activity UUIDs and exact normalized source arrays/locators, only al-Zahrawi row changed polity owner/catalog display fields. Public old caliphate UUID 200, no activities/direct sources/governance, exact two preferred names. Survivor 200, four original Activities with two Emirate/two Caliphate historical labels. Actual public compact population and deployed spatial index, compared to main e5dd53b, run through exact model/compile: 2837 unique placed, 0 unresolved, relinked al-Zahrawi identical Europe/Iberia 1000 segment before and after. Require exact two owned refs and zero external refs in protected dry-run, otherwise no deletion. Prior old caliphate UUID already retired; this is the newly recreated different UUID. Keep historical names, Activity rows and authoring evidence, no geometry change."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "cordoba-reintroduced-caliphate-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "2d3c9101-f215-4eb7-b1d0-1a110d63f8a9",
+        "canonical_key": "Caliphate of Cordoba",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "dd89dd8d-f816-4a07-b5a3-a2556da90296",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Caliphate of Cordoba",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "코르도바 칼리파국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
