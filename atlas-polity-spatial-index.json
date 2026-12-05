@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T06:35:00.000Z",
+  "generated_at": "2026-12-05T07:05:37.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -244,7 +244,6 @@
     "52e87703-d742-5a74-ad81-7d4cc3aafed9": "africa",
     "53eac379-ca08-4cae-b8cd-3f4adcc090e0": "europe",
     "53ebd964-cad0-4179-b65e-b7a521bade44": "americas",
-    "5403c578-0c9e-4ddf-9ba9-61e5efecd06d": "central-asia",
     "54194344-7011-4d3d-8e7d-779dea340eaf": "americas",
     "54301ac6-4fa1-5137-a300-f3eba9aaaa09": "east-asia",
     "54433b65-1eb1-5c41-b440-6c4de8e18417": "east-asia",
@@ -1940,7 +1939,6 @@
     "52e87703-d742-5a74-ad81-7d4cc3aafed9": "west-africa",
     "53eac379-ca08-4cae-b8cd-3f4adcc090e0": "eastern-europe",
     "53ebd964-cad0-4179-b65e-b7a521bade44": "north-america",
-    "5403c578-0c9e-4ddf-9ba9-61e5efecd06d": "western-central-asia",
     "54194344-7011-4d3d-8e7d-779dea340eaf": "south-america",
     "54301ac6-4fa1-5137-a300-f3eba9aaaa09": "china",
     "5466f89f-f258-4b21-91b2-73d3ba972691": "italy",

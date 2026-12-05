@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:bukhara-country-name:2026-12-05:v1",
+  "release_order": 3028,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "retirement_pr": 3026,
+    "retirement_production_run": 47492198621,
+    "artifact": 15920821900,
+    "baseline_digest": "sha256:bca8c16596c2339eed1eb1d668088f58108666ae9659c3c73e1bf7944ead1689",
+    "readback": "Protected #3026 run 47492198621 committed=true/replay=false, artifact 15920821900 baseline sha256:bca8c16596c2339eed1eb1d668088f58108666ae9659c3c73e1bf7944ead1689. Actual Python comparison of baseline 15920896415→15920821900 confirms all 2837 Activity rows exactly identical including all normalized source links and locators, 4517 source links, exactly the old Emirate polity removed, 1153 Polities. Public old UUID 404, survivor 200 with two original Activities and correct Khanate/Emirate labels. Full actual model+compile before retirement: 2837 placed, 0 unresolved, Shah Murad's full compiled segment equal except polity ID, source and survivor same static western-central-asia. Choose 'Bukhara' / '부하라' neutral preferred country name, retaining canonical key and historical names; no merger with later People's Republic or unrelated Bukhara geography. Remove only obsolete retired static binding. Existing spatial owner unchanged."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bukhara-country-name-en",
+      "polity_id": "d3a7c1ef-e3bd-4a11-9cce-4c3e7bb7c6b0",
+      "locale": "en",
+      "expected_name": "Khanate of Bukhara",
+      "replacement_name": "Bukhara"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bukhara-country-name-ko",
+      "polity_id": "d3a7c1ef-e3bd-4a11-9cce-4c3e7bb7c6b0",
+      "locale": "ko",
+      "expected_name": "부하라 칸국",
+      "replacement_name": "부하라"
+    }
+  ]
+}
