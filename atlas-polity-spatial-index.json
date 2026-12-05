@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T05:25:00.000Z",
+  "generated_at": "2026-12-05T06:04:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -471,7 +471,6 @@
     "b9166088-bab0-4cd3-a8d0-bf2c7cb102c5": "americas",
     "b9303501-e0a6-5d8a-82dc-0f92eb1e8e26": "americas",
     "b9cc845c-4149-4a02-b3ae-efa190b2fcc4": "europe",
-    "ba424ce6-8f01-4dca-9f78-61b76aecbc4d": "europe",
     "ba453e0c-a8d3-4cde-aead-0efd52291697": "americas",
     "ba7a7e2d-3ba5-5a54-a98f-88294d3429f7": "europe",
     "bb87c6d6-bc33-4a57-a01c-c6cbfa3b7ee3": "europe",
@@ -2166,7 +2165,6 @@
     "b9166088-bab0-4cd3-a8d0-bf2c7cb102c5": "caribbean",
     "b9303501-e0a6-5d8a-82dc-0f92eb1e8e26": "north-america",
     "b9cc845c-4149-4a02-b3ae-efa190b2fcc4": "central-europe",
-    "ba424ce6-8f01-4dca-9f78-61b76aecbc4d": "italy",
     "ba453e0c-a8d3-4cde-aead-0efd52291697": "caribbean",
     "bb87c6d6-bc33-4a57-a01c-c6cbfa3b7ee3": "central-europe",
     "bb92cac6-244e-4b82-8dc3-4b8014c23f06": "anatolia",
