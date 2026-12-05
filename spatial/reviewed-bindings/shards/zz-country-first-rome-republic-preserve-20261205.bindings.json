@@ -36,6 +36,19 @@
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
     },
     {
+      "activity_id": "14c661dc-f1d4-47f6-9ab4-9d2c0abdd9d4",
+      "expected_polity_id": "94e86060-4ce8-4fc2-b690-856ef0bc9424",
+      "expected_start_year": 1752,
+      "expected_end_year": 1760,
+      "reason": "Alaungpaya founded the Konbaung polity from Shwebo; retain broad mainland Southeast Asian political context, not a single residence.",
+      "source_refs": [
+        "https://www.cambridge.org/core/journals/journal-of-southeast-asian-history/article/burmese-sources-for-the-history-of-the-konbaung-period-17521885/7D086F4B750FBBD52BA7F870E5E22E98"
+      ],
+      "region_code": "southeast-asia",
+      "subregion_code": "mainland-southeast-asia",
+      "location_label": "Konbaung Burma / Shwebo"
+    },
+    {
       "activity_id": "15ccc4dc-c5e7-4cfc-b7c2-686d33005090",
       "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
       "expected_start_year": -123,
@@ -49,6 +62,19 @@
       "region_code": "europe",
       "subregion_code": "italy",
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "17b5c740-5ef7-47d3-a548-271df31431a5",
+      "expected_polity_id": "dfb405ef-e63a-4ac1-afc4-030ee699fbf6",
+      "expected_start_year": 1871,
+      "expected_end_year": 1871,
+      "reason": "Paris Commune political activity in Paris is established by the French National Assembly historical record.",
+      "source_refs": [
+        "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/troisieme-republique/la-commune-de-paris"
+      ],
+      "region_code": "europe",
+      "subregion_code": "western-europe",
+      "location_label": "Paris Commune / Paris"
     },
     {
       "activity_id": "1e1e972d-874b-5301-aaa6-c32a62b36eae",
@@ -66,6 +92,19 @@
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
     },
     {
+      "activity_id": "213fcb05-2128-400b-a49a-968e55cce147",
+      "expected_polity_id": "f9f9d1fa-3bb6-4c57-b00e-5853b9a07a1a",
+      "expected_start_year": 1936,
+      "expected_end_year": 1939,
+      "reason": "Azaña's Spanish republican authority belongs to the Iberian political context, without assuming a fixed wartime capital.",
+      "source_refs": [
+        "https://prensahistorica.mcu.es/ii_republica/en/cms/elemento.do?id=ms%2Fii_republica%2Fpaginas%2FPolitica_y_derechos_sociales.html"
+      ],
+      "region_code": "europe",
+      "subregion_code": "iberia",
+      "location_label": "Spanish Second Republic"
+    },
+    {
       "activity_id": "27f8ca59-80d3-4e52-84c6-370ce06e077c",
       "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
       "expected_start_year": -43,
@@ -79,6 +118,19 @@
       "region_code": "europe",
       "subregion_code": "italy",
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "2ec54a4e-73a4-4172-84fb-8da3cd494227",
+      "expected_polity_id": "dd896829-8e8f-4199-8b2a-b234fcb0a27e",
+      "expected_start_year": 1919,
+      "expected_end_year": 1919,
+      "reason": "Béla Kun's Hungarian Soviet Republic is a Central European political activity, without a claim of permanent personal presence.",
+      "source_refs": [
+        "https://encyclopedia.yivo.org/article/1605"
+      ],
+      "region_code": "europe",
+      "subregion_code": "central-europe",
+      "location_label": "Hungarian Soviet Republic / Budapest"
     },
     {
       "activity_id": "53580146-2cef-447c-9a71-f4d5749c5c06",
@@ -109,6 +161,32 @@
       "region_code": "europe",
       "subregion_code": "italy",
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "587f5bb9-39ee-44a9-9e14-436557befb6d",
+      "expected_polity_id": "6e672de8-6c4e-4b12-b31e-6b18a6af7c2e",
+      "expected_start_year": 1917,
+      "expected_end_year": 1917,
+      "reason": "Kerensky's Provisional Government and its fall in Petrograd anchor this Russian political context.",
+      "source_refs": [
+        "https://nzhistory.govt.nz/war/russian-empire-facts"
+      ],
+      "region_code": "europe",
+      "subregion_code": "russia-volga",
+      "location_label": "Russian Provisional Government / Petrograd"
+    },
+    {
+      "activity_id": "69ee519e-d661-41cc-99ca-8e221d33c702",
+      "expected_polity_id": "35b29de2-9cb7-4ac3-9951-7158483d5470",
+      "expected_start_year": 1925,
+      "expected_end_year": 1949,
+      "reason": "Hari Singh's Jammu and Kashmir political context spans multiple geographic zones; use the broad northwestern South Asian leaf, not a precise territorial boundary.",
+      "source_refs": [
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/582689901"
+      ],
+      "region_code": "south-asia",
+      "subregion_code": "northwest-south-asia",
+      "location_label": "Jammu and Kashmir princely state"
     },
     {
       "activity_id": "6c7e0f1c-d843-4b8a-a436-fad247840b31",
@@ -201,6 +279,19 @@
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
     },
     {
+      "activity_id": "a9402465-e7f8-4d1b-8e9b-0cece14eac39",
+      "expected_polity_id": "e3238e87-32f2-4a53-b61f-757cca1738d3",
+      "expected_start_year": 1957,
+      "expected_end_year": 1987,
+      "reason": "Bourguiba's Tunisian presidency is placed in the Maghreb political context.",
+      "source_refs": [
+        "https://www.bourguiba.com/language/en/timeline/"
+      ],
+      "region_code": "africa",
+      "subregion_code": "maghreb-north-africa",
+      "location_label": "Republic of Tunisia"
+    },
+    {
       "activity_id": "aa448c87-0256-4bbe-8880-f0cd833bffbb",
       "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
       "expected_start_year": -70,
@@ -231,6 +322,32 @@
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
     },
     {
+      "activity_id": "daf6ea5a-934e-44be-abb8-b517f68e926c",
+      "expected_polity_id": "d1f0ffd7-b92f-4106-84dc-e55700b3a110",
+      "expected_start_year": 1940,
+      "expected_end_year": 1944,
+      "reason": "Contemporary Nanjing ceremony records identify Wang Jingwei's government; contextual China leaf does not adjudicate sovereignty.",
+      "source_refs": [
+        "https://ddr.densho.org/ddr-njpa-1-1040/"
+      ],
+      "region_code": "east-asia",
+      "subregion_code": "china",
+      "location_label": "Nanjing Reorganized National Government"
+    },
+    {
+      "activity_id": "eb636c94-604d-485f-9535-fd2e73ce028d",
+      "expected_polity_id": "d8c9a66f-11cb-4fc2-a71e-77247d70ffa5",
+      "expected_start_year": 1963,
+      "expected_end_year": 1965,
+      "reason": "Ben Bella's Algerian presidency is attested in US diplomatic records; broad Maghreb context.",
+      "source_refs": [
+        "https://history.state.gov//historicaldocuments/frus1964-68v24/persons"
+      ],
+      "region_code": "africa",
+      "subregion_code": "maghreb-north-africa",
+      "location_label": "Republic of Algeria"
+    },
+    {
       "activity_id": "f5896e9b-8e4c-450f-ab84-6aad779ef65a",
       "expected_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
       "expected_start_year": -43,
@@ -244,6 +361,19 @@
       "region_code": "europe",
       "subregion_code": "italy",
       "location_label": "로마 공화정의 기존 정치체 권역 (이탈리아)"
+    },
+    {
+      "activity_id": "fcbe0f28-21dd-47d3-8a65-5417084a5cd2",
+      "expected_polity_id": "d8308e2e-f1b0-41cd-9824-782100033148",
+      "expected_start_year": 1957,
+      "expected_end_year": 1961,
+      "reason": "Mohammed V's Moroccan kingship belongs to the Maghreb; no exact residence asserted.",
+      "source_refs": [
+        "https://www.islam.museum/en/person/mohammed-v-of-morocco/"
+      ],
+      "region_code": "africa",
+      "subregion_code": "maghreb-north-africa",
+      "location_label": "Kingdom of Morocco"
     }
   ]
 }
