@@ -1,0 +1,263 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_iran_modern_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_IRAN_MONARCHY_REPUBLIC_CONTINUITY_RELINK",
+  "release_order": 3008,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Current user-approved country-first whole-population normalization #1895.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47466774421/artifacts/15909821582",
+    "baseline_digest": "sha256:53130da0b5e638985e5f34032864cf6d513c6ece9eea7940bd1b499771a360c6",
+    "sources": [
+      "https://www.cambridge.org/core/books/abs/cambridge-history-of-iran/iranian-foreign-policy-19211979/AD3AF33B62ECAFBC0F94AC66EC1187DF",
+      "https://www.iranicaonline.org/articles/constitution-of-the-islamic-republic/",
+      "https://www.un.org/en/about-us/member-states/iran",
+      "https://www.iranicaonline.org/articles/khomeini/"
+    ],
+    "decision": "UN membership records explicitly treat the Islamic Republic designation as a change of Iran's name, not a newly admitted sovereign state. Cambridge History of Iran dates the Pahlavi monarchy 1925–1979, and Iranica describes the revolution and replacement constitution. Under the current country-first contract, the constitutional rupture is not a sovereign state extinction, territorial division or independent founding. Retain existing Imperial State UUID with four Activities and earlier Iran retirement redirect (#2045). Relink only Khomeini's original Supreme Leader Activity (1979-12-03–1989-06-03), preserving two exact normalized sources/locators, role, notes, dates. Existing four Pahlavi-era activities unchanged. Conventional year-level state-form boundaries 1925–1979 and 1979–open-ended; shared transition year is not a statement of concurrent regimes. No invented exact day or end date. Prior dynasties, territorial rupture cases, pre-republic revolutionary organizations and other polities remain outside this bounded unit. Both IDs have identical west-asia/iranian-plateau static spatial binding, no override or place-function. Full actual before/after compile, protected dry-run, apply and public readback required before guarded retirement and neutral preferred name."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "iran-khomeini-same-country",
+      "activity_id": "7d66ba41-23aa-43dc-a6d0-bea168b9fdb9",
+      "baseline_before": {
+        "person_id": "9f427958-fc34-47a7-bf9a-f07eab0a0229",
+        "role_id": "d4073aaa-7846-4ff4-b96b-149a9e16b25e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1979,
+        "activity_end": 1989,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "9f427958-fc34-47a7-bf9a-f07eab0a0229",
+        "role_id": "d4073aaa-7846-4ff4-b96b-149a9e16b25e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1979,
+        "activity_end": 1989,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+        "activity_id": "7d66ba41-23aa-43dc-a6d0-bea168b9fdb9",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1979,
+          "month": 12,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1989,
+          "month": 6,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "pahlavi-period",
+      "exact_before": {
+        "source_absent_id": "c42907d5-5ad8-4f1a-92fb-5126f8aad1b2"
+      },
+      "exact_after": {
+        "source": {
+          "id": "c42907d5-5ad8-4f1a-92fb-5126f8aad1b2",
+          "source_key": "bibliographic:country-continuity-iran:pahlavi-period:20261205",
+          "source_type": "web_bibliographic_reference",
+          "title": "Iranian Foreign Policy, 1921–1979 — Cambridge History of Iran",
+          "canonical_url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-iran/iranian-foreign-policy-19211979/AD3AF33B62ECAFBC0F94AC66EC1187DF",
+          "citation_text": "The Pahlavi dynasty began with Reza Shah's accession in 1925 and ended with the overthrow of Mohammad Reza Shah in 1979; Iran became an Islamic Republic.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "republic-constitution",
+      "exact_before": {
+        "source_absent_id": "151a80c0-254f-4e34-b17c-4e879d92f3a9"
+      },
+      "exact_after": {
+        "source": {
+          "id": "151a80c0-254f-4e34-b17c-4e879d92f3a9",
+          "source_key": "bibliographic:country-continuity-iran:republic-constitution:20261205",
+          "source_type": "web_bibliographic_reference",
+          "title": "Constitution of the Islamic Republic — Encyclopaedia Iranica",
+          "canonical_url": "https://www.iranicaonline.org/articles/constitution-of-the-islamic-republic/",
+          "citation_text": "Describes the 1979 revolution, referendum, and drafting of the new constitution replacing monarchy with the Islamic Republic.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "state-continuity",
+      "exact_before": {
+        "source_absent_id": "d75ae90a-6c05-4a56-9b76-98e66d725e13"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75ae90a-6c05-4a56-9b76-98e66d725e13",
+          "source_key": "bibliographic:country-continuity-iran:state-continuity:20261205",
+          "source_type": "web_bibliographic_reference",
+          "title": "Iran (Islamic Republic of) — United Nations Member States",
+          "canonical_url": "https://www.un.org/en/about-us/member-states/iran",
+          "citation_text": "Iran informed the Secretary-General on 5 March 1981 of the change of its name to Iran (Islamic Republic of).",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "iran-state-form-1b170295-585f-4193-bbde-e34923d5d900",
+      "exact_before": {
+        "designation_absent_id": "1b170295-585f-4193-bbde-e34923d5d900"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "1b170295-585f-4193-bbde-e34923d5d900",
+          "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+          "designation_type": "state_form",
+          "valid_from_year": 1925,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1979,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-level Pahlavi monarchy display period; not exact formal name adoption or transition day."
+        },
+        "names": [
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd701",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d900",
+            "locale": "en",
+            "name": "Imperial State of Iran",
+            "is_preferred": true
+          },
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd702",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d900",
+            "locale": "ko",
+            "name": "이란 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d900",
+            "source_id": "c42907d5-5ad8-4f1a-92fb-5126f8aad1b2",
+            "source_locator_key": "https://www.cambridge.org/core/books/abs/cambridge-history-of-iran/iranian-foreign-policy-19211979/AD3AF33B62ECAFBC0F94AC66EC1187DF"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d900",
+            "source_id": "d75ae90a-6c05-4a56-9b76-98e66d725e13",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/iran"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "iran-state-form-1b170295-585f-4193-bbde-e34923d5d901",
+      "exact_before": {
+        "designation_absent_id": "1b170295-585f-4193-bbde-e34923d5d901"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "1b170295-585f-4193-bbde-e34923d5d901",
+          "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+          "designation_type": "state_form",
+          "valid_from_year": 1979,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Open-ended historical constitutional designation following the 1979 revolution and referendum. No artificial terminal date or claim of uninterrupted regime-specific officeholding."
+        },
+        "names": [
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd703",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "locale": "en",
+            "name": "Islamic Republic of Iran",
+            "is_preferred": true
+          },
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd704",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "locale": "ko",
+            "name": "이란 이슬람 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "151a80c0-254f-4e34-b17c-4e879d92f3a9",
+            "source_locator_key": "https://www.iranicaonline.org/articles/constitution-of-the-islamic-republic/"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "d75ae90a-6c05-4a56-9b76-98e66d725e13",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/iran"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "30850ac6-e123-4ced-a1a7-103ba2de6512",
+            "source_locator_key": "https://www.iranicaonline.org/articles/khomeini/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 2,
+    "designation_additions": 2,
+    "designation_source_links": 5,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
