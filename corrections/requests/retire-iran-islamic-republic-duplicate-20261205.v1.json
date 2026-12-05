@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:iran-islamic-republic-duplicate:2026-12-05:v1",
+  "release_order": 3009,
+  "evidence": {
+    "user_direction": "Country-first whole-population normalization #1895; retire only redundant identities made unnecessary by this normalization after exact guarded dependency validation.",
+    "relink_pr": 3008,
+    "production_apply": 47481058318,
+    "artifact": 15916287143,
+    "baseline_digest": "sha256:b427e9b2230b8b7baf1aa2052263977833a868191f5e12c3264f5220b55d3a2a",
+    "readback": "Protected #3008 apply 47481058318 committed=true/replay=false; downloaded and compared Baseline A artifacts 15909821582 and 15916287143 (latest baseline sha256:b427e9b2230b8b7baf1aa2052263977833a868191f5e12c3264f5220b55d3a2a). Identical 2,837 Activity UUIDs and all 4,517 normalized Activity-source links and locators; only Khomeini Activity 7d66ba41-23aa-43dc-a6d0-bea168b9fdb9 changed owner, no date/role/notes/relation changes. Independent public detail readback 2026-12-05 14:20 KST: old UUID HTTP 200, zero Activities/direct sources/governance; survivor HTTP 200, five original Activities, four Imperial and one Islamic Republic designation. Old catalog exactly two preferred names. Both static west-asia/iranian-plateau with zero PlaceFunctions or expected-polity overrides, checked in current main index; preceding #1895 full resolver simulation 2837 placed/zero unresolved and same Khomeini interval. Retirement does not alter any Activity owner or spatial mapping of surviving records. Protected exact dry-run must prove two owned refs and zero external refs; fail closed otherwise. Preserve redirects and original authoring evidence. Preferred neutral name and obsolete static binding cleanup only after confirmed retirement; no earlier dynasty, independent entity or geometry mutation."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "iran-modern-constitutional-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+        "canonical_key": "Islamic Republic of Iran",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Islamic Republic of Iran",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "이란 이슬람 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
