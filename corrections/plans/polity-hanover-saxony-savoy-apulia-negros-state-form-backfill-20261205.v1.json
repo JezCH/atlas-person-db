@@ -1,0 +1,307 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_final_state_forms_hanover_saxony_savoy_apulia_negros_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_EXISTING_STATE_FORM_DISPLAY_BACKFILL",
+  "release_order": 3029,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first normalization #1895; existing October 7 continuity decisions",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47492708252/artifacts/15920693246",
+    "baseline_digest": "sha256:c765c0e1e10cdd520c0f54e826ca9f7b85ca36d2a5d336467e5c1ae55e916b4a",
+    "decision": "Country-first #1895. Current exact Baseline A 15920693246 sha256:c765c0e1e10cdd520c0f54e826ca9f7b85ca36d2a5d336467e5c1ae55e916b4a; all five survivor UUIDs and nine existing source UUIDs verified in actual downloaded catalog, public Activity readback confirms earlier designations present but 11 later Activities fall back to current regime preferred names. Previous reviewed Oct 7 plans hanover-electorate-kingdom, saxony-electorate-kingdom, savoy-county-duchy, apulia-county-duchy, negros-provisional-cantonal preserve earlier phase labels, dates, existing Activity UUIDs and source links. Backfill only later state-form labels before any neutral name replacement; no Activity rewrite, no source creation, no deletion, no territorial claim or geometry change. Hanover 4, Saxony 3, Savoy 1, Apulia 2, Negros 1 later activities = 11 original activity labels to verify (total 19 across all five). Hanover source search confirms 1814–1866; Saxony official history 1806–1918 and last king abdication; Treccani verifies Savoy 1416 and Apulia ducal elevation and 1130 royal transition; Philippine National Museum confirms Negros Republic seat through 4 March 1899. Savoy upper bound is only modeled coverage, not dissolution. Preserve all earlier intervals, and do not widen boundary precision or conflate independent states. Apply only after exact-head Integrity/Codex, protected dry-run and public readback."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-32ec89dc-8c67-4b05-84d7-1b078816a001",
+      "exact_before": {
+        "designation_absent_id": "32ec89dc-8c67-4b05-84d7-1b078816a001"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "32ec89dc-8c67-4b05-84d7-1b078816a001",
+          "polity_id": "15236151-3a4c-4e08-acab-bbf0f51f96eb",
+          "designation_type": "state_form",
+          "valid_from_year": 1814,
+          "valid_from_month": 10,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_calendar": "gregorian",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1866,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_calendar": "gregorian",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "Royal state-form phase from the already reviewed 12 October 1814 adoption of royal rank, through the 1866 end of the kingdom at year granularity. Preserve the earlier two electoral intervals and the French occupation interruption. The end does not imply monarchy persisted throughout all of 1866."
+        },
+        "names": [
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a011",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a001",
+            "locale": "en",
+            "name": "Kingdom of Hanover",
+            "is_preferred": true
+          },
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a012",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a001",
+            "locale": "ko",
+            "name": "하노버 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a001",
+            "source_id": "3b6f8a12-4c97-4f2e-9c41-2d8e7f5a6b30",
+            "source_locator_key": "https://www.deutsche-biographie.de/gnd118585509.html"
+          },
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a001",
+            "source_id": "d7606c96-8d5e-4392-82fa-59e7e414f006",
+            "source_locator_key": "https://herrenhaeuser-gaerten.hannover.de/Museum-Schloss-Herrenhausen/Aktuelles-aus-dem-Museum/Vier-Kutschen%2C-ein-K%C3%B6nigreich.-Hannover-1814-1866"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-32ec89dc-8c67-4b05-84d7-1b078816a002",
+      "exact_before": {
+        "designation_absent_id": "32ec89dc-8c67-4b05-84d7-1b078816a002"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "32ec89dc-8c67-4b05-84d7-1b078816a002",
+          "polity_id": "be139c7d-f43c-4bf6-8542-9a372d64c06d",
+          "designation_type": "state_form",
+          "valid_from_year": 1806,
+          "valid_from_month": 12,
+          "valid_from_day": 20,
+          "valid_from_granularity": "day",
+          "valid_from_calendar": "gregorian",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1918,
+          "valid_to_month": 11,
+          "valid_to_day": 13,
+          "valid_to_granularity": "day",
+          "valid_to_calendar": "gregorian",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "Royal state-form from the previously reviewed 20 December 1806 elevation through the last king's abdication on 13 November 1918; retain Electoral Saxony through 19 December 1806. Does not deny Saxony's later constituent-state status in the German Empire."
+        },
+        "names": [
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a013",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a002",
+            "locale": "en",
+            "name": "Kingdom of Saxony",
+            "is_preferred": true
+          },
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a014",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a002",
+            "locale": "ko",
+            "name": "작센 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a002",
+            "source_id": "c7288427-901d-424c-ba55-2f571a2ec731",
+            "source_locator_key": "https://www.deutsche-biographie.de/sfz56990.html"
+          },
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a002",
+            "source_id": "e38bf223-7db1-4204-addc-613f6b933294",
+            "source_locator_key": "https://www.geschichte.sachsen.de/friedrich-august-iii-5641.html"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-32ec89dc-8c67-4b05-84d7-1b078816a003",
+      "exact_before": {
+        "designation_absent_id": "32ec89dc-8c67-4b05-84d7-1b078816a003"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "32ec89dc-8c67-4b05-84d7-1b078816a003",
+          "polity_id": "f48c1835-d324-4b02-9e41-efb4a70d9e26",
+          "designation_type": "state_form",
+          "valid_from_year": 1416,
+          "valid_from_month": 2,
+          "valid_from_day": 9,
+          "valid_from_granularity": "day",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1440,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_calendar": "unspecified_historical",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "Reviewed 9 February 1416 elevation from county to duchy. The 1440 upper bound is the end of current modeled Amadeus VIII Activity coverage only, NOT the end of the duchy or a claim of state dissolution. Later Savoy/royal crown relationships require their own review; preserve the already reviewed county interval."
+        },
+        "names": [
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a015",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a003",
+            "locale": "en",
+            "name": "Duchy of Savoy",
+            "is_preferred": true
+          },
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a016",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a003",
+            "locale": "ko",
+            "name": "사보이 공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a003",
+            "source_id": "8f4e7bc1-64de-4a9b-8c85-7e8f0f0db6d2",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/amedeo-viii-duca-di-savoia_%28Enciclopedia-Italiana%29/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-32ec89dc-8c67-4b05-84d7-1b078816a004",
+      "exact_before": {
+        "designation_absent_id": "32ec89dc-8c67-4b05-84d7-1b078816a004"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "32ec89dc-8c67-4b05-84d7-1b078816a004",
+          "polity_id": "b030c005-1c9c-56fa-9d7e-1ce0a0da66bf",
+          "designation_type": "state_form",
+          "valid_from_year": 1059,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1130,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_calendar": "unspecified_historical",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "Reviewed papal ducal investiture in August 1059, preserved at year granularity; 1130 is the current modeled coverage end at Roger II's royal coronation. No invented precise day for the 1059 transition, no claim of unchanged effective territory or uninterrupted independent sovereignty, and no merger with Sicily. Earlier County of Apulia state_form retained."
+        },
+        "names": [
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a017",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a004",
+            "locale": "en",
+            "name": "Duchy of Apulia and Calabria",
+            "is_preferred": true
+          },
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a018",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a004",
+            "locale": "ko",
+            "name": "아풀리아와 칼라브리아 공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a004",
+            "source_id": "28aa7668-dada-4b21-9b00-05849230670e",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/roberto-i-detto-il-guiscardo_%28Dizionario-di-Storia%29/"
+          },
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a004",
+            "source_id": "0a82dac4-ef3a-484b-8ac1-b45c1c9aeb94",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/ruggero-ii-re-di-sicilia_(Dizionario-Biografico)/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-32ec89dc-8c67-4b05-84d7-1b078816a005",
+      "exact_before": {
+        "designation_absent_id": "32ec89dc-8c67-4b05-84d7-1b078816a005"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "32ec89dc-8c67-4b05-84d7-1b078816a005",
+          "polity_id": "94a4b95a-437a-4359-bff2-3c560c3f30b0",
+          "designation_type": "state_form",
+          "valid_from_year": 1898,
+          "valid_from_month": 11,
+          "valid_from_day": 27,
+          "valid_from_granularity": "day",
+          "valid_from_calendar": "gregorian",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1899,
+          "valid_to_month": 3,
+          "valid_to_day": 4,
+          "valid_to_granularity": "day",
+          "valid_to_calendar": "gregorian",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "Retain the previously reviewed exact constitutional boundary of 27 November 1898, through 4 March 1899 based on the National Museum evidence. The provisional government designation of 5–26 November is preserved; no extension to later American administrative arrangements."
+        },
+        "names": [
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a019",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a005",
+            "locale": "en",
+            "name": "Cantonal Republic of Negros",
+            "is_preferred": true
+          },
+          {
+            "id": "32ec89dc-8c67-4b05-84d7-1b078816a020",
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a005",
+            "locale": "ko",
+            "name": "네그로스 칸톤 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a005",
+            "source_id": "48ca4276-0e2a-4c77-9c2e-d51110c8c23a",
+            "source_locator_key": "https://worldstatesmen.org/Philippines.htm"
+          },
+          {
+            "polity_designation_id": "32ec89dc-8c67-4b05-84d7-1b078816a005",
+            "source_id": "d2d5eaa7-9c0f-4d23-98f4-b9a755ef73d9",
+            "source_locator_key": "https://www.nationalmuseum.gov.ph/2024/11/06/nmp-receives-donated-general-aniceto-l-lacson-ancestral-house/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 5,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
