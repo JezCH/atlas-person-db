@@ -1,0 +1,139 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_cordoba_reintroduced_caliphate_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_CORDOBA_REINTRODUCED_CALIPHATE_CONTINUITY_RELINK",
+  "release_order": 3022,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first normalization #1895; prior reviewed polity-state-form-identity-merge-batch1-20260919.v1.json",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "temporal_designation_must_commit_with_activity_relink": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47488659722/artifacts/15919930901",
+    "baseline_digest": "sha256:254995a91bcdab849f38cfac2cd8648e7a3062c568aabef0c2752427f7b51bc7",
+    "decision": "Country-first #1895. Actual downloaded protected Baseline A 15919930901, sha256:254995a91bcdab849f38cfac2cd8648e7a3062c568aabef0c2752427f7b51bc7. Prior reviewed plan polity-state-form-identity-merge-batch1-20260919.v1.json already merged the 929–961 Caliph activity into Emirate survivor and established Caliphate state_form 929–1031 (c051e24a…); current public readback confirms this label on the original Abd al-Rahman III Activity. A new authoring request subsequently recreated the Caliphate under a different UUID for al-Zahrawi's 1000 scholarly milestone. This is reintroduced duplicate, not a new state. Existing source-backed independent Emirate→Caliphate chronology and Archnet timeline (https://next.archnet.org/collections/2351) establish continuous Cordoban Umayyad polity; no claim of fixed borders or union with Damascus Umayyads or later taifa states. Relink only exact al-Zahrawi Activity, preserving year/notes/role/relation and exact one source/locator. Add historical Emirate label 756–929 from existing sources; preserve existing Caliphate designation, not duplicate it. Both static Europe/Iberia, no functions or overrides. Public readback of 4 original activities with 2 Emirate/2 Caliphate labels required; then guarded physical retirement and neutral name. No geometry change or deletion in this plan."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "cordoba-al-zahrawi-reintroduced-caliphate",
+      "activity_id": "247afd55-153e-4adb-88bd-04747ec3c8f1",
+      "baseline_before": {
+        "person_id": "fd973933-e383-4fe1-ad36-ca4e2aedcd92",
+        "polity_id": "2d3c9101-f215-4eb7-b1d0-1a110d63f8a9",
+        "role_id": "c3bdba58-1794-439c-a27f-1f53940beb3f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1000,
+        "activity_end": 1000,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "fd973933-e383-4fe1-ad36-ca4e2aedcd92",
+        "polity_id": "dd89dd8d-f816-4a07-b5a3-a2556da90296",
+        "role_id": "c3bdba58-1794-439c-a27f-1f53940beb3f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1000,
+        "activity_end": 1000,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "247afd55-153e-4adb-88bd-04747ec3c8f1",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1000,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1000,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "cordoba-emirate-state-form-756-929",
+      "exact_before": {
+        "designation_absent_id": "c806ad0f-01bb-4b89-ad1b-17af7b982241"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "c806ad0f-01bb-4b89-ad1b-17af7b982241",
+          "polity_id": "dd89dd8d-f816-4a07-b5a3-a2556da90296",
+          "designation_type": "state_form",
+          "valid_from_year": 756,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 929,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Independent Cordoban emirate phase of the Umayyad state, 756–929. Existing 929–1031 Caliphate state_form c051e24a-65b4-5f54-9fb0-28bbe1823e46 is retained. Shared boundary year reflects original year-level historical records, not two simultaneous sovereignties. Abd al-Rahman III's distinct personal emir and caliph roles remain separate."
+        },
+        "names": [
+          {
+            "id": "c806ad0f-01bb-4b89-ad1b-17af7b982242",
+            "polity_designation_id": "c806ad0f-01bb-4b89-ad1b-17af7b982241",
+            "locale": "en",
+            "name": "Emirate of Cordoba",
+            "is_preferred": true
+          },
+          {
+            "id": "c806ad0f-01bb-4b89-ad1b-17af7b982243",
+            "polity_designation_id": "c806ad0f-01bb-4b89-ad1b-17af7b982241",
+            "locale": "ko",
+            "name": "코르도바 토후국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "c806ad0f-01bb-4b89-ad1b-17af7b982241",
+            "source_id": "7e8861a5-4ba3-485e-8779-53e91634fd61",
+            "source_locator_key": "https://www.ign.es/web/resources/docs/IGNCnig/ANE/Capitulos/06_Historicaloverview_2024.pdf"
+          },
+          {
+            "polity_designation_id": "c806ad0f-01bb-4b89-ad1b-17af7b982241",
+            "source_id": "0f8b1346-5438-4280-bd46-e15d058ae250",
+            "source_locator_key": "https://mezquita-catedraldecordoba.es/en/descubre-el-monumento/la-historia/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 1,
+    "designation_additions": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
