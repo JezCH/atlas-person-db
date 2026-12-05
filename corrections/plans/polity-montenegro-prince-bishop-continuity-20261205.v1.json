@@ -1,0 +1,247 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_montenegro_prince_bishop_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_MONTENEGRO_STATE_FORM_CONTINUITY_RELINK",
+  "release_order": 3016,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first normalization #1895",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "temporal_designation_must_commit_with_activity_relink": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47486589815/artifacts/15918523586",
+    "baseline_digest": "sha256:c6642f4004910c5dc90a60a0e299e1b9eb849aba74d5e1daee76622230963e2b",
+    "sources": [
+      "https://doi.org/10.1111/j.1469-8129.2007.00318.x",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Montenegro"
+    ],
+    "decision": "Country-first #1895. Malešević/Uzelac peer-reviewed study and 1911 Britannica document Danilo's 1852 transition from ecclesiastical to hereditary secular rule, and Nicholas's 1910 elevation. This is internal governance continuity of historical Montenegro, not a territorial replacement. Exact Baseline A 15918523586: relink only original Petar II Activity, preserve year boundaries and unspecified_historical calendar, notes and one exact National Library source/locator; existing Nikola prince and king activities retained. Preserve existing Principality designation already confirmed in public readback; add bounded late Prince-Bishopric and Kingdom labels (do not invent founding dates or retroject the modern 2006 state). Both source and survivor have same static Europe/Balkans and no temporal functions or activity overrides. Check all three labels and complete spatial coverage before old UUID retirement, then use qualified historical country name if needed to preserve 1918 discontinuity. No deletion or geometry change in this unit."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "montenegro-petar-ii-same-country",
+      "activity_id": "1d303c77-748a-48c2-a899-e49b1c96ec4c",
+      "baseline_before": {
+        "person_id": "3c99c752-19e2-4851-b0bf-732923c98438",
+        "polity_id": "9e475189-82e1-48f1-b4b9-01fe47ac3343",
+        "role_id": "28e41824-03eb-43c4-a328-59858b38aa99",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1830,
+        "activity_end": 1851,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "3c99c752-19e2-4851-b0bf-732923c98438",
+        "polity_id": "71838f1f-0098-4ab1-bbc4-8679f1683c1d",
+        "role_id": "28e41824-03eb-43c4-a328-59858b38aa99",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1830,
+        "activity_end": 1851,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "1d303c77-748a-48c2-a899-e49b1c96ec4c",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1830,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1851,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "bibliographic:country-continuity-montenegro:malesevic-uzelac-2007",
+      "exact_before": {
+        "source_absent_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696801"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696801",
+          "source_key": "bibliographic:country-continuity-montenegro:malesevic-uzelac-2007",
+          "source_type": "academic_reference",
+          "title": "A nation-state without the nation? The trajectories of nation-formation in Montenegro — Malešević and Uzelac (2007)",
+          "canonical_url": "https://doi.org/10.1111/j.1469-8129.2007.00318.x",
+          "citation_text": "The study describes the theocratic government up to 1852, Danilo's separation of secular from religious authority, subsequent principality and the 1910 proclamation of a kingdom.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "bibliographic:country-continuity-montenegro:1911-britannica",
+      "exact_before": {
+        "source_absent_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696802"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696802",
+          "source_key": "bibliographic:country-continuity-montenegro:1911-britannica",
+          "source_type": "encyclopedic_reference",
+          "title": "Montenegro — Encyclopaedia Britannica, 11th edition",
+          "canonical_url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Montenegro",
+          "citation_text": "Petar II's successor Danilo rejected the ecclesiastical dignity and assumed secular princely power; Nicholas assumed the title of king on 28 August 1910.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "montenegro-state-form-a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+      "exact_before": {
+        "designation_absent_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+          "polity_id": "71838f1f-0098-4ab1-bbc4-8679f1683c1d",
+          "designation_type": "state_form",
+          "valid_from_year": 1830,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1852,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Bounded, source-backed late prince-bishop phase covering Petar II and secularization in 1852; 1830 is coverage start, not a claim of state founding. Year precision; no claim of uninterrupted earlier theocracy."
+        },
+        "names": [
+          {
+            "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696821",
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+            "locale": "en",
+            "name": "Prince-Bishopric of Montenegro",
+            "is_preferred": true
+          },
+          {
+            "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696822",
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+            "locale": "ko",
+            "name": "몬테네그로 주교공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+            "source_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696801",
+            "source_locator_key": "https://doi.org/10.1111/j.1469-8129.2007.00318.x"
+          },
+          {
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+            "source_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696802",
+            "source_locator_key": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Montenegro"
+          },
+          {
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696811",
+            "source_id": "38850efb-c793-4b60-9136-0b49f7b17711",
+            "source_locator_key": "https://njegos.dlib.me/en/biography"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "montenegro-state-form-a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+      "exact_before": {
+        "designation_absent_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+          "polity_id": "71838f1f-0098-4ab1-bbc4-8679f1683c1d",
+          "designation_type": "state_form",
+          "valid_from_year": 1910,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1918,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-level kingdom state form and 1918 end of independent monarchy, not a claim of uninterrupted territorial control during wartime or continuous statehood through 2006."
+        },
+        "names": [
+          {
+            "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696823",
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+            "locale": "en",
+            "name": "Kingdom of Montenegro",
+            "is_preferred": true
+          },
+          {
+            "id": "a7df325a-a0d5-4f74-89d0-5c4e4b696824",
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+            "locale": "ko",
+            "name": "몬테네그로 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+            "source_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696801",
+            "source_locator_key": "https://doi.org/10.1111/j.1469-8129.2007.00318.x"
+          },
+          {
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+            "source_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696802",
+            "source_locator_key": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Montenegro"
+          },
+          {
+            "polity_designation_id": "a7df325a-a0d5-4f74-89d0-5c4e4b696812",
+            "source_id": "f7af507a-cf52-4c46-9894-283d79fd398b",
+            "source_locator_key": "https://nikola.dlib.me/me/biografija"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 1,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
