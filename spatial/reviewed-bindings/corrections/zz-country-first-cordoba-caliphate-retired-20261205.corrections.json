@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-cordoba-caliphate-retired-20261205",
+  "baseline": "c4043780c0a67430c9ed79f88d57fecc70ff40a9",
+  "reviewed_at": "2026-12-05T06:35:00.000Z",
+  "changes": [
+    {
+      "polity_id": "2d3c9101-f215-4eb7-b1d0-1a110d63f8a9",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3023 physical retirement succeeded; old UUID public 404, all 4 Activities retained on survivor. Identical static Europe/Iberia; remove only obsolete retired mapping.",
+      "expected": {
+        "kind": "static",
+        "region_code": "europe",
+        "subregion_code": "iberia"
+      }
+    }
+  ]
+}
