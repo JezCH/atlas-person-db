@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T06:15:00.000Z",
+  "generated_at": "2026-12-05T06:23:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -891,7 +891,6 @@
     "2faaf05f-7144-4195-abc8-55c7db869ffe": "east-asia",
     "5771f3d5-269e-4b06-adaa-64b096c835ba": "east-asia",
     "98555f36-15aa-4985-8d48-1106c65efd1f": "west-asia",
-    "9e475189-82e1-48f1-b4b9-01fe47ac3343": "europe",
     "9d274c63-5ef9-4873-9d86-f9ee800e33a4": "europe",
     "e51eaf7b-4dad-4edd-9939-9fefc98198ea": "europe",
     "61114748-4013-47c9-9c50-1a814f7e54d2": "europe",
@@ -2577,7 +2576,6 @@
     "2faaf05f-7144-4195-abc8-55c7db869ffe": "japan",
     "5771f3d5-269e-4b06-adaa-64b096c835ba": "china",
     "98555f36-15aa-4985-8d48-1106c65efd1f": "iranian-plateau",
-    "9e475189-82e1-48f1-b4b9-01fe47ac3343": "balkans",
     "9d274c63-5ef9-4873-9d86-f9ee800e33a4": "central-europe",
     "e51eaf7b-4dad-4edd-9939-9fefc98198ea": "central-europe",
     "61114748-4013-47c9-9c50-1a814f7e54d2": "eastern-europe",
