@@ -1,0 +1,200 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_lithuania_urbino_state_forms_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_EXISTING_STATE_FORM_DISPLAY_BACKFILL",
+  "release_order": 3034,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first normalization #1895; existing reviewed continuity decisions #1988–1990 and #2093–2097",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47496517183/artifacts/15922392583",
+    "baseline_digest": "sha256:261e650080a83ef0dadbb583f3ab2a81942e33e74c1e523f99b4725f16d922fe",
+    "decision": "Public readback 2026-12-06 KST confirms Lithuania survivor has nine Activities, only Mindaugas royal Activity currently has a designation; Urbino survivor has two Activities with no designation. Existing source UUIDs and previous designation boundaries are from accepted prior manifests #1988 and #2093/#2094; current protected artifact and exact existing designations/source bindings must be checked before merge or Apply. VLE (https://www.vle.lt/straipsnis/lietuvos-valstybe-iki-krevos-sutarties/, https://www.vle.lt/straipsnis/lietuvos-didzioji-kunigaikstyste/) confirms return to grand-ducal titulature after 1263 and union in 1569. SIAS government archive confirms Duchy of Urbino 1443–1631. Existing 1253–1263 royal designation and 1213–1443-04-24 Julian county designation unchanged. Verify year-resolution boundary selector returns royal label for royal Activity and grand-ducal label for earlier and later Activities; HOLD if not. Do not rename canonical polities until protected readback confirms all eleven labels. Modern Lithuania and Commonwealth separate; no Activity edits, deletion or geometry."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-6da52d06-bbe4-4d6f-8f1c-7ca91bd00001",
+      "exact_before": {
+        "designation_absent_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00001"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00001",
+          "polity_id": "09d99219-3553-480d-bb56-30a21e535b88",
+          "designation_type": "state_form",
+          "valid_from_year": 1236,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1253,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_calendar": "unspecified_historical",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "1236 is the first modeled Activity coverage, not an asserted precise founding date. End at the existing year-resolution royal transition in 1253; no invented month/day. Preserve existing royal designation and confirm the original Mindaugas grand-ducal and royal Activities both select their respective state forms."
+        },
+        "names": [
+          {
+            "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00011",
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00001",
+            "locale": "en",
+            "name": "Grand Duchy of Lithuania",
+            "is_preferred": true
+          },
+          {
+            "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00021",
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00001",
+            "locale": "ko",
+            "name": "리투아니아 대공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00001",
+            "source_id": "6df8ae4c-191f-4897-a3af-a5b6c964ad6c",
+            "source_locator_key": "https://www.vle.lt/straipsnis/mindaugas/"
+          },
+          {
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00001",
+            "source_id": "032f132f-975b-46a3-9610-a6559cde29c0",
+            "source_locator_key": "https://www.vle.lt/straipsnis/mindaugas/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-6da52d06-bbe4-4d6f-8f1c-7ca91bd00002",
+      "exact_before": {
+        "designation_absent_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00002"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00002",
+          "polity_id": "09d99219-3553-480d-bb56-30a21e535b88",
+          "designation_type": "state_form",
+          "valid_from_year": 1263,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1569,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_calendar": "unspecified_historical",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "Return to grand-ducal titulature after the royal phase ended in 1263. Upper bound 1569 is modeled independent-state Activity coverage at the Union of Lublin, not a claim that the Grand Duchy ceased to exist within the Commonwealth. No invented transition day or Activity split."
+        },
+        "names": [
+          {
+            "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00012",
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00002",
+            "locale": "en",
+            "name": "Grand Duchy of Lithuania",
+            "is_preferred": true
+          },
+          {
+            "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00022",
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00002",
+            "locale": "ko",
+            "name": "리투아니아 대공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00002",
+            "source_id": "6df8ae4c-191f-4897-a3af-a5b6c964ad6c",
+            "source_locator_key": "https://www.vle.lt/straipsnis/mindaugas/"
+          },
+          {
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00002",
+            "source_id": "032f132f-975b-46a3-9610-a6559cde29c0",
+            "source_locator_key": "https://www.vle.lt/straipsnis/mindaugas/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "state-form-backfill-6da52d06-bbe4-4d6f-8f1c-7ca91bd00003",
+      "exact_before": {
+        "designation_absent_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00003"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00003",
+          "polity_id": "1f771de0-a4f9-440c-94c0-1a9bb8f83ae0",
+          "designation_type": "state_form",
+          "valid_from_year": 1443,
+          "valid_from_month": 4,
+          "valid_from_day": 25,
+          "valid_from_granularity": "day",
+          "valid_from_calendar": "julian",
+          "valid_from_certainty": "exact",
+          "valid_to_year": 1631,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_calendar": "unspecified_historical",
+          "valid_to_certainty": "exact",
+          "confidence": "reviewed",
+          "notes": "The already reviewed Julian papal-bull boundary follows the county phase ending 24 April 1443. SIAS dates the Duchy government 1443–1631, when it devolved to the Papal State. Federico's personal lord title does not constitute a separate polity or state form."
+        },
+        "names": [
+          {
+            "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00013",
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00003",
+            "locale": "en",
+            "name": "Duchy of Urbino",
+            "is_preferred": true
+          },
+          {
+            "id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00023",
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00003",
+            "locale": "ko",
+            "name": "우르비노 공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00003",
+            "source_id": "7e330e91-8e72-4be2-9fe7-3142fd6fe34c",
+            "source_locator_key": "https://sias-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=62333&TipoPag=prodente"
+          },
+          {
+            "polity_designation_id": "6da52d06-bbe4-4d6f-8f1c-7ca91bd00003",
+            "source_id": "9e588f51-644d-4d95-a264-80f757a6a2f4",
+            "source_locator_key": "https://archiviodistatofirenze.cultura.gov.it/asfi/fileadmin/risorse/allegati_inventari_on_line/n43_ClassePrima.pdf"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
