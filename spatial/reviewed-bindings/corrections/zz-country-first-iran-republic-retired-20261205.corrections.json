@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-iran-republic-retired-20261205",
+  "baseline": "1c04f63762647af1b09246912a7d78af9702e5c9",
+  "reviewed_at": "2026-12-05T05:25:00.000Z",
+  "changes": [
+    {
+      "polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3009 committed physical retirement; public old UUID 404, survivor retains all five original Activities. Identical static west-asia/iranian-plateau placement. Remove only obsolete retired binding.",
+      "expected": {
+        "kind": "static",
+        "region_code": "west-asia",
+        "subregion_code": "iranian-plateau"
+      }
+    }
+  ]
+}
