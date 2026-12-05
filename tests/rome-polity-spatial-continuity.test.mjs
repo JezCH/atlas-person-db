@@ -34,3 +34,28 @@ test('Rome normalization retains all 16 previously placed republican Activities 
   const imperial=after.place_function_records.find(x=>x.polity_id===survivor);
   assert.deepEqual(imperial.functions.map(f=>[f.place_name,f.start_year,f.end_year]),[['Rome',-27,329],['Constantinople',330,395]]);
 });
+
+test('all eleven additional production census residuals resolve and compile with full interval coverage', () => {
+  const lookup=model.createSpatialLookup(after);
+  const continuum=axis.createSpatialContinuum();
+  const shard=load('spatial/reviewed-bindings/shards/zz-country-first-rome-republic-preserve-20261205.bindings.json');
+  const republicIds=new Set(ops.map(x=>x.activity_id));
+  const extra=shard.activity_overrides.filter(x=>!republicIds.has(x.activity_id));
+  assert.equal(extra.length,10);
+  const oman=after.activity_spatial_overrides.find(x=>x.activity_id==='747c2472-b051-4412-8f7b-51f551a1ec17');
+  assert.equal(oman.expected_polity_id,'ac7279b2-da5c-42df-a217-ac60f16106ff');
+  assert.equal(oman.location_label,'Rustaq');
+  assert.equal(oman.expected_start_year,1692);
+  assert.equal(oman.expected_end_year,1711);
+  for(const o of [...extra,oman]){
+    const a={id:o.activity_id,polity:{id:o.expected_polity_id},start:{year:o.expected_start_year},end:{year:o.expected_end_year}};
+    const placed=model.resolveActivityPlacement(a,lookup);
+    assert.equal(placed.status,'placed',o.activity_id);
+    assert.equal(placed.segments.length,1);
+    assert.equal(placed.segments[0].region_code,o.region_code);
+    assert.equal(placed.segments[0].subregion_code,o.subregion_code);
+    assert.equal(placed.segments[0].start_year,o.expected_start_year);
+    assert.equal(placed.segments[0].end_year,o.expected_end_year);
+    assert.equal(spatialCompile.compileActivityPlacement(placed,continuum).status,'placed',o.activity_id);
+  }
+});
