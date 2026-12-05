@@ -1,6 +1,6 @@
 {
   "schema": "atlas-stage2-correction-v2-execution-plan/v1",
-  "batch_id": "country_first_german_reich_constitutional_continuity_20261205_v1",
+  "batch_id": "country_first_german_reich_constitutional_continuity_20261205_v1_imperial_weimar",
   "as_of": "2026-12-05",
   "status": "REVIEWED_GERMAN_REICH_CONSTITUTIONAL_CONTINUITY_RELINK",
   "release_order": 3027,
@@ -16,305 +16,17 @@
     "physical_person_merge_forbidden": true
   },
   "evidence": {
-    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47491628877/artifacts/15920896415",
-    "baseline_digest": "sha256:443149d74e6338ed0cf25023a3f41fc0e3c7690e4c90defc1c54640af9b583fb",
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47492708252/artifacts/15920693246",
+    "baseline_digest": "sha256:c765c0e1e10cdd520c0f54e826ca9f7b85ca36d2a5d336467e5c1ae55e916b4a",
     "historical_sources": [
       "https://www.bundestag.de/en/parliament/history/parliamentarism/empire",
       "https://www.bundestag.de/en/parliament/history/parliamentarism/weimar/weimar-200326",
       "https://germanhistorydocs.org/en/weimar-germany-1918-1933/the-weimar-constitution-august-11-1919",
       "https://www.bundestag.de/en/parliament/history/parliamentarism/third_reich"
     ],
-    "decision": "Country-first #1895. Exact downloaded protected Baseline A 15920896415, sha256:443149d74e6338ed0cf25023a3f41fc0e3c7690e4c90defc1c54640af9b583fb, and live details for all three UUIDs. Bundestag describes 1918 constitutional replacement and 1933 takeover through existing Reich government institutions; 1919 Constitution Article 1 explicitly retains the German Reich as a republic. Counterevidence acknowledged: 1918 revolution and Versailles territorial losses were substantial and contemporary constitutional debates differed on continuity; current ATLAS state-first rule distinguishes constitutional regime change from the 1945 collapse/occupation and postwar distinct operational states. Retain existing German Empire survivor 26 activities and two direct repository sources, merge six Weimar and eight German Reich (1933–1945) original Activity owners only; retain full roles, chronology granularity, relations, notes and 25 source links. Add three source-backed historical state-form labels, using bounded year precision compatible with existing Activity intervals. Both transition years use shared year resolution without claiming simultaneous governments. All three static Europe/Central Europe with no place functions or overrides. 1870–1897 Cantor existing interval crosses 1871 foundation; leave original data untouched, do not invent a 1870 German Empire designation or extend the polity's founding date; separate source-backed context adjudication before neutral name closure. Preserve registry germany-fixed pre-1945/FRG distinction, GDR, German Confederation, medieval Kingdom/HRE, independent states, other political contexts. No physical deletion, preferred-name change or geometry mutation in this unit. Exact-head CI/Codex, protected dry-run, full actual source/placement preservation, and public 40 activities / 39 correct historical labels with Cantor boundary explicit required before retirement."
+    "decision": "Bounded unit 1: six original Weimar Activity relinks plus imperial and Weimar designations. Each unit has its own source assertions and designation links, no dependence on newly asserted sources in the other unit; no deletion or rename. Original 14-target proposal split after Codex finding #4809713444 to retain existing protected preflight limit of 10. Overall historical adjudication: Country-first #1895. Exact downloaded protected Baseline A 15920693246, sha256:c765c0e1e10cdd520c0f54e826ca9f7b85ca36d2a5d336467e5c1ae55e916b4a, and live details for all three UUIDs. Bundestag describes 1918 constitutional replacement and 1933 takeover through existing Reich government institutions; 1919 Constitution Article 1 explicitly retains the German Reich as a republic. Counterevidence acknowledged: 1918 revolution and Versailles territorial losses were substantial and contemporary constitutional debates differed on continuity; current ATLAS state-first rule distinguishes constitutional regime change from the 1945 collapse/occupation and postwar distinct operational states. Retain existing German Empire survivor 26 activities and two direct repository sources, merge six Weimar and eight German Reich (1933–1945) original Activity owners only; retain full roles, chronology granularity, relations, notes and 25 source links. Add three source-backed historical state-form labels, using bounded year precision compatible with existing Activity intervals. Both transition years use shared year resolution without claiming simultaneous governments. All three static Europe/Central Europe with no place functions or overrides. 1870–1897 Cantor existing interval crosses 1871 foundation; leave original data untouched, do not invent a 1870 German Empire designation or extend the polity's founding date; separate source-backed context adjudication before neutral name closure. Preserve registry germany-fixed pre-1945/FRG distinction, GDR, German Confederation, medieval Kingdom/HRE, independent states, other political contexts. No physical deletion, preferred-name change or geometry mutation in this unit. Exact-head CI/Codex, protected dry-run, full actual source/placement preservation, and public 40 activities / 39 correct historical labels with Cantor boundary explicit required before retirement."
   },
   "operations": [
-    {
-      "case_id": "german-reich-continuity-089164d6-11ff-4d7b-806c-afd841673be2",
-      "type": "rewrite_activity",
-      "activity_id": "089164d6-11ff-4d7b-806c-afd841673be2",
-      "baseline_before": {
-        "person_id": "1539ff3b-f3fc-492d-9828-34874f338eed",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "9cbb4e48-0183-48e7-990c-5a0e96c8bcec",
-        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
-        "activity_start": 1941,
-        "activity_end": 1943,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 2
-      },
-      "after": {
-        "person_id": "1539ff3b-f3fc-492d-9828-34874f338eed",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "9cbb4e48-0183-48e7-990c-5a0e96c8bcec",
-        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
-        "activity_start": 1941,
-        "activity_end": 1943,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "089164d6-11ff-4d7b-806c-afd841673be2",
-        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
-        "activity_start_detail": {
-          "year": 1941,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1943,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
-    {
-      "case_id": "german-reich-continuity-19b2cd8d-aec4-41dd-817e-37ca2cc3ea30",
-      "type": "rewrite_activity",
-      "activity_id": "19b2cd8d-aec4-41dd-817e-37ca2cc3ea30",
-      "baseline_before": {
-        "person_id": "f3b8b165-4d77-46e5-b84e-8f23c613b5be",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "d0b6595e-6670-4d32-9311-333bb6fc75d8",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1933,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 1
-      },
-      "after": {
-        "person_id": "f3b8b165-4d77-46e5-b84e-8f23c613b5be",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "d0b6595e-6670-4d32-9311-333bb6fc75d8",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1933,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "19b2cd8d-aec4-41dd-817e-37ca2cc3ea30",
-        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
-        "activity_start_detail": {
-          "year": 1933,
-          "month": 3,
-          "day": 13,
-          "granularity": "day",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1945,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
-    {
-      "case_id": "german-reich-continuity-40212c1f-6581-4043-8d87-96e090c124a3",
-      "type": "rewrite_activity",
-      "activity_id": "40212c1f-6581-4043-8d87-96e090c124a3",
-      "baseline_before": {
-        "person_id": "4ee81499-5584-4d32-a28d-a0bcce5ef6e7",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "6fe414b2-fc27-4f46-a589-59a05a64f611",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1945,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 1
-      },
-      "after": {
-        "person_id": "4ee81499-5584-4d32-a28d-a0bcce5ef6e7",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "6fe414b2-fc27-4f46-a589-59a05a64f611",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1945,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "40212c1f-6581-4043-8d87-96e090c124a3",
-        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
-        "activity_start_detail": {
-          "year": 1945,
-          "month": 5,
-          "day": 2,
-          "granularity": "day",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1945,
-          "month": 5,
-          "day": 23,
-          "granularity": "day",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
-    {
-      "case_id": "german-reich-continuity-571658bd-e0e6-4fe2-a144-4e0df70ea6b9",
-      "type": "rewrite_activity",
-      "activity_id": "571658bd-e0e6-4fe2-a144-4e0df70ea6b9",
-      "baseline_before": {
-        "person_id": "c8fd9bf8-5076-403f-8b22-548fcd459c67",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "98d4309e-dddc-4e4c-80c2-b1aa9e6729ed",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1933,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 3
-      },
-      "after": {
-        "person_id": "c8fd9bf8-5076-403f-8b22-548fcd459c67",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "98d4309e-dddc-4e4c-80c2-b1aa9e6729ed",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1933,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "571658bd-e0e6-4fe2-a144-4e0df70ea6b9",
-        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
-        "activity_start_detail": {
-          "year": 1933,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "unspecified_historical"
-        },
-        "activity_end_detail": {
-          "year": 1945,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "unspecified_historical"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
-    {
-      "case_id": "german-reich-continuity-6e016aad-3125-4cdf-8171-bae0309449b8",
-      "type": "rewrite_activity",
-      "activity_id": "6e016aad-3125-4cdf-8171-bae0309449b8",
-      "baseline_before": {
-        "person_id": "7f52b3c5-60c7-46df-84a1-98fc50c26e40",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "5a927750-829f-403b-b114-d6c69d23d0cf",
-        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
-        "activity_start": 1944,
-        "activity_end": 1944,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 1
-      },
-      "after": {
-        "person_id": "7f52b3c5-60c7-46df-84a1-98fc50c26e40",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "5a927750-829f-403b-b114-d6c69d23d0cf",
-        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
-        "activity_start": 1944,
-        "activity_end": 1944,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "6e016aad-3125-4cdf-8171-bae0309449b8",
-        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
-        "activity_start_detail": {
-          "year": 1944,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1944,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
-    {
-      "case_id": "german-reich-continuity-6ee84b0b-c5e5-4f04-8172-f73cd1b5c499",
-      "type": "rewrite_activity",
-      "activity_id": "6ee84b0b-c5e5-4f04-8172-f73cd1b5c499",
-      "baseline_before": {
-        "person_id": "91ac84dd-8476-4cd0-9124-7f3ad22f2d9c",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "0f248d6a-614c-4eac-83a2-ce787a02b46b",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1936,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 3
-      },
-      "after": {
-        "person_id": "91ac84dd-8476-4cd0-9124-7f3ad22f2d9c",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "0f248d6a-614c-4eac-83a2-ce787a02b46b",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1936,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "6ee84b0b-c5e5-4f04-8172-f73cd1b5c499",
-        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
-        "activity_start_detail": {
-          "year": 1936,
-          "month": 10,
-          "day": 18,
-          "granularity": "day",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1945,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
     {
       "case_id": "german-reich-continuity-706e4da7-5cce-4cb5-a5ae-3f2d166f7c32",
       "type": "rewrite_activity",
@@ -602,102 +314,6 @@
         "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
         "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
       }
-    },
-    {
-      "case_id": "german-reich-continuity-ee690940-eb43-4018-bc32-092661bad00d",
-      "type": "rewrite_activity",
-      "activity_id": "ee690940-eb43-4018-bc32-092661bad00d",
-      "baseline_before": {
-        "person_id": "161e9ffc-b923-491a-bf26-d8fa6e33cf7c",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "6fa11d5b-7e3a-4517-a6c9-e2f097f81dcf",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1936,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 3
-      },
-      "after": {
-        "person_id": "161e9ffc-b923-491a-bf26-d8fa6e33cf7c",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "6fa11d5b-7e3a-4517-a6c9-e2f097f81dcf",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1936,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "ee690940-eb43-4018-bc32-092661bad00d",
-        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
-        "activity_start_detail": {
-          "year": 1936,
-          "month": 6,
-          "day": 17,
-          "granularity": "day",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1945,
-          "month": null,
-          "day": null,
-          "granularity": "year",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
-    },
-    {
-      "case_id": "german-reich-continuity-f01ab1ce-47f1-464c-a521-8b70bc11ecac",
-      "type": "rewrite_activity",
-      "activity_id": "f01ab1ce-47f1-464c-a521-8b70bc11ecac",
-      "baseline_before": {
-        "person_id": "6c9f98c9-0e90-4568-b2f9-7e8b6ebedc1b",
-        "polity_id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
-        "role_id": "564f0e65-e7f0-4eb6-8f73-856a64892d5d",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1942,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "source_count": 3
-      },
-      "after": {
-        "person_id": "6c9f98c9-0e90-4568-b2f9-7e8b6ebedc1b",
-        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-        "role_id": "564f0e65-e7f0-4eb6-8f73-856a64892d5d",
-        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
-        "activity_start": 1942,
-        "activity_end": 1945,
-        "confidence": "well_established",
-        "chronology_status": "reviewed",
-        "legacy_source_key": null,
-        "activity_id": "f01ab1ce-47f1-464c-a521-8b70bc11ecac",
-        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
-        "activity_start_detail": {
-          "year": 1942,
-          "month": 2,
-          "day": 15,
-          "granularity": "day",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "activity_end_detail": {
-          "year": 1945,
-          "month": 5,
-          "day": null,
-          "granularity": "month",
-          "certainty": "exact",
-          "calendar": "gregorian"
-        },
-        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
-        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
-      }
     }
   ],
   "stage2_assertions": [
@@ -753,25 +369,6 @@
           "title": "German History in Documents and Images — The Weimar Constitution (August 11, 1919)",
           "canonical_url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/the-weimar-constitution-august-11-1919",
           "citation_text": "Article 1 declares the German Reich to be a republic; the preamble presents the constitution as renewing the Reich.",
-          "sha256": null,
-          "bytes": null
-        }
-      }
-    },
-    {
-      "type": "assert_source",
-      "decision_id": "germany-national-socialism",
-      "exact_before": {
-        "source_absent_id": "ed9710a2-60ee-4c6f-b1d9-d6ef016c63e3"
-      },
-      "exact_after": {
-        "source": {
-          "id": "ed9710a2-60ee-4c6f-b1d9-d6ef016c63e3",
-          "source_key": "bibliographic:country-continuity:germany-national-socialism:20261205",
-          "source_type": "government_web",
-          "title": "German Bundestag — National Socialism (1933–1945)",
-          "canonical_url": "https://www.bundestag.de/en/parliament/history/parliamentarism/third_reich",
-          "citation_text": "Describes the destruction of parliamentary democracy through the Reich government's constitutional and legislative takeover, centralization and dictatorship. The period is 1933–1945.",
           "sha256": null,
           "bytes": null
         }
@@ -885,67 +482,6 @@
             "polity_designation_id": "79153f7b-7d2a-458a-bf66-de04f597ebe4",
             "source_id": "82b4a783-6c8d-43bc-8cb5-e4b0a6eca32f",
             "source_locator_key": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/the-weimar-constitution-august-11-1919"
-          },
-          {
-            "polity_designation_id": "79153f7b-7d2a-458a-bf66-de04f597ebe4",
-            "source_id": "ed9710a2-60ee-4c6f-b1d9-d6ef016c63e3",
-            "source_locator_key": "https://www.bundestag.de/en/parliament/history/parliamentarism/third_reich"
-          }
-        ]
-      }
-    },
-    {
-      "type": "assert_polity_designation",
-      "decision_id": "german-reich-state-form-03a93bef-1012-4ff3-a3bf-1e2b5540b808",
-      "exact_before": {
-        "designation_absent_id": "03a93bef-1012-4ff3-a3bf-1e2b5540b808"
-      },
-      "exact_after": {
-        "designation": {
-          "id": "03a93bef-1012-4ff3-a3bf-1e2b5540b808",
-          "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
-          "designation_type": "state_form",
-          "valid_from_year": 1933,
-          "valid_from_month": null,
-          "valid_from_day": null,
-          "valid_from_granularity": "year",
-          "valid_from_certainty": "exact",
-          "valid_from_calendar": "gregorian",
-          "valid_to_year": 1945,
-          "valid_to_month": null,
-          "valid_to_day": null,
-          "valid_to_granularity": "year",
-          "valid_to_certainty": "exact",
-          "valid_to_calendar": "gregorian",
-          "confidence": "reviewed",
-          "notes": "Historical state-form label for the National Socialist dictatorship, beginning with the 1933 governmental takeover and ending in 1945. Preserve the previously reviewed German Reich label and original office/activity boundaries, not a claim that borders or institutions remained unchanged, nor a claim that this state is identical for ATLAS territorial-operational purposes to postwar FRG or GDR."
-        },
-        "names": [
-          {
-            "id": "2da06908-25f7-41b7-8a8a-9a62e65bdc60",
-            "polity_designation_id": "03a93bef-1012-4ff3-a3bf-1e2b5540b808",
-            "locale": "en",
-            "name": "German Reich (1933–1945)",
-            "is_preferred": true
-          },
-          {
-            "id": "c9ba43ab-0c48-4465-9b96-4c2f69580f09",
-            "polity_designation_id": "03a93bef-1012-4ff3-a3bf-1e2b5540b808",
-            "locale": "ko",
-            "name": "독일국(1933–1945)",
-            "is_preferred": true
-          }
-        ],
-        "source_links": [
-          {
-            "polity_designation_id": "03a93bef-1012-4ff3-a3bf-1e2b5540b808",
-            "source_id": "25f6c147-b726-48e3-ac3c-69d19b97730d",
-            "source_locator_key": "https://www.bundestag.de/en/parliament/history/parliamentarism/weimar/weimar-200326"
-          },
-          {
-            "polity_designation_id": "03a93bef-1012-4ff3-a3bf-1e2b5540b808",
-            "source_id": "ed9710a2-60ee-4c6f-b1d9-d6ef016c63e3",
-            "source_locator_key": "https://www.bundestag.de/en/parliament/history/parliamentarism/third_reich"
           }
         ]
       }
@@ -953,9 +489,9 @@
   ],
   "polity_relation_assertions": [],
   "results": {
-    "activity_relinks": 14,
-    "existing_activity_source_pairs_preserved": 25,
-    "designation_additions": 3,
+    "activity_relinks": 6,
+    "existing_activity_source_pairs_preserved": 8,
+    "designation_additions": 2,
     "physical_deletions": 0,
     "production_mutation_authorized": false
   }
