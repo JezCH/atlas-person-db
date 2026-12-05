@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-italy-generic-placeholder-retired-20261205",
+  "baseline": "bdaad8dad7f3a1bc6eff616e5f465b5aa50a607e",
+  "reviewed_at": "2026-12-05T06:15:00.000Z",
+  "changes": [
+    {
+      "polity_id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3018 retirement committed; no Activity remains on generic placeholder; all historical Activity IDs and source links preserved in correct contexts. Remove obsolete static mapping only.",
+      "expected": {
+        "kind": "static",
+        "region_code": "europe",
+        "subregion_code": "italy"
+      }
+    }
+  ]
+}
