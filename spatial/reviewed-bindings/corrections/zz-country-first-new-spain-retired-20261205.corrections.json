@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-new-spain-retired-20261205",
+  "baseline": "b8049a14e005843a3ef6fcc4d3639f7d2cf94a4a",
+  "reviewed_at": "2026-12-05T04:47:00.000Z",
+  "changes": [
+    {
+      "polity_id": "bebeab93-987a-4897-adcd-fdfb7d7142c3",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3006 committed physical retirement; public old UUID 404, survivor retains all 3 original Activities. Identical original and surviving static mesoamerica placement; remove only obsolete retired binding.",
+      "expected": {
+        "kind": "static",
+        "region_code": "americas",
+        "subregion_code": "mesoamerica"
+      }
+    }
+  ]
+}

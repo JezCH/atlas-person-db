@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T00:52:00.000Z",
+  "generated_at": "2026-12-05T04:47:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -484,7 +484,6 @@
     "bd388905-792b-5159-a815-73d069a7d766": "east-asia",
     "bdeff957-95be-5aa9-88c9-8b764cfefb41": "east-asia",
     "bdf20b00-637d-4885-9fc4-cda061afb746": "oceania",
-    "bebeab93-987a-4897-adcd-fdfb7d7142c3": "americas",
     "bec4c7f9-8253-493c-adbb-abf367d3fead": "americas",
     "bef42b48-1254-4903-a27b-fa2613967c78": "south-asia",
     "bf2a9d75-693a-4495-9169-7c832e55bf16": "east-asia",
@@ -2180,7 +2179,6 @@
     "bd388905-792b-5159-a815-73d069a7d766": "china",
     "bdeff957-95be-5aa9-88c9-8b764cfefb41": "china",
     "bdf20b00-637d-4885-9fc4-cda061afb746": "pacific-islands",
-    "bebeab93-987a-4897-adcd-fdfb7d7142c3": "mesoamerica",
     "bec4c7f9-8253-493c-adbb-abf367d3fead": "north-america",
     "bef42b48-1254-4903-a27b-fa2613967c78": "deccan-south-india",
     "bf2a9d75-693a-4495-9169-7c832e55bf16": "china",
