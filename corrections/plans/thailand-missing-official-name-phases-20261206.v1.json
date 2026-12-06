@@ -1,0 +1,183 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_thailand_name_phases_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_OFFICIAL_NAME_COVERAGE",
+  "release_order": 3057,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "user_direction": "Country-first #1895",
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47594565591/artifacts/15963523797",
+    "baseline_digest": "sha256:119b36245ee4f7f9d801dc14455d85b40d2b54fe9f9b461792c00039e2b3d22a",
+    "decision": "Actual public Thailand detail: five Activities, three original Siam labels, two continuous Phibun tenures cross name changes and correctly use stable fallback. No Activity splits or date changes. Existing first Siam designation has approximate 1939 end; precise constitutional legal-name boundary is 6 October 1939 (Gazette date; amendment section 2), while June 24 policy announcement and October 3 assent are distinct. Existing FRUS records restoration of Siam on 7 September 1945. Existing UN source records notification on 11 May 1949, used as previously reviewed modeling boundary; not a claim that UN notification constitutes a domestic law. Consulate official short and long names corroborate modern designation. Preserve existing sources and designation UUIDs; no new state identity, no geometry change. The Thai Parliament Museum's official historical account was directly read: it explicitly states the amendment entered force on 6 October 1939, separately from the June mandate and the August introduction of the bill. Indexed constitutional sections 2–3 corroborate it; original Gazette PDF was not directly retrieved. Ordered release: narrow first Siam boundary, insert missing Thailand phases, attach new source to old boundary. Neutral name separately after readback."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "thailand-source-b6f0cf92-18af-4d86-b67c-0bf10f5a0001",
+      "exact_before": {
+        "source_absent_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0001",
+          "source_key": "bibliographic:thai-parliament-museum:siam-thai-2020",
+          "source_type": "government_archive",
+          "title": "Thai Parliament Museum — Changing the country's name from Siam to Thai (30 December 2020)",
+          "canonical_url": "https://www.parliamentmuseum.go.th/2564/ar64-siam-thai.html",
+          "citation_text": "Official parliamentary historical account distinguishes the 24 June 1939 mandate and 26 August bill introduction from the constitutional amendment effective 6 October 1939. Indexed text of amendment sections 2–3 corroborates publication-day effect.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "thailand-source-b6f0cf92-18af-4d86-b67c-0bf10f5a0002",
+      "exact_before": {
+        "source_absent_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0002",
+          "source_key": "bibliographic:thai-consulate-la:thailand-in-brief:2022",
+          "source_type": "government_archive",
+          "title": "Royal Thai Consulate-General, Los Angeles — Thailand in brief",
+          "canonical_url": "https://thaiconsulatela.thaiembassy.org/en/page/thailand-in-brief",
+          "citation_text": "Lists Kingdom of Thailand as the official name and Thailand as the short form; page updated 30 November 2022.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "thailand-official-name-10",
+      "exact_before": {
+        "designation_absent_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0010",
+          "polity_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+          "designation_type": "official_name",
+          "valid_from_year": 1939,
+          "valid_from_month": 10,
+          "valid_from_day": 6,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1945,
+          "valid_to_month": 9,
+          "valid_to_day": 6,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Legal constitutional name effective on Gazette publication 6 October 1939; prior June policy usage distinguished. Ends the day before September 7 1945 restoration of Siam."
+        },
+        "names": [
+          {
+            "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0011",
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0010",
+            "locale": "en",
+            "name": "Kingdom of Thailand",
+            "is_preferred": true
+          },
+          {
+            "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0012",
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0010",
+            "locale": "ko",
+            "name": "태국 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0010",
+            "source_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0001",
+            "source_locator_key": "https://www.parliamentmuseum.go.th/2564/ar64-siam-thai.html"
+          },
+          {
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0010",
+            "source_id": "b0fe221b-28b0-427d-9c98-f2ae7bacd6c0",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v06/ch13"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "thailand-official-name-20",
+      "exact_before": {
+        "designation_absent_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0020",
+          "polity_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+          "designation_type": "official_name",
+          "valid_from_year": 1949,
+          "valid_from_month": 5,
+          "valid_from_day": 11,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Previously reviewed May 11 UN notification is the modeled international name boundary. Open end, current official name."
+        },
+        "names": [
+          {
+            "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0021",
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0020",
+            "locale": "en",
+            "name": "Kingdom of Thailand",
+            "is_preferred": true
+          },
+          {
+            "id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0022",
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0020",
+            "locale": "ko",
+            "name": "태국 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0020",
+            "source_id": "f4ad9b9b-975d-43cf-8292-447c67c4ce12",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/thailand"
+          },
+          {
+            "polity_designation_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0020",
+            "source_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0002",
+            "source_locator_key": "https://thaiconsulatela.thaiembassy.org/en/page/thailand-in-brief"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
