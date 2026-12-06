@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-myanmar-formal-name-retired-20261206",
+  "baseline": "ffda31710502e6854f2c01514a482fca68fc3f21",
+  "reviewed_at": "2026-12-06T00:27:00.000Z",
+  "changes": [
+    {
+      "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3046 retirement committed (47586945102, artifact 15960942599); exact external refs zero, survivor retained and 2837 Activities/4519 source links preserved. Remove obsolete static binding only.",
+      "expected": {
+        "kind": "static",
+        "region_code": "southeast-asia",
+        "subregion_code": "mainland-southeast-asia"
+      }
+    }
+  ]
+}
