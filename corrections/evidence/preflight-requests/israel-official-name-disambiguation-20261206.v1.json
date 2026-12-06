@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3071,
+  "head_sha": "a8c31569e690a601085d852406dd7bf53263ba1c",
+  "plan_path": "corrections/plans/polity-israel-official-name-disambiguation-20261206.v1.json",
+  "batch_id": "country_first_israel_official_name_disambiguation_20261206_v1",
+  "activity_ids": [],
+  "polity_ids": [
+    "8785538e-ec07-4eba-bd05-5c7b3c7903c4"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 2,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 1,
+    "designation_names": 3,
+    "designation_sources": 2,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
