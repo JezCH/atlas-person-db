@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-05T15:00:00.000Z",
+  "generated_at": "2026-12-06T00:27:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -365,7 +365,6 @@
     "8b7ad57e-7d39-4c6d-b8e7-2f56042e8504": "africa",
     "8b9861de-251a-4713-b976-1fdb7d757450": "europe",
     "8c25246a-3d73-4df9-8e4a-b0c5ca97c241": "africa",
-    "8c257788-322f-4c32-ab9d-f628e090ea96": "southeast-asia",
     "8cb0aec8-6228-4db6-88ad-584a21925ee1": "europe",
     "8cb306f1-0c0a-4d4e-9f10-6cb463560620": "africa",
     "8e5b3864-9c3a-49c4-8cc6-8272445276f9": "europe",
@@ -2054,7 +2053,6 @@
     "8b7ad57e-7d39-4c6d-b8e7-2f56042e8504": "central-africa",
     "8b9861de-251a-4713-b976-1fdb7d757450": "italy",
     "8c25246a-3d73-4df9-8e4a-b0c5ca97c241": "nile-valley",
-    "8c257788-322f-4c32-ab9d-f628e090ea96": "mainland-southeast-asia",
     "8cb0aec8-6228-4db6-88ad-584a21925ee1": "italy",
     "8cb306f1-0c0a-4d4e-9f10-6cb463560620": "west-africa",
     "8e5b3864-9c3a-49c4-8cc6-8272445276f9": "northern-europe",
