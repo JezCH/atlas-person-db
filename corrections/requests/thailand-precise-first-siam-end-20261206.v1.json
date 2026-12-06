@@ -1,0 +1,117 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-designation-rewrite:thailand:precise-first-siam-end:2026-12-06:v1",
+  "release_order": 3056,
+  "evidence": {
+    "user_direction": "Country-first #1895",
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47594565591/artifacts/15963523797",
+    "baseline_digest": "sha256:119b36245ee4f7f9d801dc14455d85b40d2b54fe9f9b461792c00039e2b3d22a",
+    "decision": "Actual public Thailand detail: five Activities, three original Siam labels, two continuous Phibun tenures cross name changes and correctly use stable fallback. No Activity splits or date changes. Existing first Siam designation has approximate 1939 end; precise constitutional legal-name boundary is 6 October 1939 (Gazette date; amendment section 2), while June 24 policy announcement and October 3 assent are distinct. Existing FRUS records restoration of Siam on 7 September 1945. Existing UN source records notification on 11 May 1949, used as previously reviewed modeling boundary; not a claim that UN notification constitutes a domestic law. Consulate official short and long names corroborate modern designation. Preserve existing sources and designation UUIDs; no new state identity, no geometry change. The constitutional text search extract and publication record were verified, direct full translation page unavailable in browser; verify at review. Ordered release: narrow first Siam boundary, insert missing Thailand phases, attach new source to old boundary. Neutral name separately after readback."
+  },
+  "operations": [
+    {
+      "type": "rewrite_polity_designation",
+      "case_id": "first-siam-end",
+      "review_reason": "SOURCE_BACKED_TEMPORAL_PRECISION",
+      "exact_before": {
+        "designation": {
+          "id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+          "polity_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+          "designation_type": "official_name",
+          "valid_from_year": 1851,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1939,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Siam is preserved as the historical official-name designation for the continuous Thailand polity. The 1851 lower boundary is the earliest currently modeled ATLAS Activity that explicitly uses the Siam name and is a coverage floor, not a claim of first historical adoption. The 1939 upper boundary remains year-granularity/approximate because reviewed sources distinguish the June name-change announcement from later legislative and royal-assent steps."
+        },
+        "names": [
+          {
+            "id": "e87ec7b6-2a0a-449a-9d9d-85e31fafd1a2",
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "locale": "en",
+            "name": "Kingdom of Siam",
+            "is_preferred": true
+          },
+          {
+            "id": "0e36b823-744c-43c9-9b17-0b479898ff23",
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "locale": "ko",
+            "name": "시암 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "source_id": "b74d2afe-b165-48e1-aee7-1728f8338239",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Mongkut"
+          },
+          {
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "source_id": "27f5ed3c-e54a-4a0d-a5dc-e1fb1da21d98",
+            "source_locator_key": "https://media.unesco.org/sites/default/files/webform/mow001/thailand_minute_books_council_of_siam_society.pdf"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+          "polity_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+          "designation_type": "official_name",
+          "valid_from_year": 1851,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1939,
+          "valid_to_month": 10,
+          "valid_to_day": 5,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "The 1851 lower boundary is the earliest currently modeled ATLAS Activity using Siam, not a claim of first adoption. The 24 June 1939 cultural mandate announced the name Thailand; the constitutional amendment dated 3 October was published in the Royal Gazette on 6 October and section 2 provides effect on publication. Model the legal-name boundary on 6 October, not the earlier policy announcement; 5 October is the preceding day."
+        },
+        "names": [
+          {
+            "id": "e87ec7b6-2a0a-449a-9d9d-85e31fafd1a2",
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "locale": "en",
+            "name": "Kingdom of Siam",
+            "is_preferred": true
+          },
+          {
+            "id": "0e36b823-744c-43c9-9b17-0b479898ff23",
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "locale": "ko",
+            "name": "시암 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "source_id": "b74d2afe-b165-48e1-aee7-1728f8338239",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Mongkut"
+          },
+          {
+            "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
+            "source_id": "27f5ed3c-e54a-4a0d-a5dc-e1fb1da21d98",
+            "source_locator_key": "https://media.unesco.org/sites/default/files/webform/mow001/thailand_minute_books_council_of_siam_society.pdf"
+          }
+        ]
+      }
+    }
+  ]
+}
