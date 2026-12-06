@@ -1,0 +1,112 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_palmyra_imperial_name_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_STATE_FORM_COVERAGE",
+  "release_order": 3063,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; preserve distinct historical state-form labels within existing merged Palmyrene identity",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47631226329/artifacts/15980106291",
+    "baseline_digest": "sha256:0ab1c267c10faf107fde4c2eab6c8ef4aaca25e9a3bd2edaaa9b2d03e7d34212",
+    "decision": "Existing merge manifest palmyra-palmyrene-empire-continuity-merge-20261007.v1.json already preserves Palmyrene Kingdom c.261–271. Exact public detail 200: Odaenathus and Zenobia regent have Kingdom label, 272 Augusta Activity d167c0de-c6cf-410d-b5d8-1769f23048ba lacks temporal label. Original Activity notes and two stored Oxford citations explicitly support 272 imperial titles; directly read MER-RIC 272 chronology https://ric.mom.fr/en/info/hist3 corroborates imperial coinage and papyri, recovery July–August 272. French Ministry of Culture https://archeologie.culture.gouv.fr/palmyre/en/conflict-aurelian has less precise wording after August 271; retain uncertainty, no new exact dates or claims of all-year control. Met museum essay directly read, confirms reconquest/capture 272, but simplifies earlier title chronology; not used as exact transition-date authority. Oxford chapter pages inaccessible directly in this run; existing catalogued citations retained, not asserted newly inspected. One new documentary source and one year-resolution designation, no Activity or geometry changes. Do not conflate 273 uprising or merge Roman Empire; neutral preferred name separately after verified coverage."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "palmyra-mer-ric-272-source",
+      "exact_before": {
+        "source_absent_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "2bc1e67d-76d8-4a72-8c68-5f4b31170001",
+          "source_key": "bibliographic:mer-ric:chronology-272-palmyra",
+          "source_type": "academic_reference",
+          "title": "Estiot and Mairat — MER-RIC: Chronology of 272",
+          "canonical_url": "https://ric.mom.fr/en/info/hist3",
+          "citation_text": "The numismatic and papyrological chronology places the separate imperial titles and coin issues of Vaballathus and Zenobia in 272, with regional differences in duration and Roman recovery of Palmyra in July–August 272. This supports the existing year-level modeled imperial phase, not an exact universal transition day.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "palmyra-imperial-state-form-272",
+      "exact_before": {
+        "designation_absent_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010",
+          "polity_id": "0b3a09b0-de70-471a-8d41-c24fa2ef0ca3",
+          "designation_type": "state_form",
+          "valid_from_year": 272,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 272,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Palmyrene Empire is a conventional historical state-form label for the explicit imperial phase represented by the existing 272 Augusta Activity. MER-RIC places the separate imperial coinage and papyrological break within 272; regional effective-rule boundaries differ. The French Ministry of Culture account places the coinage shift after August 271, so do not assert an exact first day or continuous rule throughout calendar 272. This year-resolution designation preserves the established 272 Activity coverage and does not assign the later rebellion of 273 to Zenobia or modify the prior royal phase."
+        },
+        "names": [
+          {
+            "id": "2bc1e67d-76d8-4a72-8c68-5f4b31170011",
+            "polity_designation_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010",
+            "locale": "en",
+            "name": "Palmyrene Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "2bc1e67d-76d8-4a72-8c68-5f4b31170012",
+            "polity_designation_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010",
+            "locale": "ko",
+            "name": "팔미라 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010",
+            "source_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170001",
+            "source_locator_key": "https://ric.mom.fr/en/info/hist3"
+          },
+          {
+            "polity_designation_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010",
+            "source_id": "12dd4ff9-0dff-4500-9cdb-610b28c2264b",
+            "source_locator_key": "https://academic.oup.com/book/3925/chapter-abstract/145521553"
+          },
+          {
+            "polity_designation_id": "2bc1e67d-76d8-4a72-8c68-5f4b31170010",
+            "source_id": "f4361a9d-908e-4d55-bd60-750cde8096ed",
+            "source_locator_key": "https://academic.oup.com/edited-volume/61673/chapter-abstract/548205292"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
