@@ -1,0 +1,34 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3053,
+  "head_sha": "9d8f8638026f015f429de5d0d6947ddee0bfad36",
+  "plan_path": "corrections/plans/polity-yugoslavia-first-last-name-phases-20261206.v1.json",
+  "batch_id": "country_first_yugoslavia_first_last_name_phases_20261206_v1",
+  "activity_ids": [
+    "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72"
+  ],
+  "polity_ids": [
+    "613edab4-4903-4f1e-966c-9584f7cd259b",
+    "e40a7202-2036-4d7a-a31b-e88598743e61"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 1,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 2,
+    "designation_names": 4,
+    "designation_sources": 4,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
