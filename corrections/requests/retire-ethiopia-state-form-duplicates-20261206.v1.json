@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:ethiopia-state-form-duplicates:2026-12-06:v1",
+  "release_order": 3049,
+  "evidence": {
+    "user_direction": "Country-first #1895; approved physical removal of proven redundant state-form identities after preserving historical names and references.",
+    "designation_pr": 3047,
+    "production_apply": 47587998536,
+    "artifact": 15961701008,
+    "baseline_digest": "sha256:b34551078a8fceeb70b8eb0cc4e55e6397f6dd025cba7abfea4ffcbe3600bf4b",
+    "readback": "Downloaded protected artifacts 15960942599 and 15961701008 compared directly: committed=true/replay=false, all 2837 Activity row objects equal, all 4519 source links retained, all identity catalogs equal except five new bibliographic sources. #3047 added five designation rows on Ethiopian Empire survivor, including both old formal-name strings. Public exact details: survivor 200 eight imperial Activities all correct designation, four direct repository sources; both redundant UUIDs 200 zero Activities/direct sources/governance. Exact catalog confirms two preferred names on each, historical_polity/historical. Same static Africa/Horn of Africa, no functions/overrides. Existing resolver can match Derg historical authoring term 1977–1987 to temporal designation; no execution of historic requests. 1991–95 transition and neutral preferred name separately reviewed, no merge of wartime occupation, Aksum, Zagwe or Eritrea. Canonical writer must verify exact two owned refs and zero external refs for each in rollback-only dry run and actual transaction. Abort on any dependency. Old static binding removal follows committed retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "ethiopia-state-form-duplicate-0",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "9b44bca9-5696-4a2e-98eb-9f888e805634",
+        "canonical_key": "People's Democratic Republic of Ethiopia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "People's Democratic Republic of Ethiopia",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "에티오피아 인민민주공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "ethiopia-state-form-duplicate-1",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "cf32afb7-e889-4ced-a3ee-a85554b0da0a",
+        "canonical_key": "Provisional Military Government of Socialist Ethiopia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Provisional Military Government of Socialist Ethiopia",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "에티오피아 사회주의 임시 군사정부",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
