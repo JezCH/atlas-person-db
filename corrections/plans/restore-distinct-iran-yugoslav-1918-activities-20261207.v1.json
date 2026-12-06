@@ -1,0 +1,347 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_distinct_iran_yugoslav_1918_activities_20261207_v1",
+  "as_of": "2026-12-07",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3086,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User latest distinct historical national-name correction #1895",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47673526747/artifacts/15997402244",
+    "baseline_digest": "sha256:f5873d55768544c7471f4cd2afbab5f4373bc48eb03218f61887877af8cf852f",
+    "original_artifacts": [
+      15963523797,
+      15909821582
+    ],
+    "decision": "Exact downloaded originals and current Baseline A prove Peter I and Khomeini had originally distinct national-name UUIDs, now wrongly merged. Restore only those original owners and move the exact existing KSCS and Islamic Republic designation bundles, preserving full dates, roles, notes, names, source links/locators, Activity UUIDs. Peter's improved exact 1918-12-01 to 1921-08-16 dates retained. Khomeini's 1979-12-03 to 1989-06-03 exact dates retained. Current notes already accurate. User rule supersedes international continuity merger. Require #3085 actual UUID restoration, then protected rollback-only exact-head preflight (all count deltas 0). Other Yugoslav phase identities remain separate audit, not closed by KSCS move."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-original-yugoslavia-peter-i-first-name-phase",
+      "activity_id": "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72",
+      "baseline_before": {
+        "person_id": "45c5bf99-3c47-4c98-a761-3f09ffceb0ee",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1918,
+        "activity_end": 1921,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "45c5bf99-3c47-4c98-a761-3f09ffceb0ee",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1918,
+        "activity_end": 1921,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72",
+        "polity_id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1918,
+          "month": 12,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1921,
+          "month": 8,
+          "day": 16,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-original-iran-khomeini-same-country",
+      "activity_id": "7d66ba41-23aa-43dc-a6d0-bea168b9fdb9",
+      "baseline_before": {
+        "person_id": "9f427958-fc34-47a7-bf9a-f07eab0a0229",
+        "role_id": "d4073aaa-7846-4ff4-b96b-149a9e16b25e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1979,
+        "activity_end": 1989,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "9f427958-fc34-47a7-bf9a-f07eab0a0229",
+        "role_id": "d4073aaa-7846-4ff4-b96b-149a9e16b25e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1979,
+        "activity_end": 1989,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+        "activity_id": "7d66ba41-23aa-43dc-a6d0-bea168b9fdb9",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1979,
+          "month": 12,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1989,
+          "month": 6,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-owner-yugoslavia-state-form-10",
+      "exact_before": {
+        "designation": {
+          "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "designation_type": "official_name",
+          "valid_from_year": 1918,
+          "valid_from_month": 12,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1929,
+          "valid_to_month": 10,
+          "valid_to_day": 2,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "The South Slav state formed on 1 December 1918 and was renamed by law on 3 October 1929. English-language historical name preserved across the two Serbian word forms of kingdom; 2 October derived preceding day. Distinct from pre-unification Serbia and Montenegro."
+        },
+        "names": [
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20011",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "locale": "en",
+            "name": "Kingdom of Serbs, Croats and Slovenes",
+            "is_preferred": true
+          },
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20012",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "locale": "ko",
+            "name": "세르비아인·크로아티아인·슬로베니아인 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "source_id": "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+            "source_locator_key": "https://arhivyu.rs/en/izlozbe/stalna-izlozba"
+          },
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "source_id": "830e91f4-ad43-4a34-988b-339106952ce5",
+            "source_locator_key": "https://royalfamily.org/about-serbia/serbs-croats-and-slovenes/"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+          "polity_id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+          "designation_type": "official_name",
+          "valid_from_year": 1918,
+          "valid_from_month": 12,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1929,
+          "valid_to_month": 10,
+          "valid_to_day": 2,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "The South Slav state formed on 1 December 1918 and was renamed by law on 3 October 1929. English-language historical name preserved across the two Serbian word forms of kingdom; 2 October derived preceding day. Distinct from pre-unification Serbia and Montenegro."
+        },
+        "names": [
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20011",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "locale": "en",
+            "name": "Kingdom of Serbs, Croats and Slovenes",
+            "is_preferred": true
+          },
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20012",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "locale": "ko",
+            "name": "세르비아인·크로아티아인·슬로베니아인 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "source_id": "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+            "source_locator_key": "https://arhivyu.rs/en/izlozbe/stalna-izlozba"
+          },
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "source_id": "830e91f4-ad43-4a34-988b-339106952ce5",
+            "source_locator_key": "https://royalfamily.org/about-serbia/serbs-croats-and-slovenes/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-owner-iran-state-form-1b170295-585f-4193-bbde-e34923d5d901",
+      "exact_before": {
+        "designation": {
+          "id": "1b170295-585f-4193-bbde-e34923d5d901",
+          "polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+          "designation_type": "state_form",
+          "valid_from_year": 1979,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Open-ended historical constitutional designation following the 1979 revolution and referendum. No artificial terminal date or claim of uninterrupted regime-specific officeholding."
+        },
+        "names": [
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd703",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "locale": "en",
+            "name": "Islamic Republic of Iran",
+            "is_preferred": true
+          },
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd704",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "locale": "ko",
+            "name": "이란 이슬람 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "151a80c0-254f-4e34-b17c-4e879d92f3a9",
+            "source_locator_key": "https://www.iranicaonline.org/articles/constitution-of-the-islamic-republic/"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "d75ae90a-6c05-4a56-9b76-98e66d725e13",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/iran"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "30850ac6-e123-4ced-a1a7-103ba2de6512",
+            "source_locator_key": "https://www.iranicaonline.org/articles/khomeini/"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "1b170295-585f-4193-bbde-e34923d5d901",
+          "polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+          "designation_type": "state_form",
+          "valid_from_year": 1979,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Open-ended historical constitutional designation following the 1979 revolution and referendum. No artificial terminal date or claim of uninterrupted regime-specific officeholding."
+        },
+        "names": [
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd703",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "locale": "en",
+            "name": "Islamic Republic of Iran",
+            "is_preferred": true
+          },
+          {
+            "id": "d3de5391-bdaf-4282-bde4-c2acc16cd704",
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "locale": "ko",
+            "name": "이란 이슬람 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "151a80c0-254f-4e34-b17c-4e879d92f3a9",
+            "source_locator_key": "https://www.iranicaonline.org/articles/constitution-of-the-islamic-republic/"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "d75ae90a-6c05-4a56-9b76-98e66d725e13",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/iran"
+          },
+          {
+            "polity_designation_id": "1b170295-585f-4193-bbde-e34923d5d901",
+            "source_id": "30850ac6-e123-4ced-a1a7-103ba2de6512",
+            "source_locator_key": "https://www.iranicaonline.org/articles/khomeini/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "designation_relinks": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
