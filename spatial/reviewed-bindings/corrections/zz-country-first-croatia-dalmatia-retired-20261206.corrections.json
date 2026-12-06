@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-croatia-dalmatia-retired-20261206",
+  "baseline": "a2465b5b2c3e0c7d7271447b82de19e1fe6be34b",
+  "reviewed_at": "2026-12-06T10:22:29.000Z",
+  "changes": [
+    {
+      "polity_id": "43a5b3df-4e3b-47a4-903e-d6d88d418109",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3066 committed retirement (47638103254 artifact 15982588457), exact old UUID HTTP 404; original 2838 Activity rows and 4523 Activity source links unchanged. Remove only obsolete static binding.",
+      "expected": {
+        "kind": "static",
+        "region_code": "europe",
+        "subregion_code": "balkans"
+      }
+    }
+  ]
+}
