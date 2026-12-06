@@ -7,7 +7,7 @@
     "user_direction": "Country-first #1895",
     "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47594565591/artifacts/15963523797",
     "baseline_digest": "sha256:119b36245ee4f7f9d801dc14455d85b40d2b54fe9f9b461792c00039e2b3d22a",
-    "decision": "Actual public Thailand detail: five Activities, three original Siam labels, two continuous Phibun tenures cross name changes and correctly use stable fallback. No Activity splits or date changes. Existing first Siam designation has approximate 1939 end; precise constitutional legal-name boundary is 6 October 1939 (Gazette date; amendment section 2), while June 24 policy announcement and October 3 assent are distinct. Existing FRUS records restoration of Siam on 7 September 1945. Existing UN source records notification on 11 May 1949, used as previously reviewed modeling boundary; not a claim that UN notification constitutes a domestic law. Consulate official short and long names corroborate modern designation. Preserve existing sources and designation UUIDs; no new state identity, no geometry change. The constitutional text search extract and publication record were verified, direct full translation page unavailable in browser; verify at review. Ordered release: narrow first Siam boundary, insert missing Thailand phases, attach new source to old boundary. Neutral name separately after readback."
+    "decision": "Actual public Thailand detail: five Activities, three original Siam labels, two continuous Phibun tenures cross name changes and correctly use stable fallback. No Activity splits or date changes. Existing first Siam designation has approximate 1939 end; precise constitutional legal-name boundary is 6 October 1939 (Gazette date; amendment section 2), while June 24 policy announcement and October 3 assent are distinct. Existing FRUS records restoration of Siam on 7 September 1945. Existing UN source records notification on 11 May 1949, used as previously reviewed modeling boundary; not a claim that UN notification constitutes a domestic law. Consulate official short and long names corroborate modern designation. Preserve existing sources and designation UUIDs; no new state identity, no geometry change. The Thai Parliament Museum's official historical account was directly read: it explicitly states the amendment entered force on 6 October 1939, separately from the June mandate and the August introduction of the bill. Indexed constitutional sections 2–3 corroborate it; original Gazette PDF was not directly retrieved. Ordered release: narrow first Siam boundary, insert missing Thailand phases, attach new source to old boundary. Neutral name separately after readback."
   },
   "operations": [
     {
@@ -113,7 +113,7 @@
           {
             "polity_designation_id": "21c8e737-5e88-422a-88a5-d0581e6f5922",
             "source_id": "b6f0cf92-18af-4d86-b67c-0bf10f5a0001",
-            "source_locator_key": "https://en.wikisource.org/wiki/Translation:Constitution_Amendment_on_the_Name_of_the_Country,_2482_Buddhist_Era"
+            "source_locator_key": "https://www.parliamentmuseum.go.th/2564/ar64-siam-thai.html"
           }
         ]
       }
