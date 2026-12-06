@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_bosnia_royal_notes_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_COUNTRY_FIRST_NOTE_CONSISTENCY",
+  "release_order": 3071,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895 and applied Bosnia country identity/designation normalization #3059",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47651672275/artifacts/15988876603",
+    "baseline_digest": "sha256:36de5fdf636453df37120392ef58c76735df4474c054d7727407e42c461d13ce",
+    "decision": "The actual protected baseline has the same medieval Bosnia polity UUID for all three Tvrtko Activities. The royal-phase note alone still asserts a distinct polity, contrary to the applied country-first identity and historical designation. Preserve the historical assertions and all three original normalized sources; only replace the last sentence. Protected rollback-only preflight must show the exact previous note below and the sole note-field change before merging. No change to polity, temporal boundaries, historical uncertainty, source, or spatial placement.",
+    "reviewed_old_notes": "Tvrtko was crowned king in October 1377, elevating the medieval Bosnian state from banate to kingdom. ANUBiH treats the coronation as a fundamental change in the rank of the Bosnian state. He remained king until his death on 10 March 1391. ATLAS therefore uses Kingdom of Bosnia as a distinct polity for the royal phase rather than extending the Banate of Bosnia label across the coronation."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "bosnia-tvrtko-royal-note-consistency",
+      "activity_id": "416151a4-ce9f-4ae9-9993-2207cc30a861",
+      "baseline_before": {
+        "person_id": "f1875641-6542-4a89-bd35-9fe2e82b4723",
+        "polity_id": "15c1eb86-afc0-4bc5-91ed-a01d1652160a",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1377,
+        "activity_end": 1391,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3
+      },
+      "after": {
+        "person_id": "f1875641-6542-4a89-bd35-9fe2e82b4723",
+        "polity_id": "15c1eb86-afc0-4bc5-91ed-a01d1652160a",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1377,
+        "activity_end": 1391,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "416151a4-ce9f-4ae9-9993-2207cc30a861",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1377,
+          "month": 10,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1391,
+          "month": 3,
+          "day": 10,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Tvrtko was crowned king in October 1377, elevating the medieval Bosnian state from banate to kingdom. ANUBiH treats the coronation as a fundamental change in the rank of the Bosnian state. He remained king until his death on 10 March 1391. ATLAS preserves the Kingdom of Bosnia as the royal-phase historical designation of the same medieval Bosnian polity, distinct from its earlier Banate of Bosnia designation.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 0,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
