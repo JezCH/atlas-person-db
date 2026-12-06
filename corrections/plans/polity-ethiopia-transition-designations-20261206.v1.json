@@ -3,7 +3,7 @@
   "batch_id": "country_first_ethiopia_transition_20261206_v1",
   "as_of": "2026-12-06",
   "status": "REVIEWED_TRANSITIONAL_STATE_FORM_COVERAGE",
-  "release_order": 3051,
+  "release_order": 3052,
   "contract": "stage2/contracts/correction-v2-current.v1.json",
   "decision_authority": "Country-first #1895; exact documented transition boundaries and source preservation.",
   "execution_rules": {
@@ -17,7 +17,7 @@
   "evidence": {
     "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47587998536/artifacts/15961701008",
     "baseline_digest": "sha256:b34551078a8fceeb70b8eb0cc4e55e6397f6dd025cba7abfea4ffcbe3600bf4b",
-    "decision": "Amnesty 1995 section 2 verifies 28 May overthrow and initial EPRDF Provisional Government; charter 22 July establishes constitutional transition, not necessarily earliest date of TGE operation. Proclamation 1/1995 explicitly effective 21 August 1995. These are modeled legal-phase boundaries. Do not merge this plan or apply until adjacent existing PDRE end and FDRE start have been precisely rewritten and verified without overlap. New source rows must be available first for that separate rewrite; this draft is therefore NOT executable or ready to merge. Existing 8 imperial Activities and direct source links untouched. May–July interim phase descriptive government label, not asserted official country name."
+    "decision": "Ordered release: first rewrite the two existing adjacent boundaries (release_order 3051); only then apply this plan with two transitional designations and three source assertions (3052); finally append the newly registered exact source links to the adjacent designations (3053). Each stage uses canonical dry_run and exact apply, with abort on precondition drift. The protected writer preserves the eight original imperial Activities, source links, and polity UUID. 28 May 1991 overthrow; 22 July Charter is legal coverage boundary, not assertion of first cabinet date; 21 August 1995 constitution effective. The initial interim label is descriptive, not an official country name. No territorial or Activity changes."
   },
   "operations": [],
   "stage2_assertions": [
