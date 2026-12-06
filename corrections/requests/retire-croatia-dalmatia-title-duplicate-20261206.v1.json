@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:croatia-dalmatia-title-duplicate:2026-12-06:v1",
+  "release_order": 3066,
+  "evidence": {
+    "user_direction": "Country-first #1895; physically remove proven duplicate identities after exact dependency checks and historical-name preservation",
+    "designation_pr": 3064,
+    "production_apply": 47637740073,
+    "artifact": 15981808989,
+    "baseline_digest": "sha256:cf5fce15ec7f0f21ee5972227b4196a77d40f6384cae62e6d72cc39e89232220",
+    "readback": "Protected preflight 47637646084 artifact 15981749413 exact candidate 944a14c: rollback-only +1 Source/+3 designations/+6 names/+6 designation links; exact original Petar Activity source array and date/role/notes unchanged. Actual apply 47637740073 committed=true/replay=false. Python baseline comparison 15982491403 -> 15981808989: all 2837 prior Activity IDs and source arrays preserved; only Petar row owner/canonical key/name fields changed. Independent Mikhail I registration #3063 added one person/activity/four sources and links; all 2838 Activities and 4523 links now retained. Public old UUID 200 zero activities/direct sources, survivor 200 four historical labels including old compound title. Exact old catalog two preferred names, historical_polity/historical, same static Europe/Balkans. Original source Croatian Encyclopedia explicitly attests compound royal title and uncertain Dalmatian control; conventional label preserves existing Activity coverage without claiming separate state or exclusive official-name chronology. Canonical writer must verify exactly two owned refs and zero external refs, abort on drift. No geometry or other identity changes. Static cleanup only after actual committed retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "croatia-dalmatia-title-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "43a5b3df-4e3b-47a4-903e-d6d88d418109",
+        "canonical_key": "Kingdom of Croatia and Dalmatia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of Croatia and Dalmatia",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "크로아티아·달마티아 왕국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
