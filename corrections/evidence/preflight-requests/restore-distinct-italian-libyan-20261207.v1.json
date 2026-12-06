@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3090,
+  "head_sha": "338d13d28683ec7983f7871c4c73c9caa6761940",
+  "plan_path": "corrections/plans/restore-distinct-italian-libyan-activities-20261207.v1.json",
+  "batch_id": "restore_distinct_italian_libyan_activities_20261207_v1",
+  "activity_ids": [
+    "2ecda4fa-2dd8-4f46-afa8-76904aa5b913",
+    "0eeaa84c-a07a-402d-bd88-22aefd1be3af",
+    "11f6ca88-7473-4349-9074-f1dc16570abe",
+    "d606e7c9-10bc-451e-a509-4b84fcae6810",
+    "ebb29421-13e5-4d28-99b4-156633591d24",
+    "91e83e2f-a7fd-494e-b2d6-f93c798f597c"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
