@@ -1,0 +1,417 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_ethiopia_state_forms_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_HISTORICAL_STATE_FORM_PRESERVATION",
+  "release_order": 3047,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; preserve same-country state forms while retaining occupation gap and distinct predecessor/seceded entities",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47586522208/artifacts/15960941958",
+    "baseline_digest": "sha256:7e266458af701e38fa118b86188aa75086b6db60f6ee1a457713441d6b3a0469",
+    "decision": "Actual downloaded baseline has 8 original year-level Ethiopian Empire Activities, no generic Ethiopia/FDRE identity; preserve Empire survivor with four direct dataset sources. Separate PDRE and Provisional Military Government UUIDs own zero activities and no direct sources/governance in prior public exact details; not deletion authority by itself. Source-backed same-country transitions after restored imperial rule in 1941; preserve occupation gap 1936–1941, no merger of Aksum, Zagwe, Italian East Africa or Eritrea. Use approximate year-resolution designation bounds for imperial phases to match eight original year-level Activities, not claim full transition-year effective control or invented dates. Derg period is a historical government/state-form label, not an assertion that the government's name was official state name throughout. Deposition September 1974 differs from formal abolition March 1975; preserve old label and explain. 1987 constitution effective 12 September. 1991 collapse/1995 federation later transition phase and current formal name need separate second plan due protected preflight maximum ten assertions; no claim these dates exhaust all name phases. Do not rewrite any Activity, direct source or spatial binding. Exact preflight and review required; neutral preferred name and duplicate retirements separately only after designation preservation and reference checks."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-history-source-1",
+      "exact_before": {
+        "source_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40001",
+          "source_key": "bibliographic:encyclopaedia-aethiopica:ethiopia-history-periodization",
+          "source_type": "academic_reference",
+          "title": "Encyclopaedia Aethiopica — Ethiopia: history and periodization",
+          "canonical_url": "https://www.habeshahistory.com/encyclopedia/ethiopia-history-and-periodization-p0432-b-y4520-v2",
+          "citation_text": "Describes the Solomonic kingdom from 1270, restoration of Haile Selassie in 1941 and overthrow in 1974; historical phase boundaries, not uniform territorial extent.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-history-source-2",
+      "exact_before": {
+        "source_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40002",
+          "source_key": "bibliographic:cia-world-factbook:ethiopia-government:1985",
+          "source_type": "reference_work",
+          "title": "CIA World Factbook 1985 — Ethiopia Government (archived transcription)",
+          "canonical_url": "https://geographic.org/wfb1985/ethiopia/ethiopia_government.html",
+          "citation_text": "Lists Socialist Ethiopia as the official name, military rule from September 1974, formal abolition of monarchy in March 1975, and PMAC as the governing body.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-history-source-3",
+      "exact_before": {
+        "source_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40003"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40003",
+          "source_key": "bibliographic:ethiopia:constitution-pdre-1987",
+          "source_type": "government_archive",
+          "title": "Constitution of the People's Democratic Republic of Ethiopia, 1987 (English transcription)",
+          "canonical_url": "https://en.wikisource.org/wiki/Constitution_of_the_People%27s_Democratic_Republic_of_Ethiopia",
+          "citation_text": "Proclamation states constitution has full legal force from 12 September 1987 and establishes the People's Democratic Republic of Ethiopia.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-history-source-4",
+      "exact_before": {
+        "source_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+          "source_key": "bibliographic:ethiopia-embassy-tokyo:country-profile",
+          "source_type": "government_archive",
+          "title": "Embassy of Ethiopia in Japan — country profile",
+          "canonical_url": "https://www.ethiopia-emb.or.jp/e-front/e-profile/",
+          "citation_text": "Describes the 1991 transitional government and charter, and proclamation of the Federal Democratic Republic in August 1995.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-history-source-5",
+      "exact_before": {
+        "source_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+          "source_key": "bibliographic:international-idea:ethiopia-constitutional-history",
+          "source_type": "academic_reference",
+          "title": "International IDEA ConstitutionNet — Constitutional history of Ethiopia",
+          "canonical_url": "https://constitutionnet.org/country/ethiopia",
+          "citation_text": "Documents Italian occupation 1936–1941, restoration in 1941, military overthrow of imperial government in 1974, 1987 constitution, transitional government in 1991, and Eritrea's separate independence in 1993. Used only for these transition facts, not its compressed early succession narrative.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-state-form-10",
+      "exact_before": {
+        "designation_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40010",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1270,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1936,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conventional Solomonic imperial period, year-resolution bounds intentionally preserve original Activities; no assertion of uninterrupted control throughout 1936 or fixed territorial extent."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40011",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40010",
+            "locale": "en",
+            "name": "Ethiopian Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40012",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40010",
+            "locale": "ko",
+            "name": "에티오피아 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40010",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40001",
+            "source_locator_key": "https://www.habeshahistory.com/encyclopedia/ethiopia-history-and-periodization-p0432-b-y4520-v2"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40010",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-state-form-20",
+      "exact_before": {
+        "designation_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40020",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1941,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1974,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Restored imperial rule through deposition in September 1974. Year-level bounds preserve existing Activities; formal abolition of monarchy was in March 1975, distinct from effective imperial rule."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40021",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40020",
+            "locale": "en",
+            "name": "Ethiopian Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40022",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40020",
+            "locale": "ko",
+            "name": "에티오피아 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40020",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40001",
+            "source_locator_key": "https://www.habeshahistory.com/encyclopedia/ethiopia-history-and-periodization-p0432-b-y4520-v2"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40020",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-state-form-30",
+      "exact_before": {
+        "designation_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40030"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40030",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1974,
+          "valid_from_month": 9,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1987,
+          "valid_to_month": 9,
+          "valid_to_day": 11,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Historical military government phase, not official country name for entire interval. Derg seized power in September 1974; monarchy formally abolished March 1975. Socialist Ethiopia in official usage by 1985; constitutional republic from 12 September 1987."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40031",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40030",
+            "locale": "en",
+            "name": "Provisional Military Government of Socialist Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40032",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40030",
+            "locale": "ko",
+            "name": "에티오피아 사회주의 임시 군사정부",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40030",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40002",
+            "source_locator_key": "https://geographic.org/wfb1985/ethiopia/ethiopia_government.html"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40030",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40003",
+            "source_locator_key": "https://en.wikisource.org/wiki/Constitution_of_the_People%27s_Democratic_Republic_of_Ethiopia"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40030",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-state-form-40",
+      "exact_before": {
+        "designation_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1987,
+          "valid_from_month": 9,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1991,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "1987 constitution effective 12 September; regime fell in May 1991; end year approximate, not claim authority through all of 1991."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40041",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "locale": "en",
+            "name": "People's Democratic Republic of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40042",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "locale": "ko",
+            "name": "에티오피아 인민민주공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40003",
+            "source_locator_key": "https://en.wikisource.org/wiki/Constitution_of_the_People%27s_Democratic_Republic_of_Ethiopia"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+            "source_locator_key": "https://www.ethiopia-emb.or.jp/e-front/e-profile/"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-state-form-50",
+      "exact_before": {
+        "designation_absent_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "official_name",
+          "valid_from_year": 1995,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Federal republic proclaimed August 1995; year-resolution start, open end. 1991–1995 transitional period intentionally not assigned this name."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40051",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "locale": "en",
+            "name": "Federal Democratic Republic of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40052",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "locale": "ko",
+            "name": "에티오피아 연방민주공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+            "source_locator_key": "https://www.ethiopia-emb.or.jp/e-front/e-profile/"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 5,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
