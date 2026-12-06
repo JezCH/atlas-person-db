@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:yugoslavia-1918-name-duplicate:2026-12-06:v1",
+  "release_order": 3059,
+  "evidence": {
+    "user_direction": "Country-first #1895, approved physical deletion of proven redundant identities after exact dependency verification",
+    "designation_pr": 3053,
+    "production_apply": 47630343118,
+    "artifact": 15979481736,
+    "baseline_digest": "sha256:bb8193b4767c771f7f906bfbba47ed3bc58847311efafe0abbf509ba15901817",
+    "readback": "Protected preflight artifact 15979860132 exact head 9d8f863, rollback only. Actual committed apply 47630343118 artifact 15979481736. Downloaded baseline comparison against 15963523797 confirms all 2837 Activity IDs and all 4519 normalized source links unchanged, exactly Peter I's row changes polity owner/name and day precision as reviewed, notes/role/person unchanged. Only catalog change +1 FAO Source. Public old KSCS detail 200 zero Activities/direct sources; survivor 200 four Activities, Peter I correct historic label and precise dates. Historical old name preserved as temporal designation on survivor. Exact old catalog two preferred names, historical_polity/historical. Same Europe/Balkans static binding. Canonical writer must check exactly two owned refs and zero external refs, rollback on drift. Preserve retirement tombstone and historical authoring redirection; no geometry or other identity changes. Remove old static binding only after confirmed committed deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "yugoslavia-1918-name-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+        "canonical_key": "Kingdom of Serbs, Croats and Slovenes",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of Serbs, Croats and Slovenes",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "세르비아인·크로아티아인·슬로베니아인 왕국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
