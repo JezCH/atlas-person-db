@@ -1,0 +1,133 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_israel_official_name_disambiguation_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_OFFICIAL_NAME_AND_DISTINCT_IDENTITY",
+  "release_order": 3070,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; retain distinct ancient and modern identities and reject ambiguous authoring",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47651672275/artifacts/15988876603",
+    "baseline_digest": "sha256:36de5fdf636453df37120392ef58c76735df4474c054d7727407e42c461d13ce",
+    "decision": "Actual full baseline: ancient Israel 7c1bc8d0-03bb-49bb-8d58-f339e1543553 has only four Judges-tradition uncertain-point Activities, modern State of Israel has four closed Activities 1948–1983; old split plan israel-polity-identity-split-stage2-20260920.v1.json explicitly moved modern Ben-Gurion/Meir/Begin away from ancient identity. Preserve separation, including Kingdom of Israel and Northern Kingdom of Israel. Knesset declaration and MFA anniversary search results retrieved 2026-12-06 explicitly attest date and official/short names. Use 1948-05-14 modeled start matching first Activity; no exact time-of-day claim. Current server/atlas-polity-identity-resolver.js resolves all stable and designation candidates together and rejects multiple IDs; current generic Israel canonical key silently resolves ancient if no modern alias. Add modern official-name designation with nonpreferred English short-name alias Israel to prevent unsafe automatic routing. This intentionally makes unqualified Israel ambiguous even with a date, requiring explicit unambiguous name; historical qualified modern/ancient inputs remain available after separate preferred-name correction. Historical authoring files are retained as archival evidence, not reexecuted. No schema changes, no new polity, no Activity or geometry mutation. Independent review and protected preflight required; qualified preferred names only after actual designation readback."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "israel-name-source-79c35821-3d9d-4ce6-9a1c-718e39840001",
+      "exact_before": {
+        "source_absent_id": "79c35821-3d9d-4ce6-9a1c-718e39840001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "79c35821-3d9d-4ce6-9a1c-718e39840001",
+          "source_key": "bibliographic:knesset:israel-declaration-independence-1948",
+          "source_type": "government_archive",
+          "title": "Knesset — Declaration of Independence of Israel, 14 May 1948",
+          "canonical_url": "https://main.knesset.gov.il/EN/About/pages/declaration.aspx",
+          "citation_text": "The declaration names the newly established state the State of Israel and is dated 14 May 1948. The modeled date follows the already reviewed commencement of the first provisional-government Activity, not a claim of an exact midnight legal transition.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "israel-name-source-79c35821-3d9d-4ce6-9a1c-718e39840002",
+      "exact_before": {
+        "source_absent_id": "79c35821-3d9d-4ce6-9a1c-718e39840002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "79c35821-3d9d-4ce6-9a1c-718e39840002",
+          "source_key": "bibliographic:israel-mfa:78-years-independence-2026",
+          "source_type": "government_archive",
+          "title": "Ministry of Foreign Affairs — Israel: 78 years of independence",
+          "canonical_url": "https://www.gov.il/en/pages/israel-78-years-of-independence",
+          "citation_text": "The government anniversary account identifies 14 May 1948 as establishment of the State of Israel and uses Israel as the short country name. Used for nomenclature and date only, not to adjudicate territory or historical continuity claims.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "modern-israel-official-name-1948",
+      "exact_before": {
+        "designation_absent_id": "79c35821-3d9d-4ce6-9a1c-718e39840010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "79c35821-3d9d-4ce6-9a1c-718e39840010",
+          "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+          "designation_type": "official_name",
+          "valid_from_year": 1948,
+          "valid_from_month": 5,
+          "valid_from_day": 14,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Official modern state name from the 14 May 1948 declaration; open-ended. The premonarchic Israelite communities, ancient monarchies, and modern state remain distinct identities. The short English name Israel is also retained as a nonpreferred designation name; it deliberately makes the ambiguous unqualified name fail closed in the existing authoring resolver because the ancient polity still has canonical key Israel. Use qualified preferred names or explicit historical names for authoring; do not reassign or rewrite old Activities. No statement of territorial extent or exclusive sovereignty."
+        },
+        "names": [
+          {
+            "id": "79c35821-3d9d-4ce6-9a1c-718e39840011",
+            "polity_designation_id": "79c35821-3d9d-4ce6-9a1c-718e39840010",
+            "locale": "en",
+            "name": "State of Israel",
+            "is_preferred": true
+          },
+          {
+            "id": "79c35821-3d9d-4ce6-9a1c-718e39840012",
+            "polity_designation_id": "79c35821-3d9d-4ce6-9a1c-718e39840010",
+            "locale": "ko",
+            "name": "이스라엘국",
+            "is_preferred": true
+          },
+          {
+            "id": "79c35821-3d9d-4ce6-9a1c-718e39840013",
+            "polity_designation_id": "79c35821-3d9d-4ce6-9a1c-718e39840010",
+            "locale": "en",
+            "name": "Israel",
+            "is_preferred": false
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "79c35821-3d9d-4ce6-9a1c-718e39840010",
+            "source_id": "79c35821-3d9d-4ce6-9a1c-718e39840001",
+            "source_locator_key": "https://main.knesset.gov.il/EN/About/pages/declaration.aspx"
+          },
+          {
+            "polity_designation_id": "79c35821-3d9d-4ce6-9a1c-718e39840010",
+            "source_id": "79c35821-3d9d-4ce6-9a1c-718e39840002",
+            "source_locator_key": "https://www.gov.il/en/pages/israel-78-years-of-independence"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
