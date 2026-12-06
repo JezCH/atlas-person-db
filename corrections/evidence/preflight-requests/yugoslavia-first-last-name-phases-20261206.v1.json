@@ -8,10 +8,6 @@
   "activity_ids": [
     "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72"
   ],
-  "polity_ids": [
-    "613edab4-4903-4f1e-966c-9584f7cd259b",
-    "e40a7202-2036-4d7a-a31b-e88598743e61"
-  ],
   "expected_count_delta": {
     "activities": 0,
     "activity_sources": 0,
