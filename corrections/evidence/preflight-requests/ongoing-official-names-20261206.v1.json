@@ -1,0 +1,34 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3067,
+  "head_sha": "eea18523abf6d5b0ced4c980cf0467365eb826db",
+  "plan_path": "corrections/plans/polity-ongoing-official-name-coverage-20261206.v1.json",
+  "batch_id": "country_first_ongoing_official_names_20261206_v1",
+  "activity_ids": [],
+  "polity_ids": [
+    "ac181549-e327-4982-93b5-2c411ad2bc9d",
+    "fc7fd185-6801-4e16-a13e-6a5983318345",
+    "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+    "e29ed7c4-fe05-405f-b85e-2ddeaee79902"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 6,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 4,
+    "designation_names": 8,
+    "designation_sources": 8,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
