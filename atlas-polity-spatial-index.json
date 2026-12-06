@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-06T10:22:29.000Z",
+  "generated_at": "2026-12-06T13:45:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -575,7 +575,6 @@
     "e6039a4c-96f2-4d86-9822-247df989c6f7": "europe",
     "e6102fc4-4698-4e92-9286-aae53b17948b": "europe",
     "e65d1ca6-fce4-4cc2-8997-f5f43ac256d2": "europe",
-    "e76162a0-8a7e-4d81-8a76-3a068f4194e0": "east-asia",
     "e780dcf8-029b-5274-a069-b0cb8fd56ca2": "east-asia",
     "e796a0f9-7072-5d00-ba32-b0968399ee05": "west-asia",
     "e80bcf5a-0e4f-5af6-b395-b09c1de34c97": "africa",
@@ -2251,7 +2250,6 @@
     "e6039a4c-96f2-4d86-9822-247df989c6f7": "balkans",
     "e6102fc4-4698-4e92-9286-aae53b17948b": "italy",
     "e65d1ca6-fce4-4cc2-8997-f5f43ac256d2": "britain-ireland",
-    "e76162a0-8a7e-4d81-8a76-3a068f4194e0": "korean-peninsula",
     "e780dcf8-029b-5274-a069-b0cb8fd56ca2": "china",
     "e796a0f9-7072-5d00-ba32-b0968399ee05": "anatolia",
     "e80bcf5a-0e4f-5af6-b395-b09c1de34c97": "west-africa",
