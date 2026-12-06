@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3060,
+  "head_sha": "df2b93d32481b44a40293d8540ed1391b485ba00",
+  "plan_path": "corrections/plans/polity-palmyra-imperial-name-20261206.v1.json",
+  "batch_id": "country_first_palmyra_imperial_name_20261206_v1",
+  "activity_ids": [],
+  "polity_ids": [
+    "0b3a09b0-de70-471a-8d41-c24fa2ef0ca3"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 1,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 1,
+    "designation_names": 2,
+    "designation_sources": 3,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
