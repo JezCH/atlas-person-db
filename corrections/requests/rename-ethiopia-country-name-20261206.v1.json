@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:ethiopia-country-name:2026-12-06:v1",
+  "release_order": 3054,
+  "evidence": {
+    "user_direction": "Country-first #1895",
+    "designation_pr": 3047,
+    "production_apply": 47587998536,
+    "artifact": 15963651806,
+    "baseline_digest": "sha256:c4f65caafc543532e9e6532cf52352855afd76a7529a9948b8dda48114e56fd0",
+    "readback": "Actual #3047 committed, public all eight historical imperial Activities have Ethiopian Empire designation. #3050 committed both redundant state-form UUIDs removed, old details 404, survivor 200 eight Activities and four original direct sources. Downloaded full baseline comparisons verified all 2837 Activity row objects and 4519 original source links preserved; only two redundant catalog rows removed. Current catalog has no generic Ethiopia / 에티오피아 collision. Neutral country name does not merge Aksum, Zagwe, Italian East Africa or Eritrea, claim continuous effective rule in occupation or alter geometry. #3051 adjacent boundary refinement and transitional names separate, no dependence on preferred-name fields."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "ethiopia-en",
+      "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+      "locale": "en",
+      "expected_name": "Ethiopian Empire",
+      "replacement_name": "Ethiopia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "ethiopia-ko",
+      "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+      "locale": "ko",
+      "expected_name": "에티오피아 제국",
+      "replacement_name": "에티오피아"
+    }
+  ]
+}
