@@ -1,0 +1,213 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_yugoslavia_first_last_name_phases_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_SAME_COUNTRY_OFFICIAL_NAME_CONTINUITY",
+  "release_order": 3055,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; historical continuity with existing 1929–1992 Yugoslavia identity, no merger of predecessor or successor countries",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47594565591/artifacts/15963523797",
+    "baseline_digest": "sha256:119b36245ee4f7f9d801dc14455d85b40d2b54fe9f9b461792c00039e2b3d22a",
+    "decision": "Downloaded exact Production baseline and live detail: KSCS old UUID owns Peter I's one Activity and two source pairs, no direct polity sources/governance; Yugoslavia survivor owns three Activities, no direct sources/governance. Both static Europe/Balkans, no place-function/override. The Archives of Yugoslavia (permanent exhibition) explicitly dates creation on 1 December 1918 and renaming on 3 October 1929; US Office of the Historian https://history.state.gov/countries/kingdom-of-yugoslavia confirms name change of the same state. Preserve existing 1929–1945 Kingdom, DFY and FPRY designation bundles (earlier 20261007 reviewed merge). Add missing 1918–1929 English name and SFRY 1963–1992 name. FAO succession note identifies 27 April 1992 as date SFRY considered ceased, after years-long dissolution; use 26 April last modeled day. UN resolution 777 https://digitallibrary.un.org/record/150175 excludes automatic FRY succession; do not merge independent successor states or Kingdom of Serbia prior to 1918. Existing Peter I notes and both linked royal-family sources establish 1 December 1918–16 August 1921 exactly; refine year-only boundaries to these dates, keep original UUID/role/source pairs/notes. Do not truncate Peter II's end on 29 Nov 1945 or split Tito's continuous offices to force labels. Cross-name activities use neutral stable fallback after separate preferred-name step. Guard old identity retirement only after protected apply and exact zero external refs. No geometry change."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "yugoslavia-peter-i-first-name-phase",
+      "activity_id": "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72",
+      "baseline_before": {
+        "person_id": "45c5bf99-3c47-4c98-a761-3f09ffceb0ee",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1918,
+        "activity_end": 1921,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "45c5bf99-3c47-4c98-a761-3f09ffceb0ee",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1918,
+        "activity_end": 1921,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72",
+        "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1918,
+          "month": 12,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1921,
+          "month": 8,
+          "day": 16,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "yugoslavia-fao-succession-source",
+      "exact_before": {
+        "source_absent_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20001",
+          "source_key": "bibliographic:fao:ccclm:72:sfry-state-succession:2001",
+          "source_type": "government_archive",
+          "title": "FAO Committee on Constitutional and Legal Matters, 72nd session — Yugoslavia state succession",
+          "canonical_url": "https://www.fao.org/4/Y1671E/Y1671E.htm",
+          "citation_text": "The committee records that the SFRY was considered to have ceased to exist on 27 April 1992 after a multiyear dissolution process. This supports the modeled last day preceding the successor FRY constitution, not a claim that dissolution was instantaneous.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "yugoslavia-state-form-10",
+      "exact_before": {
+        "designation_absent_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "designation_type": "official_name",
+          "valid_from_year": 1918,
+          "valid_from_month": 12,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1929,
+          "valid_to_month": 10,
+          "valid_to_day": 2,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "The South Slav state formed on 1 December 1918 and was renamed by law on 3 October 1929. English-language historical name preserved across the two Serbian word forms of kingdom; 2 October derived preceding day. Distinct from pre-unification Serbia and Montenegro."
+        },
+        "names": [
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20011",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "locale": "en",
+            "name": "Kingdom of Serbs, Croats and Slovenes",
+            "is_preferred": true
+          },
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20012",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "locale": "ko",
+            "name": "세르비아인·크로아티아인·슬로베니아인 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "source_id": "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+            "source_locator_key": "https://arhivyu.rs/en/izlozbe/stalna-izlozba"
+          },
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20010",
+            "source_id": "830e91f4-ad43-4a34-988b-339106952ce5",
+            "source_locator_key": "https://royalfamily.org/about-serbia/serbs-croats-and-slovenes/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "yugoslavia-state-form-20",
+      "exact_before": {
+        "designation_absent_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20020",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "designation_type": "official_name",
+          "valid_from_year": 1963,
+          "valid_from_month": 4,
+          "valid_from_day": 7,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1992,
+          "valid_to_month": 4,
+          "valid_to_day": 26,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "The 7 April 1963 constitution renamed the FPRY. FAO's 2001 legal report considers the SFRY ceased on 27 April 1992 after a multiyear process; 26 April is the last modeled date before successor FRY constitution, not continuous territorial control through the date."
+        },
+        "names": [
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20021",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20020",
+            "locale": "en",
+            "name": "Socialist Federal Republic of Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20022",
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20020",
+            "locale": "ko",
+            "name": "유고슬라비아 사회주의 연방공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20020",
+            "source_id": "dbe1dd9f-eec8-4e39-99a3-523e689c51bc",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          },
+          {
+            "polity_designation_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20020",
+            "source_id": "d0fe2cb7-caf0-4ab8-b87e-cda32bc20001",
+            "source_locator_key": "https://www.fao.org/4/Y1671E/Y1671E.htm"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "activity_temporal_precision_updates": 1,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
