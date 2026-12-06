@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-06T09:00:23.000Z",
+  "generated_at": "2026-12-06T10:22:29.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -202,7 +202,6 @@
     "4365778e-e2a0-5175-9814-7e1b31843ef6": "americas",
     "437652f9-9567-4c20-be33-9149e5e734e9": "europe",
     "4385995b-990c-4f28-a577-5068878a463a": "west-asia",
-    "43a5b3df-4e3b-47a4-903e-d6d88d418109": "europe",
     "43f3d7e6-945c-4f57-99ac-df21dfa4dd43": "americas",
     "444415c4-3177-5dee-923a-6e86f63fb68d": "east-asia",
     "4461cb9d-7e9e-54ff-b081-2afb4e7384de": "east-asia",
@@ -1891,7 +1890,6 @@
     "4365778e-e2a0-5175-9814-7e1b31843ef6": "mesoamerica",
     "437652f9-9567-4c20-be33-9149e5e734e9": "eastern-europe",
     "4385995b-990c-4f28-a577-5068878a463a": "mesopotamia",
-    "43a5b3df-4e3b-47a4-903e-d6d88d418109": "balkans",
     "43f3d7e6-945c-4f57-99ac-df21dfa4dd43": "south-america",
     "444415c4-3177-5dee-923a-6e86f63fb68d": "china",
     "4461cb9d-7e9e-54ff-b081-2afb4e7384de": "china",
