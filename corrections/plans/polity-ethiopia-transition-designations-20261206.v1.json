@@ -1,0 +1,206 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_ethiopia_transition_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_TRANSITIONAL_STATE_FORM_COVERAGE",
+  "release_order": 3052,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; exact documented transition boundaries and source preservation.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47587998536/artifacts/15961701008",
+    "baseline_digest": "sha256:b34551078a8fceeb70b8eb0cc4e55e6397f6dd025cba7abfea4ffcbe3600bf4b",
+    "decision": "Ordered release: first rewrite the two existing adjacent boundaries (release_order 3051); only then apply this plan with two transitional designations and three source assertions (3052); finally append the newly registered exact source links to the adjacent designations (3053). Each stage uses canonical dry_run and exact apply, with abort on precondition drift. The protected writer preserves the eight original imperial Activities, source links, and polity UUID. 28 May 1991 overthrow; 22 July Charter is legal coverage boundary, not assertion of first cabinet date; 21 August 1995 constitution effective. The initial interim label is descriptive, not an official country name. No territorial or Activity changes."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-transition-source-1",
+      "exact_before": {
+        "source_absent_id": "4ae9c147-71cf-475f-894f-f3b61be90001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "4ae9c147-71cf-475f-894f-f3b61be90001",
+          "source_key": "bibliographic:amnesty:ethiopia-accountability-1995",
+          "source_type": "academic_reference",
+          "title": "Amnesty International — Ethiopia: Accountability past and present, 1 April 1995",
+          "canonical_url": "https://www.refworld.org/reference/countryrep/amnesty/1995/en/23760",
+          "citation_text": "Section 2 records the overthrow on 28 May 1991, initial EPRDF Provisional Government, and the 22 July 1991 Transitional Charter as the interim constitution.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-transition-source-2",
+      "exact_before": {
+        "source_absent_id": "4ae9c147-71cf-475f-894f-f3b61be90002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "4ae9c147-71cf-475f-894f-f3b61be90002",
+          "source_key": "bibliographic:ethiopia:transitional-period-charter-1991",
+          "source_type": "government_archive",
+          "title": "Transitional Period Charter of Ethiopia, 22 July 1991 — PA-X transcription",
+          "canonical_url": "https://www.peaceagreements.org/agreements/1300/",
+          "citation_text": "Articles 6 and 8 establish the Transitional Government and its responsibility to govern Ethiopia until the handover under a new constitution.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ethiopia-transition-source-3",
+      "exact_before": {
+        "source_absent_id": "4ae9c147-71cf-475f-894f-f3b61be90003"
+      },
+      "exact_after": {
+        "source": {
+          "id": "4ae9c147-71cf-475f-894f-f3b61be90003",
+          "source_key": "bibliographic:ethiopia:fdre-constitution-proclamation-1-1995",
+          "source_type": "government_archive",
+          "title": "Proclamation No. 1/1995 — Ethiopian Constitution (Abyssinia Law transcription)",
+          "canonical_url": "https://www.abyssinialaw.com/online-resources/quick-links/en-constitution",
+          "citation_text": "Sections 2 and 3 provide that the new constitution entered full legal force on 21 August 1995.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-transition-10",
+      "exact_before": {
+        "designation_absent_id": "4ae9c147-71cf-475f-894f-f3b61be90010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "4ae9c147-71cf-475f-894f-f3b61be90010",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1991,
+          "valid_from_month": 5,
+          "valid_from_day": 28,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1991,
+          "valid_to_month": 7,
+          "valid_to_day": 21,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Modeled provisional government phase following overthrow on 28 May until immediately before 22 July charter. Charter date is a constitutional coverage boundary, not assertion of exact cabinet formation day."
+        },
+        "names": [
+          {
+            "id": "4ae9c147-71cf-475f-894f-f3b61be90011",
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90010",
+            "locale": "en",
+            "name": "Ethiopia (EPRDF provisional government)",
+            "is_preferred": true
+          },
+          {
+            "id": "4ae9c147-71cf-475f-894f-f3b61be90012",
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90010",
+            "locale": "ko",
+            "name": "에티오피아(EPRDF 임시정부)",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90010",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90001",
+            "source_locator_key": "https://www.refworld.org/reference/countryrep/amnesty/1995/en/23760"
+          },
+          {
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90010",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90002",
+            "source_locator_key": "https://www.peaceagreements.org/agreements/1300/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ethiopia-transition-20",
+      "exact_before": {
+        "designation_absent_id": "4ae9c147-71cf-475f-894f-f3b61be90020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "4ae9c147-71cf-475f-894f-f3b61be90020",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1991,
+          "valid_from_month": 7,
+          "valid_from_day": 22,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1995,
+          "valid_to_month": 8,
+          "valid_to_day": 20,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Charter-governed phase from 22 July 1991 through the day before the permanent constitution entered force; not a claim of earliest formation or separate sovereign identity."
+        },
+        "names": [
+          {
+            "id": "4ae9c147-71cf-475f-894f-f3b61be90021",
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90020",
+            "locale": "en",
+            "name": "Transitional Government of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "4ae9c147-71cf-475f-894f-f3b61be90022",
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90020",
+            "locale": "ko",
+            "name": "에티오피아 과도정부",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90020",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90001",
+            "source_locator_key": "https://www.refworld.org/reference/countryrep/amnesty/1995/en/23760"
+          },
+          {
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90020",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90002",
+            "source_locator_key": "https://www.peaceagreements.org/agreements/1300/"
+          },
+          {
+            "polity_designation_id": "4ae9c147-71cf-475f-894f-f3b61be90020",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90003",
+            "source_locator_key": "https://www.abyssinialaw.com/online-resources/quick-links/en-constitution"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

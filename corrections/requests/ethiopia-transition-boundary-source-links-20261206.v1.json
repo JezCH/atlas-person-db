@@ -1,0 +1,241 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-designation-rewrite:ethiopia:attach-precise-transition-sources:2026-12-06:v1",
+  "release_order": 3053,
+  "evidence": {
+    "user_direction": "Country-first #1895; preserve original source links and designation UUIDs",
+    "production_apply": 47587998536,
+    "artifact": 15961701008,
+    "baseline_digest": "sha256:b34551078a8fceeb70b8eb0cc4e55e6397f6dd025cba7abfea4ffcbe3600bf4b",
+    "readback": "Release order 3053 after precise rewrite 3051 and transition/source insertion 3052. Add exact source links for the two corrected boundaries. Preserve original bundles and names; no changes to dates, Activities or geography."
+  },
+  "operations": [
+    {
+      "type": "rewrite_polity_designation",
+      "case_id": "pdre-end-source",
+      "review_reason": "SOURCE_BACKED_TEMPORAL_PRECISION",
+      "exact_before": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1987,
+          "valid_from_month": 9,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1991,
+          "valid_to_month": 5,
+          "valid_to_day": 27,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "1987 constitution effective 12 September; the government was overthrown on 28 May 1991. Inclusive end 27 May is the derived last day before the recorded overthrow; ConstitutionNet and Embassy profile corroborate the transition; Amnesty 1995 section 2 (https://www.refworld.org/reference/countryrep/amnesty/1995/en/23760) supplies the exact day."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40041",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "locale": "en",
+            "name": "People's Democratic Republic of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40042",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "locale": "ko",
+            "name": "에티오피아 인민민주공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40003",
+            "source_locator_key": "https://en.wikisource.org/wiki/Constitution_of_the_People%27s_Democratic_Republic_of_Ethiopia"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+            "source_locator_key": "https://www.ethiopia-emb.or.jp/e-front/e-profile/"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "state_form",
+          "valid_from_year": 1987,
+          "valid_from_month": 9,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1991,
+          "valid_to_month": 5,
+          "valid_to_day": 27,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "1987 constitution effective 12 September; the government was overthrown on 28 May 1991. Inclusive end 27 May is the derived last day before the recorded overthrow; ConstitutionNet and Embassy profile corroborate the transition; Amnesty 1995 section 2 (https://www.refworld.org/reference/countryrep/amnesty/1995/en/23760) supplies the exact day."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40041",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "locale": "en",
+            "name": "People's Democratic Republic of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40042",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "locale": "ko",
+            "name": "에티오피아 인민민주공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40003",
+            "source_locator_key": "https://en.wikisource.org/wiki/Constitution_of_the_People%27s_Democratic_Republic_of_Ethiopia"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+            "source_locator_key": "https://www.ethiopia-emb.or.jp/e-front/e-profile/"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40040",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90001",
+            "source_locator_key": "https://www.refworld.org/reference/countryrep/amnesty/1995/en/23760"
+          }
+        ]
+      }
+    },
+    {
+      "type": "rewrite_polity_designation",
+      "case_id": "fdre-start-source",
+      "review_reason": "SOURCE_BACKED_TEMPORAL_PRECISION",
+      "exact_before": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "official_name",
+          "valid_from_year": 1995,
+          "valid_from_month": 8,
+          "valid_from_day": 21,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "The Federal Democratic Republic constitution came into full legal force on 21 August 1995 under Proclamation No. 1/1995 sections 2–3 (https://www.abyssinialaw.com/online-resources/quick-links/en-constitution). The adoption on 8 December 1994 is distinct from entry into force. Open end."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40051",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "locale": "en",
+            "name": "Federal Democratic Republic of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40052",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "locale": "ko",
+            "name": "에티오피아 연방민주공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+            "source_locator_key": "https://www.ethiopia-emb.or.jp/e-front/e-profile/"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+          "polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+          "designation_type": "official_name",
+          "valid_from_year": 1995,
+          "valid_from_month": 8,
+          "valid_from_day": 21,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "The Federal Democratic Republic constitution came into full legal force on 21 August 1995 under Proclamation No. 1/1995 sections 2–3 (https://www.abyssinialaw.com/online-resources/quick-links/en-constitution). The adoption on 8 December 1994 is distinct from entry into force. Open end."
+        },
+        "names": [
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40051",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "locale": "en",
+            "name": "Federal Democratic Republic of Ethiopia",
+            "is_preferred": true
+          },
+          {
+            "id": "d418c56b-6a1c-48f5-a901-3f16a2b40052",
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "locale": "ko",
+            "name": "에티오피아 연방민주공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40004",
+            "source_locator_key": "https://www.ethiopia-emb.or.jp/e-front/e-profile/"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "d418c56b-6a1c-48f5-a901-3f16a2b40005",
+            "source_locator_key": "https://constitutionnet.org/country/ethiopia"
+          },
+          {
+            "polity_designation_id": "d418c56b-6a1c-48f5-a901-3f16a2b40050",
+            "source_id": "4ae9c147-71cf-475f-894f-f3b61be90003",
+            "source_locator_key": "https://www.abyssinialaw.com/online-resources/quick-links/en-constitution"
+          }
+        ]
+      }
+    }
+  ]
+}
