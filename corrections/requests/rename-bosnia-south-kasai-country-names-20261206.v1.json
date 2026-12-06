@@ -1,0 +1,46 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:bosnia-south-kasai-neutral-names:2026-12-06:v1",
+  "release_order": 3062,
+  "evidence": {
+    "user_direction": "Country-first #1895; country identity separate from historical rank or state form",
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47631226329/artifacts/15980106291",
+    "baseline_digest": "sha256:0ab1c267c10faf107fde4c2eab6c8ef4aaca25e9a3bd2edaaa9b2d03e7d34212",
+    "readback": "Full actual baseline confirms both exact preferred name pairs, no new preferred-name or canonical key collision. Existing reviewed merge manifests bosnia-banate-kingdom-continuity-20261006.v1.json and south-kasai-state-form-continuity-20261006.v1.json preserve each state's two temporal designations. Public exact Bosnia UUID 200 5 Activities (2 Banate, 1 Kingdom, 2 month-only coronation-boundary fallback); South Kasai 200 2 Activities (1 Federated Kingdom, 1 inclusive end boundary fallback). Preserve existing dates and historical designation bundles; earlier research raised April/July 1961 discrepancy on Kalonji, so this correction must NOT establish or alter exact accession dates. Likewise month-only October 1377 boundary is intentionally retained. Medieval Bosnia qualifies historical state without implying continuity into modern Bosnia or merging 1831 autonomy movement. South Kasai neutral name does not assert universally recognized sovereignty. No identity/geometry/source/Activity deletion or change. Existing cross-name label fallback becomes neutral. Existing Tvrtko royal notes retain historical original wording, including obsolete distinct-polity explanation; correction of that note and conflicting chronology independently gated."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bosnia-en",
+      "polity_id": "15c1eb86-afc0-4bc5-91ed-a01d1652160a",
+      "locale": "en",
+      "expected_name": "Kingdom of Bosnia",
+      "replacement_name": "Medieval Bosnia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bosnia-ko",
+      "polity_id": "15c1eb86-afc0-4bc5-91ed-a01d1652160a",
+      "locale": "ko",
+      "expected_name": "보스니아 왕국",
+      "replacement_name": "중세 보스니아"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "south-kasai-en",
+      "polity_id": "0e0d2c95-6ffb-40f2-8e2f-e98ab15c6f5a",
+      "locale": "en",
+      "expected_name": "Autonomous State of South Kasai",
+      "replacement_name": "South Kasai"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "south-kasai-ko",
+      "polity_id": "0e0d2c95-6ffb-40f2-8e2f-e98ab15c6f5a",
+      "locale": "ko",
+      "expected_name": "남카사이 자치국",
+      "replacement_name": "남카사이"
+    }
+  ]
+}
