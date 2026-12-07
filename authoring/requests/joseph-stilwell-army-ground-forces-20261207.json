@@ -1,0 +1,63 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Joseph Stilwell",
+    "display_name_ko": "조지프 스틸웰",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-07",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-07",
+      "document_title": "조지프 스틸웰",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%A7%80%ED%94%84%20%EC%8A%A4%ED%8B%B8%EC%9B%B0"
+    }
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Commanding General of Army Ground Forces",
+    "role_display_name_ko": "미 육군 지상군 사령관",
+    "start_year": 1945,
+    "start_month": 1,
+    "start_day": 24,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": 6,
+    "end_day": 22,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Commanded Army Ground Forces beginning 24 January 1945 until the transition to Tenth Army command on 23 June 1945. The 22 June end is the final day before the documented next appointment."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hoover Institution Archives — Joseph Stilwell diary transcript (38)",
+      "canonical_url": "https://digitalcollections.hoover.org/objects/56333/joseph-stilwell-diary-transcript-38",
+      "citation_text": "Dates Army Ground Forces command from 24 January 1945 into June, and Tenth Army command from 23 June into October."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cullum's Register — Joseph W. Stilwell, No. 4246",
+      "canonical_url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/America/United_States/Army/USMA/Cullums_Register/4246%2A.html",
+      "citation_text": "West Point military register documents his military career, CBI command in 1942–1944, Army Ground Forces January–June 1945, Tenth Army to October 1945, and Sixth Army command until death on 12 October 1946."
+    }
+  ]
+}

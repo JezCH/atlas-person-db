@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Joseph Stilwell",
+    "display_name_ko": "조지프 스틸웰",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-07",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-07",
+      "document_title": "조지프 스틸웰",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%A7%80%ED%94%84%20%EC%8A%A4%ED%8B%B8%EC%9B%B0"
+    }
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Commander of U.S. Army Forces in China Burma India",
+    "role_display_name_ko": "중국·버마·인도 전구 미군 사령관",
+    "start_year": 1942,
+    "start_month": 3,
+    "start_day": 4,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1944,
+    "end_month": 10,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Assumed duties in China on 4 March 1942 as commanding general of U.S. army forces in China, Burma and India; formal theater nomenclature evolved during his command. Recalled in October 1944 and relieved of Asian responsibilities that month. Month precision for end distinguishes the recall order from subsequent relief. Concurrent allied chief-of-staff service is separately recorded under the Republic of China."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hoover Institution Archives — Joseph Stilwell diary transcript (35)",
+      "canonical_url": "https://digitalcollections.hoover.org/objects/56330/",
+      "citation_text": "Records assumption of duties on 4 March 1942 as chief of staff to the supreme commander of the China Theater and commanding general of U.S. forces in China, Burma and India; duties continued through October 1944."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. Department of State, FRUS 1944, vol. VI, document 165",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1944v06/d165",
+      "citation_text": "28 October 1944 diplomatic record confirms relief of Stilwell as chief of staff to Chiang Kai-shek, deputy to Mountbatten and commander of U.S. forces."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "George C. Marshall Foundation — Marshall and the Recall of Stilwell",
+      "canonical_url": "https://www.marshallfoundation.org/articles-and-features/marshall-and-the-recall-of-stilwell/",
+      "citation_text": "Discusses concurrent appointments as Chiang's chief of staff and U.S. commander, and recall on 19 October 1944; recall and subsequent formal relief are distinct events."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cullum's Register — Joseph W. Stilwell, No. 4246",
+      "canonical_url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/America/United_States/Army/USMA/Cullums_Register/4246%2A.html",
+      "citation_text": "West Point military register documents his military career, CBI command in 1942–1944, Army Ground Forces January–June 1945, Tenth Army to October 1945, and Sixth Army command until death on 12 October 1946."
+    }
+  ]
+}
