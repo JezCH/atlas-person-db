@@ -1,0 +1,93 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:reviewed-equivalent-alias-preservation:2026-12-07:v1",
+  "release_order": 3097,
+  "evidence": {
+    "user_direction": "Use established historical names, distinguish actual national identity and conventional names, preserve historical search and actual activity ownership. #1895 comments 7471940671,7472028605,7472211073,7472341610.",
+    "baseline_artifact": 16000722040,
+    "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+    "original_preferred_name_rows": [
+      {
+        "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+        "locale": "en",
+        "id": "aec65a99-fc06-446a-8078-c076e5a3ca0a"
+      },
+      {
+        "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+        "locale": "ko",
+        "id": "2c965f46-744d-42e8-b261-26ef6eb28f2f"
+      },
+      {
+        "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+        "locale": "en",
+        "id": "6cdec06d-6b90-4cf1-abbf-af392653c0db"
+      },
+      {
+        "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+        "locale": "ko",
+        "id": "77961fa5-42c9-4232-be5e-6dc9d3094e06"
+      },
+      {
+        "polity_id": "f1959701-02e2-45d5-a527-8ea35c64cbcc",
+        "locale": "ko",
+        "id": "5889e179-e75d-4d44-8c44-2f6489cc3c1a"
+      }
+    ],
+    "expected_effect": "3 unchanged polity UUIDs, 5 in-place preferred name value changes, 5 nonpreferred alias rows, 6 original Activities unchanged except name projection fields, no changes to canonical keys, dates, roles, owners, sources, designations, spatial bindings or other records. All 5 alias UUIDs absent and old labels unique in baseline; no new preferred label collisions across all 2299 existing name rows. Recheck actual protected DB before application. Keep all other Israel and Italian kingdom identities distinct. English Formosa stays unchanged; exact old Korean composite name becomes an alias, not the alternate name falsely designated as official national name. Korean Napoleonic Italy is an editorial rendering of verified scholarly term, not a claim of Korean academic consensus.",
+    "sources": [
+      "https://main.knesset.gov.il/EN/About/pages/declaration.aspx",
+      "https://www.mofa.go.kr/www/nation/m_3458/view.do?seq=194",
+      "https://academic.oup.com/ehr/article/132/554/41/3737165",
+      "https://www.jacar.go.jp/english/exhibition/jacarbl-fsjwar-e/smart/glossary/g003.html"
+    ],
+    "staging_gate": "Branch only. Exact head CI, independent review, protected dry-run, full baseline/readback and existing safety gates required. Do not trigger additional Codex review during quota block. Confirm release_order available before merge."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-en",
+      "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+      "locale": "en",
+      "expected_name": "Israel (modern state)",
+      "replacement_name": "State of Israel",
+      "preserve_previous_name_as_alias_id": "cddf739c-832c-5cf2-8642-6254077077cb"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-ko",
+      "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+      "locale": "ko",
+      "expected_name": "이스라엘(현대 국가)",
+      "replacement_name": "이스라엘",
+      "preserve_previous_name_as_alias_id": "41949f09-fb9b-5dcf-8f4e-c1cbe62144c3"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "napoleonic-italy-en",
+      "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+      "locale": "en",
+      "expected_name": "Kingdom of Italy (Napoleonic)",
+      "replacement_name": "Napoleonic Kingdom of Italy",
+      "preserve_previous_name_as_alias_id": "d6172955-1fa0-5417-921d-16b271e9ad8f"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "napoleonic-italy-ko",
+      "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+      "locale": "ko",
+      "expected_name": "이탈리아 왕국(나폴레옹)",
+      "replacement_name": "나폴레옹 이탈리아 왕국",
+      "preserve_previous_name_as_alias_id": "63f3fa1e-ff79-5de4-a18c-3dfae6f33816"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "formosa-ko",
+      "polity_id": "f1959701-02e2-45d5-a527-8ea35c64cbcc",
+      "locale": "ko",
+      "expected_name": "대만민주국(포르모사 공화국)",
+      "replacement_name": "대만민주국",
+      "preserve_previous_name_as_alias_id": "d6e04fbd-072c-54a8-89a6-aa302182e359"
+    }
+  ]
+}
