@@ -51,3 +51,14 @@ test("duplicate alias UUID, unrelated prior name or replacement collision fails 
  }
 });
 test("alias insertion failure rolls back the preferred rename",async()=>{const db=fake([],true);await assert.rejects(db.service.execute(manifest()),/injected insert failure/);assert.deepEqual(db.names(),[old]);assert.equal(db.ledger(),null);});
+
+test("actual public catalog query finds the same renamed polity by both old and new labels",async()=>{
+ const {readPolities}=require("../server/atlas-polity-read-service.js");
+ const db=fake();await db.service.execute(manifest());
+ const client={async query(){return {rows:[{...polity,canonical_name_en:"State of Israel",preferred_name_ko:newName,names:db.names(),activities:[],historical_search_names:[]}]};}};
+ for(const q of [oldName,newName]){
+  const r=await readPolities({client,query:q});
+  assert.equal(r.polities.length,1);assert.equal(r.polities[0].id,P);assert.equal(r.polities[0].display_name,newName);
+ }
+ assert.equal((await readPolities({client,query:"unrelated name"})).polities.length,0);
+});
