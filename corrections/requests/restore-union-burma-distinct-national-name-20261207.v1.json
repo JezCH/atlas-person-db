@@ -1,0 +1,57 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:union-of-burma-distinct-national-name:2026-12-07:v1",
+  "release_order": 3094,
+  "evidence": {
+    "user_direction": "2026-12-07 precision contract #1895 issuecomment-7466061917; actual UN recorded 1989 official national name change, not translation-only.",
+    "original_catalog_artifact": 15941417592,
+    "retirement_artifact": 15960942599,
+    "current_baseline_artifact": 16000722040,
+    "decision": "Restore original Union of Burma UUID and preferred-name rows only, no invented identity. Original four activity IDs currently on Myanmar; subsequent exact owner/chronology and designation review required. 1974 Socialist Republic and 1988/1989/2011 transitions require separate historical adjudication. Existing source IDs present in current baseline; no new sources. Existing protected retirement receipt external refs zero and two names; atomic restore must fail closed on drift.",
+    "sources": [
+      "https://www.un.org/en/about-us/member-states/myanmar",
+      "https://treaties.un.org/pages/HistoricalInfo.aspx",
+      "https://gad.gov.mm/history"
+    ]
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-original-union-of-burma-distinct-name",
+      "expected_retirement": {
+        "retired_polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+        "survivor_polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+        "canonical_key": "Union of Burma",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:burma-myanmar-formal-name-duplicate:2026-12-06:v1",
+        "source_case_id": "burma-myanmar-formal-name-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "0b4fdb44-e368-4a4b-8d62-830326919661",
+          "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+          "locale": "en",
+          "name": "Union of Burma",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "d8ee4901-bcd4-4cf7-933c-331f6be17e16",
+          "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+          "locale": "ko",
+          "name": "버마 연방",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "b4165c49-1f9c-4c34-b113-1e9aab4f0001",
+        "b4165c49-1f9c-4c34-b113-1e9aab4f0005"
+      ]
+    }
+  ]
+}
