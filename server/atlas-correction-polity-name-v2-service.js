@@ -47,7 +47,12 @@ function requireOperation(raw, index) {
   // historical state. Old manifests deliberately retain their original behavior.
   const aliasId = raw.preserve_previous_name_as_alias_id == null ? null :
     requireUuid(raw.preserve_previous_name_as_alias_id, `CORRECTION_POLITY_NAME_OP${index}_ALIAS_ID_INVALID`);
+  const expectedNameId = raw.expected_preferred_name_id == null ? null :
+    requireUuid(raw.expected_preferred_name_id, `CORRECTION_POLITY_NAME_OP${index}_EXPECTED_NAME_ID_INVALID`);
+  if (aliasId && !expectedNameId) throw new Error("CORRECTION_POLITY_NAME_ALIAS_EXPECTED_NAME_ID_REQUIRED");
+  if (aliasId && aliasId === expectedNameId) throw new Error("CORRECTION_POLITY_NAME_ALIAS_ID_EQUALS_PREFERRED");
   return Object.freeze({
+    ...(expectedNameId === null ? {} : { expected_preferred_name_id: expectedNameId }),
     ...(aliasId === null ? {} : { preserve_previous_name_as_alias_id: aliasId }),
     type: OPERATION_TYPE,
     case_id: caseId,
@@ -201,6 +206,9 @@ async function assertPreflight(client, operation) {
   const polity = await loadPolity(client, operation.polity_id, { forUpdate: true });
   if (!polity) throw new Error(`CORRECTION_POLITY_NAME_POLITY_MISSING:${operation.polity_id}`);
   const name = await loadPreferredName(client, operation.polity_id, operation.locale, { forUpdate: true });
+  if (operation.expected_preferred_name_id && name.id !== operation.expected_preferred_name_id) {
+    throw new Error(`CORRECTION_POLITY_NAME_EXPECTED_ROW_ID_DRIFT:${operation.polity_id}:${operation.locale}`);
+  }
   if (name.name !== operation.expected_name) {
     throw new Error(`CORRECTION_POLITY_NAME_BEFORE_DRIFT:${operation.polity_id}:${operation.locale}`);
   }
@@ -244,11 +252,13 @@ async function applyOperation(client, operation, prepared) {
 
 async function verifyAppliedOperation(client, operation, expectedPolity, expectedNameId, { forUpdate = false } = {}) {
   const polity = await loadPolity(client, operation.polity_id, { forUpdate });
-  if (!polity || JSON.stringify(polity) !== JSON.stringify(expectedPolity)) {
+  // PostgreSQL jsonb does not preserve object key order in ledger snapshots.
+  if (!polity || !expectedPolity || Object.keys(polity).some(key => polity[key] !== expectedPolity[key])) {
     throw new Error(`CORRECTION_POLITY_NAME_POLITY_IDENTITY_DRIFT:${operation.polity_id}`);
   }
   const name = await loadPreferredName(client, operation.polity_id, operation.locale, { forUpdate });
-  if (name.id !== expectedNameId) {
+  if (name.id !== expectedNameId ||
+      (operation.expected_preferred_name_id && name.id !== operation.expected_preferred_name_id)) {
     throw new Error(`CORRECTION_POLITY_NAME_ROW_IDENTITY_DRIFT:${operation.polity_id}:${operation.locale}`);
   }
   if (name.name !== operation.replacement_name) {
