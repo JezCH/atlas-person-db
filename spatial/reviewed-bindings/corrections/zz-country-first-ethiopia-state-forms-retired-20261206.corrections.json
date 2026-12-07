@@ -5,16 +5,6 @@
   "reviewed_at": "2026-12-06T01:31:40.000Z",
   "changes": [
     {
-      "polity_id": "9b44bca9-5696-4a2e-98eb-9f888e805634",
-      "disposition": "remove_relinked_source",
-      "reason": "Protected #3050 committed retirement (47593454686, artifact 15963651806), old UUID HTTP 404, original Activities and source links unchanged. Remove only obsolete static binding.",
-      "expected": {
-        "kind": "static",
-        "region_code": "africa",
-        "subregion_code": "horn-of-africa"
-      }
-    },
-    {
       "polity_id": "cf32afb7-e889-4ced-a3ee-a85554b0da0a",
       "disposition": "remove_relinked_source",
       "reason": "Protected #3050 committed retirement (47593454686, artifact 15963651806), old UUID HTTP 404, original Activities and source links unchanged. Remove only obsolete static binding.",
