@@ -51,7 +51,8 @@
       "locale": "en",
       "expected_name": "Israel (modern state)",
       "replacement_name": "State of Israel",
-      "preserve_previous_name_as_alias_id": "cddf739c-832c-5cf2-8642-6254077077cb"
+      "preserve_previous_name_as_alias_id": "cddf739c-832c-5cf2-8642-6254077077cb",
+      "expected_preferred_name_id": "aec65a99-fc06-446a-8078-c076e5a3ca0a"
     },
     {
       "type": "replace_polity_preferred_name",
@@ -60,7 +61,8 @@
       "locale": "ko",
       "expected_name": "이스라엘(현대 국가)",
       "replacement_name": "이스라엘",
-      "preserve_previous_name_as_alias_id": "41949f09-fb9b-5dcf-8f4e-c1cbe62144c3"
+      "preserve_previous_name_as_alias_id": "41949f09-fb9b-5dcf-8f4e-c1cbe62144c3",
+      "expected_preferred_name_id": "2c965f46-744d-42e8-b261-26ef6eb28f2f"
     },
     {
       "type": "replace_polity_preferred_name",
@@ -69,7 +71,8 @@
       "locale": "en",
       "expected_name": "Kingdom of Italy (Napoleonic)",
       "replacement_name": "Napoleonic Kingdom of Italy",
-      "preserve_previous_name_as_alias_id": "d6172955-1fa0-5417-921d-16b271e9ad8f"
+      "preserve_previous_name_as_alias_id": "d6172955-1fa0-5417-921d-16b271e9ad8f",
+      "expected_preferred_name_id": "6cdec06d-6b90-4cf1-abbf-af392653c0db"
     },
     {
       "type": "replace_polity_preferred_name",
@@ -78,7 +81,8 @@
       "locale": "ko",
       "expected_name": "이탈리아 왕국(나폴레옹)",
       "replacement_name": "나폴레옹 이탈리아 왕국",
-      "preserve_previous_name_as_alias_id": "63f3fa1e-ff79-5de4-a18c-3dfae6f33816"
+      "preserve_previous_name_as_alias_id": "63f3fa1e-ff79-5de4-a18c-3dfae6f33816",
+      "expected_preferred_name_id": "77961fa5-42c9-4232-be5e-6dc9d3094e06"
     },
     {
       "type": "replace_polity_preferred_name",
@@ -87,7 +91,8 @@
       "locale": "ko",
       "expected_name": "대만민주국(포르모사 공화국)",
       "replacement_name": "대만민주국",
-      "preserve_previous_name_as_alias_id": "d6e04fbd-072c-54a8-89a6-aa302182e359"
+      "preserve_previous_name_as_alias_id": "d6e04fbd-072c-54a8-89a6-aa302182e359",
+      "expected_preferred_name_id": "5889e179-e75d-4d44-8c44-2f6489cc3c1a"
     }
   ]
 }
