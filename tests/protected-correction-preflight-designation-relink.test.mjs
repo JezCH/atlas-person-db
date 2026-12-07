@@ -27,3 +27,27 @@ test("protected preflight accepts only exact designation relink on matching Acti
  const lost=JSON.parse(JSON.stringify(response));lost.result.operations[1].exact_before.source_links.pop();lost.result.operations[1].exact_after.source_links.pop();
  assert.throws(()=>validateResponse(request,plan,lost),/RESPONSE_DESIGNATION_RELINK_DRIFT/);
 });
+
+test("designation-only restoration permits exact source and destination owners, no unrelated mutation",()=>{
+ const {request,plan,response}=fixture();
+ request.activity_ids=[];plan.operations=[];
+ const a=plan.stage2_assertions[0];
+ request.polity_ids=[a.exact_before.designation.polity_id,a.exact_after.designation.polity_id];
+ response.result.operations=[JSON.parse(JSON.stringify(a))];
+ assert.equal(validateCandidate(request,plan).length,1);
+ assert.equal(validateResponse(request,plan,response).committed,false);
+ const missing=structuredClone(request);missing.polity_ids.pop();
+ assert.throws(()=>validateCandidate(missing,plan),/PLAN_DESIGNATION_RELINK_OWNERS/);
+ const extra=structuredClone(request);extra.polity_ids.push("e029b047-544a-52c7-8897-4e494ac72af4");
+ assert.throws(()=>validateCandidate(extra,plan),/PLAN_DESIGNATION_RELINK_OWNERS/);
+ const changed=structuredClone(plan);changed.stage2_assertions[0].exact_after.designation.notes="different";
+ assert.throws(()=>validateCandidate(request,changed),/DESIGNATION_OWNER_ONLY_REQUIRED/);
+ const mixed=structuredClone(plan);mixed.stage2_assertions.push({type:"assert_source",decision_id:"unrelated"});
+ assert.throws(()=>validateCandidate(request,mixed),/DESIGNATION_RELINK_ONLY/);
+ const delta=structuredClone(request);delta.expected_count_delta.activities=1;
+ assert.throws(()=>validateCandidate(delta,plan),/PLAN_DELTA/);
+ const lost=structuredClone(response);lost.result.operations[0].exact_before.source_links.pop();lost.result.operations[0].exact_after.source_links.pop();
+ assert.throws(()=>validateResponse(request,plan,lost),/RESPONSE_DESIGNATION_RELINK_DRIFT/);
+ const actualWrite=structuredClone(response);actualWrite.committed=true;
+ assert.throws(()=>validateResponse(request,plan,actualWrite),/PREFLIGHT_V2_RESPONSE/);
+});
