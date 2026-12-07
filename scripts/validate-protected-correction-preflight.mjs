@@ -40,8 +40,20 @@ export function validateCandidate(r,p){
   ensure(Array.isArray(p.stage2_assertions)&&p.stage2_assertions.length<=10&&arr(p.polity_relation_assertions).length===0&&arr(p.companion_assertions).length===0,"ASSERTION_SCOPE");
   const ops=[...p.operations,...p.stage2_assertions];
   if(r.activity_ids.length===0){
+    const relinks=p.stage2_assertions.filter(o=>o.type==="relink_polity_designation");
     const designations=p.stage2_assertions.filter(o=>o.type==="assert_polity_designation");
-    ensure(designations.length>0&&same([...new Set(designations.map(o=>o.exact_after?.designation?.polity_id))],r.polity_ids),"PLAN_DESIGNATION_TARGETS");
+    if(relinks.length){
+      // A designation-only relink is its own narrowly scoped profile. Both
+      // original and destination owners must be explicitly enumerated.
+      ensure(relinks.length===p.stage2_assertions.length,"DESIGNATION_RELINK_ONLY");
+      const owners=relinks.flatMap(o=>{
+        const n=normalizeStage2AssertionOperation(o,1);
+        return [n.exact_before.designation.polity_id,n.exact_after.designation.polity_id];
+      });
+      ensure(same([...new Set(owners)],r.polity_ids),"PLAN_DESIGNATION_RELINK_OWNERS");
+    }else{
+      ensure(designations.length>0&&same([...new Set(designations.map(o=>o.exact_after?.designation?.polity_id))],r.polity_ids),"PLAN_DESIGNATION_TARGETS");
+    }
     const ids=designations.map(o=>o.exact_after?.designation?.id);
     ensure(unique(ids),"DESIGNATION_DUPLICATE");
     const referenced=new Set(designations.flatMap(o=>arr(o.exact_after?.source_links).map(l=>l.source_id)));
@@ -73,12 +85,14 @@ export function validateCandidate(r,p){
     ensure(typeof a.decision_id==="string"&&a.decision_id.length>0,"DECISION");
     if(a.type==="assert_source"){ensure(uuid.test(a.exact_after?.source?.id)&&a.exact_before?.source_absent_id===a.exact_after.source.id,"SOURCE_ID");delta.sources++;}
     else if(a.type==="relink_polity_designation"){
-      // Restrict this new preflight profile to an owner-only designation move
-      // accompanying an explicitly targeted Activity owner move. The canonical
-      // writer validates exact dates, names and provenance, and all deltas are zero.
+      // With Activities, retain the original matching-owner-move guard.
+      // Without Activities, the preceding exact-owner-set and relink-only
+      // profile is mandatory. In either case all relink deltas are zero.
       const n=normalizeStage2AssertionOperation(a,1);
       const from=n.exact_before.designation.polity_id,to=n.exact_after.designation.polity_id;
-      ensure(r.activity_ids.length>0&&p.operations.some(o=>o.type==="rewrite_activity"&&o.baseline_before?.polity_id===from&&o.after?.polity_id===to),"DESIGNATION_RELINK_TARGETS");
+      ensure(r.activity_ids.length===0
+        ? r.polity_ids.includes(from)&&r.polity_ids.includes(to)
+        : p.operations.some(o=>o.type==="rewrite_activity"&&o.baseline_before?.polity_id===from&&o.after?.polity_id===to),"DESIGNATION_RELINK_TARGETS");
     }
     else{const d=a.exact_after;ensure(uuid.test(d?.designation?.id)&&a.exact_before?.designation_absent_id===d.designation.id&&Array.isArray(d.names)&&d.names.length>0&&Array.isArray(d.source_links)&&d.source_links.length>0,"DESIGNATION");delta.designations++;delta.designation_names+=d.names.length;delta.designation_sources+=d.source_links.length;}
   }
