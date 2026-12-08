@@ -1,0 +1,354 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_libyan_arab_republic_activity_designations_20261209_v1",
+  "as_of": "2026-12-09",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAME",
+  "release_order": 3099,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 comments 7466061917 and 7511424401; user requests all polity corrections under historical national-name rule",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "temporal_designation_must_commit_with_activity_relink": true
+  },
+  "evidence": {
+    "baseline_artifact": 16000722040,
+    "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+    "baseline_activity_id": "8de9c23b-435e-46c3-807c-32827cd63c2f",
+    "baseline_notes": "Muammar Gaddafi led the 1 September 1969 overthrow of the monarchy and served as chairman of the Revolutionary Command Council until 2 March 1977. On that date the Declaration on the Establishment of the Authority of the People replaced the RCC-era constitutional structure with the Jamahiriya institutions and changed Libya's official name. ATLAS preserves the actual office boundary while modeling the Libyan Arab Republic and Jamahiriya as phases of one continuous sovereign Libyan polity identity.",
+    "baseline_activity_source_pairs": [
+      [
+        "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+        "https://www.refworld.org/legal/decreees/natlegbod/1977/14592"
+      ],
+      [
+        "60ea20b3-4240-4c5c-91ce-5b4b5f9dc82f",
+        "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d74"
+      ]
+    ],
+    "before_receipts": [
+      {
+        "pr": 2081,
+        "run": 37600438228,
+        "artifact": 11472204630,
+        "designation_id": "86a2b92c-e640-42d0-b204-65052ce64526"
+      },
+      {
+        "pr": 3013,
+        "run": 47486589815,
+        "artifact": 15918523586,
+        "designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202"
+      }
+    ],
+    "dependency": "Original Libya UUID must actually be restored and verified by protected execution of existing branch polity/staged-distinct-nigeria-pdre-20261207 (last checkpoint 0985f31). Fresh exact-head review and CI, then protected rollback-only preflight for this separate Activity-target plan, compare actual before/after including original note and both source pairs, before merge/apply. Recheck release_order uniqueness. This plan deliberately does not mix the Nigeria/PDRE designation-only profile with Activity targets.",
+    "decision": "Relink exactly one original Gaddafi RCC Activity and both existing Libyan Arab Republic designation bundles from the Jamahiriya survivor to the restored original Republic. Preserve Activity UUID, person, role, relation, exact dates, confidence, chronology, source locator and normalized links. Replace only the obsolete ATLAS modeling clause in the Activity note, not historical facts. Preserve both designation UUIDs, four name rows, six source links, notes and precision. Official designation ends 1977-03-01 inclusive; office transition remains 1977-03-02, and existing broad state_form designation supplies display coverage. Do not manufacture a date or create overlapping extra designation. No new Source or physical deletion. Jamahiriya broad label 1977–2011, 1986 name change, monarchy phases and spatial restoration remain separate.",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "case_id": "restore-libyan-arab-republic-rcc-activity-owner",
+      "type": "rewrite_activity",
+      "activity_id": "8de9c23b-435e-46c3-807c-32827cd63c2f",
+      "baseline_before": {
+        "person_id": "0c8a4bb9-1f73-4809-a57e-6f660071a37e",
+        "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "role_id": "95ec4a6e-4156-45dd-ac70-98e9ad3428ec",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1969,
+        "activity_end": 1977,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "8de9c23b-435e-46c3-807c-32827cd63c2f",
+        "person_id": "0c8a4bb9-1f73-4809-a57e-6f660071a37e",
+        "polity_id": "333274e4-e616-491c-8446-c4261f8b007d",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "role_id": "95ec4a6e-4156-45dd-ac70-98e9ad3428ec",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1969,
+        "activity_start_detail": {
+          "year": 1969,
+          "month": 9,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end": 1977,
+        "activity_end_detail": {
+          "year": 1977,
+          "month": 3,
+          "day": 2,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Muammar Gaddafi led the 1 September 1969 overthrow of the monarchy and served as chairman of the Revolutionary Command Council until 2 March 1977. On that date the Declaration on the Establishment of the Authority of the People replaced the RCC-era constitutional structure with the Jamahiriya institutions and changed Libya's official name. ATLAS assigns this Activity to the Libyan Arab Republic, preserving the recorded office transition date. The distinct historical national-name identities do not imply a break in international legal state continuity.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-libyan-republic-designation-owner-86a2b92c-e640-42d0-b204-65052ce64526",
+      "exact_before": {
+        "designation": {
+          "id": "86a2b92c-e640-42d0-b204-65052ce64526",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "designation_type": "official_name",
+          "valid_from_year": 1969,
+          "valid_from_month": 9,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1977,
+          "valid_to_month": 3,
+          "valid_to_day": 1,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Libyan Arab Republic is preserved as the official-name phase of the continuous Libyan state from the 1 September 1969 revolution through 1 March 1977. The Declaration on the Establishment of the Authority of the People, adopted on 2 March 1977, established the Jamahiriya political system and changed the official name to the Socialist People's Libyan Arab Jamahiriya."
+        },
+        "names": [
+          {
+            "id": "508e5135-2055-4d85-a6b6-48acdcf55d3d",
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "locale": "en",
+            "name": "Libyan Arab Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "339c0424-2f5d-470a-9744-321ec05204e1",
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "locale": "ko",
+            "name": "리비아 아랍 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          },
+          {
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "source_id": "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+            "source_locator_key": "https://www.refworld.org/legal/decreees/natlegbod/1977/14592"
+          },
+          {
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "source_id": "60ea20b3-4240-4c5c-91ce-5b4b5f9dc82f",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d74"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "86a2b92c-e640-42d0-b204-65052ce64526",
+          "polity_id": "333274e4-e616-491c-8446-c4261f8b007d",
+          "designation_type": "official_name",
+          "valid_from_year": 1969,
+          "valid_from_month": 9,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1977,
+          "valid_to_month": 3,
+          "valid_to_day": 1,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Libyan Arab Republic is preserved as the official-name phase of the continuous Libyan state from the 1 September 1969 revolution through 1 March 1977. The Declaration on the Establishment of the Authority of the People, adopted on 2 March 1977, established the Jamahiriya political system and changed the official name to the Socialist People's Libyan Arab Jamahiriya."
+        },
+        "names": [
+          {
+            "id": "508e5135-2055-4d85-a6b6-48acdcf55d3d",
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "locale": "en",
+            "name": "Libyan Arab Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "339c0424-2f5d-470a-9744-321ec05204e1",
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "locale": "ko",
+            "name": "리비아 아랍 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          },
+          {
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "source_id": "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+            "source_locator_key": "https://www.refworld.org/legal/decreees/natlegbod/1977/14592"
+          },
+          {
+            "polity_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+            "source_id": "60ea20b3-4240-4c5c-91ce-5b4b5f9dc82f",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d74"
+          }
+        ]
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-libyan-republic-designation-owner-a96f77d3-0881-4c7b-9839-7462a4812202",
+      "exact_before": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "designation_type": "state_form",
+          "valid_from_year": 1969,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1977,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity state-form display of RCC regime; preserves inclusive activity transition day 2 March 1977 without changing the existing exact official_name designation ending 1 March 1977. Shared year is not concurrent regime claim."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812203",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "locale": "en",
+            "name": "Libyan Arab Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812204",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "locale": "ko",
+            "name": "리비아 아랍 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+            "source_locator_key": "https://www.refworld.org/legal/decreees/natlegbod/1977/14592"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+          "polity_id": "333274e4-e616-491c-8446-c4261f8b007d",
+          "designation_type": "state_form",
+          "valid_from_year": 1969,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1977,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity state-form display of RCC regime; preserves inclusive activity transition day 2 March 1977 without changing the existing exact official_name designation ending 1 March 1977. Shared year is not concurrent regime claim."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812203",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "locale": "en",
+            "name": "Libyan Arab Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812204",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "locale": "ko",
+            "name": "리비아 아랍 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+            "source_locator_key": "https://www.refworld.org/legal/decreees/natlegbod/1977/14592"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "designation_relinks": 2,
+    "activity_note_corrections": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
