@@ -58,3 +58,35 @@ test("assertion-only protected preflight requires explicit polity scope and zero
   const a=designationOnly();change(a);assert.throws(()=>validateResponse(a.r,a.p,a.x),/PREFLIGHT_V2_/);
  }
 });
+
+test("Activity receipt matches reviewed owners, roles, chronology, notes and exact source sets",()=>{
+ const make=()=>{
+  const a=fixture();
+  const polity="1a97dec2-dc1c-4e44-8546-e19bc6117ad5",destination="e029b047-544a-52c7-8897-4e494ac72af4";
+  const fields={person_id:n,polity_id:polity,relation_type_id:s,role_id:des,period_basis_id:old,activity_start:1958,activity_end:1970,confidence:"well_established",chronology_status:"reviewed",legacy_source_key:null};
+  const detail={year:1961,month:9,day:28,granularity:"day",certainty:"exact",calendar:"gregorian"};
+  const split=a.p.operations[0],rewrite=a.p.operations[1],sr=a.x.result.operations[1],rr=a.x.result.operations[2];
+  for(const [op,result] of [[split,sr],[rewrite,rr]]){Object.assign(op.baseline_before,fields);Object.assign(result.exact_before.activity,fields,{notes:"original"});}
+  Object.assign(split.fragments[0],fields,{activity_end:1961,notes_policy:"PRESERVE_EXACT_LIVE_NOTES"});
+  Object.assign(split.fragments[1],fields,{polity_id:destination,activity_start:1961,activity_start_detail:detail,notes_policy:"REPLACE_WITH_REVIEWED_NOTES",reviewed_notes:"reviewed fragment"});
+  Object.assign(rewrite.after,fields,{polity_id:destination,notes_policy:"REPLACE_WITH_REVIEWED_NOTES",reviewed_notes:"reviewed rewrite"});
+  Object.assign(sr.survivor_fragment.activity,fields,{activity_end:1961,notes:"original"});
+  Object.assign(sr.new_fragments[0].activity,fields,{polity_id:destination,activity_start:1961,activity_start_month:9,activity_start_day:28,activity_start_granularity:"day",activity_start_certainty:"exact",activity_start_calendar:"gregorian",notes:"reviewed fragment"});
+  Object.assign(rr.exact_after.activity,fields,{polity_id:destination,notes:"reviewed rewrite"});
+  return a;
+ };
+ const good=make();assert.equal(validateResponse(good.r,good.p,good.x).committed,false);
+ for(const change of [
+   a=>a.x.result.operations[1].exact_before.activity.polity_id=n,
+   a=>a.x.result.operations[1].new_fragments[0].activity.polity_id=n,
+   a=>a.x.result.operations[1].new_fragments[0].activity.activity_start_day=29,
+   a=>a.x.result.operations[1].new_fragments[0].activity.activity_start_calendar="julian",
+   a=>a.x.result.operations[1].survivor_fragment.activity.notes="different",
+   a=>a.x.result.operations[2].exact_after.activity.role_id=n,
+   a=>a.x.result.operations[2].exact_after.activity.notes="different",
+   a=>a.x.result.operations[2].exact_before.normalized_source_links.pop(),
+   a=>a.x.result.operations[2].exact_after.normalized_source_links.push(link(f)),
+   a=>a.x.result.operations[2].exact_after.normalized_source_links[2]=link(f),
+   a=>a.x.result.operations[2].exact_after.normalized_source_links[0].person_politics_id=f
+ ]){const a=make();change(a);assert.throws(()=>validateResponse(a.r,a.p,a.x),/PREFLIGHT_V2_RESPONSE_ACTIVITY/);}
+});
