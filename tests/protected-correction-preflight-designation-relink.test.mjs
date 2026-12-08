@@ -13,7 +13,13 @@ function fixture(){
  request.activity_ids=[old.activity_id];
  const plan={schema:previous.schema,batch_id:request.batch_id,execution_rules:previous.execution_rules,operations:[op],stage2_assertions:[{type:"relink_polity_designation",decision_id:"restore-original-owner",exact_before:before,exact_after:after}],polity_relation_assertions:[]};
  const delta=request.expected_count_delta;
- const response={ok:true,marker:"ATLAS_CORRECTION_MANIFEST_V2",schema:"atlas-correction-manifest/v2",dry_run:true,committed:false,replay:false,exact_live_snapshot_digest:"sha256:"+"1".repeat(64),manifest_sha256:"sha256:"+"2".repeat(64),result:{operations:[{type:"rewrite_activity",activity_id:old.activity_id,exact_before:{activity:{id:old.activity_id},normalized_source_links:[]},exact_after:{activity:{id:old.activity_id},normalized_source_links:[]}},JSON.parse(JSON.stringify(plan.stage2_assertions[0]))],before_counts:delta,after_counts:delta,expected_count_delta:delta}};
+ const fields=["person_id","polity_id","relation_type_id","role_id","period_basis_id","activity_start","activity_end","confidence","chronology_status","legacy_source_key"];
+ const receipt=target=>{const a={id:old.activity_id,notes:"fixture note"};for(const k of fields)if(Object.hasOwn(target,k))a[k]=target[k];
+ for(const b of ["start","end"]){const d=target["activity_"+b+"_detail"];if(d)for(const [k,v] of Object.entries(d))a["activity_"+b+(k==="year"?"":"_"+k)]=v;}
+ const sourceLinks=Array.from({length:op.baseline_before.source_count},(_,i)=>({source_id:"5f87d882-42d0-4f1a-ba63-"+String(i+1).padStart(12,"0"),source_locator_key:"fixture:"+i,person_politics_id:old.activity_id}));
+ if(target.notes_policy==="REPLACE_WITH_REVIEWED_NOTES")a.notes=target.reviewed_notes;
+ return {activity:a,normalized_source_links:sourceLinks};};
+ const response={ok:true,marker:"ATLAS_CORRECTION_MANIFEST_V2",schema:"atlas-correction-manifest/v2",dry_run:true,committed:false,replay:false,exact_live_snapshot_digest:"sha256:"+"1".repeat(64),manifest_sha256:"sha256:"+"2".repeat(64),result:{operations:[{type:"rewrite_activity",activity_id:old.activity_id,exact_before:receipt(op.baseline_before),exact_after:receipt(op.after)},JSON.parse(JSON.stringify(plan.stage2_assertions[0]))],before_counts:delta,after_counts:delta,expected_count_delta:delta}};
  return {request,plan,response};
 }
 test("protected preflight accepts only exact designation relink on matching Activity owner move",()=>{
