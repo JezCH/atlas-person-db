@@ -102,9 +102,8 @@ test('r4 stages retired-source migrations before strict compile and active-sourc
   const compiled = compileSpatialBindingsR4({ baseline: retainedBaseline, shards: loadReviewedBindingShards(shardDir), manifests: migrations, corrections, placeFunctions });
   assert.equal(compiled.migrated_polity_ids.length, expected.size);
   assert.deepEqual(new Set(compiled.migrated_polity_ids), new Set(expected.keys()));
-  // Migration history retains these identities; reviewed retirement removes only their live bindings.
+  // Migration history retains both identities; PDRE is explicitly restored, while the military government remains retired.
   const retired = new Set([
-    '9b44bca9-5696-4a2e-98eb-9f888e805634',
     'cf32afb7-e889-4ced-a3ee-a85554b0da0a'
   ]);
   for (const [polityId, subregion] of expected) {
