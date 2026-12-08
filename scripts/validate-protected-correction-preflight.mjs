@@ -16,11 +16,47 @@ const canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(O
 const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 const signature=o=>o.type+":"+(o.activity_id??o.decision_id);
 const zero=()=>Object.fromEntries(keys.map(k=>[k,0]));
-const links=b=>arr(b?.normalized_source_links);
 const linkKey=l=>JSON.stringify([l.source_id,l.source_locator_key]);
-function preserve(before,after){
-  const a=links(after).map(linkKey);
-  ensure(unique(a)&&links(before).every(l=>a.includes(linkKey(l))),"SOURCE_LOSS");
+// The writer receipt flattens the reviewed historical date details.
+const activityFields=["person_id","polity_id","relation_type_id","role_id","period_basis_id","activity_start","activity_end","confidence","chronology_status","legacy_source_key"];
+function activityMatches(actual,expected,code){
+  ensure(obj(actual)&&obj(expected),code);
+  for(const field of activityFields){
+    if(Object.hasOwn(expected,field))ensure(Object.hasOwn(actual,field)&&equal(actual[field],expected[field]),code+"_"+field.toUpperCase());
+  }
+  for(const boundary of ["start","end"]){
+    const detail=expected["activity_"+boundary+"_detail"];
+    if(!obj(detail))continue;
+    for(const [key,value] of Object.entries(detail)){
+      if(!["year","month","day","granularity","certainty","calendar"].includes(key))continue;
+      const field="activity_"+boundary+(key==="year"?"":"_"+key);
+      ensure(Object.hasOwn(actual,field)&&equal(actual[field],value),code+"_"+field.toUpperCase());
+    }
+  }
+}
+function receiptLinks(bundle,id,code){
+  ensure(Array.isArray(bundle?.normalized_source_links),code);
+  const list=bundle.normalized_source_links;
+  ensure(list.every(l=>obj(l)&&uuid.test(l.source_id)&&typeof l.source_locator_key==="string"&&(!Object.hasOwn(l,"person_politics_id")||l.person_politics_id===id)),code);
+  const pairs=list.map(linkKey);
+  ensure(unique(pairs),code);
+  return pairs;
+}
+function verifyActivityBefore(before,candidate){
+  activityMatches(before?.activity,candidate.baseline_before,"RESPONSE_ACTIVITY_BEFORE");
+  const actual=receiptLinks(before,candidate.activity_id,"RESPONSE_ACTIVITY_BEFORE_SOURCES");
+  ensure(actual.length===candidate.baseline_before.source_count,"RESPONSE_ACTIVITY_BEFORE_SOURCE_COUNT");
+}
+function verifyActivityTarget(before,after,target){
+  activityMatches(after?.activity,target,"RESPONSE_ACTIVITY_AFTER");
+  const original=receiptLinks(before,before.activity.id,"RESPONSE_ACTIVITY_BEFORE_SOURCES");
+  const actual=receiptLinks(after,target.activity_id,"RESPONSE_ACTIVITY_AFTER_SOURCES");
+  const expected=[...new Set([...original,...arr(target.add_source_links).map(linkKey)])];
+  ensure(same(actual,expected),"RESPONSE_ACTIVITY_SOURCE_SET");
+  if(target.notes_policy==="PRESERVE_EXACT_LIVE_NOTES")
+    ensure(Object.hasOwn(before.activity,"notes")&&Object.hasOwn(after.activity,"notes")&&equal(after.activity.notes,before.activity.notes),"RESPONSE_ACTIVITY_NOTES_DRIFT");
+  if(target.notes_policy==="REPLACE_WITH_REVIEWED_NOTES")
+    ensure(Object.hasOwn(after.activity,"notes")&&equal(after.activity.notes,target.reviewed_notes),"RESPONSE_ACTIVITY_NOTES_DRIFT");
 }
 function exactKeys(a,b){return obj(a)&&same(Object.keys(a),b);}
 export function validateRequest(r){
@@ -108,10 +144,16 @@ export function validateResponse(r,p,x){
   for(const k of keys){const b=result.before_counts[k],a=result.after_counts[k];ensure(Number.isSafeInteger(b)&&b>=0&&Number.isSafeInteger(a)&&a>=0&&a-b===r.expected_count_delta[k]&&result.expected_count_delta[k]===r.expected_count_delta[k],"RESPONSE_DELTA_"+k);}
   for(const o of result.operations){
     const candidate=planOps.find(t=>signature(t)===signature(o));
-    if(o.type==="rewrite_activity"){ensure(o.exact_before?.activity?.id===o.activity_id&&o.exact_after?.activity?.id===o.activity_id,"RESPONSE_SURVIVOR");preserve(o.exact_before,o.exact_after);}
+    if(o.type==="rewrite_activity"){
+      ensure(o.exact_before?.activity?.id===o.activity_id&&o.exact_after?.activity?.id===o.activity_id,"RESPONSE_SURVIVOR");
+      verifyActivityBefore(o.exact_before,candidate);
+      verifyActivityTarget(o.exact_before,o.exact_after,candidate.after);
+    }
     else if(o.type==="split_activity"){
       ensure(o.exact_before?.activity?.id===o.activity_id&&o.survivor_fragment?.activity?.id===o.activity_id&&same(arr(o.new_fragments).map(f=>f.activity?.id),candidate.fragments.filter(f=>!f.survivor).map(f=>f.activity_id)),"RESPONSE_FRAGMENTS");
-      preserve(o.exact_before,o.survivor_fragment);for(const f of o.new_fragments)preserve(o.exact_before,f);
+      verifyActivityBefore(o.exact_before,candidate);
+      verifyActivityTarget(o.exact_before,o.survivor_fragment,candidate.fragments.find(f=>f.survivor));
+      for(const f of o.new_fragments)verifyActivityTarget(o.exact_before,f,candidate.fragments.find(t=>t.activity_id===f.activity.id));
     }else if(o.type==="relink_polity_designation"){
       const expected=normalizeStage2AssertionOperation(candidate,1),actual=normalizeStage2AssertionOperation(o,1);
       ensure(equal(expected,actual),"RESPONSE_DESIGNATION_RELINK_DRIFT");
