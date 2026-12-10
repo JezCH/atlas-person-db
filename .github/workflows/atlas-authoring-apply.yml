@@ -47,7 +47,7 @@ concurrency:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 40 # Bounded HTTP chunks; no Vercel timeout increase.
+    timeout-minutes: 20
     environment: production
     env:
       ATLAS_AUTHORING_ENDPOINT: https://atlas-person-db.vercel.app/api/atlas-authoring-apply
