@@ -35,7 +35,7 @@
     "end_day": null,
     "end_certainty": "approximate",
     "end_calendar": "unspecified_historical",
-    "confidence": "probable",
+    "confidence": "likely",
     "chronology_status": "reviewed"
   },
   "sources": [
