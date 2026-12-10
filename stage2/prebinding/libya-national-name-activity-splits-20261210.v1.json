@@ -1,7 +1,7 @@
 {
   "schema": "atlas-stage2-polity-activity-prebinding/v1",
   "status": "PREBINDING_ONLY_NOT_EXECUTABLE",
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "contract": "stage2/contracts/correction-v2-current.v1.json",
   "execution_rules": {
     "production_executable": false,
@@ -16,10 +16,37 @@
       "https://security-legislation.ly/latest-laws/law-of-1963-on-issuing-a-law-amending-certain-provisions-of-the-constitution/",
       "https://www.archontology.org/nations/libya/01_polity.php",
       "https://www.archontology.org/nations/libya/00_1951_69_s.php",
-      "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present"
+      "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present",
+      "https://www.everycrsreport.com/files/20111208_RL33142_3f97e93f3667d768596b524e0cd8abced8a9ec77.html",
+      "https://www.un.org/sg/en/content/former-secretary-general/statements/2011-10-23/statement-of-the-secretary-general-the-declaration-of-liberation-of-libya",
+      "https://www.un.org/sg/en/content/former-secretary-general/statements/2011-09-20/secretary-generals-remarks-high-level-meeting-libya",
+      "https://peacekeeping.un.org/en/special-envoy-of-the-secretary-general-for-libya-2011"
     ],
     "decision_authority": "#1895 7466061917, 7589125178",
-    "warning": "Archived baseline, not live. Exact live activity, children, notes, content hash, normalized links and source UUID/URL required before binding."
+    "warning": "Archived baseline, not live. Exact live activity, children, notes, content hash, normalized links and source UUID/URL required before binding.",
+    "gaddafi_2011_boundary_review": {
+      "decision": "HISTORICAL_BOUNDARY_REVIEWED_PENDING_SOURCE_UUID_AND_RELEASE",
+      "basis": "CRS RL33142, 8 December 2011, Background and Summary: residual regime authority through death in October; October 20 end of revolt. UN Secretary-General 20 September records acceptance of new credentials on September 16; 23 October statement records liberation declaration. UN August 30 briefing documents transitional authorities largely controlling Tripoli while fighting persisted elsewhere. These are distinct events, not interchangeable Activity ends.",
+      "selected_activity_end": {
+        "year": 2011,
+        "month": 10,
+        "day": 20,
+        "granularity": "day",
+        "certainty": "exact",
+        "calendar": "gregorian"
+      },
+      "scope": "De facto leadership of the remaining Jamahiriya political authority, not exclusive control over the whole country or international recognition. No reassignment of Gaddafi to the NTC polity. No new claim of legal national-name adoption date for the NTC.",
+      "required_source_candidate": {
+        "source_candidate_key": "crs-rl33142-libya-transition-and-us-policy-20111208",
+        "source_id": null,
+        "title": "Libya: Transition and U.S. Policy",
+        "publisher": "Congressional Research Service",
+        "published_date": "2011-12-08",
+        "canonical_url": "https://www.everycrsreport.com/files/20111208_RL33142_3f97e93f3667d768596b524e0cd8abced8a9ec77.html",
+        "locator": "Summary; Background, p. 5",
+        "binding_rule": "Resolve by reviewed canonical Source authoring/reuse and actual UUID receipt; do not resolve by URL at execution. Link to later Gaddafi fragment with exact normalized locator before execution. Archived source-link count delta +7 excludes this unresolved additional link; projected +8 if one new distinct link is bound."
+      }
+    }
   },
   "identity_bindings": {
     "united_kingdom_of_libya": {
@@ -285,14 +312,14 @@
           },
           "activity_end_detail": {
             "year": 2011,
-            "month": null,
-            "day": null,
-            "granularity": "year",
+            "month": 10,
+            "day": 20,
+            "granularity": "day",
             "certainty": "exact",
             "calendar": "gregorian"
           },
           "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
-          "reviewed_notes": "Later national-name portion of the same de facto authority after the April 1986 name change. Original 2011 regime-overthrow end retained provisionally; the relationship between the 2011 transitional constitutional name and rival de facto authority must be adjudicated before execution.",
+          "reviewed_notes": "Later national-name portion of the same de facto leadership following the April 1986 name change. During the 2011 civil war, the NTC acquired competing authority and international representation before the remaining Jamahiriya authority ended. This Activity concerns leadership of that remaining regime, not exclusive national control; it ends on 20 October 2011, distinct from the NTC liberation declaration on 23 October. No transfer of this Person Activity to the NTC is implied.",
           "add_source_links": [
             {
               "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
@@ -302,7 +329,7 @@
           "source_copy_policy": "COPY_EXISTING"
         }
       ],
-      "gap_overlap_policy": "SHARED_MONTH_UNCERTAIN_TRANSITION; shared April 1986 is precision overlap, not contemporaneous national-name claim. No invented day or gap. HOLD until 2011 authority boundary adjudicated."
+      "gap_overlap_policy": "SHARED_MONTH_UNCERTAIN_TRANSITION; shared April 1986 is precision overlap, not contemporaneous national-name claim. No invented day or gap. 2011 rival-authority boundary historically reviewed; HOLD execution until canonical CRS Source UUID and exact normalized link are bound, alongside all existing release gates."
     }
   ],
   "stage2_assertions": [],
@@ -329,7 +356,7 @@
   "required_before_execution": [
     "Obtain actual committed receipts for new identities; verify request/case IDs, names, type/historicity, provenance and spatial review. Never bind dry-run UUID. Bind existing identities and fresh absent new fragment UUIDs.",
     "Check both original Activity rows and links against fresh exact snapshot. Complete canonical spatial binding and prerequisite original restoration/RCC relink.",
-    "Review spanning broad monarchy/Jamahiriya designations. Gaddafi split HOLD until separate 2011 rival-authority boundary adjudication; do not equate NTC constitutional name with end of Gaddafi authority.",
+    "Review spanning broad monarchy/Jamahiriya designations. The Gaddafi 2011 boundary is historically adjudicated, but the later fragment remains HOLD until the CRS Source is canonically resolved and its exact normalized link added; recalculate source-link count delta from actual bindings. No inferred NTC identity or whole-country sovereignty end.",
     "Convert only eligible operations into existing executable plan contract after binding; require independent review, CI, protected dry run and readback. This file is intentionally outside correction workflow paths."
   ]
 }
