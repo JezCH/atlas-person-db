@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-le-corbusier-20261211:v1",
+  "person": {
+    "canonical_name_en": "Le Corbusier",
+    "display_name_ko": "르 코르뷔지에",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Architect",
+    "role_display_name_ko": "건축가",
+    "start_year": 1928,
+    "end_year": 1931,
+    "notes": "Villa Savoye design and construction with Pierre Jeanneret in 1928–1931.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Le Corbusier — www.fondationlecorbusier.fr",
+      "canonical_url": "https://www.fondationlecorbusier.fr/en/work-architecture/achievements-villa-savoye-and-gardeners-lodge-poissy-france-1928-1931/",
+      "citation_text": "Villa Savoye design and construction with Pierre Jeanneret in 1928–1931."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Le Corbusier — www.villa-savoye.fr",
+      "canonical_url": "https://www.villa-savoye.fr/en/discover/history-of-the-villa-savoye",
+      "citation_text": "Villa Savoye design and construction with Pierre Jeanneret in 1928–1931."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "르 코르뷔지에",
+      "url": "https://namu.wiki/w/%EB%A5%B4%20%EC%BD%94%EB%A5%B4%EB%B7%94%EC%A7%80%EC%97%90"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity French Republic; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A5%B4%20%EC%BD%94%EB%A5%B4%EB%B7%94%EC%A7%80%EC%97%90",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted.",
+    "existing_candidate_id": "gp-20260921-115"
+  }
+}

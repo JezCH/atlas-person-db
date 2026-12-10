@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-otto-hahn-20261211:v1",
+  "person": {
+    "canonical_name_en": "Otto Hahn",
+    "display_name_ko": "오토 한",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "canonical_name_en": "Germany (1871–1945)",
+    "display_name_ko": "독일(1871–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Chemist",
+    "role_display_name_ko": "화학자",
+    "start_year": 1938,
+    "end_year": 1938,
+    "notes": "Experimental evidence of nuclear fission with Fritz Strassmann in 1938; distinguish Meitner and Frisch interpretation.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Otto Hahn — www.nobel.mpg.de",
+      "canonical_url": "https://www.nobel.mpg.de/en/otto-hahn",
+      "citation_text": "Experimental evidence of nuclear fission with Fritz Strassmann in 1938; distinguish Meitner and Frisch interpretation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Otto Hahn — ahf.nuclearmuseum.org",
+      "canonical_url": "https://ahf.nuclearmuseum.org/ahf/profile/otto-hahn/",
+      "citation_text": "Experimental evidence of nuclear fission with Fritz Strassmann in 1938; distinguish Meitner and Frisch interpretation."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "오토 한",
+      "url": "https://namu.wiki/w/%EC%98%A4%ED%86%A0%20%ED%95%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Germany (1871–1945); no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%98%A4%ED%86%A0%20%ED%95%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted.",
+    "existing_candidate_id": "modern-20260921-otto-hahn"
+  }
+}
