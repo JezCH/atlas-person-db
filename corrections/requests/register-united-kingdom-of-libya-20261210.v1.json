@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-register:libya:united-kingdom-of-libya:2026-12-10:v1",
+  "release_order": 3100,
+  "evidence": {
+    "decision_authority": "#1895 user-confirmed historically distinct national names; 7466061917; 7536670016",
+    "baseline_catalogs": [
+      {
+        "artifact": 15696568287,
+        "polities": 1183,
+        "names": 2367
+      },
+      {
+        "artifact": 16000722040,
+        "polities": 1149,
+        "names": 2299
+      }
+    ],
+    "older_retirement_census_artifact": 11697859340,
+    "source_receipts": [
+      {
+        "artifact": 15918523586,
+        "pr": 3013,
+        "run": 47486589815
+      },
+      {
+        "artifact": 11472204630,
+        "pr": 2081,
+        "run": 37600438228
+      }
+    ],
+    "dependency": "Do not merge or apply until registration capability 50d25fd0d7694ec3d3c97031e36efad655927a59 (or reviewed successor) is independently reviewed, CI-passed, merged and deployed, and the existing review gate is restored. Fresh exact-live current/retired identity collision check and normal protected rollback-only dry run are mandatory; release_order must be rechecked. No use of dry-run UUID for follow-up. Only the committed returned UUID can bind activities and spatial placement. Existing Libya restoration and RCC relink remain prioritized; no duplicate registration, no Person or Activity creation, no delete.",
+    "scope": "Two old catalog snapshots have no exact matching full English or Korean names for these candidate identities. October retirement census has only Libyan Arab Republic in Libya family. This is not a full current retirement-ledger proof; actual registration must fail closed on collision.",
+    "primary_evidence": [
+      "https://security-legislation.ly/latest-laws/constitution-of-1951/",
+      "https://security-legislation.ly/latest-laws/law-of-1963-on-issuing-a-law-amending-certain-provisions-of-the-constitution/",
+      "https://www.wipo.int/wipolex/en/legislation/details/11249"
+    ],
+    "date_review": "24 December 1951 to transition on 27 April 1963; signed 25 April; some secondary accounts report 26 April. Use 27 April as Gazette-backed effective date, not invented shared-day assumption.",
+    "follow_up": {
+      "existing_kingdom_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+      "existing_idris_activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+      "decision": "After committed identity and spatial binding, split the existing kingship Activity at reviewed legal boundary with original UUID retained in one fragment and existing sources copied, no invented accession or deposition precision beyond evidence. Existing broad monarchy designation a96f77d3-0881-4c7b-9839-7462a4812201 must be reviewed for spanning both state names."
+    }
+  },
+  "operations": [
+    {
+      "type": "register_missing_historical_polity",
+      "case_id": "register-united-kingdom-of-libya",
+      "review_reason": "REVIEWED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "polity": {
+        "canonical_name_en": "United Kingdom of Libya",
+        "display_name_ko": "리비아 연합왕국"
+      },
+      "identity_evidence": "The 1951 Constitution Article 2 names the independent state United Kingdom of Libya (المملكة الليبية المتحدة). Article 201 makes the constitution effective upon independence, 24 December 1951. The amending law signed 25 April 1963 removes 'united' and names it Kingdom of Libya; Article 6 makes publication the effective date, recorded in the Official Gazette of 27 April 1963. This is a substantive national-name change in Arabic, not a translation or separate monarchy claim. Preserve legal state continuity and distinguish the two national-name identities under ATLAS rules.",
+      "existing_sources": [
+        {
+          "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+          "canonical_url": "https://www.archontology.org/nations/libya/01_polity.php"
+        },
+        {
+          "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269701",
+          "canonical_url": "https://constitutionnet.org/ar/country/libya"
+        }
+      ],
+      "spatial_disposition": {
+        "state": "reviewed_hold",
+        "evidence": "Historical Libya state jurisdiction is Africa/Maghreb-North Africa, consistent with existing Kingdom and Jamahiriya static mappings. Final display binding must use actual committed UUID; no invented territorial geometry or place-function."
+      }
+    }
+  ]
+}
