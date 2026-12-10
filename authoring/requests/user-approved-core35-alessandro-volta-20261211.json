@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-alessandro-volta-20261211:v1",
+  "person": {
+    "canonical_name_en": "Alessandro Volta",
+    "display_name_ko": "알레산드로 볼타",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Inventor and physicist",
+    "role_display_name_ko": "발명가·물리학자",
+    "start_year": 1801,
+    "end_year": 1801,
+    "notes": "Electric pile demonstration in Paris in 1801; invention itself dates to 1800 in Italy.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Alessandro Volta — museoperlastoria.unipv.it",
+      "canonical_url": "https://museoperlastoria.unipv.it/historical-figures-2/volta-alessandro/",
+      "citation_text": "Electric pile demonstration in Paris in 1801; invention itself dates to 1800 in Italy."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Alessandro Volta — lemelson.mit.edu",
+      "canonical_url": "https://lemelson.mit.edu/resources/alessandro-volta",
+      "citation_text": "Electric pile demonstration in Paris in 1801; invention itself dates to 1800 in Italy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "알레산드로 볼타",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A0%88%EC%82%B0%EB%93%9C%EB%A1%9C%20%EB%B3%BC%ED%83%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity France; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%A0%88%EC%82%B0%EB%93%9C%EB%A1%9C%20%EB%B3%BC%ED%83%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

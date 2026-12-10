@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-hans-christian-orsted-20261211:v1",
+  "person": {
+    "canonical_name_en": "Hans Christian Ørsted",
+    "display_name_ko": "한스 크리스티안 외르스테드",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "c117fb82-4943-40d6-bc2d-740f0665665a",
+    "canonical_name_en": "Denmark",
+    "display_name_ko": "덴마크",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist and chemist",
+    "role_display_name_ko": "물리학자·화학자",
+    "start_year": 1820,
+    "end_year": 1820,
+    "notes": "Discovery of magnetic effect of electric current in Copenhagen in 1820.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hans Christian Ørsted — makingscience.royalsociety.org",
+      "canonical_url": "https://makingscience.royalsociety.org/people/na7482/hans-christian-oersted",
+      "citation_text": "Discovery of magnetic effect of electric current in Copenhagen in 1820."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hans Christian Ørsted — www.nature.com",
+      "canonical_url": "https://www.nature.com/articles/107492a0",
+      "citation_text": "Discovery of magnetic effect of electric current in Copenhagen in 1820."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "한스 크리스티안 외르스테드",
+      "url": "https://namu.wiki/w/%ED%95%9C%EC%8A%A4%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8B%B0%EC%95%88%20%EC%99%B8%EB%A5%B4%EC%8A%A4%ED%85%8C%EB%93%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Denmark; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%95%9C%EC%8A%A4%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8B%B0%EC%95%88%20%EC%99%B8%EB%A5%B4%EC%8A%A4%ED%85%8C%EB%93%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

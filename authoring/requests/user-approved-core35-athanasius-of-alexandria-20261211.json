@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-athanasius-of-alexandria-20261211:v1",
+  "person": {
+    "canonical_name_en": "Athanasius of Alexandria",
+    "display_name_ko": "알렉산드리아의 아타나시우스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b2a9d4a0-a2f3-402a-ba3e-f617109ac92d",
+    "canonical_name_en": "Roman Egypt",
+    "display_name_ko": "로마령 이집트",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "religious_activity",
+    "role": "Bishop and theologian",
+    "role_display_name_ko": "주교·신학자",
+    "start_year": 367,
+    "end_year": 367,
+    "notes": "Thirty-ninth Festal Letter of 367 on biblical canon; not uninterrupted episcopal tenure despite exiles.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Athanasius of Alexandria — www.cambridge.org",
+      "canonical_url": "https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/canon-formation-and-social-conflict-in-fourthcentury-egypt-athanasius-of-alexandrias-thirtyninth-festal-letter/32DE04D9904E7E77475FB529FA4B67BD",
+      "citation_text": "Thirty-ninth Festal Letter of 367 on biblical canon; not uninterrupted episcopal tenure despite exiles."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Athanasius of Alexandria — dacb.org",
+      "canonical_url": "https://dacb.org/stories/egypt/athanasius/",
+      "citation_text": "Thirty-ninth Festal Letter of 367 on biblical canon; not uninterrupted episcopal tenure despite exiles."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "아타나시오",
+      "url": "https://namu.wiki/w/%EC%95%84%ED%83%80%EB%82%98%EC%8B%9C%EC%98%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Roman Egypt; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%84%ED%83%80%EB%82%98%EC%8B%9C%EC%98%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

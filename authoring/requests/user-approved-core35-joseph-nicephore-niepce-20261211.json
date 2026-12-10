@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-joseph-nicephore-niepce-20261211:v1",
+  "person": {
+    "canonical_name_en": "Joseph Nicéphore Niépce",
+    "display_name_ko": "니세포르 니엡스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Photography pioneer",
+    "role_display_name_ko": "사진술 선구자",
+    "start_year": 1826,
+    "end_year": 1827,
+    "notes": "Approximate dating of surviving camera photograph View from the Window at Le Gras; not all earlier photographic processes.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "probable",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Joseph Nicéphore Niépce — smarthistory.org",
+      "canonical_url": "https://smarthistory.org/joseph-nicephore-niepce-view-from-the-window-at-le-gras/",
+      "citation_text": "Approximate dating of surviving camera photograph View from the Window at Le Gras; not all earlier photographic processes."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Joseph Nicéphore Niépce — www.korean.go.kr",
+      "canonical_url": "https://www.korean.go.kr/nkview/foreign/gpfor046.html",
+      "citation_text": "Approximate dating of surviving camera photograph View from the Window at Le Gras; not all earlier photographic processes."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "조셉 니세포르 니엡스",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%85%89%20%EB%8B%88%EC%84%B8%ED%8F%AC%EB%A5%B4%20%EB%8B%88%EC%97%A1%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity France; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror category entry and related photography reference; direct article inaccessible.",
+    "namuwiki_evidence_url": "https://dark.namu.moe/w/%EB%B6%84%EB%A5%98%3A%ED%94%84%EB%9E%91%EC%8A%A4%EC%9D%98%20%EC%82%AC%EC%A7%84%EA%B0%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-vo-nguyen-giap-20261211:v1",
+  "person": {
+    "canonical_name_en": "Võ Nguyên Giáp",
+    "display_name_ko": "보응우옌잡",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "fc2c2a57-bd3b-4b74-a38e-94353ee14676",
+    "canonical_name_en": "Democratic Republic of Vietnam",
+    "display_name_ko": "베트남 민주공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "general_activity",
+    "role": "Military commander",
+    "role_display_name_ko": "군 지휘관",
+    "start_year": 1954,
+    "end_year": 1954,
+    "notes": "Representative military leadership in First Indochina War in 1954.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Võ Nguyên Giáp — indochine.uqam.ca",
+      "canonical_url": "https://indochine.uqam.ca/vi/component/content/article/1563-vo-nguyen-giap-vn-1911.html",
+      "citation_text": "Representative military leadership in First Indochina War in 1954."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Võ Nguyên Giáp — www.theguardian.com",
+      "canonical_url": "https://www.theguardian.com/world/2013/oct/04/general-vo-nguyen-giap",
+      "citation_text": "Representative military leadership in First Indochina War in 1954."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "보응우옌잡",
+      "url": "https://namu.wiki/w/%EB%B3%B4%EC%9D%91%EC%9A%B0%EC%98%8C%EC%9E%A1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Democratic Republic of Vietnam; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B3%B4%EC%9D%91%EC%9A%B0%EC%98%8C%EC%9E%A1",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

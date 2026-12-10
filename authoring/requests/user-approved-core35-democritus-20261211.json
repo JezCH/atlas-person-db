@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-democritus-20261211:v1",
+  "person": {
+    "canonical_name_en": "Democritus",
+    "display_name_ko": "데모크리토스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Abdera",
+    "display_name_ko": "압데라",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Philosopher",
+    "role_display_name_ko": "철학자",
+    "start_year": -420,
+    "end_year": -420,
+    "notes": "Approximate representative point in late fifth-century BCE activity of Democritus of Abdera; atomism also associated with Leucippus, not an exact event or lifespan.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "probable",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Democritus — plato.stanford.edu",
+      "canonical_url": "https://plato.stanford.edu/entries/democritus/",
+      "citation_text": "Approximate representative point in late fifth-century BCE activity of Democritus of Abdera; atomism also associated with Leucippus, not an exact event or lifespan."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Democritus — mathshistory.st-andrews.ac.uk",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Democritus/",
+      "citation_text": "Approximate representative point in late fifth-century BCE activity of Democritus of Abdera; atomism also associated with Leucippus, not an exact event or lifespan."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "데모크리토스",
+      "url": "https://namu.wiki/w/%EB%8D%B0%EB%AA%A8%ED%81%AC%EB%A6%AC%ED%86%A0%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical polity identity Abdera supported by cited activity sources; explicit spatial hold pending reviewed geographic binding; no invented geometry."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%8D%B0%EB%AA%A8%ED%81%AC%EB%A6%AC%ED%86%A0%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

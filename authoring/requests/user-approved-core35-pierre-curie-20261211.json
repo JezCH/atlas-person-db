@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-pierre-curie-20261211:v1",
+  "person": {
+    "canonical_name_en": "Pierre Curie",
+    "display_name_ko": "피에르 퀴리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1898,
+    "end_year": 1898,
+    "notes": "Collaborative radioactive-element research with Marie Curie and others in 1898; not sole discovery.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Pierre Curie — collection.sciencemuseumgroup.org.uk",
+      "canonical_url": "https://collection.sciencemuseumgroup.org.uk/people/cp37195",
+      "citation_text": "Collaborative radioactive-element research with Marie Curie and others in 1898; not sole discovery."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Pierre Curie — ahf.nuclearmuseum.org",
+      "canonical_url": "https://ahf.nuclearmuseum.org/ahf/profile/pierre-curie/",
+      "citation_text": "Collaborative radioactive-element research with Marie Curie and others in 1898; not sole discovery."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "피에르 퀴리",
+      "url": "https://namu.wiki/w/%ED%94%BC%EC%97%90%EB%A5%B4%20%ED%80%B4%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity French Republic; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%94%BC%EC%97%90%EB%A5%B4%20%ED%80%B4%EB%A6%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

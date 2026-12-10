@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-kumarajiva-20261211:v1",
+  "person": {
+    "canonical_name_en": "Kumārajīva",
+    "display_name_ko": "구마라집",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Later Qin",
+    "display_name_ko": "후진",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "religious_activity",
+    "role": "Buddhist monk and translator",
+    "role_display_name_ko": "불교 승려·경전 번역가",
+    "start_year": 401,
+    "end_year": 401,
+    "notes": "Arrival in Chang'an in 401 under Later Qin patronage, context for major translations; disputed death chronology not asserted.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kumārajīva — www.cuhk.edu.hk",
+      "canonical_url": "https://www.cuhk.edu.hk/renditions/authors/kuma.html",
+      "citation_text": "Arrival in Chang'an in 401 under Later Qin patronage, context for major translations; disputed death chronology not asserted."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kumārajīva — buddhanature.tsadra.org",
+      "canonical_url": "https://buddhanature.tsadra.org/index.php/People/Kum%C4%81raj%C4%ABva",
+      "citation_text": "Arrival in Chang'an in 401 under Later Qin patronage, context for major translations; disputed death chronology not asserted."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "쿠마라지바",
+      "url": "https://namu.wiki/w/%EC%BF%A0%EB%A7%88%EB%9D%BC%EC%A7%80%EB%B0%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical polity identity Later Qin supported by cited activity sources; explicit spatial hold pending reviewed geographic binding; no invented geometry."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%BF%A0%EB%A7%88%EB%9D%BC%EC%A7%80%EB%B0%94",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}
