@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-register:libya:great-socialist-peoples-libyan-arab-jamahiriya:2026-12-10:v1",
+  "release_order": 3101,
+  "evidence": {
+    "decision_authority": "#1895 user-confirmed historically distinct national names; 7466061917; 7536670016",
+    "baseline_catalogs": [
+      {
+        "artifact": 15696568287,
+        "polities": 1183,
+        "names": 2367
+      },
+      {
+        "artifact": 16000722040,
+        "polities": 1149,
+        "names": 2299
+      }
+    ],
+    "older_retirement_census_artifact": 11697859340,
+    "source_receipts": [
+      {
+        "artifact": 15918523586,
+        "pr": 3013,
+        "run": 47486589815
+      },
+      {
+        "artifact": 11472204630,
+        "pr": 2081,
+        "run": 37600438228
+      }
+    ],
+    "dependency": "Do not merge or apply until registration capability 50d25fd0d7694ec3d3c97031e36efad655927a59 (or reviewed successor) is independently reviewed, CI-passed, merged and deployed, and the existing review gate is restored. Fresh exact-live current/retired identity collision check and normal protected rollback-only dry run are mandatory; release_order must be rechecked. No use of dry-run UUID for follow-up. Only the committed returned UUID can bind activities and spatial placement. Existing Libya restoration and RCC relink remain prioritized; no duplicate registration, no Person or Activity creation, no delete.",
+    "scope": "Two old catalog snapshots have no exact matching full English or Korean names for these candidate identities. October retirement census has only Libyan Arab Republic in Libya family. This is not a full current retirement-ledger proof; actual registration must fail closed on collision.",
+    "primary_and_independent_evidence": [
+      "https://security-legislation.ly/latest-laws/the-constitution-of-the-great-socialist-peoples-republic-of-the-libyan-arab-jamahiriya/",
+      "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present",
+      "https://www.everycrsreport.com/files/20080806_RL33142_a104540d407f06c2b58ec9cd8f7673f06f9b8327.html"
+    ],
+    "date_review": "April 1986, day unknown, based on Archontology; UK government and CRS corroborate year only. 2011 official-name end and Gaddafi office end are distinct facts. No exact day split and no claim of full temporal coverage until reviewed.",
+    "follow_up": {
+      "existing_jamahiriya_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+      "decision": "Preserve 1977–1979 GPC secretary-general Activity on existing UUID; rename its neutral preferred name to source-backed 1977 full name via exact reviewed name operation, separately correct broad 1977–2011 designation and 1979–2011 Leader of Revolution Activity using supported month precision/uncertain boundary; do not conflate name end with factual office end. No new Activity or rename in this request."
+    }
+  },
+  "operations": [
+    {
+      "type": "register_missing_historical_polity",
+      "case_id": "register-great-socialist-peoples-libyan-arab-jamahiriya",
+      "review_reason": "REVIEWED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "polity": {
+        "canonical_name_en": "Great Socialist People's Libyan Arab Jamahiriya",
+        "display_name_ko": "대사회주의 인민 리비아 아랍 자마히리야"
+      },
+      "identity_evidence": "The 1977 Declaration adopts Socialist People's Libyan Arab Jamahiriya. Archontology records the original Arabic name and the addition of al-Uzma (العظمى) in April 1986, with day unknown. The UK government naming history independently confirms the 1977–1986 and 1986–2011 official long names. This is a change in the original-language official state name, not a translation or new office. Keep existing Jamahiriya UUID for the earlier 1977 phase; add the later distinct national name. Do not invent an exact date or claim international legal discontinuity.",
+      "existing_sources": [
+        {
+          "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+          "canonical_url": "https://www.archontology.org/nations/libya/01_polity.php"
+        },
+        {
+          "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+          "canonical_url": "https://www.un.org/ru/about-us/member-states/libya"
+        }
+      ],
+      "spatial_disposition": {
+        "state": "reviewed_hold",
+        "evidence": "Historical Libya state jurisdiction is Africa/Maghreb-North Africa, consistent with existing Kingdom and Jamahiriya static mappings. Final display binding must use actual committed UUID; no invented territorial geometry or place-function."
+      }
+    }
+  ]
+}
