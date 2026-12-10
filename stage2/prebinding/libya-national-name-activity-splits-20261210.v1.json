@@ -1,0 +1,335 @@
+{
+  "schema": "atlas-stage2-polity-activity-prebinding/v1",
+  "status": "PREBINDING_ONLY_NOT_EXECUTABLE",
+  "as_of": "2026-12-10",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "new_polity_uuid_must_be_null": true,
+    "new_activity_uuid_may_be_null": true
+  },
+  "evidence": {
+    "baseline_artifact": 16000722040,
+    "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+    "direct_public_evidence": [
+      "https://security-legislation.ly/latest-laws/law-of-1963-on-issuing-a-law-amending-certain-provisions-of-the-constitution/",
+      "https://www.archontology.org/nations/libya/01_polity.php",
+      "https://www.archontology.org/nations/libya/00_1951_69_s.php",
+      "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present"
+    ],
+    "decision_authority": "#1895 7466061917, 7589125178",
+    "warning": "Archived baseline, not live. Exact live activity, children, notes, content hash, normalized links and source UUID/URL required before binding."
+  },
+  "identity_bindings": {
+    "united_kingdom_of_libya": {
+      "request_id": "polity-register:libya:united-kingdom-of-libya:2026-12-10:v1",
+      "case_id": "register-united-kingdom-of-libya",
+      "polity": {
+        "canonical_name_en": "United Kingdom of Libya",
+        "display_name_ko": "리비아 연합왕국"
+      },
+      "polity_id": null,
+      "required_receipt_schema": "atlas-correction-polity-registration/v1",
+      "required_receipt_committed": true
+    },
+    "great_socialist_peoples_libyan_arab_jamahiriya": {
+      "request_id": "polity-register:libya:great-socialist-peoples-libyan-arab-jamahiriya:2026-12-10:v1",
+      "case_id": "register-great-socialist-peoples-libyan-arab-jamahiriya",
+      "polity": {
+        "canonical_name_en": "Great Socialist People's Libyan Arab Jamahiriya",
+        "display_name_ko": "대사회주의 인민 리비아 아랍 자마히리야"
+      },
+      "polity_id": null,
+      "required_receipt_schema": "atlas-correction-polity-registration/v1",
+      "required_receipt_committed": true
+    }
+  },
+  "operations": [
+    {
+      "type": "split_activity",
+      "case_id": "libya-idris-1963-national-name-boundary",
+      "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+      "baseline_before": {
+        "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "activity_start_detail": {
+          "year": 1951,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1969,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "source_count": 1,
+        "chronology_claim_count": 0,
+        "description_count": 0,
+        "content_hash": "30d450934ebd1a9f4ef16076fc30a2806b599b33600b87ba96f596cee62647c3",
+        "notes": "Independent Cyrenaica emirate followed by kingship of Libya; the kingdom's 1963 constitutional name change did not end his reign.",
+        "normalized_source_links": [
+          {
+            "source_id": "849ed9bb-ffcc-4313-84eb-45d6c00c4556",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Idris_of_Libya"
+          }
+        ]
+      },
+      "source_copy_policy": "COPY_ALL_EXISTING_NORMALIZED_ACTIVITY_SOURCE_LINKS_AND_LOCATORS_TO_ALL_FRAGMENTS",
+      "fragments": [
+        {
+          "survivor": false,
+          "activity_id": null,
+          "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+          "polity_id": null,
+          "polity_identity_class_ref": "united_kingdom_of_libya",
+          "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+          "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "activity_start": 1951,
+          "activity_end": 1963,
+          "activity_start_detail": {
+            "year": 1951,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1963,
+            "month": 4,
+            "day": 26,
+            "granularity": "day",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+          "reviewed_notes": "Independent Cyrenaica emirate followed by kingship of Libya. Earlier national-name portion of the same continuous kingship; the name changed on 27 April 1963 without interruption in his reign.",
+          "add_source_links": [
+            {
+              "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+              "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+            }
+          ],
+          "source_copy_policy": "COPY_EXISTING"
+        },
+        {
+          "survivor": true,
+          "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+          "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+          "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+          "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+          "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "activity_start": 1963,
+          "activity_end": 1969,
+          "activity_start_detail": {
+            "year": 1963,
+            "month": 4,
+            "day": 27,
+            "granularity": "day",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1969,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+          "reviewed_notes": "The 1963 constitutional amendment entered into force on 27 April, changing the national name to Kingdom of Libya. Idris continued the same kingship through the 1969 overthrow. Original outer year precision retained.",
+          "add_source_links": [
+            {
+              "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+              "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+            }
+          ]
+        }
+      ],
+      "gap_overlap_policy": "CONTIGUOUS_DAY_LEVEL_SPLIT; prior phase ends 1963-04-26 inclusive, later phase begins 1963-04-27. Preserve original Activity UUID on existing Kingdom owner."
+    },
+    {
+      "type": "split_activity",
+      "case_id": "libya-gaddafi-1986-national-name-boundary",
+      "activity_id": "dc1f07ba-ccf4-4316-a17e-93f12bd6ad92",
+      "baseline_before": {
+        "activity_id": "dc1f07ba-ccf4-4316-a17e-93f12bd6ad92",
+        "person_id": "0c8a4bb9-1f73-4809-a57e-6f660071a37e",
+        "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "role_id": "55818261-dde2-423c-b31f-3f1b5dee4439",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_start": 1979,
+        "activity_end": 2011,
+        "activity_start_detail": {
+          "year": 1979,
+          "month": 3,
+          "day": 2,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 2011,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "source_count": 2,
+        "chronology_claim_count": 0,
+        "description_count": 0,
+        "content_hash": "69eaa40a1da0504b7ae8bd34f2e79797f5f92a0c2a6ad3f58038936f01531ad2",
+        "notes": "Gaddafi resigned his formal GPC post on 2 March 1979 but retained ultimate political authority as the 'Leader of the Revolution'. The Jamahiriya's formal institutions did not remove his de facto supremacy. ATLAS therefore preserves a separate 1979-2011 de facto ruling Activity and ends it with the overthrow of the Gaddafi regime during the 2011 civil war, rather than with his earlier formal resignation.",
+        "normalized_source_links": [
+          {
+            "source_id": "8384182a-e49e-460a-8c64-9e669162e5f2",
+            "source_locator_key": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/li/libyacountrystud00metz_0/libyacountrystud00metz_0.pdf"
+          },
+          {
+            "source_id": "efa7f091-852a-44c9-867d-778ed21710de",
+            "source_locator_key": "https://www.loc.gov/item/2024739040/"
+          }
+        ]
+      },
+      "source_copy_policy": "COPY_ALL_EXISTING_NORMALIZED_ACTIVITY_SOURCE_LINKS_AND_LOCATORS_TO_ALL_FRAGMENTS",
+      "fragments": [
+        {
+          "survivor": true,
+          "activity_id": "dc1f07ba-ccf4-4316-a17e-93f12bd6ad92",
+          "person_id": "0c8a4bb9-1f73-4809-a57e-6f660071a37e",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "role_id": "55818261-dde2-423c-b31f-3f1b5dee4439",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "activity_start": 1979,
+          "activity_end": 1986,
+          "activity_start_detail": {
+            "year": 1979,
+            "month": 3,
+            "day": 2,
+            "granularity": "day",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1986,
+            "month": 4,
+            "day": null,
+            "granularity": "month",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+          "reviewed_notes": "After relinquishing formal GPC office on 2 March 1979, Gaddafi retained de facto authority as Leader of the Revolution under the earlier Socialist People's Libyan Arab Jamahiriya name until its April 1986 change. Exact transition day unknown; no office interruption implied.",
+          "add_source_links": [
+            {
+              "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+              "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+            }
+          ]
+        },
+        {
+          "survivor": false,
+          "activity_id": null,
+          "person_id": "0c8a4bb9-1f73-4809-a57e-6f660071a37e",
+          "polity_id": null,
+          "polity_identity_class_ref": "great_socialist_peoples_libyan_arab_jamahiriya",
+          "role_id": "55818261-dde2-423c-b31f-3f1b5dee4439",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "activity_start": 1986,
+          "activity_end": 2011,
+          "activity_start_detail": {
+            "year": 1986,
+            "month": 4,
+            "day": null,
+            "granularity": "month",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 2011,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+          "reviewed_notes": "Later national-name portion of the same de facto authority after the April 1986 name change. Original 2011 regime-overthrow end retained provisionally; the relationship between the 2011 transitional constitutional name and rival de facto authority must be adjudicated before execution.",
+          "add_source_links": [
+            {
+              "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+              "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+            }
+          ],
+          "source_copy_policy": "COPY_EXISTING"
+        }
+      ],
+      "gap_overlap_policy": "SHARED_MONTH_UNCERTAIN_TRANSITION; shared April 1986 is precision overlap, not contemporaneous national-name claim. No invented day or gap. HOLD until 2011 authority boundary adjudicated."
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "expected_count_delta_after_binding": {
+    "activities": 2,
+    "activity_sources": 7,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  },
+  "required_before_execution": [
+    "Obtain actual committed receipts for new identities; verify request/case IDs, names, type/historicity, provenance and spatial review. Never bind dry-run UUID. Bind existing identities and fresh absent new fragment UUIDs.",
+    "Check both original Activity rows and links against fresh exact snapshot. Complete canonical spatial binding and prerequisite original restoration/RCC relink.",
+    "Review spanning broad monarchy/Jamahiriya designations. Gaddafi split HOLD until separate 2011 rival-authority boundary adjudication; do not equate NTC constitutional name with end of Gaddafi authority.",
+    "Convert only eligible operations into existing executable plan contract after binding; require independent review, CI, protected dry run and readback. This file is intentionally outside correction workflow paths."
+  ]
+}
