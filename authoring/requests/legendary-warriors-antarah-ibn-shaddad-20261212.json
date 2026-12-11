@@ -61,7 +61,8 @@
   "external_references": {
     "namuwiki": {
       "status": "not_found",
-      "checked_at": "2026-12-12"
+      "checked_at": "2026-12-12",
+      "review_reason": "no_exact_document"
     }
   },
   "spatial_disposition": {
