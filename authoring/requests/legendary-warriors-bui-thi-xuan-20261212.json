@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-bui-thi-xuan-20261212:v1",
+  "person": {
+    "canonical_name_en": "Bùi Thị Xuân",
+    "display_name_ko": "부이티쑤언",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Đại Việt",
+    "display_name_ko": "대월",
+    "existing_id": "0723204f-d766-475b-9b8a-67fcdda9425b",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Tây Sơn military commander",
+    "role_display_name_ko": "떠이선 왕조 군사 지휘관",
+    "start_year": 1802,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1802,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative final campaign in 1802, when she commanded troops for the Tây Sơn regime and was executed after its defeat. Reuse Đại Việt, already used for the Tây Sơn ruler Nguyễn Huệ. Martial arts legends are not asserted as documentary facts."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gia Lai provincial science and technology information — Bùi Thị Xuân",
+      "canonical_url": "https://gialai.nssc.gov.vn/bui-thi-xuan/",
+      "citation_text": "Records command in 1802 and execution at the end of that year."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Vietnam cultural heritage museum directory — Quang Trung Museum",
+      "canonical_url": "https://baotang.dsvh.gov.vn/vi-VN/Detail/Index/123",
+      "citation_text": "Dates the Tây Sơn dynasty 1788–1802."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "부이티쑤언 / 부이 티 쑤언 / 부이티쑤안",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

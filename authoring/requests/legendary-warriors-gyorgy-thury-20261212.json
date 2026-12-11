@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-gyorgy-thury-20261212:v1",
+  "person": {
+    "canonical_name_en": "György Thury",
+    "display_name_ko": "죄르지 투리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Hungary",
+    "display_name_ko": "헝가리",
+    "existing_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Border fortress captain",
+    "role_display_name_ko": "헝가리 국경 요새 지휘관",
+    "start_year": 1571,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1571,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative final year of military activity as a Royal Hungarian border fortress captain; his death on 2 April 1571 is documented. Reported undefeated duel totals are not entered."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hungarian National Digital Archive — Thury György Museum",
+      "canonical_url": "https://mandadb.hu/tetel/11656/Thury_Gyorgy_Muzeum",
+      "citation_text": "Identifies Thury as border fortress captain and gives death date."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Institute of Hungarian Research — Thury György halála",
+      "canonical_url": "https://mki.gov.hu/hu/hirek-hu/evfordulok-hu/a-lefejezett-oroszlan-thury-gyorgy-halala-1571-aprilis-2",
+      "citation_text": "Discusses his documented death in 1571."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "죄르지 투리 / 투리 죄르지 / 튀리 죄르지",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

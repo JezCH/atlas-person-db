@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-qabanbay-batyr-20261212:v1",
+  "person": {
+    "canonical_name_en": "Qabanbay Batyr",
+    "display_name_ko": "카반바이 바티르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kazakh Khanate",
+    "display_name_ko": "카자흐 칸국",
+    "existing_id": "7deb7866-0eff-4123-8187-86a4be97a5e7",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Kazakh military leader and batyr",
+    "role_display_name_ko": "카자흐 군사 지도자·바티르",
+    "start_year": 1726,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1758,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Representative interval bounded by the 1726 Ordabasy assembly and the 1758 diplomatic mission; not precise continuous military service. The historical institute explicitly notes uncertainty over birth and death dates. Alternate name Kabanbay (Yerasyl) Kozhakululy."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ch. Valikhanov Institute of History and Ethnology — Kabanbay (Yerasyl) Kozhakululy",
+      "canonical_url": "https://iie.kz/?p=26121",
+      "citation_text": "Records assembly in 1726, military role, Chinese archival evidence and disputed life dates."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kazakhstan government — Kabanbay Batyr Mausoleum",
+      "canonical_url": "https://oq.gov.kz/en/abai/qabanbay-batyr-kesenesi",
+      "citation_text": "Records campaigns and 1758 trade diplomacy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "카반바이 바티르 / 카반바이 바트르 / 카반바이",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}
