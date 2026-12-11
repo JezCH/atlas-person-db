@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-antarah-ibn-shaddad-20261212:v1",
+  "person": {
+    "canonical_name_en": "Antarah ibn Shaddad",
+    "display_name_ko": "안타라 이븐 샤다드",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Banu Abs",
+    "display_name_ko": "바누 압스 부족",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Warrior-poet of the Abs tribe",
+    "role_display_name_ko": "압스 부족의 전사·시인",
+    "start_year": 575,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 575,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Representative c.575 point is a midpoint approximation of the second half of the sixth century floruit, not a documented event or birth/death date. Early poetry and tribal conflict tradition support a historical core; later Sīrat Antar and heroic embellishments are not treated as established facts. Banu Abs is an attested pre-Islamic tribal community, not a modern state."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NYU Press — War Songs",
+      "canonical_url": "https://nyupress.org/9781479880904/war-songs/",
+      "citation_text": "Identifies a sixth-century semi-legendary warrior-poet from Najd; distinguishes attributed poems from later epic."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ohio State University Libraries — pre-Islamic Arabic literature",
+      "canonical_url": "https://guides.osu.edu/arabicliterature/pre-islamicandearlyarabicliterature",
+      "citation_text": "Dates Antarah to the second half of the sixth century."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Britannica 1911 — Antara ibn Shaddad",
+      "canonical_url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/%27Antara_ibn_Shadd%C4%81d",
+      "citation_text": "Identifies Abs and Dhubyan tribal conflict; later romance distinguished."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Banu Abs is attested in the historical sources cited; tribal territorial extent and precise historical placement not resolved, so no invented geometry or place function. Exact Abs catalog search returned no matching identity."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "안타라 이븐 샤다드 / 안타라 샤다드",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

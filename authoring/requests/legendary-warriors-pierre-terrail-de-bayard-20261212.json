@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-pierre-terrail-de-bayard-20261212:v1",
+  "person": {
+    "canonical_name_en": "Pierre Terrail de Bayard",
+    "display_name_ko": "피에르 테라유 드 바야르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "French knight and military commander",
+    "role_display_name_ko": "프랑스 기사·군사 지휘관",
+    "start_year": 1495,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1524,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Documented service in Italian Wars from Fornovo (1495) to death in 1524; defender of Mézières in 1521. The knightly epithet is a historical reputation, not a claim of invincibility."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Larousse biographical reference reproduced by Traces de France — Pierre Terrail",
+      "canonical_url": "https://tracesdefrance.fr/pierre-terrail-seigneur-de-bayard-encyclopedie-larousse-en-ligne/",
+      "citation_text": "Dates Fornovo and death, lists service."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Britannica 1911 — Bayard",
+      "canonical_url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bayard%2C_Pierre_Terrail",
+      "citation_text": "Records military service including Mézières in 1521."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-12",
+      "document_title": "피에르 테라유 드 바야르",
+      "url": "https://namu.wiki/w/%ED%94%BC%EC%97%90%EB%A5%B4%20%ED%85%8C%EB%9D%BC%EC%9C%A0%20%EB%93%9C%20%EB%B0%94%EC%95%BC%EB%A5%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical-person document.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%ED%94%BC%EC%97%90%EB%A5%B4%20%ED%85%8C%EB%9D%BC%EC%9C%A0%20%EB%93%9C%20%EB%B0%94%EC%95%BC%EB%A5%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}
