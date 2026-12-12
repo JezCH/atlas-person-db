@@ -91,3 +91,144 @@ Stop if missing runtime coverage or license/compute access; report specific miss
 
 ## 9. Next reference lookup
 If the user supplies the exact Showcle video/course-material link, compare its actual tools and scene contract against this memo; retain any genuine upstream URLs and license provenance. Before implementation, inspect current exact main delta and choose one existing exploration scenario rather than adding a new permanent subsystem by default.
+
+---
+
+# Part II — Source-level investigation and integration decisions (2026-12-12 KST)
+
+This supplement supersedes Part I only where a more specific source inspection changes the conclusion. Research status only. No dependency installed, external code copied, runtime executed, Production touched, or new implementation authorized. Code references below use upstream commit refs returned by the repository branch API during this research, and source files were read at those refs. The repository-level SPDX values are metadata, not a legal clearance for all dependencies, content, models or data. All performance and compatibility claims from upstream are unreplicated unless explicitly marked otherwise.
+
+## 10. Origin of the supplied video: new lead, not identification
+Repeated searches in Korean and English for Showcle, the Switzerland documentary, the advanced course and the quoted subject did not uniquely identify the source video. Search results for Showcle (공연예술 협업 app) are an unrelated apparent namesake: https://apps.apple.com/kr/app/showcle/id6458878210 . A stronger *candidate* for a transcription/translation error is 숏클메이커, a Korean product whose public sales page https://stmaker.kr/ describes one-line video generation, presets, advanced classes and a production engine, and states Claude Max is separately required. However, the Swiss episode, exact channel/video URL, speaker, and original internal implementation have not been connected to that product by evidence. Do not attribute the transcript to it as a confirmed fact, purchase a course, or infer that it uses any OSS listed below. The source transcript remains the evidence for the stated 17-minute, 138-cut, two-hour example.
+
+## 11. Pinned external source inventory (not a vendored copy)
+Repository head refs obtained from GitHub's branch endpoint; files below reviewed at those refs unless identified as tree-only. Preserve these refs for a future exact-source review; don't assume latest main will remain the same.
+| Repository | Ref | SPDX reported | Role |
+|---|---|---|---|
+| https://github.com/hopechen067/MapStage | de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a (master) | MIT with explicit exclusions | Historical narrative map scene engine |
+| https://github.com/heygen-com/hyperframes | 8e4aad01cc337398d3bda8e135ae8d855a8677ca (main tree/ref used for successful file fetch) | Apache-2.0 | HTML composition / seek / encoding |
+| https://github.com/bhauptvogel/map-animations-kit | b488632d74547ed786dd78c68eb244f6a61088a7 | MIT | Declarative frame-exact map scene interpreter |
+| https://github.com/dr-nico-f/strata | 4d129a0ec2f103e43a7e8f8a41be0b1f553961fa | MIT | Interactive history-tour UX |
+| https://github.com/summitsingh/ai-video-factory | fc4388b90418e0d3e749c628baa431e213783f4a (main tree/ref used for successful file fetch) | MIT | Long-form production orchestration and QC |
+| https://github.com/opengeos/maplibre-gl-storymaps | main tree fb73b38a7673d95427216059804bf52dbcce76ff | MIT | Scroll-driven map chapters; tree/README discovery only |
+| https://github.com/m-bain/whisperX | 8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365 | BSD-2-Clause | Forced alignment |
+| https://github.com/remotion-dev/maplibre-example | 350bea45a8a43c59c0d6ff7d09df0a5ede658741 | Not reported by metadata | Frame-driven map example; code license not established |
+
+For HyperFrames, AI Video Factory and Storymaps, the recorded ref was obtained from the tree response; the former two successfully resolved in file reads. Confirm commit identity independently before copying or pinning a package; tree object identity alone is not a commit guarantee. For a full source URL use repository + /blob/ + ref + / + path. No claim that the repository owner's demo output is independently tested.
+
+## 12. MapStage: strongest direct reference for a historical map stage
+Read at de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a:
+- https://github.com/hopechen067/MapStage/blob/de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a/mapstage/references/api-story.md (231 lines; relevant 29–95, 174–228)
+- https://github.com/hopechen067/MapStage/blob/de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a/mapstage/references/story-spec.md (178 lines; 5–26, 58–69, 134–170)
+- https://github.com/hopechen067/MapStage/blob/de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a/mapstage/runtime/render.mjs (173 lines; 36–63, 84–122)
+- https://github.com/hopechen067/MapStage/blob/de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a/mapstage/templates/hyperframes/index.html (35 lines; 5–31)
+- https://github.com/hopechen067/MapStage/blob/de55c81d1aa3f2ada429a1c3d5eb920a74e4c36a/LICENSE-EXCEPTIONS.md (36 lines; fully read)
+
+Tree confirms implementation/reuse targets mapstage/tuner/assets/mapstage-story.js, mapstage/tuner/assets/mapstage-story.test.mjs, mapstage/schemas/story.schema.json, mapstage/references/camera.md, mapstage/templates/remotion/MapStageScene.tsx, mapstage/runtime/verify-render.mjs, verify-story-hexi.mjs and verify-story-night.mjs. These additional files were located, not fully audited.
+
+### 12.1 Contract and reusable pattern
+MapStage documentation describes a synchronous render(t) for preview, and an asynchronous seek(t) that waits for map idle, image/card assets and fonts. A precache operation samples camera positions and warms tiles before seeking back to the start; documented default sample step is 0.5 seconds. Story duration and fps are explicit; t is presentation time measured in seconds. Named places, routes, camera shots and overlays are expressed as data, with validation before rendering. Camera fitting allows padding for safe regions, and camera interpolation is separate from route visualization. The renderer uses FFmpeg to encode captures, optionally compositing separate map and transparent HUD frames; contact-sheet generation supports visual review.
+
+ATLAS adaptation:
+- Reuse the *separation* of story specification, pure frame state, async readiness barrier, capture and validation. Avoid making each scene a handwritten imperative animation.
+- MapStage's place/source/confidence strings are insufficient for canonical historical truth: use actual ATLAS reviewed Place/Polity/Activity/Source references and calendar/uncertainty rules. Route coordinates or geocoding results are not evidence of historical movement; no invented paths.
+- Camera moves may be eased; historical territorial boundaries, actual activities and dates must not become fictitious interpolated facts.
+- Precache based on the scene's known geometry and view range, not blindly on every 0.5-second sample for long sequences. Benchmark actual tile/data fetch counts. No Production bulk polling.
+- Separate map and overlay render enables text correction without recapturing geography, but camera/geometry changes invalidate the affected map layer.
+
+### 12.2 Important compatibility finding: live map versus baked map
+The HyperFrames template's comments report that live MapLibre returned a black background in the author's test, with live_map_detected lint output. The template instead uses a pre-rendered map.mp4 as a timed video clip, with separate HTML overlays. This corrects Part I's initial assumption that an interactive map can always be captured directly by a general HTML video renderer.
+
+However, current HyperFrames source contains a MapLibre readiness adapter. It registers instances via window.__hfMaplibre, resolves immediately if loaded(), otherwise waits for load. That is an initialization barrier, not proof of per-frame tile readiness, stable camera state, GPU compositing or successful capture. Treat the MapStage warning as specific to its tested configuration, not proof of universal current incompatibility. Future decision: test direct map rendering with exact frame/idle readiness first; use baked-map layer when direct capture is not reliable. Both outputs consume the same historical scene state; web remains interactive.
+
+### 12.3 Rights boundary
+MapStage MIT applies to code/docs, not everything. Its exceptions explicitly identify external hydrography not distributed, OSM-derived polygons under ODbL, certain Natural Earth shapes as public domain, and showcase media generally reserved. Tile/CDN terms remain separate. Do not copy demo clips, private water data, or Chinese region polygons wholesale. ATLAS must maintain its own territory provenance and attribution.
+
+## 13. HyperFrames: renderer adapter, not ATLAS history authority
+Sources read at 8e4aad01cc337398d3bda8e135ae8d855a8677ca:
+- https://github.com/heygen-com/hyperframes/blob/8e4aad01cc337398d3bda8e135ae8d855a8677ca/packages/core/src/runtime/adapters/maplibre.ts (27 lines; entire source, initial map-load readiness)
+- https://github.com/heygen-com/hyperframes/blob/8e4aad01cc337398d3bda8e135ae8d855a8677ca/packages/core/src/runtime/adapters/seek-dispatch.ts (203 lines; 5–72, deduplicated seek events and asynchronous completion registration)
+- https://github.com/heygen-com/hyperframes/blob/8e4aad01cc337398d3bda8e135ae8d855a8677ca/packages/core/src/runtime/README.md (115 lines; 21–54, player/render readiness, assets-ready, canonical renderSeek)
+- https://github.com/heygen-com/hyperframes/blob/8e4aad01cc337398d3bda8e135ae8d855a8677ca/packages/producer/README.md (90 lines; line 13 specifies Node >=22.19, FFmpeg and pinned Chrome headless shell)
+- Public engine docs: https://hyperframes.heygen.com/packages/engine ; upstream project https://github.com/heygen-com/hyperframes
+
+Key design extraction: distinct playback-ready and render-ready state; named outstanding readiness holds; a single frame-seek completion barrier shared across adapters, not a cascade of timers. Deduplicate redundant GPU seek events at the same time. Render frame t only after required resources resolve, and surface an actual failure if they don't. Use explicit readiness for required scene assets rather than waiting on every unrelated image. Preserve CSP/iframe origin boundaries and only allow trusted renderer inputs; no generated script execution in public ATLAS pages. Prefer optional export package outside production runtime; no dependency or license gate triggered now. Apache-2.0 attribution/notice obligations and third-party licenses must be checked before any reuse.
+
+## 14. Map Animations Kit: smaller reference for deterministic frame calculation
+Read at b488632d74547ed786dd78c68eb244f6a61088a7:
+- https://github.com/bhauptvogel/map-animations-kit/blob/b488632d74547ed786dd78c68eb244f6a61088a7/docs/SCENE-FORMAT.md (448 lines)
+- https://github.com/bhauptvogel/map-animations-kit/blob/b488632d74547ed786dd78c68eb244f6a61088a7/render/interpreter.js (1,077 lines; 4–19, 50–115)
+- https://github.com/bhauptvogel/map-animations-kit/blob/b488632d74547ed786dd78c68eb244f6a61088a7/render/render.mjs (236 lines; 15–63, 113–191)
+- https://github.com/bhauptvogel/map-animations-kit/blob/b488632d74547ed786dd78c68eb244f6a61088a7/render/validate-for-render.mjs (25 lines)
+
+Interpreter is designed as a function of frame time (24 fps in this upstream contract), using its own easing instead of wall-clock map transitions. Render driver resolves geography, validates scene, normalizes timecodes once, waits for explicit page and geography readiness, captures frames and encodes with FFmpeg. Validation wrapper delegates to one validator rather than maintaining duplicate rules. The source documents a concrete boundary bug: zero-duration fade and frame-zero handling could blank the first frame; code avoids division by zero and checks clamped fade windows.
+
+Adopt the frame evaluation idea and regression cases, not its specific 24fps, two-pin limitation, project-specific map symbols or source data. ATLAS should select output fps as a rational configuration, use integer frame indices and explicit half-open scene intervals, support hard cuts/zero transition duration, and avoid creating duplicate validators. Required tests: frame 0, last frame, exact cut, adjacent cuts, zero-duration fade, reverse/random seek, no NaN at boundaries, no implicit historical-year zero.
+
+## 15. Strata: strongest web-tour UX reference
+Read at 4d129a0ec2f103e43a7e8f8a41be0b1f553961fa:
+- https://github.com/dr-nico-f/strata/blob/4d129a0ec2f103e43a7e8f8a41be0b1f553961fa/src/components/StoryPlayer.tsx (302 lines; 19–98)
+- https://github.com/dr-nico-f/strata/blob/4d129a0ec2f103e43a7e8f8a41be0b1f553961fa/src/data/stories.ts (968 lines; 14–49)
+- boundariesManifest.ts also read; tree locates StoryPicker.tsx, TimeSlider.tsx, MapView.tsx and layer hooks.
+
+StoryPlayer applies chapter-specific year, enabled/disabled layers, camera and tooltip pin; saves layer state once per tour for restoration on exit and avoids changing unrelated layers unnecessarily. The chapter schema is a compact bridge between curation and interactive state. For ATLAS, keep existing user controls and history as authoritative outside a story session: enter guided tour -> snapshot restorable state -> apply chapter through existing control actions -> user interaction pauses/exits -> restore agreed prior context. Back/Forward and mobile behavior must stay coherent. Do not import Strata's historical assertions or generated boundaries on the basis of an MIT code license. Its curated tours demonstrate presentation, not verification.
+
+Remotion example source https://github.com/remotion-dev/maplibre-example/blob/350bea45a8a43c59c0d6ff7d09df0a5ede658741/src/Composition.tsx (247 lines, relevant 19–67, 100–150) derives camera and route position from frame progression and memoizes geometry computations. It explicitly guards zero-length route slicing at the first frame. Use that pattern where needed, not the example's modern map or disabled attribution setting. License unresolved; reference only.
+MapLibre Storymaps: https://github.com/opengeos/maplibre-gl-storymaps ; chapter-driven scroll alternative to automatic playback, candidate for Curated History reading mode. Source code not audited here.
+
+## 16. AI Video Factory: automation and QC, but not a reliable fact ledger by itself
+Read at fc4388b90418e0d3e749c628baa431e213783f4a:
+- https://github.com/summitsingh/ai-video-factory/blob/fc4388b90418e0d3e749c628baa431e213783f4a/src/ai_video_factory/source_verifier.py (194 lines; 85–180 fully examined)
+- research.py (373 lines; trend providers and topic scoring)
+- pipeline.py (509 lines; fixture/render/lockfile hashes, executable/toolchain fingerprinting)
+- asset_memory.py (148 lines; asset cache/relevance functions)
+- duration_enforcer.py (443 lines; bounded extensions of under-length script)
+- qc_final.py (887 lines; media probe, duration/loudness checks)
+All five additional paths live under src/ai_video_factory/ at the recorded ref.
+
+Critical source-level correction: verify_url performs HEAD and falls back to GET for selected status errors; accepts final HTTP 200. verify_sources deduplicates URLs and records live/dead lists. This is *URL reachability*, not semantic verification of an assertion. It can accept a page that contradicts the script, and a paywalled or temporarily unavailable source can still be valid evidence. Do not import a rule to drop a source and leave its unsupported claim in the video. Reuse a reachability report as nonauthoritative maintenance metadata. Claim acceptance still depends on evidence passage/locator, interpretation, date, identity, and conflict/uncertainty review.
+
+Useful pipeline patterns: a reproducibility manifest with input hashes, renderer hashes, lockfile and actual executable identity; persistent asset indexing; output QC via media probing; iteration caps on duration adjustment. Upstream qc_final.py sets ±5% duration tolerance, -16 LUFS target and ±1 LU tolerance; these are upstream preset settings, not universal ATLAS standards. Upstream duration extension via LLM risks padding and unsourced claims; favor a shorter truthful narrative or add only independently verified missing content, then measure TTS length. Upstream trend research is not a valid historical-source search method. Generic media retrieval based on relevance cannot establish historical accuracy.
+
+Other discovered candidate repositories (README/search level only, not selected): https://github.com/yashu-7/SynthReel (local-first pipeline), https://github.com/lajwithsingh/Chronicle (visual continuity), https://github.com/Cesium1377/youtube-documentary-automation (chapter-based writing/research), https://github.com/Bilal140202/ai-documentary-studio (multi-agent workflow), https://github.com/bouclem/OpenAnimateMyMaps (browser map export; README warns historical polygons are coarse hand-authored approximations). Do not copy claims or adopt dependencies from those repositories without focused code, provenance and license review.
+
+## 17. Existing ATLAS source inspection: actual integration anchors
+Source files read from current main during this research, identified by file blob SHA below; not a Production test and main may advance. Use existing authoritative owner rather than invent new data stores.
+| Path / inspected blob | Actual observation | Adaptation |
+|---|---|---|
+| atlas-reader.js / e1d791cab2af2ca78e61a3519821eed25c3f62b5 | AtlasReader.loadPersonPolitics consumes /api/atlas-read; requires runtime-person-politics-v1 source and validates row shape/chronology/duplicate IDs; no fallback, no-store fetch | Reuse validated read path for activities; cache a bounded verified snapshot in story session only, not stale default public cache. Returned rows alone do not establish all claims/geometry or release pinning. |
+| api/atlas-read.js / 46767dc2374d7dd60fb741622f611377a9afb73d | Lines 119–143 return deployment runtime identity including Git commit, provider/environment/region; separate publication read-handler exists | Deployment Git SHA is not automatically historical data release ID. Read publication metadata and verify actual content-version semantics before defining pin. No schema change by default. |
+| atlas-person-spacetime-model.js / 9ab0ba3091de161d0efeff726521794df5cbb96b | historicalYearToOrdinal, ordinalToHistoricalYear, yearLabel, normalized intervals, reviewed Place function source refs, source-backed placement segments | Reuse time conversion and evidence. Do not conflate placement evidence with territorial control or person location. |
+| atlas-person-spacetime-time-projection.js / e00abc4d16ac2ce4f886b75f80528fedc2e663f5 | createUniformTimeProjection delegates to model; rejects invalid range/year zero; has forward/inverse Y conversion | Share historical coordinate math, never move historical anchors to fit narration. |
+| atlas-person-spacetime-exploration.js / 4286904739d77fd3e47f33368f3b18fa03eaf2e8 | focusScrollTarget helper exists | Candidate for guided focus; use existing selection/navigation contract after exact integration review. |
+| atlas-person-spacetime-view.js / f030e8f116d95b238749683744ad6f6d7e02e548 | Uses ATLAS_CLIENT_DATA_STORE; separates core/optional asset loads; caches promises; renderSelectionEvidence separates historical and display sources | Preserve shared data store and optional-load pattern; carry separate historical/display provenance; don't force renderer capture code into existing UI. |
+| atlas-person-domain-registry.js / 9e450b4e5403af2bd49f04029f344eac0da5ffba | Registry source file exists and was read | Reuse canonical palette, no separate color semantics. |
+
+Existing product roadmap docs/ATLAS_PRODUCT_UPGRADE_ROADMAP_20261120.md already contains proposals for Curated History, World Moment, and verified connections. Align with that scope; history presentation is not a new canonical authority. Actual available geometry, event and source detail coverage remains to be tested from the existing read contracts, not asserted from tree names.
+
+## 18. Korean narration, synchronization, captions, factual source receipts
+WhisperX alignment file https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/alignment.py lines 71–149 includes Korean alignment model kresnik/wav2vec2-large-xlsr-korean and support for a local model cache. Code license BSD-2-Clause; inspect model card/terms separately. Alignment maps recognized speech to expected tokens, not historical truth. Use approved spoken script and check unaligned tokens; Korean spacing/morphemes, dates, foreign names, mixed scripts require sample evaluation.
+Local TTS candidates (documentation-level, not installed):
+- https://github.com/myshell-ai/MeloTTS and https://huggingface.co/myshell-ai/MeloTTS-Korean : Korean support; lightweight candidate; verify exact model/phonemizer terms and speech quality.
+- https://github.com/resemble-ai/chatterbox : multilingual Korean support; evaluate resource requirements and licensed generic voice, no unauthorized voice cloning.
+- Web Speech synthesis may be acceptable for optional browser reading, but installed voices and timings vary; not a reproducible offline master audio path by default.
+- https://www.w3.org/TR/webvtt/ : use interoperable browser text tracks for captions/chapters; generate SRT or burnt-in captions from the same timing manifest for video. Timed cues must remain valid and captions accessible; retain separate readable transcript and source links.
+
+Suggested source receipt (derived, noncanonical): claim_ref, canonical source_id, locator, evidence_version, support/contradiction/qualification disposition, interpretation note, checked_at; content hash only when permitted and meaningful. URL health recorded separately. Avoid storing copyrighted source text wholesale. Citation completeness counts unique factual claims with support, not number of URLs. An editorial question, transition, or clearly attributed hypothesis need not be misrepresented as a factual assertion.
+
+Audio-first timing: compose display_text/spoken_text separately; synthesize scene narration; measure actual duration; align tokens; resolve semantic cue IDs to time; plan remaining visual scene timing; publish one timing manifest. Editing silence/breaths must update every dependent cue using the same edit map or rerun alignment. Use short samples with BCE, reign years, decimals, percentages, foreign place/person names, and Korean counters. Unaligned factual terms get review or scene-level cue fallback, not invented millisecond timing.
+
+## 19. Concrete future reuse decisions and acceptance protocol
+A. Web exploration first: native state adapter inspired by Strata + ATLAS existing time/focus/reader functions; use a compact chapter data fixture of actual reviewed references. No new React/MapLibre dependency solely to reproduce a tour.
+B. Map story stage: borrow MapStage's render/seek/readiness and scene spec separation, map-animations-kit's pure frame evaluator, but choose actual existing map layer technology after source audit. Keep interaction and historical time separate from media clock.
+C. Export: compare native headless frame capture + FFmpeg with HyperFrames on the same 10–20 s exact scene. If live map capture unreliable, export map layer with native renderer then compose baked map, independent overlays and audio. Prefer lower integration cost that actually meets determinism; do not commit to two production renderers prematurely.
+D. Narration: first synthesize a small Korean sample using an available legally usable TTS; derive timing, try alignment only if provider timing insufficient. No paid service or account upgrade.
+E. QC: FFmpeg docs https://ffmpeg.org/ffmpeg-filters.html and https://ffmpeg.org/ffprobe.html for stream lengths, blackdetect, silencedetect, loudnorm, freeze detection and encoding. Define intentional opening/closing stills or silence. A blank map layer, text outside frame or missing citation is a failure; a quiet but intentional shot is not. Render contact sheets and manually inspect risk timestamps. No arbitrary quality percentages advertised.
+
+Future comparison matrix (planned, NOT results): same pinned scene, same width/height/fps/assets and fonts, 0/middle/end plus random seek, camera transitions, Korean overlays, explicit missing asset fault. Record first-load and warm-render wall clock, per-frame readiness timeout, CPU peak RSS, GPU renderer identity, output size, request count, exact audio/subtitle offsets, and representative screenshot difference (same pinned environment; cross-platform pixel equality not assumed). At 17 min and 30 fps, raw 1920x1080 RGB buffers total about 190 GB decimal if all frames retained uncompressed; stream or segment instead. 2-hour wall-clock target implies at most ~235 ms/frame on average if ALL time is spent rendering 30,600 frames, leaving less after research/voice/asset creation; this is arithmetic, not a benchmark.
+
+Test cases to preserve: unsupported claim; live-but-irrelevant URL; historical year zero; uncertain boundary; geometry missing; map tile idle timeout; missing font; non-monotonic cue; zero-duration transition; repeated seek; reverse seek; user exits tour; navigation restore; intentional silent intro; unintentional blank map; audio tail truncation; missing attribution. Fail only necessary stage; stop invalid publications; do not expand canonical schema to satisfy one demonstration.
+
+## 20. Work-unit closeout and next source-level frontier
+Second-pass research delivered: 8 repository candidates with observed code-license metadata (one unresolved), exact source paths/refs, source-level rendering compatibility correction, URL-verifier limitation, ATLAS code reuse anchors, Korean narration and export/QC protocol. No executable implementation, rendering benchmark, upstream code copied, or Production release; no claim to have found original Showcle video. The initial document is preserved with this supplement and should be read together.
+Next *if further research is requested*: identify exact original video via user-provided URL; audit MapStage actual mapstage-story.js + schema and verify-render harness; compare HyperFrames direct/baked map sample using controlled local executor; inspect ATLAS exact read-publication and scene adapter contract. Do not automatically launch these as production development, open a PR, or create a paid job on the strength of this document alone.
