@@ -660,11 +660,6 @@
     }
   ],
   "remaining": [
-    {
-      "activity_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
-      "person": "Joseph Kasa-Vubu",
-      "reason": "Later registration spans both historical national names. Original 1960–1965 baseline source count 3; no original retired fragment. Review dates and bind new UUID only through normal approved split, separate from exact historical restoration."
-    },
     "DRC same-name return in 1997: review actual state continuity/identity rule separately; not an automatic fourth UUID."
   ],
   "gates": [
@@ -673,5 +668,225 @@
     "Raw canonical manifest requires a fresh exact current protected snapshot, real digest and manifest hash, absence of retired IDs, independent review, normal rollback-only dry_run/apply and readback; this prebinding is outside executable paths. Check latest source identities and child/context dependencies before execution.",
     "Preserve immutable prior #2064/#2065 ledgers; do not rerun obsolete retirement or merge. Separate designation owner relink and stale-note review with exact live bundles.",
     "No new source, person, deletion, geometry or spatial binding. Current runtime coverage requires post-apply verification."
-  ]
+  ],
+  "kasa_vubu_follow_up": {
+    "status": "REVIEWED_PREBINDING_NEW_ACTIVITY_UUID_UNBOUND",
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "evidence": {
+      "original_authoring": {
+        "pr": 2941,
+        "run": 47010237262,
+        "artifact": 15674735492,
+        "committed": true,
+        "replay": false,
+        "request_id": "authoring:hoi4-critical-joseph-kasa-vubu-20261203:v1",
+        "activity_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616"
+      },
+      "archived_baseline": {
+        "artifact": 16000722040,
+        "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+        "source_count": 3,
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      "existing_boundary_source": {
+        "id": "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3",
+        "canonical_url": "https://digitallibrary.un.org/record/1202065",
+        "origin": "Committed #2065 assert_source, artifact 11467622846, decision congo-drc-source-un-leopoldville-authority"
+      },
+      "external_corroboration": [
+        "https://www.archontology.org/nations/congo_k/01_polity_1960_td.php",
+        "https://en.wikisource.org/wiki/Translation:Constitution_of_the_Democratic_Republic_of_the_Congo_(1964)"
+      ],
+      "spatial": "Both historical owners already have africa/central-africa static bindings; verify current before and actual runtime placement after."
+    },
+    "candidate": {
+      "type": "split_activity",
+      "case_id": "kasa-vubu-distinct-congo-national-name-boundary",
+      "activity_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+      "exact_before": {
+        "activity": {
+          "id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+          "person_id": "4b12e80a-0a96-4f43-a10b-656eebf75389",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1960,
+          "activity_start_month": 6,
+          "activity_start_day": 30,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1965,
+          "activity_end_month": 11,
+          "activity_end_day": 24,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:hoi4-critical-joseph-kasa-vubu-20261203:v1"
+          },
+          "content_hash": "a7f1ac6028758611c05f2bd59ee9dfb2b3ed283e65cb2f09d6ca4c9bd1e595d2",
+          "notes": "Joseph Kasa-Vubu (d. 24 March 1969; sources differ on birth year) was the founding president of the independent Republic of the Congo (Léopoldville). He was elected 24 June and sworn 27 June 1960, before the independent state took effect on 30 June. His presidency ended with Mobutu's coup on 24 November 1965. This uses the independent-state boundary rather than assigning independent presidency before independence. Existing Democratic Republic of the Congo identity and temporal designation reused; not Republic of the Congo (Brazzaville). His disputes with Prime Minister Lumumba and the secession crisis are historically distinct."
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "2e91c06d-3e4c-4a30-865c-55219b77721d",
+            "source_locator_key": "https://encyclopaediaafricana.com/kasa-vubu-joseph/"
+          },
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "8d8577b7-4aa3-4b13-b39a-5713fb6e436f",
+            "source_locator_key": "https://archontology.org/nations/congo_k/00_1960_td_s.php"
+          },
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "e45bcd5a-6162-4adf-8b36-9f457992d0ca",
+            "source_locator_key": "https://www.presidence.cd/ancien-president-infos/2"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "survivor_fragment": {
+        "activity": {
+          "id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+          "person_id": "4b12e80a-0a96-4f43-a10b-656eebf75389",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1964,
+          "activity_start_month": 8,
+          "activity_start_day": 1,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1965,
+          "activity_end_month": 11,
+          "activity_end_day": 24,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:hoi4-critical-joseph-kasa-vubu-20261203:v1"
+          },
+          "content_hash": "a7f1ac6028758611c05f2bd59ee9dfb2b3ed283e65cb2f09d6ca4c9bd1e595d2",
+          "notes": "Joseph Kasa-Vubu (d. 24 March 1969; sources differ on birth year) was elected on 24 June and sworn on 27 June 1960 before independence on 30 June. His presidency continued until Mobutu's coup on 24 November 1965. His disputes with Lumumba and the secession crisis are historically distinct. This split represents the 1 August 1964 adopted national-name change, not a break in his presidency. This is Congo-Léopoldville/Kinshasa, not Congo-Brazzaville. This segment represents his continuing presidency of the Democratic Republic of the Congo from 1 August 1964."
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "2e91c06d-3e4c-4a30-865c-55219b77721d",
+            "source_locator_key": "https://encyclopaediaafricana.com/kasa-vubu-joseph/"
+          },
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "8d8577b7-4aa3-4b13-b39a-5713fb6e436f",
+            "source_locator_key": "https://archontology.org/nations/congo_k/00_1960_td_s.php"
+          },
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3",
+            "source_locator_key": "https://digitallibrary.un.org/record/1202065"
+          },
+          {
+            "person_politics_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+            "source_id": "e45bcd5a-6162-4adf-8b36-9f457992d0ca",
+            "source_locator_key": "https://www.presidence.cd/ancien-president-infos/2"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "new_fragments": [
+        {
+          "activity": {
+            "id": null,
+            "person_id": "4b12e80a-0a96-4f43-a10b-656eebf75389",
+            "polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+            "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+            "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+            "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+            "activity_start": 1960,
+            "activity_start_month": 6,
+            "activity_start_day": 30,
+            "activity_start_granularity": "day",
+            "activity_start_certainty": "exact",
+            "activity_start_calendar": "gregorian",
+            "activity_end": 1964,
+            "activity_end_month": 7,
+            "activity_end_day": 31,
+            "activity_end_granularity": "day",
+            "activity_end_certainty": "exact",
+            "activity_end_calendar": "gregorian",
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "source_locator": {
+              "kind": "stage2_native_authoring",
+              "operation": "create",
+              "request_id": "authoring:hoi4-critical-joseph-kasa-vubu-20261203:v1"
+            },
+            "content_hash": "a7f1ac6028758611c05f2bd59ee9dfb2b3ed283e65cb2f09d6ca4c9bd1e595d2",
+            "notes": "Joseph Kasa-Vubu (d. 24 March 1969; sources differ on birth year) was elected on 24 June and sworn on 27 June 1960 before independence on 30 June. His presidency continued until Mobutu's coup on 24 November 1965. His disputes with Lumumba and the secession crisis are historically distinct. This split represents the 1 August 1964 adopted national-name change, not a break in his presidency. This is Congo-Léopoldville/Kinshasa, not Congo-Brazzaville. This segment represents his presidency of the independent Republic of the Congo from 30 June 1960 through 31 July 1964."
+          },
+          "normalized_source_links": [
+            {
+              "person_politics_id": null,
+              "source_id": "2e91c06d-3e4c-4a30-865c-55219b77721d",
+              "source_locator_key": "https://encyclopaediaafricana.com/kasa-vubu-joseph/"
+            },
+            {
+              "person_politics_id": null,
+              "source_id": "8d8577b7-4aa3-4b13-b39a-5713fb6e436f",
+              "source_locator_key": "https://archontology.org/nations/congo_k/00_1960_td_s.php"
+            },
+            {
+              "person_politics_id": null,
+              "source_id": "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3",
+              "source_locator_key": "https://digitallibrary.un.org/record/1202065"
+            },
+            {
+              "person_politics_id": null,
+              "source_id": "e45bcd5a-6162-4adf-8b36-9f457992d0ca",
+              "source_locator_key": "https://www.presidence.cd/ancien-president-infos/2"
+            }
+          ],
+          "chronology_claims": [],
+          "relationship_descriptions": [],
+          "source_copy_policy": "COPY_EXISTING"
+        }
+      ],
+      "gap_overlap_policy": "No gap or overlap: 1964-07-31 inclusive ends Republic of the Congo segment, 1964-08-01 begins DRC segment. Preserve the continuous presidency. Retain original DRC UUID and assign one genuinely new Activity UUID only through the authorized binding stage."
+    },
+    "projected_core_delta": {
+      "activities": 1,
+      "activity_sources": 5,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0
+    },
+    "source_policy": "Preserve all three original source links on the original UUID and copy them to the new fragment; add existing UN national-name boundary source on both. No new Source record. New fragment is a derived split, not an archived retired row; copied source_locator/content_hash are provenance of the original authoring per current split convention, not a claim of an earlier separate record.",
+    "gates": [
+      "Actual original Congo polity restoration committed and read back first.",
+      "Bind new Activity UUID only in authorized execution manifest; test fixture UUID was never persisted.",
+      "Fresh protected exact-before, verify source identities, no overlapping semantic activity, dependencies and source/child counts, normal review, rollback-only dry run and apply/readback.",
+      "Independent review capacity still unverified. No production authorization."
+    ]
+  }
 }
