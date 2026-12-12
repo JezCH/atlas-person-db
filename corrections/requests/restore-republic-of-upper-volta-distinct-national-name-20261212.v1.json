@@ -1,0 +1,95 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:republic-of-upper-volta-distinct-national-name:2026-12-12:v1",
+  "release_order": 3110,
+  "evidence": {
+    "decision": "RESTORE_DISTINCT under 2026-12-07 user-confirmed actual national-name rule #1895 comment 7466061917. The Republic of Upper Volta and Burkina Faso are successive adopted national names, not merely translations or different governments. The state and Sankara presidency continued, but ATLAS polity identity changes on the documented 1984-08-04 national-name boundary. No inference of new international legal state.",
+    "sources": [
+      "https://history.state.gov/countries/burkina-faso",
+      "https://treaties.un.org/Pages/HistoricalInfo.aspx?clang=_en",
+      "https://www.un.org/en/about-us/member-states/burkina-faso"
+    ],
+    "committed_retirement": {
+      "pr": 2053,
+      "run": 37573993422,
+      "artifact": 11460944371,
+      "committed": true,
+      "replay": false,
+      "owned_names": 2,
+      "owned_descriptions": 0,
+      "owned_sources": 0,
+      "external": 0
+    },
+    "original_name_catalog": {
+      "pr": 2050,
+      "run": 37573295251,
+      "artifact": 11460878525
+    },
+    "archived_latest_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "original_polity_and_name_ids_absent": true,
+      "survivor_and_two_source_ids_present": true
+    },
+    "source_binding": "Two new direct links to existing sources already used by #2051 temporal designation; no old direct source link existed. No new Source record.",
+    "follow_up": {
+      "original_retired_activity_id": "e4df02b3-c967-490a-8d50-59fe35e7991e",
+      "original_retired_activity_receipt": 11460878525,
+      "current_survivor_activity_id": "0f8be991-7bbf-43e9-85f5-5a37b080ba75",
+      "original_earlier_interval": "1983-08-04 through 1984-08-03 inclusive",
+      "later_interval": "1984-08-04 through 1987-10-15 inclusive",
+      "designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+      "required_designation_owner": "6d89e23a-1eaf-4af3-a310-07ed03e828d6",
+      "notes": "Preserve continuity of the office, original roles, date precision, notes and sources. Verify actual canonical ability to restore the exact retired Activity UUID from #2050 receipt before any split; no replacement UUID without reviewed necessity. Rebind existing designation and correct its outdated notes in separately governed operations after restoration. Original spatial binding must be retrieved/verified, not inferred from modern state. No Activity, designation, relation or spatial mutation authorized by this restore manifest."
+    },
+    "expected_delta": {
+      "polities": 1,
+      "polity_names": 2,
+      "polity_sources": 2,
+      "activities": 0,
+      "activity_sources": 0,
+      "sources": 0
+    },
+    "execution_gate": "STAGED ONLY. No merge or apply without required independent review, CI, current exact production preflight and ordinary approved canonical writer. Review limit reset unverified; existing #3101 priority unchanged."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-upper-volta-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "6d89e23a-1eaf-4af3-a310-07ed03e828d6",
+        "survivor_polity_id": "e29ed7c4-fe05-405f-b85e-2ddeaee79902",
+        "canonical_key": "Republic of Upper Volta",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:republic-of-upper-volta-after-burkina-official-name-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:republic-of-upper-volta-after-burkina-official-name-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "1ac68c97-a148-4da3-9326-2f045bb17a3c",
+          "polity_id": "6d89e23a-1eaf-4af3-a310-07ed03e828d6",
+          "locale": "en",
+          "name": "Republic of Upper Volta",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "8973aa37-56d0-419b-8546-a3dd854f70db",
+          "polity_id": "6d89e23a-1eaf-4af3-a310-07ed03e828d6",
+          "locale": "ko",
+          "name": "오트볼타 공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "035cfeba-cfc4-45bd-911a-c3250d8a1046",
+        "43bf3d40-6b67-474d-9612-abfa9d256201"
+      ]
+    }
+  ]
+}
