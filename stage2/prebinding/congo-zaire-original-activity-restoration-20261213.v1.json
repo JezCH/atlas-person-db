@@ -1,0 +1,677 @@
+{
+  "schema": "atlas-historical-activity-exact-restoration-prebinding/v1",
+  "as_of": "2026-12-13",
+  "status": "REVIEWED_ARCHIVED_BUNDLES_NOT_LIVE_EXECUTABLE",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "exact_live_snapshot_digest": null,
+  "manifest_sha256": null,
+  "decision_authority": "#1895 comment 7466061917 actual national-name rule; comment 7653722734 Congo/Zaire polity restoration",
+  "evidence": {
+    "retired_original_receipt": {
+      "pr": 2064,
+      "run": 37588455127,
+      "artifact": 11467038296,
+      "committed": true,
+      "replay": false
+    },
+    "merged_activity_receipt": {
+      "pr": 2065,
+      "run": 37588893565,
+      "artifact": 11467622846,
+      "committed": true,
+      "replay": false
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "three_survivor_persisted_rows_and_normalized_sources_exact_match": true,
+      "both_retired_activity_ids_absent": true,
+      "children_zero": true
+    },
+    "spatial": {
+      "region": "africa",
+      "subregion": "central-africa",
+      "all_three_static_bindings_already_present": true,
+      "actual_runtime_placement_readback_required": true
+    }
+  },
+  "archived_exact_operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-lumumba-original-congo-owner",
+      "activity_id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+      "exact_before": {
+        "activity": {
+          "id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+          "person_id": "11624134-e89d-45e0-ada6-28d1b3eb4e0a",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1960,
+          "activity_start_month": 6,
+          "activity_start_day": 30,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1960,
+          "activity_end_month": 9,
+          "activity_end_day": 5,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Patrice Lumumba headed the government of the sovereign Congolese state from independence on 30 June 1960 until President Joseph Kasavubu dismissed him on 5 September 1960. ATLAS models the Republic of the Congo (Léopoldville), later Democratic Republic of the Congo and Zaire as successive official names of one continuous polity identity.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:4ef2c3b31c116de1dfd98114306405752aeef05d"
+          },
+          "content_hash": "b3181817993ee8cc5c32bf78340712686d4410fa84ec44a152d1b2b2f02d31a6"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+            "source_id": "5e00c65f-1b37-4e9d-908c-dda4c0349f44",
+            "source_locator_key": "https://history.state.gov/milestones/1961-1968/congo-decolonization"
+          },
+          {
+            "person_politics_id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+            "source_id": "a32423b2-aa91-4a94-a238-87584a126f01",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1958-60v14/persons"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "exact_after": {
+        "activity": {
+          "id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+          "person_id": "11624134-e89d-45e0-ada6-28d1b3eb4e0a",
+          "polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1960,
+          "activity_start_month": 6,
+          "activity_start_day": 30,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1960,
+          "activity_end_month": 9,
+          "activity_end_day": 5,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Patrice Lumumba was appointed prime minister shortly before independence and headed the government of the independent Republic of the Congo from independence on 30 June 1960 until President Joseph Kasavubu dismissed him on 5 September 1960. ATLAS begins the sovereign-state Activity on independence day rather than back-projecting the Republic before independence.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:4ef2c3b31c116de1dfd98114306405752aeef05d"
+          },
+          "content_hash": "b3181817993ee8cc5c32bf78340712686d4410fa84ec44a152d1b2b2f02d31a6"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+            "source_id": "5e00c65f-1b37-4e9d-908c-dda4c0349f44",
+            "source_locator_key": "https://history.state.gov/milestones/1961-1968/congo-decolonization"
+          },
+          {
+            "person_politics_id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+            "source_id": "a32423b2-aa91-4a94-a238-87584a126f01",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1958-60v14/persons"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      }
+    },
+    {
+      "type": "split_activity",
+      "case_id": "restore-tshombe-original-congo-fragment",
+      "activity_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+      "exact_before": {
+        "activity": {
+          "id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+          "person_id": "c2124219-2d9c-4568-b4e4-34907d2d6462",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1964,
+          "activity_start_month": 7,
+          "activity_start_day": 10,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1965,
+          "activity_end_month": 10,
+          "activity_end_day": 13,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Moïse Tshombe served continuously as prime minister from 10 July 1964 until his dismissal on 13 October 1965. The 1 August 1964 change from Republic of the Congo (Léopoldville) to Democratic Republic of the Congo was an official-name transition within the same polity and does not split his premiership.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:3ad4432073970b6e90c2732fe73a0dcf680a86df"
+          },
+          "content_hash": "77830b61d32d88143b7f1a828cbdc1696e22ec371e6a7fdd225ee00d671e211e"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+            "source_id": "210570a8-e4d3-4e1d-af02-6c57152ed4eb",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1964-68v23/d253"
+          },
+          {
+            "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+            "source_id": "7e7a582e-082d-410f-93f3-2ba9c0e3a0b4",
+            "source_locator_key": "https://en.wikisource.org/wiki/Translation:Constitution_of_the_Democratic_Republic_of_the_Congo_(1964)"
+          },
+          {
+            "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+            "source_id": "b5cb8ade-7dcf-451e-9f6d-043e0a76f90d",
+            "source_locator_key": "https://www.wikidata.org/wiki/Q334830"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "survivor_fragment": {
+        "activity": {
+          "id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+          "person_id": "c2124219-2d9c-4568-b4e4-34907d2d6462",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1964,
+          "activity_start_month": 8,
+          "activity_start_day": 1,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1965,
+          "activity_end_month": 10,
+          "activity_end_day": 13,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Tshombe's continuous premiership is represented under the Democratic Republic of the Congo from the 1 August 1964 constitutional state-name change until President Joseph Kasa-Vubu dismissed him on 13 October 1965.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:3ad4432073970b6e90c2732fe73a0dcf680a86df"
+          },
+          "content_hash": "77830b61d32d88143b7f1a828cbdc1696e22ec371e6a7fdd225ee00d671e211e"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+            "source_id": "210570a8-e4d3-4e1d-af02-6c57152ed4eb",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1964-68v23/d253"
+          },
+          {
+            "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+            "source_id": "7e7a582e-082d-410f-93f3-2ba9c0e3a0b4",
+            "source_locator_key": "https://en.wikisource.org/wiki/Translation:Constitution_of_the_Democratic_Republic_of_the_Congo_(1964)"
+          },
+          {
+            "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+            "source_id": "b5cb8ade-7dcf-451e-9f6d-043e0a76f90d",
+            "source_locator_key": "https://www.wikidata.org/wiki/Q334830"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "new_fragments": [
+        {
+          "activity": {
+            "id": "a7e31c30-0123-48e0-a34c-ea7da2ce29e2",
+            "person_id": "c2124219-2d9c-4568-b4e4-34907d2d6462",
+            "polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+            "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+            "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+            "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+            "activity_start": 1964,
+            "activity_start_month": 7,
+            "activity_start_day": 10,
+            "activity_start_granularity": "day",
+            "activity_start_certainty": "exact",
+            "activity_start_calendar": "gregorian",
+            "activity_end": 1964,
+            "activity_end_month": 7,
+            "activity_end_day": 31,
+            "activity_end_granularity": "day",
+            "activity_end_certainty": "exact",
+            "activity_end_calendar": "gregorian",
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "notes": "Tshombe became prime minister on 10 July 1964. ATLAS closes this first segment on 31 July because the Luluabourg Constitution promulgated on 1 August 1964 established the state name Democratic Republic of the Congo; his premiership itself continued without interruption.",
+            "source_locator": {
+              "kind": "stage2_native_authoring",
+              "operation": "create",
+              "request_id": "human-v6.1:32ba54c588ddff295bd4592ffb146c835528eccc"
+            },
+            "content_hash": "45f8669c271d2868d8331ac8714c73ff2777f2941ec4e7047869a0ae55ac47b7"
+          },
+          "normalized_source_links": [
+            {
+              "person_politics_id": "a7e31c30-0123-48e0-a34c-ea7da2ce29e2",
+              "source_id": "210570a8-e4d3-4e1d-af02-6c57152ed4eb",
+              "source_locator_key": "https://history.state.gov/historicaldocuments/frus1964-68v23/d253"
+            },
+            {
+              "person_politics_id": "a7e31c30-0123-48e0-a34c-ea7da2ce29e2",
+              "source_id": "7e7a582e-082d-410f-93f3-2ba9c0e3a0b4",
+              "source_locator_key": "https://en.wikisource.org/wiki/Translation:Constitution_of_the_Democratic_Republic_of_the_Congo_(1964)"
+            }
+          ],
+          "chronology_claims": [],
+          "relationship_descriptions": [],
+          "source_copy_policy": "DO_NOT_COPY_EXISTING"
+        }
+      ],
+      "gap_overlap_policy": "No gap or overlap. Republic of Congo through 1964-07-31 inclusive; DRC from 1964-08-01. Preserve continuous premiership."
+    },
+    {
+      "type": "split_activity",
+      "case_id": "restore-mobutu-original-zaire-fragment",
+      "activity_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+      "exact_before": {
+        "activity": {
+          "id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+          "person_id": "e19cedd6-9eaf-4d4f-9a41-7eb6d44966a0",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1965,
+          "activity_start_month": 11,
+          "activity_start_day": 25,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1997,
+          "activity_end_month": 5,
+          "activity_end_day": 16,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Mobutu Sese Seko held presidential power continuously from the 25 November 1965 coup until he fled Kinshasa on 16 May 1997. The 27 October 1971 renaming of the state to the Republic of Zaire was an official-name change within the same polity and does not split his presidency.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:c77b0cd887ae2639d7547b3da71ac78499d10076"
+          },
+          "content_hash": "50caf8a69e0031d59933b216f3b882d90fcc85aee67549224de3b40c47f398ac"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+            "source_id": "53e3cff0-8a6c-405a-b38d-484ce919064e",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1964-68v23/d456"
+          },
+          {
+            "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+            "source_id": "87c6e31c-0488-4e30-826b-25ada4aacd56",
+            "source_locator_key": "https://www.washingtonpost.com/archive/politics/1997/05/17/zaires-mobutu-cedes-power-flees-capital/e6580be5-baa9-44a3-ac3e-41323f26ac91/"
+          },
+          {
+            "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+            "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+            "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "survivor_fragment": {
+        "activity": {
+          "id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+          "person_id": "e19cedd6-9eaf-4d4f-9a41-7eb6d44966a0",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1965,
+          "activity_start_month": 11,
+          "activity_start_day": 25,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1971,
+          "activity_end_month": 10,
+          "activity_end_day": 26,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Mobutu seized power in the 25 November 1965 coup and assumed presidential authority over the Democratic Republic of the Congo. ATLAS ends this Activity on 26 October 1971 because the state was officially renamed the Republic of Zaire on 27 October 1971; his rule itself continued without interruption.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:c77b0cd887ae2639d7547b3da71ac78499d10076"
+          },
+          "content_hash": "50caf8a69e0031d59933b216f3b882d90fcc85aee67549224de3b40c47f398ac"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+            "source_id": "53e3cff0-8a6c-405a-b38d-484ce919064e",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1964-68v23/d456"
+          },
+          {
+            "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+            "source_id": "87c6e31c-0488-4e30-826b-25ada4aacd56",
+            "source_locator_key": "https://www.washingtonpost.com/archive/politics/1997/05/17/zaires-mobutu-cedes-power-flees-capital/e6580be5-baa9-44a3-ac3e-41323f26ac91/"
+          },
+          {
+            "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+            "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+            "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "new_fragments": [
+        {
+          "activity": {
+            "id": "e00d1c6c-9f30-4aed-b9ab-bd3db9b3d3a2",
+            "person_id": "e19cedd6-9eaf-4d4f-9a41-7eb6d44966a0",
+            "polity_id": "c6a2181d-3263-4e46-9349-214b85eead32",
+            "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+            "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+            "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+            "activity_start": 1971,
+            "activity_start_month": 10,
+            "activity_start_day": 27,
+            "activity_start_granularity": "day",
+            "activity_start_certainty": "exact",
+            "activity_start_calendar": "gregorian",
+            "activity_end": 1997,
+            "activity_end_month": 5,
+            "activity_end_day": 16,
+            "activity_end_granularity": "day",
+            "activity_end_certainty": "exact",
+            "activity_end_calendar": "gregorian",
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "notes": "The Democratic Republic of the Congo was officially renamed the Republic of Zaire on 27 October 1971 while Mobutu remained president. He relinquished effective power and fled Kinshasa on 16 May 1997 as his regime collapsed. ATLAS splits the same continuous personal rule at the constitutional state-name change so that Congo and Zaire remain distinct historical polity Activities.",
+            "source_locator": {
+              "kind": "stage2_native_authoring",
+              "operation": "create",
+              "request_id": "human-v6.1:54c136b822e455c0a49fd728693dee0ada7f1fc2"
+            },
+            "content_hash": "b1c99a54f58cdcb12d490dc5c7b73836ebbaa5c16c6d08b6d66ac361d43caab5"
+          },
+          "normalized_source_links": [
+            {
+              "person_politics_id": "e00d1c6c-9f30-4aed-b9ab-bd3db9b3d3a2",
+              "source_id": "87c6e31c-0488-4e30-826b-25ada4aacd56",
+              "source_locator_key": "https://www.washingtonpost.com/archive/politics/1997/05/17/zaires-mobutu-cedes-power-flees-capital/e6580be5-baa9-44a3-ac3e-41323f26ac91/"
+            },
+            {
+              "person_politics_id": "e00d1c6c-9f30-4aed-b9ab-bd3db9b3d3a2",
+              "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+              "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+            }
+          ],
+          "chronology_claims": [],
+          "relationship_descriptions": [],
+          "source_copy_policy": "DO_NOT_COPY_EXISTING"
+        }
+      ],
+      "gap_overlap_policy": "No gap or overlap. DRC through 1971-10-26 inclusive; Zaire from 1971-10-27. Preserve continuous presidency."
+    }
+  ],
+  "original_survivor_bundles": [
+    {
+      "activity": {
+        "id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+        "person_id": "c2124219-2d9c-4568-b4e4-34907d2d6462",
+        "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1964,
+        "activity_start_month": 8,
+        "activity_start_day": 1,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1965,
+        "activity_end_month": 10,
+        "activity_end_day": 13,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "Tshombe's continuous premiership is represented under the Democratic Republic of the Congo from the 1 August 1964 constitutional state-name change until President Joseph Kasa-Vubu dismissed him on 13 October 1965.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:3ad4432073970b6e90c2732fe73a0dcf680a86df"
+        },
+        "content_hash": "77830b61d32d88143b7f1a828cbdc1696e22ec371e6a7fdd225ee00d671e211e"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+          "source_id": "7e7a582e-082d-410f-93f3-2ba9c0e3a0b4",
+          "source_locator_key": "https://en.wikisource.org/wiki/Translation:Constitution_of_the_Democratic_Republic_of_the_Congo_(1964)"
+        },
+        {
+          "person_politics_id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+          "source_id": "b5cb8ade-7dcf-451e-9f6d-043e0a76f90d",
+          "source_locator_key": "https://www.wikidata.org/wiki/Q334830"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    {
+      "activity": {
+        "id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+        "person_id": "e19cedd6-9eaf-4d4f-9a41-7eb6d44966a0",
+        "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1965,
+        "activity_start_month": 11,
+        "activity_start_day": 25,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1971,
+        "activity_end_month": 10,
+        "activity_end_day": 26,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "Mobutu seized power in the 25 November 1965 coup and assumed presidential authority over the Democratic Republic of the Congo. ATLAS ends this Activity on 26 October 1971 because the state was officially renamed the Republic of Zaire on 27 October 1971; his rule itself continued without interruption.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:c77b0cd887ae2639d7547b3da71ac78499d10076"
+        },
+        "content_hash": "50caf8a69e0031d59933b216f3b882d90fcc85aee67549224de3b40c47f398ac"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+          "source_id": "53e3cff0-8a6c-405a-b38d-484ce919064e",
+          "source_locator_key": "https://history.state.gov/historicaldocuments/frus1964-68v23/d456"
+        },
+        {
+          "person_politics_id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+          "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+          "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    }
+  ],
+  "projected_core_delta": {
+    "activities": 2,
+    "activity_sources": 4,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0
+  },
+  "dependent_designations": [
+    {
+      "existing_bundle": {
+        "designation": {
+          "id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "designation_type": "official_name",
+          "valid_from_year": 1960,
+          "valid_from_month": 6,
+          "valid_from_day": 30,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1964,
+          "valid_to_month": 7,
+          "valid_to_day": 31,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of the Congo (Léopoldville) is preserved as the official-name phase of the continuous Democratic Republic of the Congo polity from independence on 30 June 1960 through 31 July 1964. The United Nations records the change to Democratic Republic of the Congo on 1 August 1964."
+        },
+        "names": [
+          {
+            "id": "6bfbe0ec-6f2b-46df-a1fb-a76b22c42eca",
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "locale": "en",
+            "name": "Republic of the Congo (Léopoldville)",
+            "is_preferred": true
+          },
+          {
+            "id": "5acec235-9f59-49bf-922b-c10615ef7b85",
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "locale": "ko",
+            "name": "콩고 공화국(레오폴드빌)",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "source_id": "5e00c65f-1b37-4e9d-908c-dda4c0349f44",
+            "source_locator_key": "https://history.state.gov/milestones/1961-1968/congo-decolonization"
+          },
+          {
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "source_id": "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3",
+            "source_locator_key": "https://digitallibrary.un.org/record/1202065"
+          }
+        ]
+      },
+      "desired_owner": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+      "notes_policy": "Owner-only relink first; separately correct obsolete ATLAS identity wording without changing historical dates or sources."
+    },
+    {
+      "existing_bundle": {
+        "designation": {
+          "id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "designation_type": "official_name",
+          "valid_from_year": 1971,
+          "valid_from_month": 10,
+          "valid_from_day": 27,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1997,
+          "valid_to_month": 5,
+          "valid_to_day": 16,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of Zaire is preserved as the official-name phase of the continuous Democratic Republic of the Congo polity from 27 October 1971 through 16 May 1997. The United Nations records the change back to Democratic Republic of the Congo effective 17 May 1997."
+        },
+        "names": [
+          {
+            "id": "2088841e-91a9-49cd-929e-ce5d3ea01890",
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "locale": "en",
+            "name": "Republic of Zaire",
+            "is_preferred": true
+          },
+          {
+            "id": "f3860c89-fc1e-4861-953c-c34783263c28",
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "locale": "ko",
+            "name": "자이르 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "source_id": "90a9020c-5fa7-49e9-8488-55ec884ed8f1",
+            "source_locator_key": "https://digitallibrary.un.org/record/878251"
+          },
+          {
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+            "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+          }
+        ]
+      },
+      "desired_owner": "c6a2181d-3263-4e46-9349-214b85eead32",
+      "notes_policy": "Owner-only relink first; separately correct obsolete ATLAS identity wording without changing historical dates or sources."
+    }
+  ],
+  "remaining": [
+    {
+      "activity_id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+      "person": "Joseph Kasa-Vubu",
+      "reason": "Later registration spans both historical national names. Original 1960–1965 baseline source count 3; no original retired fragment. Review dates and bind new UUID only through normal approved split, separate from exact historical restoration."
+    },
+    "DRC same-name return in 1997: review actual state continuity/identity rule separately; not an automatic fourth UUID."
+  ],
+  "gates": [
+    "Restore both original polity UUIDs and verify actual commit before Activity execution.",
+    "All current survivor source links remain on the survivor; restored fragments receive their exact archived original source links only. DO_NOT_COPY_EXISTING is deliberate because copying all current sources would attach unrelated later/earlier citations to the original fragments; no source removed from current records. Generic synthesizer copies provenance metadata and is not suitable for this archived exact restoration.",
+    "Raw canonical manifest requires a fresh exact current protected snapshot, real digest and manifest hash, absence of retired IDs, independent review, normal rollback-only dry_run/apply and readback; this prebinding is outside executable paths. Check latest source identities and child/context dependencies before execution.",
+    "Preserve immutable prior #2064/#2065 ledgers; do not rerun obsolete retirement or merge. Separate designation owner relink and stale-note review with exact live bundles.",
+    "No new source, person, deletion, geometry or spatial binding. Current runtime coverage requires post-apply verification."
+  ]
+}
