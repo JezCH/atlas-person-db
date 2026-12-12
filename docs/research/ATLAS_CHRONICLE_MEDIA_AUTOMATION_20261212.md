@@ -1,6 +1,6 @@
-# ATLAS 역사 콘텐츠 자동화 — 선별 기술 연구 및 재사용 가이드 (v3)
+# ATLAS 역사 콘텐츠 자동화 — 선별 기술 연구 및 재사용 가이드 (v4)
 
-- 연구 기준: 2026-12-13 KST.
+- 연구 기준: 2026-12-13 KST. 4차 실험 및 원본 증거는 §9 참조.
 - 상태: **RESEARCH ONLY / 신규 개발 승인 아님**. 이 문서는 실행 큐나 요구사항이 아니다.
 - 관련: [제품 업그레이드 로드맵](../ATLAS_PRODUCT_UPGRADE_ROADMAP_20261120.md), [현재 작업](../ATLAS_CURRENT_WORKSTREAMS.md), [실행 규칙](../../WORK_EXECUTION.md).
 - 이전 조사 원문(1·2차, 변경 전 보존): [27ff328의 44,234자 연구 기록](https://github.com/JezCH/atlas-person-db/blob/27ff328ffa9bbbc755f60480166ca378bf6de27e/docs/research/ATLAS_CHRONICLE_MEDIA_AUTOMATION_20261212.md). 본 문서는 반복 내용을 대체하고 정정하며, 상세 원자료는 Git 이력에 보존한다.
@@ -190,3 +190,65 @@ Hard fail: unsupported factual assertion, unknown ID, invalid year/calendar, 필
 ## 8. 저장 및 확인 범위
 
 v3는 1·2차 연구의 반복 부분을 정리했고 원문은 27ff328 커밋에 보존한다. 소스별 취사선택·불허 근거·exact ref·ATLAS 연결점·남은 검증을 한 문서에 유지한다. 본 연구에서 실제 읽은 최신 신규 소스는 MapStage 엔진/FX, Borderdrift coverage/crosswalk, MapAnimator/OpenAnimateMyMaps exporter, Pancodo fact/dedup/visual plan 및 ATLAS publication/client store/P14 contract. 위 소스의 테스트 파일은 읽었지만 외부 프로그램 설치·실행·렌더링·테스트는 하지 않았다. 원본 영상 확정, 장편 렌더 성능/비용, license 전체 감사, 실제 ATLAS snapshot consistency, 브라우저 기기별 호환성은 미확인이다.
+
+---
+
+## 9. 4차 연구: 실제 실행 증거와 기술 선정 정정 (2026-12-13 KST)
+
+**실행 결과 R01 — 독립 연구용 프레임 출력 실험 PASS, 실제 ATLAS/MapLibre/WebCodecs는 미검증.** 연구자료의 1~3차 버전은 PR #3111의 ATLAS Integrity 성공(run 48998020543) 후 main에 squash 병합(7b20bd5680c9185c29b8b08b85341d3e260c9843)하고 main의 원문/로드맵 링크를 readback 완료했다. 이 절의 추가 내용은 기존 기능의 구현 승인이 아니다.
+
+### 9.1 실험 원본과 재현 절차
+
+- [실제로 실행한 Python 소스](chronicle-validation/probe.py), Git blob SHA ae337ebf8c845f85eba39761ccbc3aab83c88f11, SHA-256 9031aefc37cb013140220101181d288c7970d2fc9ec6d09b84329a54618f9317.
+- [실제 측정 원본 JSON](chronicle-validation/results.json), Git blob SHA 729335c757ffce5abcc3a648362ba333fc4c4736, SHA-256 632a12cf478897634ec7d512c5f3ea460d0d1d183f5b1b3bd6884ed0e900e570.
+- 위 두 파일은 로컬 원본을 GitHub에 저장한 후 Git blob SHA를 각각 대조하여 바이트 동일성 확인 완료.
+- 생성 MP4 SHA-256 74f6d644f658c9d512ef600c7b87cdb622b0d64348fb5d84d2a6bf6180f48e17. 99,945 bytes, 10초. 영상 바이너리는 저장소 부피와 배포 자산 혼입을 방지하기 위해 커밋하지 않음. 원본 스크립트로 재생성 가능. 동일 환경/버전/폰트가 아니면 픽셀/파일 해시 일치 보장하지 않음.
+- 재현: 허용된 격리 로컬 환경에서 Python 3 + Playwright + Chromium(/usr/bin/chromium) + FFmpeg(libx264)/ffprobe + 한글 폰트를 준비하고, 연구 디렉터리의 사본에서 `python probe.py` 실행. 출력 파일 capture.mp4/results.json(기존 JSON 덮어씀) 생성. 실험 스크립트는 sandbox 내부 실행용 옵션(--no-sandbox 등)을 포함하므로 공개 인터넷/신뢰하지 않는 HTML에는 사용 금지. 정상 환경에서는 브라우저 sandbox 유지. 운영 서버/CI에 자동으로 설치하거나 실행하지 않는다. 외부 다운로드 및 실제 역사 데이터 없이 합성 도형·카메라 이동·한글 라벨·2장면 전환을 실행한다.
+- 실행 환경: Chromium 144.0.7559.96, Debian 13, FFmpeg 7.1.5, Node 22.16.0 (실험에는 Node 미사용), 한글 fontconfig fallback NanumGothic. 네트워크/모델/API 호출, 유료 비용, Vercel Sandbox, Production 데이터 호출 없음.
+
+| 실제 검증 항목 | 관측값 | 해석 |
+|---|---|---|
+| 프레임 범위 | 1280×720, 30fps, 300프레임 | 10초 단순 Canvas2D 장면 |
+| 랜덤/역방향 탐색 | 0→149→150→299→150→0→299→149, 반복 시 PNG SHA-256 4개 모두 일치; 서로 다른 4개 프레임 구분 | 동일 브라우저 세션에서 선택한 시점의 화면이 탐색 순서에 영향 받지 않음. 모든 프레임/다른 시스템/실제 지도는 보증하지 않음 |
+| 캡처 및 인코딩 | 11.657초(1회), 약 38.86ms/frame, 25.74frames/s | 페이지 캡처 PNG 전송→FFmpeg image2pipe→libx264 veryfast threads=2→MP4, 초기 설정/자료 조사/음성 등 제외 |
+| ffprobe decode/count | h264, 1280×720, 30/1, 300 frames, duration 10.000000s, 99,945 bytes | 출력 길이·프레임 수·코덱 확인, 음성 미포함 |
+| 로컬 HTTP | ERR_BLOCKED_BY_ADMINISTRATOR | 보안 정책 그대로 준수. 외부/로컬 URL 탐색을 우회하지 않음; 브라우저의 일반 set_content API로 독립 합성 HTML 캡처만 진행 |
+| WebCodecs | isSecureContext=false, VideoEncoder undefined | 실행 불가; 실제 지원 기기에서 검증 필요. 비교 승자 결정 불가 |
+| WebGL2 | false | 실시간 MapLibre 직접 캡처, 타일 로드, 지도 사전렌더는 실행하지 못함 |
+| 음성/정렬 | 미실행 | 한국어 TTS 발음·품질 및 실제 시간 맞춤 미확인 |
+
+R01은 원본 영상의 2시간 제작 주장 검증이 아니다. 720p 단순 도형 한 번을 장편 고품질 역사 영상으로 선형 외삽하면 안 된다. 데이터 조회/지도 GPU/폰트/고해상도 초상/음성/압축 복잡도/메모리/비용/수동 검수는 별도. 코드의 WebCodecs VP8→IVF→FFmpeg mux 경로는 능력 탐지 후 실행되는 실험용 분기이고 이번에는 실행되지 않았다. 이것은 브라우저 단독 MP4 또는 Mediabunny의 구현/벤치마크가 아니다.
+
+### 9.2 출력 경로: 새로 확인한 공식 기술 근거와 도입 조건
+
+- [MDN WebCodecs API](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API): 저수준 인코더/디코더와 프레임 API이며, 재생 가능한 파일에는 컨테이너 muxing이 별도로 필요하다. API 존재/코덱 지원/실제 하드웨어 가속은 서로 다른 조건. 사용자 브라우저에서는 HTTPS 등 secure context와 `VideoEncoder.isConfigSupported` 및 실제 작은 encode/decode 시험 필요. 인코딩 queue backpressure, VideoFrame.close, 취소/실패 시 정리 포함.
+- [Mediabunny official media sources](https://mediabunny.dev/guide/media-sources), [writing](https://mediabunny.dev/guide/writing-media-files), [format/codec support](https://mediabunny.dev/guide/supported-formats-and-codecs): Canvas 기반 media source, 시간 지정 프레임 추가, 컨테이너 트랙 및 파일 출력 지원을 문서에서 확인. 단일 2D 캔버스를 매 프레임 업데이트하고 미디어 source로 넘기는 방식은 R01의 상태 계산을 재사용할 수 있다. 브라우저 출력에서 전체 파일 메모리 적재 대신 가능한 경우 stream target을 선택하고 디스크 쓰기 완료/취소를 확인한다. 폴백 시 사용자에게 명시.
+- [Mediabunny LICENSE](https://github.com/Vanilagy/mediabunny/blob/main/LICENSE), [package metadata](https://github.com/Vanilagy/mediabunny/blob/main/package.json): **MPL-2.0**으로 확인. MapAnimator/OpenAnimateMyMaps 자체 코드 MIT와 별개다. MPL 적용 파일을 배포할 때 해당 소스 제공/고지 등 의무를 검토하고, 의존 라이선스와 codec 구현 조건도 별개로 확인해야 한다. 유료 의존성이 없다고 해서 비용·권리 검토가 사라지지 않는다.
+- 판단 업데이트: R01에서 검증된 최소 경로는 기존 Chromium 캡처 + FFmpeg. 외부 전체 영상 프레임워크를 필수 의존성으로 선정할 근거는 없다. 브라우저 단독 export를 선택할지 여부는 실제 지원 환경에서 동일 장면·동일 출력 사양의 R02 실행 이후 결정. Node 22.16.0은 S05 HyperFrames 문서의 Node >=22.19 요구와 맞지 않아 이 환경에서 그대로 설치해 검증됐다고 할 수 없다.
+
+### 9.3 사실 원장: 원본 영상의 주제 자체를 반증한 미니 사례
+
+원본 동영상 ID 재검색: 한국어/영어 Showcle/숏클메이커, 스위스, 138컷, 17분, 2시간, 고급반 등의 조합에서 유일한 원본 영상 또는 제작자 직접 소스는 여전히 확인되지 않았다. 아래는 그 영상의 내용이라고 주장하지 않으며, 사용자가 제공한 주제 표현을 검증하는 별도 연구 사례다. **ATLAS canonical DB에 등록한 사실이 아니다.** 출처 locator는 확인한 웹 문서 내 절 또는 해당 문단을 나타낸다. 원문 인용 대신 한국어 요약을 기록한다.
+
+| 연구 assertion ID | 판단 | 사료 및 locator | 표시/표현 결정 |
+|---|---|---|---|
+| CH-CH-01 | 지지 | [스위스 연방 정부: neutrality](https://www.admin.ch/en/switzerlands-policy-of-neutrality), History 절 1815년 문단; [스위스 국립박물관](https://blog.nationalmuseum.ch/en/2025/12/defending-switzerland-against-attacks-that-never-happened/), 1815년 빈회의 관련 문단 | 1815년 유럽 강대국이 스위스의 영세중립을 인정했다는 역사적 맥락. 빈회의와 11월 파리 문서의 정확한 법적 단계는 별도 원문 확인 없이 하나의 날짜로 합치지 않음 |
+| CH-CH-02 | 지지, 범위 한정 | [연방 정부: Key facts / permanent·armed neutrality](https://www.admin.ch/en/switzerlands-policy-of-neutrality); [ICRC 1907 Hague Convention V Article 1](https://ihl-databases.icrc.org/en/ihl-treaties/hague-conv-v-1907/article-1) | 중립은 국가 간 무력충돌에 대한 정책이며 무장 방어를 부정하지 않는다. 제1조는 중립국 영토 불가침을 뒷받침하지만 이것만으로 스위스의 모든 역사나 영세중립 인정 시점을 증명하지 않는다 |
+| CH-CH-03 | 지지 | [스위스 연방 기록원: Era of change](https://www.bar.admin.ch/en/era-of-change-switzerland-between-1798-and-1848), 1847년 Sonderbund 해산·내전 문단; [국립박물관: policy of concordance](https://blog.nationalmuseum.ch/en/2023/06/the-confederations-policy-of-concordance/), 1798–1848 정치 격변 문단; [Historical Dictionary of Switzerland, Neutralität](https://hls-dhs-dss.ch/de/articles/016572/2010-11-09), 1815/1848 관련 문단 | 1847년 Sonderbund 내전은 영세중립 인정 이후에도 발생. 대외 중립과 국내 내전을 구분 |
+| CH-CH-04 | 기각/수정 | CH-CH-02 및 03, HLS Neutralität의 프랑스 혁명기/연합전쟁 관련 문단 | '스위스는 어떤 전쟁에도 참여하지 않았다'는 시대·전쟁 종류가 없는 절대 주장은 부적절. 질문은 '스위스는 어떻게 대외 중립을 발전시켰는가?'처럼 범위를 명시 |
+| CH-CH-05 | 보류 | 위 문서들은 중립의 발전·규범을 설명하지만 모든 전쟁 불참의 단일 원인/반사실적 효과를 증명하지 않음 | '중립 때문에 모든 침략을 피했다' 등의 인과 단정 금지. 직접 원인별 전문 연구를 별도 확인 |
+
+연방 기록원, 국립박물관, HLS는 별도 발행 주체이지만 인용의 독립성을 자동으로 보증하지 않는다. 동일 자료의 재인용일 수 있으므로 원 사료·연구 계보를 확인해야 한다. 향후 정확한 Runtime UUID/Source locator가 없으면 이 사례를 ATLAS의 승인된 스토리로 자동 컴파일하지 않는다.
+
+**평가법 개선:** [Gao et al., EMNLP 2023, ALCE](https://aclanthology.org/2023.emnlp-main.398/)의 사실 답변과 인용 품질을 별개 평가하는 접근 참고. 본 연구는 ALCE 모델을 설치하거나 실행한 것이 아니다. ATLAS에서는 claim마다 인용 존재 여부와 실제 지지 여부를 분리한다. 지지·반박·조건부·미확정 판정의 차이를 검증. URL 200·출처 수·LLM 점수만으로 사실성을 판정하지 않는다.
+
+### 9.4 시각 자산 고증: 별도 생성물 원장의 근거
+
+- [Archival Producers Alliance GenAI Toolkit](https://www.archivalproducersalliance.com/tool-kit-for-documentaries), [Transparency](https://www.archivalproducersalliance.com/tool-kit-for-documentaries/transparency), [MIT CoCreate Reality Check](https://cocreationstudio.mit.edu/reality-check/): 역사적 영상에서 생성/편집된 자료와 원 사료를 구분하고 사용 내역을 cue sheet로 추적하는 접근 확인.
+- ATLAS 기존 portrait provenance 및 Source 계약을 우선 재사용한다. 이미 사료 provenance가 관리되는 초상/지도/문서의 원장을 새로 복제할 필요 없다. 영상에 새로 생성/변형된 자료만 파생 사용 기록으로 asset_ref, 기존 provenance_ref, 생성/변형 유형, 도구 및 버전(알려진 경우), rights, scene frame 범위, 화면 표시/크레딧 여부를 연결한다.
+- C2PA 등 서명된 제작 이력은 출처·변형 추적에 도움이 되지만 그 이미지가 실제 역사적 사건을 묘사했는지 증명하지 않는다. 역사적 사실 검증은 Source 계약에서 유지한다.
+- [MeloTTS-Korean 모델 카드](https://huggingface.co/myshell-ai/MeloTTS-Korean)는 MIT 표시와 한국어 음성 생성 사용 예시를 확인했다. 모델 카드의 라이선스와 모든 모델/토크나이저/의존성/음성 이용조건이 동일하다는 뜻은 아니다. 다운로드, 발음·실행속도 실험은 하지 않았다.
+
+### 9.5 남은 실험 중 결과를 바꿀 것만
+
+R01 = 최소 Canvas 프레임 캡처 경로 성공(실측), R02 = 실제 지원 브라우저와 실제 검증 지도 레이어의 반복 탐색·WebCodecs vs headless 비교(미실행), R03 = 기존 ATLAS 공개 Runtime으로 실제 사람/활동/출처 UI를 재생하는 작은 수직 슬라이스(별도 범위 승인), R04 = 한국어 TTS와 cue 실제 동기화(모델·환경 별도 검증). 이 순서를 새로운 자동 작업 큐로 만들지 않는다. 이번에는 R01의 원본 증거를 보존하고, 현재 환경에 없는 WebGL/secure context를 확보하려고 정책을 우회하거나 비용을 발생시키지 않았다. R02가 가능할 때는 10초 합성 장면, 실제 지리 장면(허용된 source), 1회 변경 장면의 cold/warm 결과를 같은 fps·해상도·codec·검증 조건에서 비교한다. 모바일/데스크톱 및 장편 안정성은 이후 별개. 지금은 연구 보존 단계에서 종료한다.
