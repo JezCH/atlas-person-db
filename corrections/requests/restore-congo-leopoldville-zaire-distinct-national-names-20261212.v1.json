@@ -1,0 +1,179 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:congo-leopoldville-zaire-distinct-national-names:2026-12-12:v1",
+  "release_order": 3111,
+  "evidence": {
+    "decision": "RESTORE_DISTINCT for both original identities under user-confirmed actual national-name rule #1895 comment 7466061917. République du Congo was the adopted name in 1960; Léopoldville is a disambiguating qualifier, not part of the adopted national name. Original exact repository names/UUIDs are restored first, without confusing the independent Congo-Brazzaville polity. 1964-08-01 République Démocratique du Congo; 1971-10-27 République du Zaïre (later legal promulgation retroactive to 27 October); 1997-05-17 République Démocratique du Congo again. UN membership continuity does not supersede ATLAS national-name separation. UN and historical sources support these phases; the reuse or separation of the 1964–1971 and post-1997 same-name DRC intervals requires separate review, not an automatic new UUID. The 1967 constitution still uses Democratic Republic of the Congo; Archontology's description of the 1971 amendment uses the shorter République du Congo wording, not independent proof of another intervening adopted name.",
+    "sources": [
+      "https://digitallibrary.un.org/record/1202065",
+      "https://digitallibrary.un.org/record/878251",
+      "https://digitallibrary.un.org/record/1647449?ln=en",
+      "https://www.un.org/en/about-us/member-states/democratic-republic-of-the-congo",
+      "https://www.archontology.org/nations/congo_k/01_polity_1960_td.php",
+      "https://academic.oup.com/reference/62328/reference-article-abstract/553794177",
+      "https://mjp.univ-perp.fr/constit/cd1967.htm"
+    ],
+    "committed_retirement": {
+      "pr": 2066,
+      "run": 37589427920,
+      "artifact": 11467648722,
+      "committed": true,
+      "replay": false,
+      "each_owned_reference_total": 2,
+      "each_external_reference_total": 0,
+      "each_owned_names": 2,
+      "each_owned_descriptions": 0,
+      "each_owned_sources": 0
+    },
+    "original_catalog": {
+      "artifact": 11467038296,
+      "digest": "sha256:08479e03cedde0e3c870c8de0dd9cc4afd86f5a3086173b6d89cbe48c7cf89a0",
+      "cross_checked_artifact": 11467622846
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "both_original_polity_ids_absent": true,
+      "survivor_present": true,
+      "all_four_existing_source_ids_present": true
+    },
+    "source_binding": "Four new direct links to existing sources already bound in the two committed #2065 designation bundles. Neither restored polity had original direct sources immediately before retirement. No new Source rows.",
+    "follow_up": {
+      "retired_activity_receipt": {
+        "pr": 2064,
+        "run": 37588455127,
+        "artifact": 11467038296,
+        "activity_ids": [
+          "a7e31c30-0123-48e0-a34c-ea7da2ce29e2",
+          "e00d1c6c-9f30-4aed-b9ab-bd3db9b3d3a2"
+        ]
+      },
+      "merged_activity_and_designation_receipt": {
+        "pr": 2065,
+        "run": 37588893565,
+        "artifact": 11467622846,
+        "existing_designation_ids": [
+          "227e1d70-c191-42f9-9d76-231cd7de267e",
+          "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e"
+        ]
+      },
+      "archived_current_activity_targets": [
+        {
+          "id": "23286cf5-4f7a-4883-b3e3-10c2c85c7144",
+          "person": "Patrice Lumumba",
+          "action": "relink to restored 1960 Congo"
+        },
+        {
+          "id": "c044b7f6-a1e0-48e2-858d-b46bee1d8ebe",
+          "person": "Moïse Tshombe",
+          "action": "recover exact original earlier fragment a7e31c30…; retain survivor and original sources"
+        },
+        {
+          "id": "1ec377cb-14cc-43fc-aba1-59da4d1c1f7a",
+          "person": "Mobutu Sese Seko",
+          "action": "recover exact original Zaire fragment e00d1c6c…; retain survivor and original sources"
+        },
+        {
+          "id": "8ecb43b9-364f-4394-8d23-1e5573ba8616",
+          "person": "Joseph Kasa-Vubu",
+          "action": "newer registration spans 1960–1965, review exact dates and split under national-name criterion; no fabricated UUID or dates"
+        }
+      ],
+      "spatial": {
+        "historical_ref": "5dad9026658fee58ed62571feb2cbb6ba98c1856",
+        "current_checked_ref": "e822e0a7c5487df42df9362f3375f2ccfc57b1fa",
+        "index": "atlas-polity-spatial-index.json",
+        "all_three_existing_region": "africa",
+        "all_three_existing_subregion": "central-africa",
+        "no_duplicate_static_binding_needed": true
+      },
+      "notes": "Relink existing designation bundles to restored owners in separately reviewed steps; preserve exact names, source locators, notes until separate review. Recover original retired Activity bundles (not generic template copies), require exact current before and verified absent IDs, preserve all current sources. No automatic historical replay. Review later DRC naming recurrence and any newer registrations before family closure."
+    },
+    "expected_delta": {
+      "polities": 2,
+      "polity_names": 4,
+      "polity_sources": 4,
+      "activities": 0,
+      "activity_sources": 0,
+      "sources": 0
+    },
+    "execution_gate": "STAGED ONLY. Ordinary CI, independent review, protected current exact-before and rollback-only dry run, approved writer, readback required. Existing ready restoration #3101 and reviewed dependent release order take priority. No merge/production authorization from this preparation."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-republic-of-congo-leopoldville-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+        "survivor_polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+        "canonical_key": "Republic of the Congo (Léopoldville)",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:congo-leopoldville-and-zaire-after-drc-official-name-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:republic-of-congo-leopoldville-after-drc-official-name-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "912fa97d-48c9-4987-929d-9fe0c223e269",
+          "polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+          "locale": "en",
+          "name": "Republic of the Congo (Léopoldville)",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "cad6c93a-39cb-48a2-bed0-a9a53e4c6e9f",
+          "polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+          "locale": "ko",
+          "name": "콩고 공화국(레오폴드빌)",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "5e00c65f-1b37-4e9d-908c-dda4c0349f44",
+        "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-republic-of-zaire-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "c6a2181d-3263-4e46-9349-214b85eead32",
+        "survivor_polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+        "canonical_key": "Republic of Zaire",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:congo-leopoldville-and-zaire-after-drc-official-name-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:republic-of-zaire-after-drc-official-name-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "e0dc8246-37fc-4005-a854-82fd121bc0e4",
+          "polity_id": "c6a2181d-3263-4e46-9349-214b85eead32",
+          "locale": "en",
+          "name": "Republic of Zaire",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "bcd59d8d-eada-4090-a5c5-57fc3cf6171b",
+          "polity_id": "c6a2181d-3263-4e46-9349-214b85eead32",
+          "locale": "ko",
+          "name": "자이르 공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "90a9020c-5fa7-49e9-8488-55ec884ed8f1",
+        "cb3970cc-3393-4567-a006-d621131de1c9"
+      ]
+    }
+  ]
+}
