@@ -43,7 +43,17 @@ function requireOperation(raw, index) {
     throw new Error(`CORRECTION_POLITY_NAME_OP${index}_NO_CHANGE`);
   }
 
+  // Opt in only for a reviewed equivalent name, never for a wrongly merged
+  // historical state. Old manifests deliberately retain their original behavior.
+  const aliasId = raw.preserve_previous_name_as_alias_id == null ? null :
+    requireUuid(raw.preserve_previous_name_as_alias_id, `CORRECTION_POLITY_NAME_OP${index}_ALIAS_ID_INVALID`);
+  const expectedNameId = raw.expected_preferred_name_id == null ? null :
+    requireUuid(raw.expected_preferred_name_id, `CORRECTION_POLITY_NAME_OP${index}_EXPECTED_NAME_ID_INVALID`);
+  if (aliasId && !expectedNameId) throw new Error("CORRECTION_POLITY_NAME_ALIAS_EXPECTED_NAME_ID_REQUIRED");
+  if (aliasId && aliasId === expectedNameId) throw new Error("CORRECTION_POLITY_NAME_ALIAS_ID_EQUALS_PREFERRED");
   return Object.freeze({
+    ...(expectedNameId === null ? {} : { expected_preferred_name_id: expectedNameId }),
+    ...(aliasId === null ? {} : { preserve_previous_name_as_alias_id: aliasId }),
     type: OPERATION_TYPE,
     case_id: caseId,
     polity_id: polityId,
@@ -70,7 +80,13 @@ function requireManifest(raw) {
 
   const operations = raw.operations.map((operation, index) => requireOperation(operation, index + 1));
   const targets = new Set();
+  const aliasIds = new Set();
   for (const operation of operations) {
+    const aliasId = operation.preserve_previous_name_as_alias_id;
+    if (aliasId) {
+      if (aliasIds.has(aliasId)) throw new Error("CORRECTION_POLITY_NAME_ALIAS_ID_REUSED");
+      aliasIds.add(aliasId);
+    }
     const key = `${operation.polity_id}\u0000${operation.locale}`;
     if (targets.has(key)) throw new Error("CORRECTION_POLITY_NAME_TARGET_REUSED");
     targets.add(key);
@@ -137,6 +153,45 @@ async function assertReplacementAvailable(client, operation) {
   }
 }
 
+async function loadPreservedAlias(client, operation, { forUpdate = false } = {}) {
+  const aliasId = operation.preserve_previous_name_as_alias_id;
+  if (!aliasId) return null;
+  const result = await client.query(
+    `select id::text,polity_id::text,locale,name,name_type,is_preferred
+       from atlas_v2.polity_names where id=$1::uuid${forUpdate ? " for update" : ""}`,
+    [aliasId]
+  );
+  if (result.rowCount > 1) throw new Error("CORRECTION_POLITY_NAME_ALIAS_ID_NONUNIQUE");
+  const row = result.rows[0];
+  return row ? Object.freeze({ ...normalizeName(row), name_type: String(row.name_type) }) : null;
+}
+
+async function assertAliasAvailable(client, operation, preferredNameId) {
+  if (!operation.preserve_previous_name_as_alias_id) return;
+  if (await loadPreservedAlias(client, operation, { forUpdate: true })) {
+    throw new Error("CORRECTION_POLITY_NAME_ALIAS_ID_COLLISION");
+  }
+  // A historical label may already belong to another Polity. Do not make
+  // authoring or search ambiguous by copying such a label.
+  const conflicts = await client.query(
+    `select id::text from atlas_v2.polity_names
+       where locale=$1 and name=$2 and id<>$3::uuid for update`,
+    [operation.locale, operation.expected_name, preferredNameId]
+  );
+  if (conflicts.rowCount !== 0) throw new Error("CORRECTION_POLITY_NAME_ALIAS_LABEL_COLLISION");
+}
+
+async function verifyPreservedAlias(client, operation, options) {
+  if (!operation.preserve_previous_name_as_alias_id) return null;
+  const row = await loadPreservedAlias(client, operation, options);
+  if (!row || row.id !== operation.preserve_previous_name_as_alias_id ||
+      row.polity_id !== operation.polity_id || row.locale !== operation.locale ||
+      row.name !== operation.expected_name || row.name_type !== "alias" || row.is_preferred) {
+    throw new Error("CORRECTION_POLITY_NAME_PRESERVED_ALIAS_DRIFT");
+  }
+  return row;
+}
+
 async function globalCounts(client) {
   const result = await client.query(`select
     (select count(*)::bigint from atlas_v2.polities) as polities,
@@ -151,10 +206,14 @@ async function assertPreflight(client, operation) {
   const polity = await loadPolity(client, operation.polity_id, { forUpdate: true });
   if (!polity) throw new Error(`CORRECTION_POLITY_NAME_POLITY_MISSING:${operation.polity_id}`);
   const name = await loadPreferredName(client, operation.polity_id, operation.locale, { forUpdate: true });
+  if (operation.expected_preferred_name_id && name.id !== operation.expected_preferred_name_id) {
+    throw new Error(`CORRECTION_POLITY_NAME_EXPECTED_ROW_ID_DRIFT:${operation.polity_id}:${operation.locale}`);
+  }
   if (name.name !== operation.expected_name) {
     throw new Error(`CORRECTION_POLITY_NAME_BEFORE_DRIFT:${operation.polity_id}:${operation.locale}`);
   }
   await assertReplacementAvailable(client, operation);
+  await assertAliasAvailable(client, operation, name.id);
   return Object.freeze({ polity, name });
 }
 
@@ -179,21 +238,33 @@ async function applyOperation(client, operation, prepared) {
   if (result.rowCount !== 1) {
     throw new Error(`CORRECTION_POLITY_NAME_UPDATE_COUNT_DRIFT:${operation.polity_id}:${operation.locale}`);
   }
+  if (operation.preserve_previous_name_as_alias_id) {
+    const alias = await client.query(
+      `insert into atlas_v2.polity_names(id,polity_id,locale,name,name_type,is_preferred)
+       values($1::uuid,$2::uuid,$3,$4,'alias',false) returning id::text`,
+      [operation.preserve_previous_name_as_alias_id, operation.polity_id,
+       operation.locale, operation.expected_name]
+    );
+    if (alias.rowCount !== 1) throw new Error("CORRECTION_POLITY_NAME_ALIAS_INSERT_COUNT_DRIFT");
+  }
   return normalizeName(result.rows[0]);
 }
 
 async function verifyAppliedOperation(client, operation, expectedPolity, expectedNameId, { forUpdate = false } = {}) {
   const polity = await loadPolity(client, operation.polity_id, { forUpdate });
-  if (!polity || JSON.stringify(polity) !== JSON.stringify(expectedPolity)) {
+  // PostgreSQL jsonb does not preserve object key order in ledger snapshots.
+  if (!polity || !expectedPolity || Object.keys(polity).some(key => polity[key] !== expectedPolity[key])) {
     throw new Error(`CORRECTION_POLITY_NAME_POLITY_IDENTITY_DRIFT:${operation.polity_id}`);
   }
   const name = await loadPreferredName(client, operation.polity_id, operation.locale, { forUpdate });
-  if (name.id !== expectedNameId) {
+  if (name.id !== expectedNameId ||
+      (operation.expected_preferred_name_id && name.id !== operation.expected_preferred_name_id)) {
     throw new Error(`CORRECTION_POLITY_NAME_ROW_IDENTITY_DRIFT:${operation.polity_id}:${operation.locale}`);
   }
   if (name.name !== operation.replacement_name) {
     throw new Error(`CORRECTION_POLITY_NAME_REPLAY_NAME_DRIFT:${operation.polity_id}:${operation.locale}`);
   }
+  await verifyPreservedAlias(client, operation, { forUpdate });
   return name;
 }
 
@@ -244,20 +315,28 @@ function createCorrectionPolityNameV2Service({ client } = {}) {
           polity: before.polity,
           preferred_name_row_id: before.name.id,
           name_before: before.name.name,
-          name_after: after.name
+          name_after: after.name,
+          ...(operation.preserve_previous_name_as_alias_id ? {
+            preserved_alias: await verifyPreservedAlias(client, operation, { forUpdate: true })
+          } : {})
         }));
       }
 
       const afterCounts = await globalCounts(client);
       if (afterCounts.polities !== beforeCounts.polities) throw new Error("CORRECTION_POLITY_NAME_POLITY_COUNT_DRIFT");
-      if (afterCounts.polity_names !== beforeCounts.polity_names) throw new Error("CORRECTION_POLITY_NAME_ROW_COUNT_DRIFT");
+      const addedAliases = manifest.operations.filter(o => o.preserve_previous_name_as_alias_id).length;
+      if (BigInt(afterCounts.polity_names) !== BigInt(beforeCounts.polity_names) + BigInt(addedAliases)) {
+        throw new Error("CORRECTION_POLITY_NAME_ROW_COUNT_DRIFT");
+      }
 
       const snapshot = Object.freeze({
         version: 1,
         schema: MANIFEST_V2,
         marker: MARKER_V2,
         correction_family: "polity_preferred_name",
-        invariant: "Only one existing atlas_v2.polity_names preferred-name value may change; Polity identity and row cardinality remain unchanged.",
+        invariant: addedAliases === 0
+          ? "Only one existing atlas_v2.polity_names preferred-name value may change; Polity identity and row cardinality remain unchanged."
+          : "Existing preferred-name row IDs and Polity identities remain unchanged; only explicitly reviewed equivalent previous names are added as nonpreferred aliases.",
         operations: Object.freeze(outcomes),
         counts_before: beforeCounts,
         counts_after: afterCounts

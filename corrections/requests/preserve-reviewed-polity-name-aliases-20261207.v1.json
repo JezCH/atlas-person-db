@@ -1,0 +1,310 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:reviewed-equivalent-alias-preservation:2026-12-07:v1",
+  "release_order": 3097,
+  "evidence": {
+    "user_direction": "Use established historical names, distinguish actual national identity and conventional names, preserve historical search and actual activity ownership. #1895 comments 7471940671,7472028605,7472211073,7472341610.",
+    "baseline_artifact": 16000722040,
+    "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+    "original_preferred_name_rows": [
+      {
+        "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+        "locale": "en",
+        "id": "aec65a99-fc06-446a-8078-c076e5a3ca0a"
+      },
+      {
+        "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+        "locale": "ko",
+        "id": "2c965f46-744d-42e8-b261-26ef6eb28f2f"
+      },
+      {
+        "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+        "locale": "en",
+        "id": "6cdec06d-6b90-4cf1-abbf-af392653c0db"
+      },
+      {
+        "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+        "locale": "ko",
+        "id": "77961fa5-42c9-4232-be5e-6dc9d3094e06"
+      },
+      {
+        "polity_id": "f1959701-02e2-45d5-a527-8ea35c64cbcc",
+        "locale": "ko",
+        "id": "5889e179-e75d-4d44-8c44-2f6489cc3c1a"
+      },
+      {
+        "polity_id": "08864f69-71ff-4807-b638-df008a8e15c4",
+        "locale": "ko",
+        "id": "507abe43-fd6a-45ff-94dc-cc5150fd2a92"
+      },
+      {
+        "polity_id": "08864f69-71ff-4807-b638-df008a8e15c4",
+        "locale": "en",
+        "id": "dd729629-09e3-4195-8e6e-38af78b69fc2"
+      },
+      {
+        "polity_id": "50b250fe-e8c2-49ea-99cf-616bac080f92",
+        "locale": "ko",
+        "id": "1d959748-244e-424a-94ba-9eb0d38e834b"
+      },
+      {
+        "polity_id": "50b250fe-e8c2-49ea-99cf-616bac080f92",
+        "locale": "en",
+        "id": "9f68b58e-4c15-4ca2-8807-6a8f4ed15845"
+      },
+      {
+        "polity_id": "9aa5f2e7-7165-460b-bed3-363b3e59fb75",
+        "locale": "ko",
+        "id": "a386bd6b-e6de-4daa-b63b-290063b182a7"
+      },
+      {
+        "polity_id": "9aa5f2e7-7165-460b-bed3-363b3e59fb75",
+        "locale": "en",
+        "id": "da6be532-6305-4436-b1ab-10c382723015"
+      },
+      {
+        "polity_id": "ba97250b-84be-41d8-a5d9-3890e83996a8",
+        "locale": "ko",
+        "id": "4aba7dd9-06aa-498f-b31b-5e5a341ff1ea"
+      },
+      {
+        "polity_id": "ba97250b-84be-41d8-a5d9-3890e83996a8",
+        "locale": "en",
+        "id": "a50fae98-cff5-4015-8b7b-326312848e1b"
+      },
+      {
+        "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "locale": "en",
+        "id": "247db55b-68cb-4a59-81e4-dc6fc5874eda"
+      },
+      {
+        "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "locale": "ko",
+        "id": "769aa0d4-aaae-4c5a-9ee1-83595f710c60"
+      }
+    ],
+    "expected_effect": "7 unchanged polity UUIDs, 13 in-place preferred name value changes, 13 nonpreferred alias rows, 11 original Activities unchanged except name projection fields, no changes to canonical keys, dates, roles, owners, sources, designations, spatial bindings or other records. All new alias IDs absent and old labels unique, new labels noncolliding in the protected 2299-name baseline (case-insensitive check for added eight). Recheck actual protected DB before application. Keep other Israel and all three Italian kingdom identities distinct; preserve Siksika constituent vs Confederacy distinction, Mowachaht vs later amalgamated First Nation, and Alt Clut vs later Strathclyde scope. English Formosa stays unchanged. Historical names are editorial labels, not claims of exclusive official state names. Korean Napoleonic/medieval Italy and Alt Clut translations are editorial renderings, not claims of Korean scholarly consensus. Additional 2026-12-10 scope: 1 existing Jamahiriya identity, 2 in-place preferred-name replacements, NO added aliases for Libya/리비아. Totals 8 polity UUIDs, 15 preferred-name replacements, 13 alias insertions. Three archived Jamahiriya Activities are unchanged by this writer; separate RCC relink and post-1986 split required. No change to designation rows, canonical keys or activity count. Original generic name values preserved in correction ledger, not attached as timeless aliases to the 1977 phase.",
+    "sources": [
+      "https://main.knesset.gov.il/EN/About/pages/declaration.aspx",
+      "https://www.mofa.go.kr/www/nation/m_3458/view.do?seq=194",
+      "https://academic.oup.com/ehr/article/132/554/41/3737165",
+      "https://www.jacar.go.jp/english/exhibition/jacarbl-fsjwar-e/smart/glossary/g003.html",
+      "https://blog.historicenvironment.scot/2025/07/vikings-scotland-dumbarton/",
+      "https://siksikanation.com/about/",
+      "https://www.biographi.ca/en/bio.php?id_nbr=5604",
+      "https://www.biographi.ca/en/bio.php?id_nbr=2084",
+      "https://www.cambridge.org/core/books/abs/new-cambridge-medieval-history/kingdom-of-italy/B877B98F3D28723C284BB7A0A9CCC391",
+      "https://www.cambridge.org/core/journals/transactions-of-the-royal-historical-society/article/charting-authority-after-empire-documentary-culture-and-political-legitimacy-in-postcarolingian-europe/34B5004FAC9A6EECED4DB9F56144B027",
+      "https://www.cambridge.org/core/books/abs/conflict-and-violence-in-medieval-italy-5681154/italy-and-her-german-invaders-otto-iiis-and-frederick-barbarossas-early-tours-of-italy-pomp-generosity-and-ferocity/8982F170D1D9EACA2C1F6180B131AC1B",
+      "https://www.refworld.org/legal/decreees/natlegbod/1977/14592",
+      "https://www.archontology.org/nations/libya/01_polity.php",
+      "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present"
+    ],
+    "staging_gate": "Branch only. Exact head CI, independent review, protected dry-run, full baseline/readback and existing safety gates required. Do not trigger additional Codex review during quota block. Confirm release_order available before merge.",
+    "added_review_20261207": [
+      {
+        "case_id": "alt-clut",
+        "activity_ids": [
+          "11c38d65-6d69-4f95-8cda-7f20ef0750ab"
+        ],
+        "decision": "Kingdom of Alt Clut is attested scholarly/institutional usage; keep earlier existing historical actor, not merge with later Strathclyde. Preserve old composite alias as search only."
+      },
+      {
+        "case_id": "siksika",
+        "activity_ids": [
+          "941b7bf1-cf3e-4ad0-8353-b1c3ee275325"
+        ],
+        "decision": "Siksika Nation identifies its constituent Nation separately from the Blackfoot Confederacy. Crowfoot's 1865 chiefship is tribal, not an automatic whole-confederacy appointment. Keep historic owner; correct source URL separately if necessary."
+      },
+      {
+        "case_id": "mowachaht",
+        "activity_ids": [
+          "132f459f-794a-4847-bc9d-f7f4c034fa64"
+        ],
+        "decision": "Dictionary of Canadian Biography identifies Moachat group and Yuquot summer village, not a separate national name. Preserve original historic owner and alias; do not merge with later leader or modern amalgamated Nation."
+      },
+      {
+        "case_id": "medieval-italy",
+        "activity_ids": [
+          "c504ad11-13f4-4abd-8541-f3a66cb62f46",
+          "5b52e0b1-167a-4d2f-8e3f-494a4974977f"
+        ],
+        "decision": "Historical regnum Italiae predates Otto's imperial coronation. Medieval Kingdom of Italy is a scope-preserving editorial disambiguation, not a new official national name; retain original owner and separate Napoleonic and modern Italy."
+      }
+    ],
+    "added_review_20261210": {
+      "case_id": "libya-1977-original-national-name",
+      "baseline_artifact": 16000722040,
+      "existing_polity": {
+        "id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "canonical_key": "Libyan Arab Jamahiriya",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "verified_activity_ids": [
+        "270c4d24-25c4-4720-9904-3436fb6cc1e7",
+        "8de9c23b-435e-46c3-807c-32827cd63c2f",
+        "dc1f07ba-ccf4-4316-a17e-93f12bd6ad92"
+      ],
+      "baseline_preferred_name_collision_count": 0,
+      "decision": "Article 1 of the declaration of 2 March 1977 explicitly names the state Socialist People's Libyan Arab Jamahiriya. Arabic name and April 1986 addition of al-Uzma independently recorded. Keep the original polity UUID and canonical key. Korean wording is a faithful editorial rendering, not a claim of a unique official Korean translation. Do not preserve generic Libya/리비아 as a nonpreferred alias on this polity: Libya is itself the 2011–2013 official name and otherwise a cross-period common name, not an unambiguous equivalent of the 1977 identity.",
+      "sources": [
+        "https://www.refworld.org/legal/decreees/natlegbod/1977/14592",
+        "https://www.archontology.org/nations/libya/01_polity.php",
+        "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present"
+      ],
+      "dependencies": "No new polity ID is required for these name operations. Do not describe this as full Libya correction. Coordinate release with original Republic restoration/RCC relink and distinct later national-name registration/activity split, broad designation scope and 2011 authority adjudication. The 1977–2011 state_form designation a96f77d3-0881-4c7b-9839-7462a4812203 is not corrected here; actual timeline label may still use that designation. Main protected writer exact live check mandatory; use the staged alias-service version enforcing preferred-name UUID. Do not merge this batch before independent review and planned release order reconciliation. If combined batch conflicts, isolate Libya rather than blocking prior unrelated 13 operations."
+    }
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-en",
+      "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+      "locale": "en",
+      "expected_name": "Israel (modern state)",
+      "replacement_name": "State of Israel",
+      "preserve_previous_name_as_alias_id": "cddf739c-832c-5cf2-8642-6254077077cb",
+      "expected_preferred_name_id": "aec65a99-fc06-446a-8078-c076e5a3ca0a"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-ko",
+      "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+      "locale": "ko",
+      "expected_name": "이스라엘(현대 국가)",
+      "replacement_name": "이스라엘",
+      "preserve_previous_name_as_alias_id": "41949f09-fb9b-5dcf-8f4e-c1cbe62144c3",
+      "expected_preferred_name_id": "2c965f46-744d-42e8-b261-26ef6eb28f2f"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "napoleonic-italy-en",
+      "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+      "locale": "en",
+      "expected_name": "Kingdom of Italy (Napoleonic)",
+      "replacement_name": "Napoleonic Kingdom of Italy",
+      "preserve_previous_name_as_alias_id": "d6172955-1fa0-5417-921d-16b271e9ad8f",
+      "expected_preferred_name_id": "6cdec06d-6b90-4cf1-abbf-af392653c0db"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "napoleonic-italy-ko",
+      "polity_id": "5b721fcc-c736-48bf-97bc-23f5608dcebe",
+      "locale": "ko",
+      "expected_name": "이탈리아 왕국(나폴레옹)",
+      "replacement_name": "나폴레옹 이탈리아 왕국",
+      "preserve_previous_name_as_alias_id": "63f3fa1e-ff79-5de4-a18c-3dfae6f33816",
+      "expected_preferred_name_id": "77961fa5-42c9-4232-be5e-6dc9d3094e06"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "formosa-ko",
+      "polity_id": "f1959701-02e2-45d5-a527-8ea35c64cbcc",
+      "locale": "ko",
+      "expected_name": "대만민주국(포르모사 공화국)",
+      "replacement_name": "대만민주국",
+      "preserve_previous_name_as_alias_id": "d6e04fbd-072c-54a8-89a6-aa302182e359",
+      "expected_preferred_name_id": "5889e179-e75d-4d44-8c44-2f6489cc3c1a"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "alt-clut-ko",
+      "polity_id": "08864f69-71ff-4807-b638-df008a8e15c4",
+      "locale": "ko",
+      "expected_name": "알트 클루트(스트래스클라이드)",
+      "replacement_name": "알트 클루트 왕국",
+      "preserve_previous_name_as_alias_id": "7d4f92ea-c2b4-5835-bc3f-f2813405bcbb",
+      "expected_preferred_name_id": "507abe43-fd6a-45ff-94dc-cc5150fd2a92"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "alt-clut-en",
+      "polity_id": "08864f69-71ff-4807-b638-df008a8e15c4",
+      "locale": "en",
+      "expected_name": "Alt Clut",
+      "replacement_name": "Kingdom of Alt Clut",
+      "preserve_previous_name_as_alias_id": "78e80295-fdaf-581f-9d1e-4b09fa1845e3",
+      "expected_preferred_name_id": "dd729629-09e3-4195-8e6e-38af78b69fc2"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "siksika-ko",
+      "polity_id": "50b250fe-e8c2-49ea-99cf-616bac080f92",
+      "locale": "ko",
+      "expected_name": "시크시카(블랙풋)",
+      "replacement_name": "시크시카",
+      "preserve_previous_name_as_alias_id": "85400849-f685-5ab9-ae36-8d7800cfc8ab",
+      "expected_preferred_name_id": "1d959748-244e-424a-94ba-9eb0d38e834b"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "siksika-en",
+      "polity_id": "50b250fe-e8c2-49ea-99cf-616bac080f92",
+      "locale": "en",
+      "expected_name": "Siksika (Blackfoot)",
+      "replacement_name": "Siksika",
+      "preserve_previous_name_as_alias_id": "53439c3d-2bdb-5187-81d7-82bc75af8a21",
+      "expected_preferred_name_id": "9f68b58e-4c15-4ca2-8807-6a8f4ed15845"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "mowachaht-ko",
+      "polity_id": "9aa5f2e7-7165-460b-bed3-363b3e59fb75",
+      "locale": "ko",
+      "expected_name": "모와차트(유쿼트)",
+      "replacement_name": "모와차트",
+      "preserve_previous_name_as_alias_id": "1b952090-8f7a-56d8-a3f7-16653c68bc0d",
+      "expected_preferred_name_id": "a386bd6b-e6de-4daa-b63b-290063b182a7"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "mowachaht-en",
+      "polity_id": "9aa5f2e7-7165-460b-bed3-363b3e59fb75",
+      "locale": "en",
+      "expected_name": "Mowachaht (Yuquot)",
+      "replacement_name": "Mowachaht",
+      "preserve_previous_name_as_alias_id": "9dfafd8d-7b66-5543-beae-7068a146c18c",
+      "expected_preferred_name_id": "da6be532-6305-4436-b1ab-10c382723015"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "medieval-italy-ko",
+      "polity_id": "ba97250b-84be-41d8-a5d9-3890e83996a8",
+      "locale": "ko",
+      "expected_name": "이탈리아 왕국(신성 로마 제국)",
+      "replacement_name": "중세 이탈리아 왕국",
+      "preserve_previous_name_as_alias_id": "ad3a81f3-a7c4-58ff-89c8-e67c49bb73b0",
+      "expected_preferred_name_id": "4aba7dd9-06aa-498f-b31b-5e5a341ff1ea"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "medieval-italy-en",
+      "polity_id": "ba97250b-84be-41d8-a5d9-3890e83996a8",
+      "locale": "en",
+      "expected_name": "Kingdom of Italy (Holy Roman Empire)",
+      "replacement_name": "Medieval Kingdom of Italy",
+      "preserve_previous_name_as_alias_id": "64acba59-55f5-5700-b23e-32cff0f74cbc",
+      "expected_preferred_name_id": "a50fae98-cff5-4015-8b7b-326312848e1b"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "libya-1977-original-national-name-en",
+      "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+      "locale": "en",
+      "expected_name": "Libya",
+      "replacement_name": "Socialist People's Libyan Arab Jamahiriya",
+      "expected_preferred_name_id": "247db55b-68cb-4a59-81e4-dc6fc5874eda"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "libya-1977-original-national-name-ko",
+      "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+      "locale": "ko",
+      "expected_name": "리비아",
+      "replacement_name": "사회주의 인민 리비아 아랍 자마히리야",
+      "expected_preferred_name_id": "769aa0d4-aaae-4c5a-9ee1-83595f710c60"
+    }
+  ]
+}
