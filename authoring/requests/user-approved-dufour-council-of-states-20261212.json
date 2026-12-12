@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-approved-dufour-council-of-states-20261212:v1",
+  "request_id": "authoring:user-approved-dufour-council-of-states-20261212:v2",
   "person": {
     "canonical_name_en": "Guillaume Henri Dufour",
     "display_name_ko": "기욤 앙리 뒤푸르",
@@ -25,34 +25,24 @@
     "period_basis": "term",
     "role": "Member of the Swiss Council of States",
     "role_display_name_ko": "스위스 전주의회 의원",
-    "start_year": 1862,
-    "start_month": null,
-    "start_day": null,
+    "start_year": 1863,
+    "start_month": 8,
+    "start_day": 1,
     "start_certainty": "exact",
     "start_calendar": "gregorian",
     "end_year": 1866,
-    "end_month": null,
-    "end_day": null,
+    "end_month": 12,
+    "end_day": 2,
     "end_certainty": "exact",
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Represented the canton of Geneva in the federal upper chamber; years as documented by the Historical Dictionary of Switzerland and Swiss Armed Forces."
+    "notes": "Represented Geneva in the federal upper chamber. Official Swiss Parliament historical membership entry ID 1943 records 1863-08-01 to 1866-12-02; prefer these exact register boundaries over the 1862–1866 interval reported by the Swiss Armed Forces and HLS biographies. The latter disagreement is retained here for transparency."
   },
   "sources": [
     {
-      "source_type": "web_bibliographic_reference",
-      "title": "Historical Dictionary of Switzerland — Dufour, Guillaume Henri",
-      "canonical_url": "https://hls-dhs-dss.ch/fr/articles/003862/2006-04-20/",
-      "citation_text": "Co-founded the committee and presided in its first year. Council of States member for Geneva, 1862–1866. National Council representative for Geneva, 1854–1857. National Council representative for Seeland, 1848–1851.",
-      "locator": "Council of States member for Geneva, 1862–1866."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Swiss Armed Forces — Guillaume Henri Dufour",
-      "canonical_url": "https://www.vtg.admin.ch/en/guillaume-henri-dufour-1787--1875",
-      "citation_text": "Appointed Chief of General Staff in 1832. Represented Geneva in Council of States, 1862–1866. Returned to Geneva in 1817 and worked as cantonal engineer until 1850.",
-      "locator": "Represented Geneva in Council of States, 1862–1866."
+      "source_id": "1ede4bd8-8318-4fdd-8318-90321685b2c5",
+      "locator": "Historical councillor ID 1943, Guillaume-Henri Dufour; Council of States term: 01.08.1863–02.12.1866, as distinct from earlier National Council terms."
     }
   ],
   "external_references": {
@@ -69,8 +59,9 @@
   },
   "review_context": {
     "task": "User approved enrichment of this existing Dufour Person on 2026-12-12; preserve four existing generalship Activities.",
-    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; four existing generalship records only; reuse reviewed live NamuWiki and military domain.",
+    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; ten live Activities (original four plus six committed by run 48932179245). Only three BLOCKED items are repaired; no replay of committed six.",
     "preflight_required": true,
-    "phfc_status": "No new PHFC count asserted."
+    "phfc_status": "No new PHFC count asserted.",
+    "source_repair": "Run 48932179245 preflight BLOCKED with HUMAN_AUTHORING_SOURCE_CANONICAL_URL_AMBIGUOUS:2. Live catalog confirmed four distinct UUIDs for the Swiss Armed Forces biography, each with different generalship-specific citation. Do not merge or arbitrarily reuse those UUIDs; replace ambiguous reference with verified independent evidence and explicit unique existing Source IDs where applicable."
   }
 }

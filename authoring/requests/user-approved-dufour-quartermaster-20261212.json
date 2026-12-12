@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-approved-dufour-quartermaster-20261212:v1",
+  "request_id": "authoring:user-approved-dufour-quartermaster-20261212:v2",
   "person": {
     "canonical_name_en": "Guillaume Henri Dufour",
     "display_name_ko": "기욤 앙리 뒤푸르",
@@ -41,18 +41,14 @@
   },
   "sources": [
     {
-      "source_type": "web_bibliographic_reference",
-      "title": "swisstopo — Pioneering work",
-      "canonical_url": "https://www.swisstopo.admin.ch/en/pioneering-work",
-      "citation_text": "Dufour was Directeur de la Carte until 1865. Quartermaster General until 1847, subsequently map director until 1865.",
-      "locator": "Quartermaster General until 1847, subsequently map director until 1865."
+      "source_id": "5b5a9b0a-6a21-4e38-89b1-2a37ad83a677",
+      "locator": "Pioneering work, section 1832: Dufour appointed quartermaster general (until 1847)."
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Swiss Armed Forces — Guillaume Henri Dufour",
-      "canonical_url": "https://www.vtg.admin.ch/en/guillaume-henri-dufour-1787--1875",
-      "citation_text": "Appointed Chief of General Staff in 1832. Represented Geneva in Council of States, 1862–1866. Returned to Geneva in 1817 and worked as cantonal engineer until 1850.",
-      "locator": "Appointed Chief of General Staff in 1832."
+      "title": "swisstopo — Carouge - Bureau topographique fédéral 1838",
+      "canonical_url": "https://www.swisstopo.admin.ch/fr/bureau-carouge-20160808",
+      "citation_text": "The Federal Diet appointed Guillaume-Henri Dufour quartermaster general on 20 September 1832, with responsibility for continuing the national triangulation work."
     }
   ],
   "external_references": {
@@ -69,8 +65,9 @@
   },
   "review_context": {
     "task": "User approved enrichment of this existing Dufour Person on 2026-12-12; preserve four existing generalship Activities.",
-    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; four existing generalship records only; reuse reviewed live NamuWiki and military domain.",
+    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; ten live Activities (original four plus six committed by run 48932179245). Only three BLOCKED items are repaired; no replay of committed six.",
     "preflight_required": true,
-    "phfc_status": "No new PHFC count asserted."
+    "phfc_status": "No new PHFC count asserted.",
+    "source_repair": "Run 48932179245 preflight BLOCKED with HUMAN_AUTHORING_SOURCE_CANONICAL_URL_AMBIGUOUS:2. Live catalog confirmed four distinct UUIDs for the Swiss Armed Forces biography, each with different generalship-specific citation. Do not merge or arbitrarily reuse those UUIDs; replace ambiguous reference with verified independent evidence and explicit unique existing Source IDs where applicable."
   }
 }
