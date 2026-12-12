@@ -1,0 +1,60 @@
+{
+  "fixture": "synthetic abstract geometry, not historical data",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 300,
+  "browser": "Chromium 144.0.7559.96 built on Debian GNU/Linux 13 (trixie)",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "navigation_error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:36769/\nCall log:\n  - navigating to \"http://127.0.0.1:36769/\", waiting until \"load\"\n",
+  "origin": "set_content; no secure context guarantee",
+  "capabilities": {
+    "secure": false,
+    "webcodecs": "undefined",
+    "webgl2": false,
+    "codecs": []
+  },
+  "seek": {
+    "order": [
+      0,
+      149,
+      150,
+      299,
+      150,
+      0,
+      299,
+      149
+    ],
+    "same_png_sha256": true,
+    "distinct_frames": 4,
+    "hashes": {
+      "0": "d02f5060d6b999814a6c5333facc72b1dbe3ed45d6b4f0607f7aa3fd1cfaf2b0",
+      "149": "08a1521861123cd6f881dea8d9ecd56062f18b2025ef9ea36961e6fb7f8c6ebc",
+      "150": "df6900dba294897e8cd92116c0ab7e96fd4283396639d7c53c45f1fccece6fea",
+      "299": "3270918e7d145c3068acca1c694326779cf3f33c1f3cc0ca4725883c34552fd9"
+    }
+  },
+  "headless_capture": {
+    "seconds": 11.657,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "30/1",
+          "nb_read_frames": "300"
+        }
+      ],
+      "format": {
+        "duration": "10.000000",
+        "size": "99945"
+      }
+    }
+  },
+  "webcodecs": {
+    "status": "NOT RUN: VP8 unsupported or no secure context"
+  }
+}
