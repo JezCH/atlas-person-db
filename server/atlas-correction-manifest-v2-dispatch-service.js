@@ -42,6 +42,8 @@ const {
   createCorrectionPersonTimelineV2Service
 } = require("./atlas-correction-person-timeline-v2-service.js");
 
+const {OPERATION_TYPE:POLITY_REGISTER_OPERATION_TYPE,createCorrectionPolityRegisterV2Service}=require("./atlas-correction-polity-register-v2-service.js");
+
 function operationTypes(rawManifest) {
   return Array.isArray(rawManifest?.operations)
     ? rawManifest.operations.map((operation) => String(operation?.type || "").trim())
@@ -50,6 +52,7 @@ function operationTypes(rawManifest) {
 
 function createCorrectionManifestV2DispatchService({ client } = {}) {
   const standardService = createCorrectionManifestV2Service({ client });
+  const polityRegisterService=createCorrectionPolityRegisterV2Service({client});
   const polityRetireService = createCorrectionPolityRetireV2Service({ client });
   const polityNameService = createCorrectionPolityNameV2Service({ client });
   const polityRestoreService = createCorrectionPolityRestoreV2Service({ client });
@@ -64,6 +67,10 @@ function createCorrectionManifestV2DispatchService({ client } = {}) {
   return Object.freeze({
     execute(rawManifest, options) {
       const types = operationTypes(rawManifest);
+      if(types.includes(POLITY_REGISTER_OPERATION_TYPE)){
+        if(types.length!==1||types[0]!==POLITY_REGISTER_OPERATION_TYPE)throw Error("CORRECTION_V2_POLITY_REGISTER_MIXED_OPERATION_FAMILY_FORBIDDEN");
+        return polityRegisterService.execute(rawManifest,options);
+      }
       const hasPolityRetire = types.includes(POLITY_RETIRE_OPERATION_TYPE);
       const hasPolityName = types.includes(POLITY_NAME_OPERATION_TYPE);
       const hasPolityRestore = types.includes(POLITY_RESTORE_OPERATION_TYPE);
@@ -122,6 +129,7 @@ function createCorrectionManifestV2DispatchService({ client } = {}) {
 }
 
 module.exports = Object.freeze({
+  POLITY_REGISTER_OPERATION_TYPE,
   POLITY_RETIRE_OPERATION_TYPE,
   POLITY_NAME_OPERATION_TYPE,
   POLITY_RESTORE_OPERATION_TYPE,
