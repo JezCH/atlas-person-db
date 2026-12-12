@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-approved-core35-ito-hirobumi-cabinet-2-20261211:v1",
+  "request_id": "authoring:user-approved-core35-ito-hirobumi-cabinet-2-20261211:v2",
   "person": {
     "canonical_name_en": "Ito Hirobumi",
     "display_name_ko": "이토 히로부미",
@@ -27,30 +27,24 @@
     "role_display_name_ko": "총리",
     "start_year": 1892,
     "end_year": 1896,
-    "notes": "Separate cabinet term 2, 1892–1896, per official cabinet chronology; not continuous with other terms.",
-    "start_month": null,
-    "start_day": null,
+    "notes": "Ito Hirobumi's 2nd premiership (5th Prime Minister), 1892-08-08 to 1896-08-31, as recorded by the Prime Minister's Office of Japan. Separate from his other noncontinuous terms.",
+    "start_month": 8,
+    "start_day": 8,
     "start_certainty": "exact",
-    "start_calendar": "unspecified_historical",
-    "end_month": null,
-    "end_day": null,
+    "start_calendar": "gregorian",
+    "end_month": 8,
+    "end_day": 31,
     "end_certainty": "exact",
-    "end_calendar": "unspecified_historical",
+    "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed"
   },
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Ito Hirobumi — japan.kantei.go.jp",
-      "canonical_url": "https://japan.kantei.go.jp/past_cabinet/index.html",
-      "citation_text": "Official Japanese cabinet chronology documenting Ito Hirobumi's four separate premierships: 1885–1888, 1892–1896, 1898, and 1900–1901."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Ito Hirobumi — www.ndl.go.jp",
-      "canonical_url": "https://www.ndl.go.jp/portrait/e/datas/12/index.html",
-      "citation_text": "National Diet Library biographical profile documenting Ito Hirobumi's career and four premierships."
+      "title": "Prime Minister's Office of Japan — 5th ITO Hirobumi",
+      "canonical_url": "https://japan.kantei.go.jp/past_cabinet/005.html",
+      "citation_text": "Term in office: 1892-08-08 to 1896-08-31. Official individual profile of ITO Hirobumi as the 5th Prime Minister."
     }
   ],
   "external_references": {
@@ -72,6 +66,7 @@
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%9D%B4%ED%86%A0%20%ED%9E%88%EB%A1%9C%EB%B6%80%EB%AF%B8",
     "preflight_required": true,
     "auto_continue_after_preflight": true,
-    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted.",
+    "source_repair": "Run 48589829894: all four original requests blocked before apply by HUMAN_AUTHORING_SOURCE_CANONICAL_URL_AMBIGUOUS:1. Replace shared index/profile URLs with directly relevant official individual cabinet term pages, independently confirmed. No existing Source rows modified; original Person absent from current Production identity read."
   }
 }
