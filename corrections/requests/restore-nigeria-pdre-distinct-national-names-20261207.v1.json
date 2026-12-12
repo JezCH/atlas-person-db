@@ -1,0 +1,179 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:nigeria-pdre-distinct-national-names:2026-12-07:v1",
+  "release_order": 3096,
+  "evidence": {
+    "user_direction": "User asks actual organization under the established historical national-name distinction and government-context rules; #1895 comments 7466061917, 7470661908, 7471010692, 7471940671.",
+    "baseline_artifact": 16000722040,
+    "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+    "original_catalog_artifact": 15696568287,
+    "committed_retirements": [
+      {
+        "pr": 3042,
+        "run": 47541342992,
+        "artifact": 15941417592
+      },
+      {
+        "pr": 3050,
+        "run": 47593454686,
+        "artifact": 15963651806
+      },
+      {
+        "pr": 2082,
+        "run": 37600735452,
+        "artifact": 11472104345
+      }
+    ],
+    "decision": "Constitutional names of the Federal Republic of Nigeria from 1963 and People's Democratic Republic of Ethiopia from 1987 are actual distinct state names, not capital qualifiers, short aliases, or government labels. Restore only exact original three polity identities and original six preferred-name UUIDs. Actual previous committed receipts show two owned name references and zero external references each; no context relink or spatial archive. No activity rewrite, no new source entity, no deletion. Keep Ethiopia provisional military government retired pending governance/context and spatial review; do not claim that government name is a national name. Nigeria Achebe year-only 1960 remains unchanged. After restore, correct existing temporal designation ownership, source-backed historical spatial placement, and survivor preferred names only with separate protected exact-before verification. No whole-family completion claim.",
+    "sources": [
+      "https://www.forumfed.org/document/nigerias-federal-constitutions-and-the-search-for-unity-in-diversity/",
+      "https://sccr.gov.ng/?p=121",
+      "https://api.parliament.uk/historic-hansard/lords/1963/dec/17/nigeria-republic-bill",
+      "https://www.archontology.org/nations/ethiopia/01_polity.php",
+      "https://en.wikisource.org/wiki/Constitution_of_the_People%27s_Democratic_Republic_of_Ethiopia",
+      "https://www.refworld.org/legal/decreees/natlegbod/1977/14592",
+      "https://www.wipo.int/wipolex/en/legislation/details/11249",
+      "https://history.state.gov/historicaldocuments/frus1969-76ve05p2/d74",
+      "https://www.un.org/ru/about-us/member-states/libya"
+    ],
+    "staging_gate": "Branch only. Do not merge/apply without independent review, CI, current production preflight, and approved normal protected execution. Release order to recheck before opening PR; no extra Codex review trigger while usage-limit block persists.",
+    "additional_libya_review": {
+      "reviewed_on": "2026-12-08",
+      "original_catalog_artifact": 11472204630,
+      "original_retirement_artifact": 11472104345,
+      "decision": "RESTORE_DISTINCT. The 2 March 1977 Declaration Article 1 explicitly adopts a new official national name, not merely a government title or translation. WIPO Lex distinguishes the 1969, 1977 and 1986 names. The UN membership continuity argument does not negate the user-confirmed ATLAS national-name identity criterion. Restore exact original UUID and preferred-name row UUIDs; original #2082 committed retirement removed only two owned name rows, zero external references and no context relink or archived spatial disposition. The three already-existing sources are new direct Polity-source bindings, not claimed to be original direct links (the retired polity had none). No new Source records. Protected 16000722040 original UUID/key/labels and name row UUIDs absent; all three existing source IDs present. Current main advanced only by unrelated Stilwell authoring; revalidate fresh exact-live preflight before execution.",
+      "follow_up": {
+        "activity_id": "8de9c23b-435e-46c3-807c-32827cd63c2f",
+        "current_owner": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "required_owner": "333274e4-e616-491c-8446-c4261f8b007d",
+        "activity_interval": "1969-09-01 through 1977-03-02 Gregorian as recorded",
+        "official_name_designation_id": "86a2b92c-e640-42d0-b204-65052ce64526",
+        "existing_designation_interval": "1969-09-01 through 1977-03-01 Gregorian as recorded",
+        "notes": "Correct contradictory old ATLAS continuity note in a reviewed exact-before step; preserve exact role and dates. The one-day boundary difference reflects actual recorded office transition versus inclusive designation end and must not be silently changed. The additional broad state-form designation from #3013 also needs exact readback and owner review. Original spatial mapping must be separately recovered or source-backed; 1951/1963 monarchy name, 1986 name change and 1979–2011 spanning Activity remain open."
+      },
+      "expected_restore_delta": {
+        "polities": 1,
+        "polity_names": 2,
+        "polity_sources": 3,
+        "activities": 0,
+        "activity_sources": 0,
+        "sources": 0
+      }
+    }
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-federal-republic-nigeria-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "45ea6210-7f4b-4270-96a3-bec278d65ff9",
+        "survivor_polity_id": "9e89d0fa-a64e-4d9b-b702-70692bcc0cd4",
+        "canonical_key": "Federal Republic of Nigeria",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:nigeria-formal-name-duplicate:2026-12-06:v1",
+        "source_case_id": "nigeria-formal-name-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "5ff6743b-e4d8-446b-a5ce-3ed46495814f",
+          "polity_id": "45ea6210-7f4b-4270-96a3-bec278d65ff9",
+          "locale": "en",
+          "name": "Federal Republic of Nigeria",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "6a0d80a4-46f4-4c22-ade4-d5a4f7c63735",
+          "polity_id": "45ea6210-7f4b-4270-96a3-bec278d65ff9",
+          "locale": "ko",
+          "name": "나이지리아 연방공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "e94bdc60-7588-4a87-a69d-4b8d5f7ac101",
+        "e94bdc60-7588-4a87-a69d-4b8d5f7ac102"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-pdre-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "9b44bca9-5696-4a2e-98eb-9f888e805634",
+        "survivor_polity_id": "6c370a25-09c3-5897-8516-9aa664abda91",
+        "canonical_key": "People's Democratic Republic of Ethiopia",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:ethiopia-state-form-duplicates:2026-12-06:v1",
+        "source_case_id": "ethiopia-state-form-duplicate-0"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "30db9597-7c1a-48b3-8cd4-010abe566cb0",
+          "polity_id": "9b44bca9-5696-4a2e-98eb-9f888e805634",
+          "locale": "en",
+          "name": "People's Democratic Republic of Ethiopia",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "97d5afec-72b7-4f25-b8fa-c066fffd35d8",
+          "polity_id": "9b44bca9-5696-4a2e-98eb-9f888e805634",
+          "locale": "ko",
+          "name": "에티오피아 인민민주공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "d418c56b-6a1c-48f5-a901-3f16a2b40003",
+        "0ea599fa-89ea-4d9e-bd83-749d34592317"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-libyan-arab-republic-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "333274e4-e616-491c-8446-c4261f8b007d",
+        "survivor_polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "canonical_key": "Libyan Arab Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:libyan-arab-republic-after-jamahiriya-continuity-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:libyan-arab-republic-after-jamahiriya-continuity-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "7bbfe749-df2c-45d7-bbcf-c0f2e9740926",
+          "polity_id": "333274e4-e616-491c-8446-c4261f8b007d",
+          "locale": "en",
+          "name": "Libyan Arab Republic",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "b4dd2500-9130-4e37-8601-2d3099cecbb7",
+          "polity_id": "333274e4-e616-491c-8446-c4261f8b007d",
+          "locale": "ko",
+          "name": "리비아 아랍 공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "60ea20b3-4240-4c5c-91ce-5b4b5f9dc82f",
+        "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+        "0c0effa0-6c1e-4bb5-9f88-036c9cefb833"
+      ]
+    }
+  ]
+}
