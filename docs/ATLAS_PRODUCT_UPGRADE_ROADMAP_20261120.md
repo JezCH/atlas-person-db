@@ -5,6 +5,7 @@
 > **범위:** Person · Polity · Place · Source · 역사적 관계 · 시공간 · 지도 · UI · 역사 초상 · AI · 데이터 등록 · 자동개발 · 성능/운영  
 > **총괄 진입점:** [ATLAS_CURRENT_WORKSTREAMS.md](ATLAS_CURRENT_WORKSTREAMS.md)  
 > **현행 UI 실행계획:** [ATLAS_UI_DELIVERY_PLAN.md](ui/ATLAS_UI_DELIVERY_PLAN.md) · [ATLAS_UI_DEVELOPMENT_EXECUTION_PLAN.md](ui/ATLAS_UI_DEVELOPMENT_EXECUTION_PLAN.md) · [UI #1896](https://github.com/JezCH/atlas-person-db/issues/1896)
+> **관련 기술 연구 (2026-12-13, 참고용·별도 승인 필요):** [역사 콘텐츠 자동화 — 선별 기술 연구 및 재사용 가이드 v3](research/ATLAS_CHRONICLE_MEDIA_AUTOMATION_20261212.md). Curated History/World Moment의 웹 탐험·지도 연출·선택적 영상 출력에 관한 소스 단위 조사이며, 현재 개발 우선순위·P14 보류·운영 권한을 변경하지 않는다.
 
 ## 0. 목적과 문서의 권한
 
