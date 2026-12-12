@@ -44,13 +44,15 @@
       "source_type": "web_bibliographic_reference",
       "title": "Swiss Parliament historical member database",
       "canonical_url": "https://ws-old.parlament.ch/councillors/historic?lang=de&pageNumber=37",
-      "citation_text": "Historical member ID 1943: term 4 December 1854 to 1 July 1857."
+      "citation_text": "Historical member ID 1943: term 4 December 1854 to 1 July 1857. Historical member ID 1943: term 6 November 1848 to 30 November 1851.",
+      "locator": "Historical member ID 1943: term 4 December 1854 to 1 July 1857."
     },
     {
       "source_type": "web_bibliographic_reference",
       "title": "Historical Dictionary of Switzerland — Dufour, Guillaume Henri",
       "canonical_url": "https://hls-dhs-dss.ch/fr/articles/003862/2006-04-20/",
-      "citation_text": "National Council representative for Geneva, 1854–1857."
+      "citation_text": "Co-founded the committee and presided in its first year. Council of States member for Geneva, 1862–1866. National Council representative for Geneva, 1854–1857. National Council representative for Seeland, 1848–1851.",
+      "locator": "National Council representative for Geneva, 1854–1857."
     }
   ],
   "external_references": {
