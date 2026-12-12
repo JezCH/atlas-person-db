@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-approved-dufour-geneva-engineer-20261212:v1",
+  "request_id": "authoring:user-approved-dufour-geneva-engineer-20261212:v2",
   "person": {
     "canonical_name_en": "Guillaume Henri Dufour",
     "display_name_ko": "기욤 앙리 뒤푸르",
@@ -22,7 +22,7 @@
   },
   "activity": {
     "relation_type": "active_in",
-    "period_basis": "term",
+    "period_basis": "general_activity",
     "role": "Cantonal engineer of Geneva",
     "role_display_name_ko": "제네바주 토목공학자",
     "start_year": 1817,
@@ -37,7 +37,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Cantonal engineering duties in Geneva, 1817–1850; the Swiss engineers directory distinguishes formal appointment from 1828. This interval records actual duties, not a sovereign office. The canton is within Switzerland, not the earlier independent Republic of Geneva."
+    "notes": "Engineering duties in Geneva, 1817–1850, officially cantonal engineer from 1828; actual activity interval rather than formal office tenure. Bridges and water engineering. Geneva canton within Switzerland, not the independent Republic of Geneva."
   },
   "sources": [
     {
@@ -45,13 +45,6 @@
       "title": "Early Engineers in Switzerland — Guillaume-Henri Dufour",
       "canonical_url": "https://www.erste-ingenieure.ch/engineer/dufour-guillaume-henri/",
       "citation_text": "Cantonal engineering work 1817–1850, formally from 1828; bridges and hydraulic works."
-    },
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Swiss Armed Forces — Guillaume Henri Dufour",
-      "canonical_url": "https://www.vtg.admin.ch/en/guillaume-henri-dufour-1787--1875",
-      "citation_text": "Appointed Chief of General Staff in 1832. Represented Geneva in Council of States, 1862–1866. Returned to Geneva in 1817 and worked as cantonal engineer until 1850.",
-      "locator": "Returned to Geneva in 1817 and worked as cantonal engineer until 1850."
     }
   ],
   "external_references": {
@@ -68,8 +61,9 @@
   },
   "review_context": {
     "task": "User approved enrichment of this existing Dufour Person on 2026-12-12; preserve four existing generalship Activities.",
-    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; four existing generalship records only; reuse reviewed live NamuWiki and military domain.",
+    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; ten live Activities (original four plus six committed by run 48932179245). Only three BLOCKED items are repaired; no replay of committed six.",
     "preflight_required": true,
-    "phfc_status": "No new PHFC count asserted."
+    "phfc_status": "No new PHFC count asserted.",
+    "source_repair": "Run 48932179245 preflight BLOCKED with HUMAN_AUTHORING_SOURCE_CANONICAL_URL_AMBIGUOUS:2. Live catalog confirmed four distinct UUIDs for the Swiss Armed Forces biography, each with different generalship-specific citation. Do not merge or arbitrarily reuse those UUIDs; replace ambiguous reference with verified independent evidence and explicit unique existing Source IDs where applicable."
   }
 }
