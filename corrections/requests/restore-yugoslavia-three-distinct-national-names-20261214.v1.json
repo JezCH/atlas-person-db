@@ -1,0 +1,223 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:yugoslavia-three-distinct-national-names:2026-12-14:v1",
+  "release_order": 3115,
+  "evidence": {
+    "decision": "RESTORE_DISTINCT for three original adopted national-name identities under user #1895 comment 7466061917. Archives of Yugoslavia constituent acts establish the wartime constitutional transition, joint Democratic Federal Yugoslavia government 7 March 1945, proclamation of FPRY 29 November 1945, SFRY renaming on 7 April 1963. The 1929 Kingdom name is already independently distinguished from the 1918 South Slav kingdom by the user rule. International legal continuity is not a reason to collapse distinct national names. DFY partisan naming and institutions in 1943, royal government abroad, regency in March 1945 and formal abolition of monarchy in November 1945 are distinct facts; do not impose artificial disjoint historical sovereignty intervals or shorten the King's documented office merely to force a name boundary. This request only restores the exact identities and provenance. Actual activity and designation boundaries require separate review. FRY 1992 succession outside this restore scope.",
+    "sources": [
+      "https://arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije",
+      "https://history.state.gov/historicaldocuments/frus1945v05/d1046",
+      "https://history.state.gov/historicaldocuments/frus1945v05/d964",
+      "https://arhivyu.rs/en/izlozbe/stalna-izlozba",
+      "https://ome-lexikon.uni-oldenburg.de/en/countries/yugoslavia",
+      "https://history.state.gov/countries/kingdom-of-yugoslavia",
+      "https://www.un.org/en/node/123222"
+    ],
+    "committed_retirement": {
+      "pr": 2073,
+      "run": 37592411213,
+      "artifact": 11468723307,
+      "committed": true,
+      "replay": false,
+      "each_owned_names": 2,
+      "each_owned_descriptions": 0,
+      "each_owned_sources": 0,
+      "each_external_reference_total": 0
+    },
+    "original_catalog": {
+      "pr": 2071,
+      "run": 37591907469,
+      "artifact": 11468692640,
+      "digest": "sha256:ed674c04113466e21275f33227a29dfe4d94d23c756669ca97b91c68ae555df5"
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "all_three_original_polities_absent": true,
+      "survivor_and_restored_1918_kingdom_present": true,
+      "all_four_existing_source_ids_present": true,
+      "limitations": "Archive is not current live evidence. Baseline source catalog contains source IDs but does not expose canonical URLs; source locators are directly verified from #2071 committed designation bundles."
+    },
+    "source_binding": "Six NEW direct polity-source pairs to four existing reviewed Sources already linked in exact #2071 designation bundles, not recovered original direct pairs; original retirement owned only names. No new Source records.",
+    "follow_up": {
+      "existing_designations": [
+        {
+          "designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+          "desired_owner": "a098ffac-513d-4847-9a59-8d45c6b31cc3"
+        },
+        {
+          "designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+          "desired_owner": "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109"
+        },
+        {
+          "designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+          "desired_owner": "eac9dcd3-f388-48bc-a89b-8750fa5f7750"
+        }
+      ],
+      "archived_affected_activity_targets": [
+        {
+          "id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+          "person": "Peter II of Yugoslavia",
+          "interval": [
+            "1934-10-09",
+            "1945-11-29"
+          ],
+          "source_count": 1,
+          "action": "restore Kingdom owner preserving original exact reign and review regency overlap; do not truncate abolition day."
+        },
+        {
+          "id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+          "person": "Josip Broz Tito",
+          "interval": [
+            "1945-03-07",
+            "1953-01-14"
+          ],
+          "source_count": 4,
+          "action": "recover original DFY/FPRY fragments and exact provenance from #2069 and #2071; review precise office/name boundary."
+        },
+        {
+          "id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+          "person": "Josip Broz Tito",
+          "interval": [
+            "1953-01-14",
+            "1980-05-04"
+          ],
+          "source_count": 4,
+          "action": "recover original FPRY/SFRY fragments and exact provenance from #2069 and #2071, preserve present sources."
+        }
+      ],
+      "survivor_preferred_names": "Existing survivor canonical key is Socialist Federal Republic of Yugoslavia; Dec7 archive preferred labels Yugoslavia/유고슬라비아. Restore original EN/KO historical preferred names only after exact current name and dependency checks and reviewed alias handling, separate from this restore.",
+      "excluded": "1918 Kingdom original 613edab4… already restored with Peter I, no touch; no speculative FRY or wartime authority UUID; do not replay obsolete retirement/merge.",
+      "spatial": {
+        "current_checked_ref": "5c417466578f8e0f5809aa2937139d7a04479ec8",
+        "all_five_existing_region": "europe",
+        "all_five_existing_subregion": "balkans",
+        "no_duplicate_static_binding_needed": true,
+        "require_post_apply_runtime_placement": true
+      }
+    },
+    "expected_delta": {
+      "polities": 3,
+      "polity_names": 6,
+      "polity_sources": 6,
+      "activities": 0,
+      "activity_sources": 0,
+      "sources": 0
+    },
+    "execution_gate": "STAGED ONLY. Exact-head CI, independent review, protected current exact-before, rollback-only dry-run, normal approved canonical apply and readback required. Existing #3101 priority retained. No production authorization by staging."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-kingdom-of-yugoslavia-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+        "survivor_polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "canonical_key": "Kingdom of Yugoslavia",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:yugoslavia-kingdom-dfy-fpry-after-sfry-continuity-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:kingdom-of-yugoslavia-after-sfry-continuity-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "f8c34049-e0c4-4b8d-8174-938c250a3fea",
+          "polity_id": "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+          "locale": "en",
+          "name": "Kingdom of Yugoslavia",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "afcaf9ca-9068-4bb9-9350-cfc1669e1403",
+          "polity_id": "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+          "locale": "ko",
+          "name": "유고슬라비아 왕국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+        "472f87f0-3b5b-4a3c-b840-44995de279e8"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-democratic-federal-yugoslavia-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109",
+        "survivor_polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "canonical_key": "Democratic Federal Yugoslavia",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:yugoslavia-kingdom-dfy-fpry-after-sfry-continuity-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:democratic-federal-yugoslavia-after-sfry-continuity-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "38d7d7c3-8f74-4d66-9210-1f4c44c80fe7",
+          "polity_id": "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109",
+          "locale": "en",
+          "name": "Democratic Federal Yugoslavia",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "569e7c6b-5afc-4c67-a01f-92a5e5671a7c",
+          "polity_id": "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109",
+          "locale": "ko",
+          "name": "민주연방 유고슬라비아",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "116d939e-cb97-4db8-bd2f-a656b7696978",
+        "472f87f0-3b5b-4a3c-b840-44995de279e8"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-federal-peoples-republic-yugoslavia-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+        "survivor_polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "canonical_key": "Federal People's Republic of Yugoslavia",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:yugoslavia-kingdom-dfy-fpry-after-sfry-continuity-merge:2026-10-07:v1",
+        "source_case_id": "polity-retire:federal-peoples-republic-yugoslavia-after-sfry-continuity-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "53b70a5b-f6e9-4fa4-9854-f13241ce449a",
+          "polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+          "locale": "en",
+          "name": "Federal People's Republic of Yugoslavia",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "9ee301bd-7e1d-447c-9fe1-29035eef855a",
+          "polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+          "locale": "ko",
+          "name": "유고슬라비아 연방인민공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "472f87f0-3b5b-4a3c-b840-44995de279e8",
+        "dbe1dd9f-eec8-4e39-99a3-523e689c51bc"
+      ]
+    }
+  ]
+}
