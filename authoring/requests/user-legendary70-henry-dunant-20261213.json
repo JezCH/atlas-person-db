@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-henry-dunant-20261213:v1",
+  "person": {
+    "canonical_name_en": "Henry Dunant",
+    "display_name_ko": "앙리 뒤낭",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+    "canonical_name_en": "Switzerland",
+    "display_name_ko": "스위스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Humanitarian author and Red Cross co-founder",
+    "role_display_name_ko": "인도주의 사상가·적십자 공동 창립자",
+    "start_year": 1863,
+    "end_year": 1863,
+    "start_month": 2,
+    "end_month": 2,
+    "start_day": 17,
+    "end_day": 17,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Henry Dunant (1828–1910) published A Memory of Solferino in 1862 and was one of the five founders of the committee that became the ICRC on 17 February 1863 in Geneva. The date denotes the founding meeting, not unilateral creation of the international movement or the adoption of the 1864 Geneva Convention. Representative domain culture is selected for his humanitarian social thought and advocacy rather than political office or medical practice; the taxonomy has no dedicated humanitarian category."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "ICRC — Founding and early years of the ICRC (1863–1914)",
+      "canonical_url": "https://www.icrc.org/en/document/founding-and-early-years-icrc-1863-1914",
+      "citation_text": "Identifies Dunant's humanitarian proposal, founding working group and secretary role."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "ICRC — Historical Timeline, ICRC, Geneva Conventions and the Republic of Korea",
+      "canonical_url": "https://www.icrc.org/en/article/historical-timeline-icrc-geneva-conventions-korea",
+      "citation_text": "Gives the exact founding date, 17 February 1863."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Norwegian Nobel Committee — 1901 Nobel Peace Prize",
+      "canonical_url": "https://www.nobelpeaceprize.org/laureates/1901",
+      "citation_text": "Independently corroborates his role in the creation of the ICRC and humanitarian-law movement."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "앙리 뒤낭",
+      "url": "https://namu.wiki/w/%EC%95%99%EB%A6%AC%20%EB%92%A4%EB%82%AD"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no invented territorial assertion or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 03; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 compact live canonical Person identity projection checked against English/Korean names and polity catalog confirmed existing UUIDs.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%99%EB%A6%AC%20%EB%92%A4%EB%82%AD",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
