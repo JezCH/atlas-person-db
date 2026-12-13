@@ -1,0 +1,111 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:irish-free-state-distinct-national-name:2026-12-13:v1",
+  "release_order": 3113,
+  "evidence": {
+    "decision": "RESTORE_DISTINCT under user-confirmed actual national-name rule #1895 comment 7466061917. Constitution of the Irish Free State (Saorstát Eireann) Act 1922 and the Treaty expressly identify the Irish Free State. The Constitution of Ireland Article 4 adopts Éire / Ireland, effective 1937-12-29; the 1937 Consequential Provisions Act section 2 explicitly adapts previous statutory references prospectively while preserving state/legal continuity. Hence 1922-12-06–1937-12-28 and 1937-12-29 onward use distinct existing original UUIDs under ATLAS editorial policy. Republic of Ireland Act 1948 section 2 specifies a description of the State, not a replacement constitutional name, so no third national-name identity for 1949. Irish-language names are equivalent names within their respective phases, not additional political identities.",
+    "sources": [
+      "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/html",
+      "https://www.irishstatutebook.ie/eli/cons/en/html",
+      "https://www.irishstatutebook.ie/eli/1937/act/40/section/2/enacted/en/html",
+      "https://www.irishstatutebook.ie/eli/1948/act/22/section/2/enacted/en/html",
+      "https://prelive.oireachtas.ie/en/debates/debate/dail/2022-10-25/7/"
+    ],
+    "committed_retirement": {
+      "pr": 1933,
+      "run": 37465423564,
+      "artifact": 11413954755,
+      "committed": true,
+      "replay": false,
+      "owned_names": 2,
+      "owned_descriptions": 0,
+      "owned_sources": 0,
+      "external": 0
+    },
+    "original_name_catalog": {
+      "pr": 1931,
+      "run": 37461759445,
+      "attempt": 2,
+      "artifact": 11414313447,
+      "baseline_digest": "sha256:a3470656c0e4f98dad68381f875237a8c5d75e5b4eb2e88c0e604ca439fbac80"
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "original_polity_absent": true,
+      "survivor_present": true,
+      "both_existing_source_ids_present": true
+    },
+    "source_binding": "Two new direct links to existing constitutional-law sources already bound in committed #1931 designation. No original direct source existed at retirement, so these are not claimed as historical recovered source pairs. No new Source.",
+    "follow_up": {
+      "original_activity_id": "bcfa752c-ef50-419a-a29f-69232af60876",
+      "original_activity_owner": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+      "archived_current_owner": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+      "activity_boundary": "1932 (year granularity) through 1937-12-28 (day precision); preserve current refined date and both existing normalized source links, do not revert to the earlier coarse end or drop added constitutional evidence.",
+      "existing_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+      "designation_names": 3,
+      "designation_source_links": 2,
+      "required_designation_owner": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+      "additional_review": "Separate 1937–1948 Taoiseach Activity 5b333db4-0470-48b7-996f-b598c4385e90 has year precision start; verify exact inauguration date independently before narrowing. Collins provisional government Activity 044a9859-9b91-4fc9-9b3a-d93507c0c517 predates the Free State. Do not assign Collins to the Free State; evaluate actual authority and provisional governance separately under existing #3095/HOLD. Do not automatically restore the other retired Provisional Government UUID or change existing Irish Republic, UK or other activities.",
+      "spatial": {
+        "historical_ref": "9b16f1cf549e1ee5ad9254af9d09f12ff0b4b1de",
+        "current_checked_ref": "3ee0869bf05deb58a7d1c5d5f1410d28eefd83dc",
+        "path": "atlas-polity-spatial-index.json",
+        "both_polities_existing_region": "europe",
+        "both_polities_existing_subregion": "britain-ireland",
+        "original_activity_override_absent": true,
+        "no_duplicate_static_binding_needed": true
+      },
+      "notes": "Restore polity only in this request. Actual owner relink, designation owner/notes, current role boundary, other governance cases and succession relation separate after committed restore. Verify live current state before each mutation."
+    },
+    "expected_delta": {
+      "polities": 1,
+      "polity_names": 2,
+      "polity_sources": 2,
+      "activities": 0,
+      "activity_sources": 0,
+      "sources": 0
+    },
+    "execution_gate": "STAGED ONLY; no merge or apply without required independent review, exact-head CI, current protected exact-before/rollback-only checks and normal authorization. Existing #3101 priority unchanged."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-irish-free-state-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+        "survivor_polity_id": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+        "canonical_key": "Irish Free State",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:ireland-family-obsolete-polities:2026-10-06:v1",
+        "source_case_id": "polity-retire:irish-free-state-after-ireland-continuity-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "cb74814e-1d16-4b63-943b-a423d99b3ac8",
+          "polity_id": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+          "locale": "en",
+          "name": "Irish Free State",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "06181515-7f80-4b85-853b-33af4909a495",
+          "polity_id": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+          "locale": "ko",
+          "name": "아일랜드 자유국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "bab858da-4858-5c3a-ad12-ac96da5c7180",
+        "d597202c-3592-5a06-a796-f676cc1c9c6f"
+      ]
+    }
+  ]
+}
