@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-hua-tuo-20261213:v1",
+  "person": {
+    "canonical_name_en": "Hua Tuo",
+    "display_name_ko": "화타",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "3a29a08a-d111-50d5-916f-f5c11b5eabaf",
+    "canonical_name_en": "Eastern Han",
+    "display_name_ko": "후한",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Physician",
+    "role_display_name_ko": "의사",
+    "start_year": 184,
+    "end_year": 189,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Hua Tuo (華佗, courtesy Yuanhua) is identified in Chen Shou's Sanguozhi and the Hou Hanshu. Pei Songzhi's annotation quotes a separate biography in which Liu Jingzong recalled repeatedly seeing Hua Tuo practise medicine during the Zhongping era (184–189 CE). Both endpoints describe the approximate bounds of the reported observation window, not an uninterrupted six-year appointment, a lifespan, or exact first/last practice. Early medical literature and modern peer-reviewed history support his clinical and pharmacological role; no claim of historically proven modern organ transplantation, brain surgery, or the later Guan Yu episode. The precise death year is disputed and not entered as a fact."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chen Shou, Sanguozhi, Wei Shu 29, Hua Tuo biography, Pei Songzhi annotation",
+      "canonical_url": "https://ctext.org/text.pl?if=gb&node=603280&show=parallel",
+      "citation_text": "The separate biography quoted by Pei Songzhi records the Zhongping-era observer Liu Jingzong repeatedly seeing Hua Tuo and his medical practice."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fan Ka Wai, On Hua Tuo's position in the history of Chinese medicine, American Journal of Chinese Medicine (2004)",
+      "canonical_url": "https://pubmed.ncbi.nlm.nih.gov/15315268/",
+      "citation_text": "Peer-reviewed historical article identifies Hua Tuo as a physician of Eastern Han and discusses pharmacology and medical transmission."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "R. Shane Tubbs et al., China's first surgeon: Hua Tuo, Child's Nervous System (2011)",
+      "canonical_url": "https://pubmed.ncbi.nlm.nih.gov/21452005/",
+      "citation_text": "Independent medical-history biography corroborates physician identity and dates; medical claims from historical tradition are not automatically verified clinical facts."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "화타",
+      "url": "https://namu.wiki/w/%ED%99%94%ED%83%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry or territorial assertion."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 02; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 canonical identity projection 2490 checked against English, Korean, and common name variants; exact existing polity UUIDs checked against catalog and activity precedents.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%ED%99%94%ED%83%80?from=%ED%99%94%EB%B6%80%28%EC%82%BC%EA%B5%AD%EC%A7%80%29",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
