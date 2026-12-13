@@ -1,0 +1,295 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_congo_zaire_designation_ownership_20261213_v1",
+  "as_of": "2026-12-13",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3112,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User #1895 comment 7466061917; existing staged Congo/Zaïre restoration and original Activity recovery, checkpoints 7653722734,7655423266,7657682658",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "before_receipt": {
+      "artifact": 11467622846,
+      "run": 37588893565,
+      "pr": 2065,
+      "committed": true,
+      "replay": false,
+      "exact_bundles": "Two assert_polity_designation exact_after bundles in original committed apply response, directly inspected in archived ZIP."
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "drc_live": true,
+      "former_polities_absent": true,
+      "limitations": "Baseline A does not enumerate designation bundles; fresh exact live read remains mandatory."
+    },
+    "dependency": "Separate from original polity restore request; do not merge this plan before both original owners actually restored and read back. #3102 exact-head validator must merge and deploy as applicable; protected rollback-only dry-run on this exact candidate before authorized apply. No mixed Activity operation or manufactured Activity. Preserve historical source data and notes exactly during owner move; correct old interpretation of ATLAS identity in later notes-only operation, not in relink.",
+    "recurrence": {
+      "decision": "KEEP_EXISTING_DRC_IDENTITY_FOR_RECURRING_NAME",
+      "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+      "intervals": [
+        {
+          "from": "1964-08-01",
+          "to": "1971-10-26"
+        },
+        {
+          "from": "1997-05-17",
+          "to": null
+        }
+      ],
+      "rationale": "The UN authority record explicitly uses the same DRC name heading for both disjoint intervals. The 1997 UN member-state record states a name change, not admission of a newly created state. The 1997 constitutional decree and contemporary reporting establish a regime and institutional rupture, not a separate sovereign-state creation. Under the user rule, actual distinct national names have separate UUIDs, but recurrence of the same name in the same continuing state does not by itself create a fourth identity. The intervening Zaire phase remains a different UUID. Do not treat the DRC name as continuously valid through the intervening phase. No identity relation creation, new polity or fabricated end date.",
+      "sources": [
+        "https://digitallibrary.un.org/record/1647449?ln=en",
+        "https://digitallibrary.un.org/record/878251",
+        "https://www.un.org/en/about-us/member-states/democratic-republic-of-the-congo",
+        "https://www.refworld.org/legal/decreees/natlegbod/1997/80456",
+        "https://www.hrw.org/legacy/reports/1997/congo2/"
+      ],
+      "remaining": "If the current designation inventory lacks the two DRC intervals, prepare exact nonoverlapping assertions separately after live inventory. Do not manufacture absence or new UUIDs in this owner-only plan. Succession relation vocabulary and historical-note wording repair still open."
+    },
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    },
+    "original_prebinding": {
+      "branch": "polity/staged-congo-zaire-distinct-names-20261212",
+      "blob": "d6c80cdd3f5d0ef188e8f8c108acddd777d6394b"
+    }
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-congo-leopoldville-official-name-owner",
+      "exact_before": {
+        "designation": {
+          "id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "designation_type": "official_name",
+          "valid_from_year": 1960,
+          "valid_from_month": 6,
+          "valid_from_day": 30,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1964,
+          "valid_to_month": 7,
+          "valid_to_day": 31,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of the Congo (Léopoldville) is preserved as the official-name phase of the continuous Democratic Republic of the Congo polity from independence on 30 June 1960 through 31 July 1964. The United Nations records the change to Democratic Republic of the Congo on 1 August 1964."
+        },
+        "names": [
+          {
+            "id": "6bfbe0ec-6f2b-46df-a1fb-a76b22c42eca",
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "locale": "en",
+            "name": "Republic of the Congo (Léopoldville)",
+            "is_preferred": true
+          },
+          {
+            "id": "5acec235-9f59-49bf-922b-c10615ef7b85",
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "locale": "ko",
+            "name": "콩고 공화국(레오폴드빌)",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "source_id": "5e00c65f-1b37-4e9d-908c-dda4c0349f44",
+            "source_locator_key": "https://history.state.gov/milestones/1961-1968/congo-decolonization"
+          },
+          {
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "source_id": "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3",
+            "source_locator_key": "https://digitallibrary.un.org/record/1202065"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+          "polity_id": "14ea7cd5-b0ee-4e63-a7a6-0995a9a3a018",
+          "designation_type": "official_name",
+          "valid_from_year": 1960,
+          "valid_from_month": 6,
+          "valid_from_day": 30,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1964,
+          "valid_to_month": 7,
+          "valid_to_day": 31,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of the Congo (Léopoldville) is preserved as the official-name phase of the continuous Democratic Republic of the Congo polity from independence on 30 June 1960 through 31 July 1964. The United Nations records the change to Democratic Republic of the Congo on 1 August 1964."
+        },
+        "names": [
+          {
+            "id": "6bfbe0ec-6f2b-46df-a1fb-a76b22c42eca",
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "locale": "en",
+            "name": "Republic of the Congo (Léopoldville)",
+            "is_preferred": true
+          },
+          {
+            "id": "5acec235-9f59-49bf-922b-c10615ef7b85",
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "locale": "ko",
+            "name": "콩고 공화국(레오폴드빌)",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "source_id": "5e00c65f-1b37-4e9d-908c-dda4c0349f44",
+            "source_locator_key": "https://history.state.gov/milestones/1961-1968/congo-decolonization"
+          },
+          {
+            "polity_designation_id": "227e1d70-c191-42f9-9d76-231cd7de267e",
+            "source_id": "be3f41b6-c1cb-4f14-a8d4-d60c2fb11de3",
+            "source_locator_key": "https://digitallibrary.un.org/record/1202065"
+          }
+        ]
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-zaire-official-name-owner",
+      "exact_before": {
+        "designation": {
+          "id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+          "polity_id": "05242fe7-eefa-4140-806b-4a058e3c2c8a",
+          "designation_type": "official_name",
+          "valid_from_year": 1971,
+          "valid_from_month": 10,
+          "valid_from_day": 27,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1997,
+          "valid_to_month": 5,
+          "valid_to_day": 16,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of Zaire is preserved as the official-name phase of the continuous Democratic Republic of the Congo polity from 27 October 1971 through 16 May 1997. The United Nations records the change back to Democratic Republic of the Congo effective 17 May 1997."
+        },
+        "names": [
+          {
+            "id": "2088841e-91a9-49cd-929e-ce5d3ea01890",
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "locale": "en",
+            "name": "Republic of Zaire",
+            "is_preferred": true
+          },
+          {
+            "id": "f3860c89-fc1e-4861-953c-c34783263c28",
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "locale": "ko",
+            "name": "자이르 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "source_id": "90a9020c-5fa7-49e9-8488-55ec884ed8f1",
+            "source_locator_key": "https://digitallibrary.un.org/record/878251"
+          },
+          {
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+            "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+          "polity_id": "c6a2181d-3263-4e46-9349-214b85eead32",
+          "designation_type": "official_name",
+          "valid_from_year": 1971,
+          "valid_from_month": 10,
+          "valid_from_day": 27,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1997,
+          "valid_to_month": 5,
+          "valid_to_day": 16,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of Zaire is preserved as the official-name phase of the continuous Democratic Republic of the Congo polity from 27 October 1971 through 16 May 1997. The United Nations records the change back to Democratic Republic of the Congo effective 17 May 1997."
+        },
+        "names": [
+          {
+            "id": "2088841e-91a9-49cd-929e-ce5d3ea01890",
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "locale": "en",
+            "name": "Republic of Zaire",
+            "is_preferred": true
+          },
+          {
+            "id": "f3860c89-fc1e-4861-953c-c34783263c28",
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "locale": "ko",
+            "name": "자이르 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "source_id": "90a9020c-5fa7-49e9-8488-55ec884ed8f1",
+            "source_locator_key": "https://digitallibrary.un.org/record/878251"
+          },
+          {
+            "polity_designation_id": "aa4ca285-a63c-4c21-8817-dc6c0a6d5c7e",
+            "source_id": "cb3970cc-3393-4567-a006-d621131de1c9",
+            "source_locator_key": "https://2009-2017.state.gov/s/cpr/rls/91592.htm"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_relinks": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
