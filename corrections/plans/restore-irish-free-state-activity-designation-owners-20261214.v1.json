@@ -1,0 +1,265 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_irish_free_state_activity_designation_owners_20261214_v1",
+  "as_of": "2026-12-14",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3114,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User #1895 comment 7466061917; Irish Free State original polity restore checkpoint 7674571505",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "committed_original_repair": {
+      "pr": 1931,
+      "run": 37461759445,
+      "attempt": 2,
+      "artifact": 11414313447,
+      "request_id": "ireland_family_identity_governance_repair_20261006_v1",
+      "committed": true,
+      "replay": false
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "activity_exact_persisted_fields_and_two_normalized_source_pairs_match_committed_receipt": true,
+      "chronology_claim_count": 0,
+      "relationship_description_count": 0,
+      "limitations": "Baseline A does not enumerate designations; verify exact current bundle during protected preflight."
+    },
+    "source_pairs_preserved": [
+      {
+        "source_id": "35ee9c34-62c2-499e-9282-7358018646dc",
+        "source_locator_key": "https://president.ie/en/the-president/eamon-devalera"
+      },
+      {
+        "source_id": "bab858da-4858-5c3a-ad12-ac96da5c7180",
+        "source_locator_key": "https://www.irishstatutebook.ie/eli/1937/act/40/section/2/enacted/en/html"
+      }
+    ],
+    "historical_basis": [
+      "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/html",
+      "https://www.irishstatutebook.ie/eli/cons/en/html",
+      "https://www.irishstatutebook.ie/eli/1937/act/40/enacted/en/print.html"
+    ],
+    "dependency": "Original Free State restore branch polity/staged-irish-free-state-distinct-name-20261213, exact manifest blob ed8fffc91e43f3c1212498d5dc61ed33c93ebce1, must be committed and read back before this mixed owner relink; do not merge to trigger apply prematurely. Protected current exact-before dry-run and independent review required. Preserve current dates, source pairs, original Activity UUID, original designation UUID and three names. Relink only existing designation, including notes verbatim; later notes-only correction separate.",
+    "scope_exclusions": "Other five archived Ireland Activities unchanged; Collins January–August 1922 provisional authority review and Taoiseach first term year-only start precision remain separate. No fabricated appointment date or source UUID. No new polity, person, source, deletion, spatial override or geometry. Existing europe/britain-ireland bindings on both polity UUIDs; verify actual runtime placement after apply.",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-de-valera-free-state-activity-owner",
+      "activity_id": "bcfa752c-ef50-419a-a29f-69232af60876",
+      "baseline_before": {
+        "person_id": "505a0bdb-8ef1-41da-9b1a-34f8ce66c838",
+        "polity_id": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+        "role_id": "f24f9cf2-db91-4c1c-9ef2-71084bfcdabe",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1932,
+        "activity_end": 1937,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1932,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1937,
+          "month": 12,
+          "day": 28,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "bcfa752c-ef50-419a-a29f-69232af60876",
+        "person_id": "505a0bdb-8ef1-41da-9b1a-34f8ce66c838",
+        "polity_id": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "f24f9cf2-db91-4c1c-9ef2-71084bfcdabe",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1932,
+        "activity_start_detail": {
+          "year": 1932,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end": 1937,
+        "activity_end_detail": {
+          "year": 1937,
+          "month": 12,
+          "day": 28,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "De Valera served as President of the Executive Council of the Irish Free State from 1932 through 28 December 1937. The Constitution of Ireland came into operation on 29 December 1937, adopting the name Éire / Ireland. The 1937 consequential legislation preserves legal continuity; ATLAS records the actually adopted national names under distinct polity identities. His subsequent Taoiseach Activity remains separately assigned to Ireland.",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-irish-free-state-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+          "polity_id": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+          "designation_type": "state_form",
+          "valid_from_year": 1922,
+          "valid_from_month": 12,
+          "valid_from_day": 6,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1937,
+          "valid_to_month": 12,
+          "valid_to_day": 28,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Irish Free State / Saorstát Éireann is preserved as the state-form designation of the continuous Ireland identity from the constitutional establishment on 6 December 1922 through 28 December 1937. The Constitution of Ireland came into operation on 29 December 1937 and the 1937 consequential legislation explicitly preserves continuity while adapting the former state name to Ireland."
+        },
+        "names": [
+          {
+            "id": "b46cd21c-ee52-5bd9-8f6a-79456e2a2cd4",
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "locale": "en",
+            "name": "Irish Free State",
+            "is_preferred": true
+          },
+          {
+            "id": "062a9564-28f9-54af-9db9-5715249aa5e5",
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "locale": "ga",
+            "name": "Saorstát Éireann",
+            "is_preferred": true
+          },
+          {
+            "id": "4cab5476-6323-5494-a6cc-ae9d8d370f38",
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "locale": "ko",
+            "name": "아일랜드 자유국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "source_id": "d597202c-3592-5a06-a796-f676cc1c9c6f",
+            "source_locator_key": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/index.html"
+          },
+          {
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "source_id": "bab858da-4858-5c3a-ad12-ac96da5c7180",
+            "source_locator_key": "https://www.irishstatutebook.ie/eli/1937/act/40/section/2/enacted/en/html"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+          "polity_id": "a0a6810a-9ebf-4e63-acfe-572608fdf3e3",
+          "designation_type": "state_form",
+          "valid_from_year": 1922,
+          "valid_from_month": 12,
+          "valid_from_day": 6,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1937,
+          "valid_to_month": 12,
+          "valid_to_day": 28,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Irish Free State / Saorstát Éireann is preserved as the state-form designation of the continuous Ireland identity from the constitutional establishment on 6 December 1922 through 28 December 1937. The Constitution of Ireland came into operation on 29 December 1937 and the 1937 consequential legislation explicitly preserves continuity while adapting the former state name to Ireland."
+        },
+        "names": [
+          {
+            "id": "b46cd21c-ee52-5bd9-8f6a-79456e2a2cd4",
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "locale": "en",
+            "name": "Irish Free State",
+            "is_preferred": true
+          },
+          {
+            "id": "062a9564-28f9-54af-9db9-5715249aa5e5",
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "locale": "ga",
+            "name": "Saorstát Éireann",
+            "is_preferred": true
+          },
+          {
+            "id": "4cab5476-6323-5494-a6cc-ae9d8d370f38",
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "locale": "ko",
+            "name": "아일랜드 자유국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "source_id": "d597202c-3592-5a06-a796-f676cc1c9c6f",
+            "source_locator_key": "https://www.irishstatutebook.ie/eli/1922/act/1/enacted/en/index.html"
+          },
+          {
+            "polity_designation_id": "70e67b4b-5132-57b5-993d-6e91595b01f3",
+            "source_id": "bab858da-4858-5c3a-ad12-ac96da5c7180",
+            "source_locator_key": "https://www.irishstatutebook.ie/eli/1937/act/40/section/2/enacted/en/html"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "designation_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
