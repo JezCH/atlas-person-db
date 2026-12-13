@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-yujeong-20261213:v1",
+  "person": {
+    "canonical_name_en": "Yujeong",
+    "display_name_ko": "사명대사",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+    "canonical_name_en": "Joseon",
+    "display_name_ko": "조선",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Buddhist monk and diplomatic envoy",
+    "role_display_name_ko": "승려·외교사절",
+    "start_year": 1604,
+    "end_year": 1605,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Yujeong (惟政, 1544–1610), known as Samyeong Daesa (四溟大師), was a Joseon Buddhist monk and wartime monk-soldier leader. The National Museum of Korea dates his Japanese diplomatic mission for postwar negotiations and prisoner repatriation to 1604–1605; his contemporary writings survive. This Activity represents that specific mission under Joseon authority, not Japanese political allegiance or the entirety of his religious or military life. Religion is the representative domain based on his primary identity as Buddhist monk, independently of the diplomatic Activity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Academy of Korean Studies, Encyclopedia of Korean Culture — Yujeong",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0041805",
+      "citation_text": "Scholarly Korean biography records Buddhist career, monk-soldier service and 1604 diplomatic dispatch."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Museum of Korea — Yujeong calligraphy exhibition press release",
+      "canonical_url": "https://www.museum.go.kr/MUSEUM/contents/M0701040000.do?arcId=16050&catCustomType=post&catId=93&cp=129&schM=view&sv=",
+      "citation_text": "Museum identifies the surviving calligraphy produced on the 1604–1605 Japanese diplomatic mission and lifetime dates."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Museum of World Writing, archive — Yujeong",
+      "canonical_url": "https://openarchives.mow.or.kr/collection/person/148",
+      "citation_text": "Institutional archive records aliases, 1604 envoy role and documented death in 1610."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "유정(조선)",
+      "url": "https://namu.wiki/w/%EC%9C%A0%EC%A0%95(%EC%A1%B0%EC%84%A0)"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry or territorial assertion."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 02; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 canonical identity projection 2490 checked against English, Korean, and common name variants; exact existing polity UUIDs checked against catalog and activity precedents.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9C%A0%EC%A0%95%28%EC%A1%B0%EC%84%A0%29",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
