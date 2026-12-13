@@ -1,0 +1,231 @@
+{
+  "schema": "atlas-provisional-authority-recovery-prebinding/v1",
+  "as_of": "2026-12-14",
+  "status": "REVIEW_REQUIRED_DISTINCT_TRANSITIONAL_AUTHORITY_NOT_EXECUTABLE",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "decision": "The treaty-based provisional authority had actual delegated administrative and legislative power, a separate institutional basis from the parallel Second Dáil, and an existence prior to the Free State. Do not conflate it with a newly independent sovereign country, later Ireland, or automatically with the revolutionary Irish Republic. Prefer original polity UUID recovery IF the user/independent review confirms separate effective transitional authority rather than an adequate government-context representation. Current writer expressly excludes this retirement reason. No fake national-name approval, no new duplicate UUID.",
+  "sources": [
+    {
+      "url": "https://celt.ucc.ie/published/E900003-004.html",
+      "locator": "Scheduled Treaty Article 17",
+      "fact": "Provisional arrangement for administration of Southern Ireland; transfer of requisite powers and machinery; time-limited."
+    },
+    {
+      "url": "https://api.parliament.uk/historic-hansard/commons/1922/mar/06/clause-1-provisions-for-giving-the-force",
+      "locator": "Clause 1(2), 6 March 1922",
+      "fact": "Legal transfer mechanism and legislative responsibility."
+    },
+    {
+      "url": "https://www.gov.ie/en/department-of-the-taoiseach/publications/second-d%C3%A1il/",
+      "source_id": "1c79f6f6-fad6-51e5-8c1a-3d9e5a6ddaa3",
+      "fact": "Dual system 16 Jan–9 Sep 1922; Collins chairman 16 Jan–22 Aug; sole government after fusion until 6 Dec."
+    },
+    {
+      "url": "https://prelive.oireachtas.ie/en/visit-and-learn/history-and-buildings/history-of-parliament-in-ireland/",
+      "fact": "Second Dáil continued alongside provisional government; Free State came into existence in December."
+    },
+    {
+      "url": "https://www.tandfonline.com/doi/full/10.1080/07907184.2024.2334491",
+      "fact": "Transitional government's actual policy-making and ambiguous authority; counterevidence to full sovereign independence."
+    }
+  ],
+  "archived_evidence": {
+    "retirement": {
+      "artifact": 11413954755,
+      "run": 37465423564,
+      "pr": 1933,
+      "committed": true,
+      "replay": false,
+      "owned": 2,
+      "external": 0
+    },
+    "original_and_relinked_activity": {
+      "artifact": 11414313447,
+      "run": 37461759445,
+      "pr": 1931,
+      "committed": true,
+      "replay": false
+    },
+    "baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "exact_persisted_activity_and_source_pairs_match_receipt": true,
+      "retired_polity_absent": true,
+      "source_count": 2,
+      "child_counts": 0
+    },
+    "spatial": {
+      "original_and_current_polity_region": "europe",
+      "subregion": "britain-ireland",
+      "activity_override_absent": true
+    }
+  },
+  "conditional_original_polity_recovery": {
+    "type": "restore_retired_polity",
+    "case_id": "restore-irish-provisional-authority-if-approved",
+    "expected_retirement": {
+      "retired_polity_id": "9f43ac5f-c96e-448c-81f8-112e2f6e8424",
+      "survivor_polity_id": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+      "canonical_key": "Provisional Government of Ireland",
+      "polity_type": "historical_polity",
+      "historicity": "historical",
+      "review_reason": "GOVERNANCE_CONTEXT_DUPLICATE_POLITY",
+      "source_request_id": "polity-retirement:ireland-family-obsolete-polities:2026-10-06:v1",
+      "source_case_id": "polity-retire:provisional-government-of-ireland-after-governance-context-migration"
+    },
+    "redirect_restore_review": null,
+    "restore_preferred_names": [
+      {
+        "id": "c79272ae-85e9-4b9a-a6e8-0fc171a0293a",
+        "polity_id": "9f43ac5f-c96e-448c-81f8-112e2f6e8424",
+        "locale": "en",
+        "name": "Provisional Government of Ireland",
+        "name_type": "canonical",
+        "is_preferred": true
+      },
+      {
+        "id": "346955f4-6677-4b43-99c0-64576d982e1a",
+        "polity_id": "9f43ac5f-c96e-448c-81f8-112e2f6e8424",
+        "locale": "ko",
+        "name": "아일랜드 임시정부",
+        "name_type": "display",
+        "is_preferred": true
+      }
+    ],
+    "restore_source_ids": [
+      "1c79f6f6-fad6-51e5-8c1a-3d9e5a6ddaa3"
+    ]
+  },
+  "conditional_activity_rewrite": {
+    "type": "rewrite_activity",
+    "case_id": "conditional-restore-collins-provisional-authority-owner",
+    "activity_id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+    "exact_before": {
+      "activity": {
+        "id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+        "person_id": "93bc6d48-f232-4555-bcd3-782791a2693f",
+        "polity_id": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "7c809f1f-37cf-4328-b2fa-57ba4357535a",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1922,
+        "activity_start_month": 1,
+        "activity_start_day": 16,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1922,
+        "activity_end_month": 8,
+        "activity_end_day": 22,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "Collins chaired the Provisional Government from 16 January 1922 until his death on 22 August 1922. ATLAS binds the Person Activity to the canonical Ireland successor-state lineage while preserving the Provisional Government itself as a first-class governance context rather than a duplicate Polity. The Irish Free State state-form begins on 6 December 1922, after Collins's death.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:d92300e3175a8f9e5401732ba0fa30fd72e354f5"
+        },
+        "content_hash": "fa070596b70082345ea2e977ff2443f2026f8700b611c64acef3240ce8a888d2"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+          "source_id": "1c79f6f6-fad6-51e5-8c1a-3d9e5a6ddaa3",
+          "source_locator_key": "https://www.gov.ie/en/department-of-the-taoiseach/publications/second-d%C3%A1il/"
+        },
+        {
+          "person_politics_id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+          "source_id": "33665350-df9c-4a61-b72b-31caab3a366c",
+          "source_locator_key": "https://catalogue.nli.ie/Record/vtls000508521/StaffViewMARC"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    "exact_after": {
+      "activity": {
+        "id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+        "person_id": "93bc6d48-f232-4555-bcd3-782791a2693f",
+        "polity_id": "9f43ac5f-c96e-448c-81f8-112e2f6e8424",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "7c809f1f-37cf-4328-b2fa-57ba4357535a",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1922,
+        "activity_start_month": 1,
+        "activity_start_day": 16,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1922,
+        "activity_end_month": 8,
+        "activity_end_day": 22,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "Collins chaired the Provisional Government from 16 January 1922 until his death on 22 August 1922. Established pursuant to Article 17 of the Anglo-Irish Treaty for transitional administration of Southern Ireland, it operated in parallel with the Second Dáil government and preceded the constitutional establishment of the Irish Free State on 6 December 1922. This record describes the provisional authority, not a presidency of the later Free State or a claim of fully independent sovereignty.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:d92300e3175a8f9e5401732ba0fa30fd72e354f5"
+        },
+        "content_hash": "fa070596b70082345ea2e977ff2443f2026f8700b611c64acef3240ce8a888d2"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+          "source_id": "1c79f6f6-fad6-51e5-8c1a-3d9e5a6ddaa3",
+          "source_locator_key": "https://www.gov.ie/en/department-of-the-taoiseach/publications/second-d%C3%A1il/"
+        },
+        {
+          "person_politics_id": "044a9859-9b91-4fc9-9b3a-d93507c0c517",
+          "source_id": "33665350-df9c-4a61-b72b-31caab3a366c",
+          "source_locator_key": "https://catalogue.nli.ie/Record/vtls000508521/StaffViewMARC"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    }
+  },
+  "governance_context_preservation": {
+    "context_id": "d756571a-c446-5011-8ac3-76e112c701b3",
+    "period_id": "7573d870-526c-51e5-9852-a4549da7f106",
+    "owner": "c9490230-d6cb-4f6b-a3ed-8baa0248c37e",
+    "dates": [
+      "1922-01-16",
+      "1922-12-05"
+    ],
+    "source_id": "1c79f6f6-fad6-51e5-8c1a-3d9e5a6ddaa3",
+    "source_locator_key": "https://www.gov.ie/en/department-of-the-taoiseach/publications/second-d%C3%A1il/",
+    "required": "Do not delete or leave duplicated misleading owner; exact live governance bundle and canonical safe context-owner handling required before declaring completion. Baseline A does not enumerate governance periods."
+  },
+  "verification": {
+    "restore_parser_rejected_both_missing_and_national_name_flag": [
+      "CORRECTION_POLITY_RESTORE_OP1_SURVIVOR_REDIRECT_REVIEW_REQUIRED",
+      "CORRECTION_POLITY_RESTORE_OP1_SURVIVOR_REDIRECT_REVIEW_REQUIRED"
+    ],
+    "conditional_rewrite_normalized": true,
+    "projected_core_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0
+    },
+    "stage2_governance_relink_supported": false
+  },
+  "gates": [
+    "Independent substantive classification and explicit restoration approval; #3095 not merged and no independent review submitted.",
+    "A reviewed narrow canonical restoration contract for misclassified context retirement, not a relaxation of the current national-name gate. Preserve original ledger and exact two original name IDs.",
+    "Fresh protected exact current activity/retirement/governance/context/source state, authorized dry-run/apply/readback; no live mutation by this file.",
+    "Retain Irish Republic 1919–1921 revolutionary Activity; no date or source changes. Do not invent Southern Ireland UUID."
+  ]
+}
