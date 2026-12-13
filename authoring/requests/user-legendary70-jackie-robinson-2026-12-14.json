@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-jackie-robinson-2026-12-14:v1",
+  "person": {
+    "canonical_name_en": "Jackie Robinson",
+    "display_name_ko": "재키 로빈슨",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Baseball player who broke the modern AL/NL color barrier",
+    "role_display_name_ko": "야구 선수·현대 메이저리그 인종 장벽 타파",
+    "start_year": 1947,
+    "end_year": 1947,
+    "start_month": 4,
+    "end_month": 4,
+    "start_day": 15,
+    "end_day": 15,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Jack Roosevelt Robinson (1919–1972) debuted for the Brooklyn Dodgers on 15 April 1947 at Ebbets Field. He broke the modern American/National League color barrier; this does not erase earlier Black major-league players or the Negro Leagues."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Baseball Hall of Fame — Robinson, Jackie",
+      "canonical_url": "https://baseballhall.org/hall-of-famers/robinson-jackie",
+      "citation_text": "Identity and exact date of National League debut."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Baseball Hall of Fame — The History of Baseball and Civil Rights in America",
+      "canonical_url": "https://baseballhall.org/civilrights",
+      "citation_text": "Earlier Black players and the 1947 color barrier breakthrough."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MLB — Greatest debut dates for baseball Hall of Famers",
+      "canonical_url": "https://www.mlb.com/news/greatest-debut-dates-for-baseball-hall-of-famers",
+      "citation_text": "Corroborates debut on 15 April 1947."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "재키 로빈슨",
+      "url": "https://namu.wiki/w/%EC%9E%AC%ED%82%A4%20%EB%A1%9C%EB%B9%88%EC%8A%A8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity verified via live catalog; event venue, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 06. Individual historical identity and representative achievement reviewed.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons: English/Korean variants and birth names screened; no matching identities.",
+    "domain_basis": "Existing canonical culture classification for sports (Muhammad Ali boxer and Jigoro Kano); no new taxonomy.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%9E%AC%ED%82%A4%20%EB%A1%9C%EB%B9%88%EC%8A%A8",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
