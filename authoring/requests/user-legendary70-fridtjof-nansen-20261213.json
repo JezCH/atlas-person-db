@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-fridtjof-nansen-20261213:v1",
+  "person": {
+    "canonical_name_en": "Fridtjof Nansen",
+    "display_name_ko": "프리드쇼프 난센",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+    "canonical_name_en": "Norway",
+    "display_name_ko": "노르웨이",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Polar explorer and scientific leader of the first Fram expedition",
+    "role_display_name_ko": "극지 탐험가·프람호 탐험 과학 책임자",
+    "start_year": 1893,
+    "end_year": 1896,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Fridtjof Nansen (1861–1930) led the scientific work of the first Fram expedition (1893–1896); Otto Sverdrup was ship captain. Nansen did not reach the North Pole. The expedition had Norwegian parliamentary and royal support during the union with Sweden. Norway is the affiliation, not a claim of Arctic territorial sovereignty. His subsequent diplomacy and humanitarian work are distinct activities."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fram Museum — The First Fram Expedition (1893–1896)",
+      "canonical_url": "https://frammuseum.no/en/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+      "citation_text": "Expedition dates, Nansen's scientific leadership and return to Norway."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Bergen — Fridtjof Nansen",
+      "canonical_url": "https://www.uib.no/en/arts-and-gardens/77660/fridtjof-nansen",
+      "citation_text": "Life dates and independent confirmation of the 1893–1896 polar journey."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Store norske leksikon — Fridtjof Nansen",
+      "canonical_url": "https://snl.no/Fridtjof_Nansen",
+      "citation_text": "Confirms Storting and royal support for the expedition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "프리드쇼프 난센",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%A6%AC%EB%93%9C%EC%87%BC%ED%94%84%20%EB%82%9C%EC%84%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 04; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 live canonical Person identity projection (2499 persons) checked against English/Korean names; polity catalog exact UUID confirmed.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%ED%94%84%EB%A6%AC%EB%93%9C%EC%87%BC%ED%94%84%20%EB%82%9C%EC%84%BC",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
