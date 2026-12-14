@@ -1,0 +1,95 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:restore-yugoslavia-sfry-national-name:2026-12-14:v1",
+  "release_order": 3117,
+  "evidence": {
+    "decision": "Restore exact original SFRY preferred national name after restoration of distinct actual Yugoslav national-name identities, under user policy #1895 comment 7466061917. Invert only the two verified preferred-name value changes of #3057. Yugoslavia/유고슬라비아 is a family-wide historical short form and cannot be assigned exclusively to the SFRY as a timeless identity alias; do not insert such aliases on this UUID. Existing canonical keys and phase labels preserved. Family-level search/navigation is a distinct presentation obligation, not an identity alias.",
+    "original_catalog": {
+      "artifact": 11468692640,
+      "run": 37591907469,
+      "pr": 2071,
+      "polity": {
+        "id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "canonical_key": "Socialist Federal Republic of Yugoslavia",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "original_names": [
+        {
+          "id": "270647bd-11ed-427e-9522-34eaae334ec9",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "locale": "en",
+          "name": "Socialist Federal Republic of Yugoslavia",
+          "is_preferred": true,
+          "name_type": "canonical"
+        },
+        {
+          "id": "0d3944c9-a9f8-4156-9749-8d85a5cab201",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "locale": "ko",
+          "name": "유고슬라비아 사회주의 연방공화국",
+          "is_preferred": true,
+          "name_type": "display"
+        }
+      ]
+    },
+    "committed_rename": {
+      "pr": 3057,
+      "run": 47631093878,
+      "artifact": 15980120434,
+      "committed": true,
+      "replay": false,
+      "baseline_digest": "sha256:d7f071d30e5d20adfe727d06ac392c65e2d57218228e309ee9b188446d0ab2fa",
+      "original_name_row_ids": [
+        "270647bd-11ed-427e-9522-34eaae334ec9",
+        "0d3944c9-a9f8-4156-9749-8d85a5cab201"
+      ]
+    },
+    "later_archive": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "matching_current_preferred_names": [
+        {
+          "id": "270647bd-11ed-427e-9522-34eaae334ec9",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "locale": "en",
+          "name": "Yugoslavia",
+          "is_preferred": true
+        },
+        {
+          "id": "0d3944c9-a9f8-4156-9749-8d85a5cab201",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "locale": "ko",
+          "name": "유고슬라비아",
+          "is_preferred": true
+        }
+      ],
+      "live_state_not_verified": true
+    },
+    "prerequisites": [
+      "Original three polity restores committed and verified, and exact historical Activity recovery committed/read back (parent branch polity/staged-yugoslavia-three-distinct-national-names-20261214, checkpoints 7679962776 and 7701442863).",
+      "Exact three historical designation owner relinks committed and verified; plan blob c1ba2813a7082378958e0760ba7dcc5305c3d898, release_order 3116. If included in same push the workflow sorts by release_order; do not merge or dispatch prior to all external dependencies and review gates.",
+      "Fresh protected exact live preferred-name row UUID/value and global collision checks, independent review, exact-head CI, normal rollback-only dry-run/apply/readback. Verify correct preferred labels on all restored owners and transition-day display."
+    ],
+    "scope": "Only two name values; no new aliases, rows, Sources, Person, Activity, spatial changes, deletion, or new polity. Do not replay #3057. Preserve 1918 Kingdom and FRY independent scope."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "restore-sfry-original-preferred-en",
+      "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+      "locale": "en",
+      "expected_name": "Yugoslavia",
+      "replacement_name": "Socialist Federal Republic of Yugoslavia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "restore-sfry-original-preferred-ko",
+      "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+      "locale": "ko",
+      "expected_name": "유고슬라비아",
+      "replacement_name": "유고슬라비아 사회주의 연방공화국"
+    }
+  ]
+}
