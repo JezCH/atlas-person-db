@@ -1,0 +1,365 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_yugoslavia_designation_owners_20261214_v1",
+  "as_of": "2026-12-14",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3116,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 comment 7466061917; restoration 7679962776; original Activity recovery 7701442863",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "original_committed_receipt": {
+      "pr": 2071,
+      "run": 37591907469,
+      "artifact": 11468692640,
+      "committed": true,
+      "replay": false,
+      "source_file": "atlas-correction-evidence/responses/yugoslavia-continuity-02-merge-into-sfry-20261007.v1_-apply.json",
+      "scope": "Three assert_polity_designation exact_after bundles copied from archived committed receipt, not a current database read."
+    },
+    "dependency": "Original three polity restores on polity/staged-yugoslavia-three-distinct-national-names-20261214 must be committed/read back first; #3102 exact owner-only validator must be merged before protected preflight. Fresh live exact-before and independent review mandatory. Preserve 1918 Kingdom, SFRY and all activities. Separate owner-only relink from original Activity restore to preserve exact retired Activity provenance.",
+    "boundary_policy": "Retain exact archived inclusive designation ends (1945-11-28, 1963-04-06) and original Activity transition-day endpoints (1945-11-29, 1963-04-07). The date overlap of Kingdom and DFY reflects regency/transitional government, not a claim of two internationally independent countries. Do not fabricate an hour or truncate the king's original abolition-day Activity. On actual runtime readback verify correct national-name fallback for transition-day Activity endpoints. Notes copied verbatim to satisfy exact owner-only contract; obsolete same-identity editorial wording requires separate notes-only correction, without changing dates or sources.",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-yugoslavia-kingdom-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "designation_type": "state_form",
+          "valid_from_year": 1929,
+          "valid_from_month": 10,
+          "valid_from_day": 3,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1945,
+          "valid_to_month": 11,
+          "valid_to_day": 28,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Kingdom of Yugoslavia is preserved as the monarchical state-form phase of the continuous Yugoslav international state identity from the 3 October 1929 renaming through the day before the Constituent Assembly abolished the monarchy on 29 November 1945. During the 1945 transition royal authority was exercised through a Regency while the united provisional government operated."
+        },
+        "names": [
+          {
+            "id": "5dab3756-a4b4-43c8-859b-22785ece1058",
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "locale": "en",
+            "name": "Kingdom of Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "51556fc3-bbcf-4c2e-97f5-5f3d5abf0394",
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "locale": "ko",
+            "name": "유고슬라비아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "source_id": "472f87f0-3b5b-4a3c-b840-44995de279e8",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d1046"
+          },
+          {
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "source_id": "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+            "source_locator_key": "https://arhivyu.rs/en/izlozbe/stalna-izlozba"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+          "polity_id": "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+          "designation_type": "state_form",
+          "valid_from_year": 1929,
+          "valid_from_month": 10,
+          "valid_from_day": 3,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1945,
+          "valid_to_month": 11,
+          "valid_to_day": 28,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Kingdom of Yugoslavia is preserved as the monarchical state-form phase of the continuous Yugoslav international state identity from the 3 October 1929 renaming through the day before the Constituent Assembly abolished the monarchy on 29 November 1945. During the 1945 transition royal authority was exercised through a Regency while the united provisional government operated."
+        },
+        "names": [
+          {
+            "id": "5dab3756-a4b4-43c8-859b-22785ece1058",
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "locale": "en",
+            "name": "Kingdom of Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "51556fc3-bbcf-4c2e-97f5-5f3d5abf0394",
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "locale": "ko",
+            "name": "유고슬라비아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "source_id": "472f87f0-3b5b-4a3c-b840-44995de279e8",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d1046"
+          },
+          {
+            "polity_designation_id": "8ace1e30-f31a-497a-99cb-bac9240af269",
+            "source_id": "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+            "source_locator_key": "https://arhivyu.rs/en/izlozbe/stalna-izlozba"
+          }
+        ]
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-yugoslavia-dfy-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "e04a36c5-e342-4302-a455-717059df41ae",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "designation_type": "official_name",
+          "valid_from_year": 1945,
+          "valid_from_month": 3,
+          "valid_from_day": 7,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1945,
+          "valid_to_month": 11,
+          "valid_to_day": 28,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Democratic Federal Yugoslavia is preserved as the official-name phase associated with the united provisional government formed on 7 March 1945 through the day before proclamation of the Federal People's Republic on 29 November 1945. The partial overlap with the Kingdom state-form designation reflects the 1945 Regency transition rather than separate sovereign state identity."
+        },
+        "names": [
+          {
+            "id": "05de26aa-056f-4856-bd56-cc5240b49c64",
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "locale": "en",
+            "name": "Democratic Federal Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "c3e68e23-d3ae-40b2-a131-b27b55d37f2c",
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "locale": "ko",
+            "name": "민주연방 유고슬라비아",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "source_id": "116d939e-cb97-4db8-bd2f-a656b7696978",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d964"
+          },
+          {
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "source_id": "472f87f0-3b5b-4a3c-b840-44995de279e8",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d1046"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e04a36c5-e342-4302-a455-717059df41ae",
+          "polity_id": "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109",
+          "designation_type": "official_name",
+          "valid_from_year": 1945,
+          "valid_from_month": 3,
+          "valid_from_day": 7,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1945,
+          "valid_to_month": 11,
+          "valid_to_day": 28,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Democratic Federal Yugoslavia is preserved as the official-name phase associated with the united provisional government formed on 7 March 1945 through the day before proclamation of the Federal People's Republic on 29 November 1945. The partial overlap with the Kingdom state-form designation reflects the 1945 Regency transition rather than separate sovereign state identity."
+        },
+        "names": [
+          {
+            "id": "05de26aa-056f-4856-bd56-cc5240b49c64",
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "locale": "en",
+            "name": "Democratic Federal Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "c3e68e23-d3ae-40b2-a131-b27b55d37f2c",
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "locale": "ko",
+            "name": "민주연방 유고슬라비아",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "source_id": "116d939e-cb97-4db8-bd2f-a656b7696978",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d964"
+          },
+          {
+            "polity_designation_id": "e04a36c5-e342-4302-a455-717059df41ae",
+            "source_id": "472f87f0-3b5b-4a3c-b840-44995de279e8",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d1046"
+          }
+        ]
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-yugoslavia-fpry-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "designation_type": "official_name",
+          "valid_from_year": 1945,
+          "valid_from_month": 11,
+          "valid_from_day": 29,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1963,
+          "valid_to_month": 4,
+          "valid_to_day": 6,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Federal People's Republic of Yugoslavia is preserved as the official-name phase of the continuous Yugoslav state from proclamation of the republic on 29 November 1945 through 6 April 1963. The Constitution of 7 April 1963 renamed the state the Socialist Federal Republic of Yugoslavia."
+        },
+        "names": [
+          {
+            "id": "11573296-39af-41bc-86bc-759ac701cedc",
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "locale": "en",
+            "name": "Federal People's Republic of Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "9eb84628-ece2-4f08-8b6b-425f1c4c7733",
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "locale": "ko",
+            "name": "유고슬라비아 연방인민공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "source_id": "472f87f0-3b5b-4a3c-b840-44995de279e8",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d1046"
+          },
+          {
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "source_id": "dbe1dd9f-eec8-4e39-99a3-523e689c51bc",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+          "polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+          "designation_type": "official_name",
+          "valid_from_year": 1945,
+          "valid_from_month": 11,
+          "valid_from_day": 29,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1963,
+          "valid_to_month": 4,
+          "valid_to_day": 6,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Federal People's Republic of Yugoslavia is preserved as the official-name phase of the continuous Yugoslav state from proclamation of the republic on 29 November 1945 through 6 April 1963. The Constitution of 7 April 1963 renamed the state the Socialist Federal Republic of Yugoslavia."
+        },
+        "names": [
+          {
+            "id": "11573296-39af-41bc-86bc-759ac701cedc",
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "locale": "en",
+            "name": "Federal People's Republic of Yugoslavia",
+            "is_preferred": true
+          },
+          {
+            "id": "9eb84628-ece2-4f08-8b6b-425f1c4c7733",
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "locale": "ko",
+            "name": "유고슬라비아 연방인민공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "source_id": "472f87f0-3b5b-4a3c-b840-44995de279e8",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1945v05/d1046"
+          },
+          {
+            "polity_designation_id": "6c011530-c417-4bc9-a4de-a5f5ac4b40fd",
+            "source_id": "dbe1dd9f-eec8-4e39-99a3-523e689c51bc",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_relinks": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
