@@ -1,0 +1,632 @@
+{
+  "schema": "atlas-historical-activity-exact-restoration-prebinding/v1",
+  "as_of": "2026-12-14",
+  "status": "REVIEWED_ARCHIVED_BUNDLES_NOT_LIVE_EXECUTABLE",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "exact_live_snapshot_digest": null,
+  "manifest_sha256": null,
+  "decision_authority": "#1895 comment 7466061917; original polity restoration checkpoint 7679962776",
+  "evidence": {
+    "retired_original_receipt": {
+      "pr": 2069,
+      "run": 37591326595,
+      "artifact": 11468762565,
+      "committed": true,
+      "replay": false
+    },
+    "merged_activity_receipt": {
+      "pr": 2071,
+      "run": 37591907469,
+      "artifact": 11468692640,
+      "committed": true,
+      "replay": false
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "all_three_survivor_persisted_fields_and_normalized_source_pairs_match": true,
+      "both_retired_ids_absent": true,
+      "all_three_child_counts_zero": true,
+      "prior_source_transfer_after_equals_merge_before": true,
+      "all_three_survivor_owner_activities_accounted_for": true
+    },
+    "original_polity_restore_blob": "ce7b7cd35af780f8864b2b56bbbc7cf6d5a2e4f0",
+    "spatial": {
+      "region": "europe",
+      "subregion": "balkans",
+      "static_bindings_present": true,
+      "post_apply_actual_placement_required": true
+    }
+  },
+  "archived_exact_operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-peter-ii-kingdom-owner",
+      "activity_id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+      "exact_before": {
+        "activity": {
+          "id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+          "person_id": "d429e592-9bd0-42fa-87c5-1c4465d5c573",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+          "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+          "activity_start": 1934,
+          "activity_start_month": 10,
+          "activity_start_day": 9,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1945,
+          "activity_end_month": 11,
+          "activity_end_day": 29,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Peter II was King of Yugoslavia from 9 October 1934 until the Constituent Assembly abolished the monarchy on 29 November 1945. The monarchy continued in exile after the Axis invasion and in 1945 royal powers were exercised through a Regency while the united provisional Yugoslav government operated. ATLAS preserves his kingship as a distinct role within the same internationally continuous Yugoslav polity identity.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:0449c20e0adce8d0ddffc3863a46b9b6a4d659d0"
+          },
+          "content_hash": "5e88ae4fd52e016816ad07fb4a47521c7a390df75de4dd520356bbdb8f1559f8"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+            "source_id": "6b4de1c1-3b7d-44e9-a048-9eb668bcdd07",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Peter_II_of_Yugoslavia"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "exact_after": {
+        "activity": {
+          "id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+          "person_id": "d429e592-9bd0-42fa-87c5-1c4465d5c573",
+          "polity_id": "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+          "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+          "activity_start": 1934,
+          "activity_start_month": 10,
+          "activity_start_day": 9,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1945,
+          "activity_end_month": 11,
+          "activity_end_day": 29,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Peter II was King of Yugoslavia from 9 October 1934 until the Constituent Assembly abolished the monarchy on 29 November 1945. The monarchy continued in exile after the Axis invasion and in 1945 royal powers were exercised through a Regency while the united provisional Yugoslav government operated. ATLAS assigns his kingship to the Kingdom of Yugoslavia, preserving the original abolition-day endpoint and distinguishing the concurrent transitional government.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:0449c20e0adce8d0ddffc3863a46b9b6a4d659d0"
+          },
+          "content_hash": "5e88ae4fd52e016816ad07fb4a47521c7a390df75de4dd520356bbdb8f1559f8"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+            "source_id": "6b4de1c1-3b7d-44e9-a048-9eb668bcdd07",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Peter_II_of_Yugoslavia"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      }
+    },
+    {
+      "type": "split_activity",
+      "case_id": "restore-tito-dfy-prime-minister-original-fragment",
+      "activity_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+      "exact_before": {
+        "activity": {
+          "id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+          "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1945,
+          "activity_start_month": 3,
+          "activity_start_day": 7,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1953,
+          "activity_end_month": 1,
+          "activity_end_day": 14,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Josip Broz Tito headed the united Yugoslav government continuously from 7 March 1945 until 14 January 1953, when the constitutional arrangement created the presidency and he became President of the Republic. The 29 November 1945 abolition of the monarchy and proclamation of the Federal People's Republic changed Yugoslavia's constitutional form and official name but did not interrupt this Prime Minister tenure or the state's international legal identity.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:josip-broz-tito:fpry:prime-minister:1945-1953:v1"
+          },
+          "content_hash": "5aa703f8b84dafb5a36711e45c82d46112fb0da4e76f7212b27d0063a8644868"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "0184717f-1c05-4e13-9dd1-5a177c37ddf4",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/licnosti"
+          },
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "08816c4e-95eb-4dc4-bcbb-912b68992a1a",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          },
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "c0329ec6-86d3-4e13-9147-3d82e80e2ccd",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/licnosti"
+          },
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "fe591c1e-2823-4017-8dc9-402c980cae92",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "survivor_fragment": {
+        "activity": {
+          "id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+          "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+          "polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1945,
+          "activity_start_month": 11,
+          "activity_start_day": 29,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1953,
+          "activity_end_month": 1,
+          "activity_end_day": 14,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "After proclamation of the Federal People's Republic of Yugoslavia on 29 November 1945, Tito continued as head of government. ATLAS ends this Prime Minister Activity on 14 January 1953 when the new constitutional arrangement created the presidency and Tito became President of the Republic; his continuing head-of-government functions after that date are not duplicated because the presidency is the primary sovereign Activity shown for the same period.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:josip-broz-tito:fpry:prime-minister:1945-1953:v1"
+          },
+          "content_hash": "5aa703f8b84dafb5a36711e45c82d46112fb0da4e76f7212b27d0063a8644868"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "0184717f-1c05-4e13-9dd1-5a177c37ddf4",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/licnosti"
+          },
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "08816c4e-95eb-4dc4-bcbb-912b68992a1a",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          },
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "c0329ec6-86d3-4e13-9147-3d82e80e2ccd",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/licnosti"
+          },
+          {
+            "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+            "source_id": "fe591c1e-2823-4017-8dc9-402c980cae92",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "new_fragments": [
+        {
+          "activity": {
+            "id": "b28b7cdd-58a9-45cf-a517-002548e53741",
+            "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+            "polity_id": "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109",
+            "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+            "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+            "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+            "activity_start": 1945,
+            "activity_start_month": 3,
+            "activity_start_day": 7,
+            "activity_start_granularity": "day",
+            "activity_start_certainty": "exact",
+            "activity_start_calendar": "gregorian",
+            "activity_end": 1945,
+            "activity_end_month": 11,
+            "activity_end_day": 29,
+            "activity_end_granularity": "day",
+            "activity_end_certainty": "exact",
+            "activity_end_calendar": "gregorian",
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "notes": "Tito headed the joint Provisional Government of Democratic Federal Yugoslavia from its formation on 7 March 1945 until the monarchy was abolished and the Federal People's Republic of Yugoslavia was proclaimed on 29 November 1945. ATLAS separates this constitutional phase from the subsequent FPRY.",
+            "source_locator": {
+              "kind": "stage2_native_authoring",
+              "operation": "create",
+              "request_id": "authoring:josip-broz-tito:dfy:prime-minister:1945:v1"
+            },
+            "content_hash": "e84744fd701eae688e288347c6264768f35c5e9e1149c823c5d1eff527106616"
+          },
+          "normalized_source_links": [
+            {
+              "person_politics_id": "b28b7cdd-58a9-45cf-a517-002548e53741",
+              "source_id": "08816c4e-95eb-4dc4-bcbb-912b68992a1a",
+              "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+            },
+            {
+              "person_politics_id": "b28b7cdd-58a9-45cf-a517-002548e53741",
+              "source_id": "c0329ec6-86d3-4e13-9147-3d82e80e2ccd",
+              "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/licnosti"
+            }
+          ],
+          "chronology_claims": [],
+          "relationship_descriptions": [],
+          "source_copy_policy": "DO_NOT_COPY_EXISTING"
+        }
+      ],
+      "gap_overlap_policy": "Preserve original archived transition day on both fragments, 1945-11-29: the republic was proclaimed that day and the same premiership continued. Shared date at day precision is a transition, not proof of simultaneous independent office-holding or an extra day of rule. Do not invent an hour or silently shift the original endpoint."
+    },
+    {
+      "type": "split_activity",
+      "case_id": "restore-tito-fpry-president-original-fragment",
+      "activity_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+      "exact_before": {
+        "activity": {
+          "id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+          "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1953,
+          "activity_start_month": 1,
+          "activity_start_day": 14,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1980,
+          "activity_end_month": 5,
+          "activity_end_day": 4,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Josip Broz Tito served continuously as President of Yugoslavia from 14 January 1953 until his death on 4 May 1980. The Constitution of 7 April 1963 renamed the state the Socialist Federal Republic of Yugoslavia but did not interrupt his presidency or create a new international state identity.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:josip-broz-tito:sfry:president:1963-1980:v1"
+          },
+          "content_hash": "79481e6ce4f6ae33c67b238fef1f9dbb750a1c8a22a315dd118492e698fb915b"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "dbe1dd9f-eec8-4e39-99a3-523e689c51bc",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          },
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "f2ce96c3-b751-4a25-8e50-e3e67055d289",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/broz-josip-tito"
+          },
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "f8fc5f32-2479-41bc-96dc-d991a61f899d",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/broz-josip-tito"
+          },
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "fd71b3ef-e0e6-460e-a1ef-d0ba9cb28051",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "survivor_fragment": {
+        "activity": {
+          "id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+          "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+          "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1963,
+          "activity_start_month": 4,
+          "activity_start_day": 7,
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end": 1980,
+          "activity_end_month": 5,
+          "activity_end_day": 4,
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "The 7 April 1963 constitution renamed the state the Socialist Federal Republic of Yugoslavia. Tito remained President through this constitutional phase until his death on 4 May 1980; he was made president without a term limit in the 1974 constitutional framework.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:josip-broz-tito:sfry:president:1963-1980:v1"
+          },
+          "content_hash": "79481e6ce4f6ae33c67b238fef1f9dbb750a1c8a22a315dd118492e698fb915b"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "dbe1dd9f-eec8-4e39-99a3-523e689c51bc",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          },
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "f2ce96c3-b751-4a25-8e50-e3e67055d289",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/broz-josip-tito"
+          },
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "f8fc5f32-2479-41bc-96dc-d991a61f899d",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/broz-josip-tito"
+          },
+          {
+            "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+            "source_id": "fd71b3ef-e0e6-460e-a1ef-d0ba9cb28051",
+            "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": []
+      },
+      "new_fragments": [
+        {
+          "activity": {
+            "id": "b6bffad6-0c68-4b22-b548-01952ccf25bc",
+            "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+            "polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+            "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+            "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+            "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+            "activity_start": 1953,
+            "activity_start_month": 1,
+            "activity_start_day": 14,
+            "activity_start_granularity": "day",
+            "activity_start_certainty": "exact",
+            "activity_start_calendar": "gregorian",
+            "activity_end": 1963,
+            "activity_end_month": 4,
+            "activity_end_day": 7,
+            "activity_end_granularity": "day",
+            "activity_end_certainty": "exact",
+            "activity_end_calendar": "gregorian",
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "notes": "Tito became President of Yugoslavia on 14 January 1953. This Activity remains under the Federal People's Republic of Yugoslavia until 7 April 1963, when the new constitution formally renamed the state the Socialist Federal Republic of Yugoslavia.",
+            "source_locator": {
+              "kind": "stage2_native_authoring",
+              "operation": "create",
+              "request_id": "authoring:josip-broz-tito:fpry:president:1953-1963:v1"
+            },
+            "content_hash": "1abec55b8dc73eaa05209b270a348a64127be0fbaa979f053d47eaa15ca10a90"
+          },
+          "normalized_source_links": [
+            {
+              "person_politics_id": "b6bffad6-0c68-4b22-b548-01952ccf25bc",
+              "source_id": "dbe1dd9f-eec8-4e39-99a3-523e689c51bc",
+              "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+            },
+            {
+              "person_politics_id": "b6bffad6-0c68-4b22-b548-01952ccf25bc",
+              "source_id": "f8fc5f32-2479-41bc-96dc-d991a61f899d",
+              "source_locator_key": "https://www.enciklopedija.hr/clanak/broz-josip-tito"
+            }
+          ],
+          "chronology_claims": [],
+          "relationship_descriptions": [],
+          "source_copy_policy": "DO_NOT_COPY_EXISTING"
+        }
+      ],
+      "gap_overlap_policy": "Preserve original archived transition day on both fragments, 1963-04-07: constitutional renaming, continuous presidency. Shared day is a transition, not simultaneous independent presidencies. No invented time or artificial endpoint adjustment."
+    }
+  ],
+  "original_premerge_survivor_bundles": [
+    {
+      "activity": {
+        "id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+        "person_id": "d429e592-9bd0-42fa-87c5-1c4465d5c573",
+        "polity_id": "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1934,
+        "activity_start_month": 10,
+        "activity_start_day": 9,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1945,
+        "activity_end_month": 11,
+        "activity_end_day": 29,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "Peter II became king after Alexander I's assassination on 9 October 1934, initially under a regency because he was a minor. The monarchy continued in exile after the Axis invasion until the Yugoslav constituent assembly abolished it on 29 November 1945.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:0449c20e0adce8d0ddffc3863a46b9b6a4d659d0"
+        },
+        "content_hash": "5e88ae4fd52e016816ad07fb4a47521c7a390df75de4dd520356bbdb8f1559f8"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "0aad25a7-56f6-4c3b-8c3c-7aabf5762183",
+          "source_id": "6b4de1c1-3b7d-44e9-a048-9eb668bcdd07",
+          "source_locator_key": "https://en.wikipedia.org/wiki/Peter_II_of_Yugoslavia"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    {
+      "activity": {
+        "id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+        "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+        "polity_id": "eac9dcd3-f388-48bc-a89b-8750fa5f7750",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1945,
+        "activity_start_month": 11,
+        "activity_start_day": 29,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1953,
+        "activity_end_month": 1,
+        "activity_end_day": 14,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "After proclamation of the Federal People's Republic of Yugoslavia on 29 November 1945, Tito continued as head of government. ATLAS ends this Prime Minister Activity on 14 January 1953 when the new constitutional arrangement created the presidency and Tito became President of the Republic; his continuing head-of-government functions after that date are not duplicated because the presidency is the primary sovereign Activity shown for the same period.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "authoring:josip-broz-tito:fpry:prime-minister:1945-1953:v1"
+        },
+        "content_hash": "5aa703f8b84dafb5a36711e45c82d46112fb0da4e76f7212b27d0063a8644868"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+          "source_id": "0184717f-1c05-4e13-9dd1-5a177c37ddf4",
+          "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/licnosti"
+        },
+        {
+          "person_politics_id": "f8f25787-fc27-4a77-84e6-2888f2aa5a40",
+          "source_id": "fe591c1e-2823-4017-8dc9-402c980cae92",
+          "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    {
+      "activity": {
+        "id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+        "person_id": "d1698f13-2e02-427b-a4a9-33074f0b51ab",
+        "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1963,
+        "activity_start_month": 4,
+        "activity_start_day": 7,
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end": 1980,
+        "activity_end_month": 5,
+        "activity_end_day": 4,
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes": "The 7 April 1963 constitution renamed the state the Socialist Federal Republic of Yugoslavia. Tito remained President through this constitutional phase until his death on 4 May 1980; he was made president without a term limit in the 1974 constitutional framework.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "authoring:josip-broz-tito:sfry:president:1963-1980:v1"
+        },
+        "content_hash": "79481e6ce4f6ae33c67b238fef1f9dbb750a1c8a22a315dd118492e698fb915b"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+          "source_id": "f2ce96c3-b751-4a25-8e50-e3e67055d289",
+          "source_locator_key": "https://www.enciklopedija.hr/clanak/broz-josip-tito"
+        },
+        {
+          "person_politics_id": "5d506d43-6518-426f-b3de-8e5877cf8bb4",
+          "source_id": "fd71b3ef-e0e6-460e-a1ef-d0ba9cb28051",
+          "source_locator_key": "https://www.arhivyu.rs/en/leksikon-jugoslavije/konstitutivni_akti_jugoslavije"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    }
+  ],
+  "projected_core_delta": {
+    "activities": 2,
+    "activity_sources": 4,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0
+  },
+  "remaining": [
+    {
+      "designation_ids": [
+        "8ace1e30-f31a-497a-99cb-bac9240af269",
+        "e04a36c5-e342-4302-a455-717059df41ae",
+        "6c011530-c417-4bc9-a4de-a5f5ac4b40fd"
+      ],
+      "owners": [
+        "a098ffac-513d-4847-9a59-8d45c6b31cc3",
+        "9f47c3c0-dcbd-4f9e-ace4-24272e1e9109",
+        "eac9dcd3-f388-48bc-a89b-8750fa5f7750"
+      ],
+      "action": "Separate exact owner relink and notes review, retain original name/source IDs and existing period precision. Before application examine shared-day interpretation versus display designation end-day convention."
+    },
+    "SFRY original preferred-name recovery; separate current exact name/alias review.",
+    "1929/1945/1963 succession relationships: current vocabulary authorization and exact sources required; no guessed IDs."
+  ],
+  "gates": [
+    "Actual three original polity restores must commit/read back first.",
+    "Keep all current 9 source pairs on original Activity UUIDs; add exact 2+2 archived original pairs to restored Activity UUIDs, not generic copies. Generic plan synthesizer copies provenance and is unsuitable for these two historical rows.",
+    "Keep original content hashes, source_locator and source links. Prior #2069/#2071 receipts immutable; no obsolete replay.",
+    "Exact current protected state and absence checks, current source IDs, child/context dependencies, raw manifest hash, independent review, rollback-only dry_run/apply/readback. Shared-day historical convention must be checked in actual runtime, not silently altered.",
+    "No new person or Source, no deletion, no changes to already restored 1918 kingdom or other work. This file is non-executable and outside correction request paths."
+  ]
+}
