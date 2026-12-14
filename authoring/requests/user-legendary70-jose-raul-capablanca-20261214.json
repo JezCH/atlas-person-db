@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-jose-raul-capablanca-20261214:v1",
+  "person": {
+    "canonical_name_en": "José Raúl Capablanca",
+    "display_name_ko": "호세 라울 카파블랑카",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b9166088-bab0-4cd3-a8d0-bf2c7cb102c5",
+    "canonical_name_en": "Cuba",
+    "display_name_ko": "쿠바",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Chess world champion",
+    "role_display_name_ko": "체스 세계 챔피언",
+    "start_year": 1921,
+    "end_year": 1921,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "José Raúl Capablanca (1888–1942) defeated Emanuel Lasker in Havana in 1921 to become world chess champion. Year granularity denotes that title victory, not his full career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIDE — World Champions Timeline",
+      "canonical_url": "https://worldchesschampionship2023.fide.com/chess-champions",
+      "citation_text": "Life dates, 1921 Havana match and victory."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chess.com — World Chess Champions List",
+      "canonical_url": "https://www.chess.com/article/view/world-chess-champions",
+      "citation_text": "1921–1927 championship tenure and victory over Lasker."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "호세 라울 카파블랑카",
+      "url": "https://namu.wiki/w/%ED%98%B8%EC%84%B8%20%EB%9D%BC%EC%9A%B8%20%EC%B9%B4%ED%8C%8C%EB%B8%94%EB%9E%91%EC%B9%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%98%B8%EC%84%B8%20%EB%9D%BC%EC%9A%B8%20%EC%B9%B4%ED%8C%8C%EB%B8%94%EB%9E%91%EC%B9%B4",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}
