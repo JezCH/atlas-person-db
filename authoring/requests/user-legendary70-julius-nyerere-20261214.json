@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-julius-nyerere-20261214:v1",
+  "person": {
+    "canonical_name_en": "Julius Nyerere",
+    "display_name_ko": "줄리어스 니에레레",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "31062c39-be42-400b-87f5-ee06c8c86ad3",
+    "canonical_name_en": "United Republic of Tanzania",
+    "display_name_ko": "탄자니아 연합공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1964,
+    "end_year": 1985,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Julius Kambarage Nyerere (1922–1999) was president of the united state from its formation in 1964 until retirement in 1985. Earlier Tanganyika offices are distinct and are not included in this interval."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "East African Community — Mwalimu Julius Kambarage Nyerere biography",
+      "canonical_url": "https://www.eac.int/about-ncpr/julius-nyerere-biography",
+      "citation_text": "Life dates and presidency of the united state, 1964–1985."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "State House of Tanzania — Mwalimu Julius Kambarage Nyerere",
+      "canonical_url": "https://www.ikulu.go.tz/administration/profile/4",
+      "citation_text": "Official presidential biography and term 1964–1985."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oxford Research Encyclopedia of African History — Julius Nyerere: Tanzanian President, Statesman, and Intellectual",
+      "canonical_url": "https://doi.org/10.1093/acrefore/9780190277734.013.128",
+      "citation_text": "Historical context and distinction between Tanganyika and Tanzania."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "줄리어스 니에레레",
+      "url": "https://namu.wiki/w/%EC%A4%84%EB%A6%AC%EC%96%B4%EC%8A%A4%20%EB%8B%88%EC%97%90%EB%A0%88%EB%A0%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified via live polity catalog; no new polity created."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 08. Individual historical identity and representative activity reviewed.",
+    "production_screen": "2026-12-14 canonical live identity projection 2522 persons: English names screened; no matching Nyerere or Suvorov.",
+    "domain_basis": "Head of state; governance is the established representative domain.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A4%84%EB%A6%AC%EC%96%B4%EC%8A%A4%20%EB%8B%88%EC%97%90%EB%A0%88%EB%A0%88",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
