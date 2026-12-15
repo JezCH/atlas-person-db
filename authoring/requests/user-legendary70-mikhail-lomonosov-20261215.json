@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-mikhail-lomonosov-20261215:v1",
+  "registration_candidate_id": "gp-20260921-094",
+  "person": {
+    "canonical_name_en": "Mikhail Lomonosov",
+    "display_name_ko": "미하일 로모노소프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-15",
+    "life_status_basis": "documented_death",
+    "representative_domain": "knowledge",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Scientist and co-founder of Moscow University",
+    "role_display_name_ko": "과학자·모스크바대학교 공동 설립자",
+    "start_year": 1755,
+    "end_year": 1755,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Mikhail Vasilyevich Lomonosov (1711–1765) helped establish Moscow University in 1755; the university attributes the project to his scientific and educational initiative, Ivan Shuvalov's support and Empress Elizabeth's patronage. This does not imply sole founding."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Moscow State University — History and traditions",
+      "canonical_url": "https://openday.msu.ru/en/history",
+      "citation_text": "Life dates, scientific identity and establishment in 1755."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Moscow State University chronicle — About Moscow State University",
+      "canonical_url": "https://www.letopis.msu.ru/content/about-moscow-state-university",
+      "citation_text": "Lomonosov as one of the founders; Shuvalov and Elizabeth's contributions."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-15",
+      "document_title": "미하일 로모노소프",
+      "url": "https://namu.wiki/w/%EB%AF%B8%ED%95%98%EC%9D%BC%20%EB%A1%9C%EB%AA%A8%EB%85%B8%EC%86%8C%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing historical Russia UUID previously verified against live polity API; no invented coordinates."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; reuse original approved candidate identity from #1374.",
+    "production_screen": "Live 2524-person identity projection checked 2026-12-15; no matching English or Korean name.",
+    "domain_basis": "Original APPROVED/TIMELINE_ELIGIBLE candidate classification in #1374.",
+    "namuwiki_evidence_method": "Indexed exact mirror identity verified; no direct original access claim.",
+    "namuwiki_evidence_url": "https://namu.moe/w/미하일%20로모노소프",
+    "phfc_status": "No PHFC-4.3 completion claim."
+  }
+}
