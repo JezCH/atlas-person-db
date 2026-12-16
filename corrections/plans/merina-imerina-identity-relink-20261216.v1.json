@@ -1,0 +1,154 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "merina_imerina_identity_relink_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_SAME_POLITY_ALTERNATE_HISTORICAL_LABEL",
+  "release_order": 3153,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User #1895 7466061917 genuine same polity names and actual national-name distinction; 2026-12-03 genuine orphan duplicate retirement authority.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": {
+      "artifact": 16998283975,
+      "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+      "scope": "Actual Dec16 12:35 UTC snapshot, both UUIDs live, Radama and Andrianampoinimerina each one Activity."
+    },
+    "historical_sources": [
+      "https://academic.oup.com/edited-volume/61663/chapter-abstract/553498660",
+      "https://www.cambridge.org/core/journals/history-in-africa/article/abs/radamas-smile-domestic-challenges-to-royal-ideology-in-early-nineteenthcentury-imerina/1EAF94F6AE7F88DCB8421604665991BB",
+      "https://www.larousse.fr/encyclopedie/personnage/Radama_I_er/140148"
+    ],
+    "decision": "Imerina is the highland kingdom and Merina its people/adjectival historical label. Academic sources describe Radama I as ruler of Imerina and its expansion in the 1820s, not a new state created upon accession in 1810. Proposed existing Imerina survivor for the two entries. The 1817 British recognition of Radama as King of Madagascar and Kingdom of Madagascar UUID b1bf3f84-bc3a-44cb-996b-98f006edba10 require separate primary-source national-name adjudication; this plan does not assume that label is an actual distinct national name nor merge it. Before releasing this full-term relink, confirm 1817 recognition does not warrant a source-backed split. Preserve alternate names and verify owned/external dependencies before retirement.",
+    "exact_activity_source_pairs": [
+      {
+        "source_id": "86666c92-40c3-4c25-a577-8a700f131c2b",
+        "source_locator_key": "https://www.larousse.fr/encyclopedie/personnage/Radama_I_er/140148"
+      }
+    ],
+    "exact_activity_observation": {
+      "id": "f7c3d2eb-ecfd-413e-be32-ae0c791ade0b",
+      "notes": "Radama I succeeded Andrianampoinimerina in 1810 and reigned until his death in 1828. ATLAS binds the reign to the Merina kingdom, whose power he greatly expanded across Madagascar, rather than retroactively treating all unconquered parts of the island as direct rule from the start.",
+      "source_locator": {
+        "kind": "stage2_native_authoring",
+        "operation": "create",
+        "request_id": "human-v6.1:cd95a0488ae8bd919f2daf6538868797fa1db099"
+      },
+      "content_hash": "f75906d4f84de228e4cdb0ecd7425e817ef5a79bd8ad7259e1d904e9f70b6646",
+      "chronology_claim_count": 0,
+      "description_count": 0
+    },
+    "spatial": {
+      "current_source": "atlas-polity-spatial-index.json",
+      "ref": "1f2e37ed714860c4a52fb1fb7e14db056d26365e",
+      "from": {
+        "region": "africa",
+        "subregion": "horn-of-africa"
+      },
+      "to": {
+        "region": "africa",
+        "subregion": "east-africa"
+      },
+      "note": "Current Merina Horn of Africa assignment is geographically incorrect for Madagascar. Existing Imerina East Africa is consistent with project regional classification. Verify compile/readback and no loss of temporal or place evidence; no P14 geometry."
+    },
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "merina-radama-imerina-relink",
+      "activity_id": "f7c3d2eb-ecfd-413e-be32-ae0c791ade0b",
+      "baseline_before": {
+        "person_id": "127949b3-34e4-4870-b963-015b6442e5e2",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start": 1810,
+        "activity_end": 1828,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_start_detail": {
+          "year": 1810,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1828,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "polity_id": "4f2dc07e-84ff-4704-bcc6-ac43114615bb",
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "127949b3-34e4-4870-b963-015b6442e5e2",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start": 1810,
+        "activity_end": 1828,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_start_detail": {
+          "year": 1810,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1828,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_id": "f7c3d2eb-ecfd-413e-be32-ae0c791ade0b",
+        "polity_id": "77dd0282-ccf0-406b-b261-32d1270a72e5",
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
