@@ -1,0 +1,271 @@
+{
+  "schema": "atlas-historical-activity-exact-restoration-prebinding/v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_ARCHIVED_BUNDLES_NOT_LIVE_EXECUTABLE",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "exact_live_snapshot_digest": null,
+  "manifest_sha256": null,
+  "decision_authority": "#1895 7466061917 actual national-name rule; original Union restore branch a9fd4e8c4a65f1662db3d2d7eec04199affc6ca4",
+  "evidence": {
+    "retired_original_receipt": {
+      "pr": 1941,
+      "run": 37475436401,
+      "artifact": 11419450338,
+      "request_id": "south_africa_continuity_verwoerd_boundary_retirement_20261006_v1",
+      "committed": true,
+      "replay": false
+    },
+    "merged_activity_receipt": {
+      "run": 37476473097,
+      "artifact": 11419745348,
+      "committed": true,
+      "replay": false
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "survivor_fields_and_three_source_pairs_match_committed_merge_receipt": true,
+      "retired_activity_absent": true
+    },
+    "historical_boundary": "Act 32 of 1961 section 1 (existing Source 4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a); original retired end 1961-05-31 corrected to 1961-05-30 to avoid overlap. The restored segment additionally receives the existing statute source.",
+    "original_retired_bundle": {
+      "activity": {
+        "person_id": "b12a3e11-9966-4859-b6f6-fec0a48aeb4d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+        "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+        "activity_start": 1958,
+        "activity_start_month": 9,
+        "activity_start_day": 2,
+        "activity_end": 1961,
+        "activity_end_month": 5,
+        "activity_end_day": 31,
+        "notes": "Hendrik Verwoerd became Prime Minister of the Union of South Africa on 2 September 1958. This Activity ends with the constitutional establishment of the Republic of South Africa on 31 May 1961. His premiership continued without personal interruption under the republican constitution and is recorded in a second Activity.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:a5ec8777099f2340d37caa0a6596733139b210a0"
+        },
+        "content_hash": "a9af1c5cf01dcde26cb6db9ddf3fe954b0293c5c4903b7f8e7c1aa2671b4fd49"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+          "source_id": "22b98caa-efd8-40ac-8a90-72f98f3b8611",
+          "source_locator_key": "https://sahistory.org.za/people/hendrik-frensch-verwoerd"
+        },
+        {
+          "person_politics_id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+          "source_id": "d9aed396-643a-4cd2-b622-682876af8fea",
+          "source_locator_key": "https://sahistory.org.za/dated-event/hendrik-verwoerd-becomes-prime-minister"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    "spatial": {
+      "ref": "b002b314ea1cd0d17e93c6c86815b4adb25354b4",
+      "path": "atlas-polity-spatial-index.json",
+      "original_activity_override_keys_absent": true,
+      "polity_geography": [
+        {
+          "id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+          "geography": "africa",
+          "subregion": "southern-africa"
+        },
+        {
+          "id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+          "geography": "africa",
+          "subregion": "southern-africa"
+        }
+      ]
+    }
+  },
+  "archived_exact_split_candidate": {
+    "type": "split_activity",
+    "case_id": "restore-verwoerd-original-union-and-republic-activity-fragments",
+    "activity_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+    "exact_before": {
+      "activity": {
+        "person_id": "b12a3e11-9966-4859-b6f6-fec0a48aeb4d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+        "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+        "activity_start": 1958,
+        "activity_start_month": 9,
+        "activity_start_day": 2,
+        "activity_end": 1966,
+        "activity_end_month": 9,
+        "activity_end_day": 6,
+        "notes": "Hendrik Verwoerd served continuously as Prime Minister from 2 September 1958 until his assassination on 6 September 1966. The 31 May 1961 transition from the Union of South Africa to the Republic of South Africa changed the constitutional state-form and name without interrupting the South African polity identity or Verwoerd's premiership.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:eb6387880c35338a105435232b3ad02817ced9bf"
+        },
+        "content_hash": "5bb3ad4c3ac43fcd249c7a47ee99d0a122730006a18b07355dfa6639ae6044f9"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+          "source_id": "22b98caa-efd8-40ac-8a90-72f98f3b8611",
+          "source_locator_key": "https://sahistory.org.za/people/hendrik-frensch-verwoerd"
+        },
+        {
+          "person_politics_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+          "source_id": "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a",
+          "source_locator_key": "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
+        },
+        {
+          "person_politics_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+          "source_id": "d9aed396-643a-4cd2-b622-682876af8fea",
+          "source_locator_key": "https://sahistory.org.za/dated-event/hendrik-verwoerd-becomes-prime-minister"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    "survivor_fragment": {
+      "activity": {
+        "person_id": "b12a3e11-9966-4859-b6f6-fec0a48aeb4d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start_granularity": "day",
+        "activity_start_certainty": "exact",
+        "activity_start_calendar": "gregorian",
+        "activity_end_granularity": "day",
+        "activity_end_certainty": "exact",
+        "activity_end_calendar": "gregorian",
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+        "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+        "activity_start": 1961,
+        "activity_start_month": 5,
+        "activity_start_day": 31,
+        "activity_end": 1966,
+        "activity_end_month": 9,
+        "activity_end_day": 6,
+        "notes": "Verwoerd remained Prime Minister when the Union of South Africa became the Republic of South Africa on 31 May 1961 and served until his assassination in Parliament on 6 September 1966. ATLAS separates the Union and Republic constitutional polities while preserving the continuity of his premiership.",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:eb6387880c35338a105435232b3ad02817ced9bf"
+        },
+        "content_hash": "5bb3ad4c3ac43fcd249c7a47ee99d0a122730006a18b07355dfa6639ae6044f9"
+      },
+      "normalized_source_links": [
+        {
+          "person_politics_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+          "source_id": "22b98caa-efd8-40ac-8a90-72f98f3b8611",
+          "source_locator_key": "https://sahistory.org.za/people/hendrik-frensch-verwoerd"
+        },
+        {
+          "person_politics_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+          "source_id": "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a",
+          "source_locator_key": "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
+        },
+        {
+          "person_politics_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+          "source_id": "d9aed396-643a-4cd2-b622-682876af8fea",
+          "source_locator_key": "https://sahistory.org.za/dated-event/hendrik-verwoerd-becomes-prime-minister"
+        }
+      ],
+      "chronology_claims": [],
+      "relationship_descriptions": []
+    },
+    "new_fragments": [
+      {
+        "activity": {
+          "person_id": "b12a3e11-9966-4859-b6f6-fec0a48aeb4d",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start_granularity": "day",
+          "activity_start_certainty": "exact",
+          "activity_start_calendar": "gregorian",
+          "activity_end_granularity": "day",
+          "activity_end_certainty": "exact",
+          "activity_end_calendar": "gregorian",
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+          "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+          "activity_start": 1958,
+          "activity_start_month": 9,
+          "activity_start_day": 2,
+          "activity_end": 1961,
+          "activity_end_month": 5,
+          "activity_end_day": 30,
+          "notes": "Hendrik Verwoerd became Prime Minister of the Union of South Africa on 2 September 1958. This segment ends on 30 May 1961, the last day before the Republic of South Africa took effect under Act 32 of 1961 section 1. His premiership continued without personal interruption from 31 May 1961 in the Republic.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "human-v6.1:a5ec8777099f2340d37caa0a6596733139b210a0"
+          },
+          "content_hash": "a9af1c5cf01dcde26cb6db9ddf3fe954b0293c5c4903b7f8e7c1aa2671b4fd49"
+        },
+        "normalized_source_links": [
+          {
+            "person_politics_id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+            "source_id": "22b98caa-efd8-40ac-8a90-72f98f3b8611",
+            "source_locator_key": "https://sahistory.org.za/people/hendrik-frensch-verwoerd"
+          },
+          {
+            "person_politics_id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+            "source_id": "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a",
+            "source_locator_key": "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
+          },
+          {
+            "person_politics_id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+            "source_id": "d9aed396-643a-4cd2-b622-682876af8fea",
+            "source_locator_key": "https://sahistory.org.za/dated-event/hendrik-verwoerd-becomes-prime-minister"
+          }
+        ],
+        "chronology_claims": [],
+        "relationship_descriptions": [],
+        "source_copy_policy": "COPY_EXISTING"
+      }
+    ],
+    "gap_overlap_policy": "Original Union Activity through 1961-05-30 inclusive; original Republic Activity starts 1961-05-31; no gap or overlap. Preserve both original authoring locators and hashes, all existing sources; reuse the existing Act 32 Source association on restored segment."
+  },
+  "projected_activity_count_delta": {
+    "activities": 1,
+    "activity_sources": 3,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0
+  },
+  "gates": [
+    "Parent Union polity restore must be committed and read back first.",
+    "Use raw canonical split operation, not generic plan synthesizer that copies survivor authoring locator and content_hash. Bind fresh protected exact live snapshot and real manifest hash; verify original retired UUID remains absent and no new dependents or source changes.",
+    "Independent review and normal protected rollback-only dry-run then authorized apply; verify both polity owners, all source pairs, preserved original metadata and compiled runtime placement. No automatic replay of historical retire or merge manifests. Existing holds unchanged."
+  ]
+}
