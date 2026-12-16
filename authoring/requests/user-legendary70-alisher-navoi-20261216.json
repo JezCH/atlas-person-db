@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-alisher-navoi-20261216:v1",
+  "person": {
+    "canonical_name_en": "Alisher Navoi",
+    "display_name_ko": "알리셰르 나보이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "6539c314-ec29-42e0-a0c2-90991fb9ffd8",
+    "canonical_name_en": "Timurid Empire",
+    "display_name_ko": "티무르 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Chagatai poet and author of Khamsa",
+    "role_display_name_ko": "차가타이어 시인·함사 저자",
+    "start_year": 1483,
+    "end_year": 1485,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Nizam al-Din Ali Shir Nava'i (1441–1501) composed the five poems of his Khamsa circa 1483–1485 at the Timurid court in Herat. Literary contribution is the selected representative activity, not his entire political career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Collection Trust — Khamsah-yi Navai",
+      "canonical_url": "https://www.rct.uk/collection/publications/eastern-encounters/khamsah-yi-navai-khmsh-nwayy-the-quintet-of-navai",
+      "citation_text": "Identifies author, dates 1441–1501, Chagatai language and composition circa 1483–1485."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Government of Uzbekistan — Birth Anniversary of Alisher Navoi",
+      "canonical_url": "https://gov.uz/en/cirns/news/view/130357",
+      "citation_text": "Confirms 1483–1485 composition and Herat court context."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "알리셰르 나보이",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A6%AC%EC%85%B0%EB%A5%B4%20%EB%82%98%EB%B3%B4%EC%9D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via public polity catalog. No new geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2537-person live identity projection screened 2026-12-16 with English, Korean and alternate spellings; no matching identity.",
+    "domain_basis": "Literary achievement in Chagatai poetry: culture.",
+    "namuwiki_evidence_method": "Indexed independent mirror person page matches identity; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%95%8C%EB%A6%AC%EC%85%B0%EB%A5%B4%20%EB%82%98%EB%B3%B4%EC%9D%B4",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
