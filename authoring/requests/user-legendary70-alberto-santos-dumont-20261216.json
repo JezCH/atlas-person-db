@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-alberto-santos-dumont-20261216:v1",
+  "registration_candidate_id": "mixed5-20260921-014",
+  "person": {
+    "canonical_name_en": "Alberto Santos-Dumont",
+    "display_name_ko": "아우베르투 산토스뒤몽",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Aviation pioneer and aircraft designer",
+    "role_display_name_ko": "항공 선구자·비행기 설계자",
+    "start_year": 1906,
+    "end_year": 1906,
+    "start_month": 11,
+    "end_month": 11,
+    "start_day": 12,
+    "end_day": 12,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Brazilian aviation pioneer Alberto Santos-Dumont (1873–1932) piloted his 14-bis in Paris on 12 November 1906, an officially observed flight of 220 metres. France denotes the location of the achievement, not nationality. No claim of first powered flight worldwide."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "World Air Sports Federation — 12 November 1906: The first flight by Santos-Dumont",
+      "canonical_url": "https://www.fai.org/news/12-november-1906-first-flight-santos-dumont?id=24433&type=node",
+      "citation_text": "Officially observed Paris flight, 12 November 1906."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Science Museum Group — Model of Santos-Dumont's 14 bis aeroplane",
+      "canonical_url": "https://collection.sciencemuseumgroup.org.uk/objects/co29443/model-of-santos-dumonts-14-bis-aeroplane",
+      "citation_text": "Aircraft design and accredited sustained November 1906 flight in Paris."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museum of Flight — Santos-Dumont, Alberto, 1873–1932",
+      "canonical_url": "https://archives.museumofflight.org/agents/people/1745",
+      "citation_text": "Identity, life dates and aeronautical experiments in Paris."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "아우베르투 산토스뒤몽",
+      "url": "https://namu.wiki/w/%EC%95%84%EC%9A%B0%EB%B2%A0%EB%A5%B4%ED%88%AC%20%EC%82%B0%ED%86%A0%EC%8A%A4%EB%92%A4%EB%AA%BD"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified through live polity catalog; no invented geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual source-backed review.",
+    "production_screen": "Live 2527-person identity projection screened on 2026-12-16; no matching English or Korean variants.",
+    "domain_basis": "Engineering and aircraft design; technology. Original approved candidate classification preserved.",
+    "namuwiki_evidence_method": "Indexed exact historical-person mirror document identified, not a film or fictional character; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/아우베르투%20산토스뒤몽",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
