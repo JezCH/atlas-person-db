@@ -1,0 +1,236 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "central_african_empire_activity_designation_owner_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_DEPENDENT_PREBINDING_NOT_EXECUTABLE_PATH",
+  "release_order": 3152,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "2026-12-07 #1895 national-name rule. Parent restore f74f93e5847cbbff1b5ef4a622556958e77b5c4a, blob 973a71d08bfefc89a9050f18aa37fdd0ea4ea123.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "committed_original_repair": {
+      "pr": 1233,
+      "run": 35451138427,
+      "artifact": 10587190786,
+      "committed": true
+    },
+    "latest_activity_baseline": {
+      "artifact": 16998283975,
+      "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+      "all_persisted_activity_fields_and_two_source_pairs_match_original_committed_after": true,
+      "chronology_claim_count": 0,
+      "description_count": 0
+    },
+    "old_designation_audit": {
+      "artifact": 11697859340,
+      "designation_row_and_source_pair_match_original_committed_after": true,
+      "not_current_live": true
+    },
+    "source_pairs": [
+      {
+        "source_id": "82684cbd-0b81-444f-89e9-c55e55db781f",
+        "source_locator_key": "https://sahistory.org.za/dated-event/jean-bedel-bokassa-ruler-central-african-empire-crowns-himself"
+      },
+      {
+        "source_id": "cd35b808-bda4-4b24-8d6f-56529f4e6a81",
+        "source_locator_key": "https://www.britishmuseum.org/collection/term/BIOG181459"
+      }
+    ],
+    "dependency": "Do not publish this under corrections/plans before parent restore is committed, #3102 gate satisfied and fresh protected snapshot. Preserve activity notes and designation bundle verbatim during owner move. Later refine designation's year-granular dates and obsolete notes only with exact review; do not make claims of current designations from October archive. Check both existing static spatial assignments and runtime. Republic president same-day transition separately reviewed; no automatic day shift.",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "case_id": "restore-bokassa-imperial-activity-owner",
+      "type": "rewrite_activity",
+      "activity_id": "b8ffd135-4bb5-49eb-80cc-e8219028a26f",
+      "baseline_before": {
+        "person_id": "fbd24edb-c0c1-4920-9d9b-3f5017b494eb",
+        "polity_id": "4470f274-7ead-4b70-9b54-78cd93cee4c5",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1976,
+        "activity_end": 1979,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1976,
+          "month": 12,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1979,
+          "month": 9,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b8ffd135-4bb5-49eb-80cc-e8219028a26f",
+        "person_id": "fbd24edb-c0c1-4920-9d9b-3f5017b494eb",
+        "polity_id": "21c2fd7d-84ee-4674-9a7e-46db1be6266c",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1976,
+        "activity_end": 1979,
+        "activity_start_detail": {
+          "year": 1976,
+          "month": 12,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1979,
+          "month": 9,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-central-african-empire-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+          "polity_id": "4470f274-7ead-4b70-9b54-78cd93cee4c5",
+          "designation_type": "state_form",
+          "valid_from_year": 1976,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1979,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Reviewed temporal state-form designation preserving the Central African Empire episode on the stable Central African Republic polity identity during Bokassa I's imperial rule."
+        },
+        "names": [
+          {
+            "id": "f3771b43-fe6b-5214-b2c4-e46280e28ce6",
+            "polity_designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+            "locale": "en",
+            "name": "Central African Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "762699ff-358e-5492-9bb2-09e82aac5277",
+            "polity_designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+            "locale": "ko",
+            "name": "중앙아프리카 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+            "source_id": "cd35b808-bda4-4b24-8d6f-56529f4e6a81",
+            "source_locator_key": "https://www.britishmuseum.org/collection/term/BIOG181459"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+          "polity_id": "21c2fd7d-84ee-4674-9a7e-46db1be6266c",
+          "designation_type": "state_form",
+          "valid_from_year": 1976,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1979,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Reviewed temporal state-form designation preserving the Central African Empire episode on the stable Central African Republic polity identity during Bokassa I's imperial rule."
+        },
+        "names": [
+          {
+            "id": "f3771b43-fe6b-5214-b2c4-e46280e28ce6",
+            "polity_designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+            "locale": "en",
+            "name": "Central African Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "762699ff-358e-5492-9bb2-09e82aac5277",
+            "polity_designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+            "locale": "ko",
+            "name": "중앙아프리카 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+            "source_id": "cd35b808-bda4-4b24-8d6f-56529f4e6a81",
+            "source_locator_key": "https://www.britishmuseum.org/collection/term/BIOG181459"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "designation_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
