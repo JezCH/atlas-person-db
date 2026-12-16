@@ -27,7 +27,7 @@ test("UI-03A chronology uses readable major year, era and world-region labels wi
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-era-axis > div span")), /font-size: 12px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-year-axis span")), /font-size: 11px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-year-axis span.is-major")), /font-size: 13px/);
-  assert.match(canvas, /--spacetime-label-muted: #a9b2b6/);
+  assert.match(canvas, /--spacetime-label-muted: var\(--atlas-text-secondary\)/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-track-label")), /height: 22px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-track-label")), /font-size: 14px/);
 });
