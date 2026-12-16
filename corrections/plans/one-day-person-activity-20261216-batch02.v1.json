@@ -340,7 +340,7 @@
         "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
         "activity_start": 1961,
-        "activity_end": 2004,
+        "activity_end": 2006,
         "activity_start_detail": {
           "year": 1961,
           "month": 4,
@@ -350,9 +350,9 @@
           "calendar": "gregorian"
         },
         "activity_end_detail": {
-          "year": 2004,
-          "month": 3,
-          "day": 13,
+          "year": 2006,
+          "month": 2,
+          "day": 10,
           "granularity": "day",
           "certainty": "exact",
           "calendar": "gregorian"
@@ -361,7 +361,7 @@
         "chronology_status": "reviewed",
         "legacy_source_key": null,
         "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
-        "reviewed_notes": "Operatic stage career from debut as Rodolfo in Reggio Emilia on 29 April 1961 to final staged opera Tosca at the Metropolitan Opera on 13 March 2004, as documented by the existing Pavarotti Foundation source. Italy is his principal artistic affiliation, not the exclusive location of his international engagements. Later concerts are not staged opera.",
+        "reviewed_notes": "Professional public singing career: operatic debut as Rodolfo in Reggio Emilia on 29 April 1961; final staged opera Tosca at the Metropolitan Opera on 13 March 2004; final public performance at the Turin Winter Olympics opening ceremony on 10 February 2006 (pre-recorded vocal track, not live singing). The existing Fondazione Luciano Pavarotti Maestro biography documents the career endpoints. Italy is his principal artistic affiliation, not the exclusive location of his international engagements. Independent corroboration: https://www.theguardian.com/music/2008/apr/07/classicalmusicandopera.italy",
         "add_source_links": []
       }
     },
