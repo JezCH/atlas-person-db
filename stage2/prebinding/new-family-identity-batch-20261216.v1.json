@@ -1,0 +1,321 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "status": "NON_EXECUTABLE_REVIEWED_CANDIDATES",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact_id": 16998283975,
+    "run_id": 49797785799,
+    "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "polities": 1158,
+    "activities": 2973
+  },
+  "scope": "New family review, not duplicate Burma #3094 or old restoration queue. Archived exact baseline is not live preflight.",
+  "policy": "2026-12-07 precision contract #3093/#1895 comment 7466061917. Separate actual adopted national names or distinct political actors; no automatic split based solely on government form. No destruction or substitute UUID allocation.",
+  "cases": [
+    {
+      "case_id": "cuba-republic-in-arms",
+      "owner": "b9166088-bab0-4cd3-a8d0-bf2c7cb102c5",
+      "decision": "DISTINCT_POLITICAL_SUBJECT_REQUIRED",
+      "existing_name": "Cuba",
+      "candidate": {
+        "en": "Republic of Cuba in Arms (1869–1878)",
+        "ko": "쿠바 무장공화국(1869~1878)",
+        "name_basis": "Historical disambiguating name, not assertion of verbatim official constitutional title; Guáimaro constitutional revolutionary state, distinct from independent Republic established 1902",
+        "id": null
+      },
+      "evidence": [
+        "https://academic.oup.com/minnesota-scholarship-online/book/21146/chapter-abstract/180753527",
+        "https://academic.oup.com/edited-volume/38854/chapter-abstract/337861678",
+        "https://portal.amelica.org/ameli/journal/332/3322049005/html/"
+      ],
+      "activities": [
+        {
+          "activity_id": "8619303f-5b3b-4243-989f-6f2ee2f8febd",
+          "expected_content_hash": "047764829139cdd5a6a3ad13cc1b86e03f5118d5170a09bd3b754e6725f2cb40",
+          "archived_range": [
+            1869,
+            1873
+          ],
+          "existing_source_ids": [
+            "45656fab-b309-4ead-94c3-e6ad37976089",
+            "82f1dc06-0450-4609-a0cf-ea5d46ae46ae"
+          ],
+          "proposed_action": "Relink Céspedes presidency to separate revolutionary constitutional polity; preserve existing year precision and both source links; revise notes that previously justified generic Cuba ownership."
+        }
+      ],
+      "other_activity_review": "1892–1895 Martí Party role must be evaluated separately; no automatic assignment to 1869–1878 polity or 1895 constitutional government. Che Guevara 1956–1959 active_in is not the same as governing Batista's state. Post-1902 Cuba independent republic retains existing UUID pending name review."
+    },
+    {
+      "case_id": "singapore-state-republic",
+      "owner": "a08d12e0-a136-45d3-a00f-9c807b1ed43e",
+      "decision": "DISTINCT_PRE_INDEPENDENCE_AUTONOMOUS_POLITICAL_SUBJECT_REQUIRED",
+      "candidate": {
+        "en": "State of Singapore",
+        "ko": "싱가포르 자치주",
+        "id": null
+      },
+      "evidence": [
+        "https://corporate.nas.gov.sg/outreach/laws-of-our-land/",
+        "https://biblioasia.nlb.gov.sg/all-sections/vol-12-issue-3-oct-dec-2016-law-of-the-land/",
+        "https://sso.agc.gov.sg/Act/RSIA1965",
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/582694512"
+      ],
+      "activities": [
+        {
+          "activity_id": "32a0a316-0fec-4ccc-9cb7-7f3721bd4a93",
+          "expected_content_hash": "b91b836adb06d472d751893361d5bcc264ad49c223c491504bf5794a572f727f",
+          "archived_range": [
+            "1959-06-05",
+            "1990-11-27"
+          ],
+          "existing_source_ids": [
+            "5962b978-ab5f-4c85-b55d-5257e7d7562e",
+            "763ce79d-d97d-449d-be4d-f7e2a8328d06",
+            "a1e0de3f-353f-42f4-bd0a-435d0ef03c46"
+          ],
+          "proposed_action": "Split at sovereign independence 1965-08-09; preserve continuous office and prior evidence. Pre-independence State of Singapore 1959-06-05–1965-08-08, independent Republic 1965-08-09–1990-11-27. Treat 1963-09-16 merger as an additional constitutional context boundary to review; never relink local prime minister as federal PM of Malaysia."
+        }
+      ],
+      "retain_generic_uuid_for": "Republic of Singapore (subject to current name/identity check)"
+    },
+    {
+      "case_id": "new-zealand-colony-dominion",
+      "owner": "002c2cf0-ca84-4c3d-bdf6-98986a8eb03d",
+      "decision": "DISTINCT_OFFICIAL_NAME_PHASES_REQUIRED",
+      "previous_finding": "#1895 issuecomment-6553453722; now exact activity review",
+      "candidate_names": [
+        {
+          "en": "Colony of New Zealand",
+          "ko": "뉴질랜드 식민지",
+          "id": null
+        },
+        {
+          "en": "Dominion of New Zealand",
+          "ko": "뉴질랜드 자치령",
+          "id": null
+        }
+      ],
+      "evidence": [
+        "https://paperspast.natlib.govt.nz/parliamentary/AJHR1907-I.2.1.2.3",
+        "https://nzhistory.govt.nz/page/becoming-dominion",
+        "https://nzhistory.govt.nz/page/what-changed"
+      ],
+      "activities": [
+        {
+          "activity_id": "a790a5b8-8bfe-4be7-9488-355e61a85ae1",
+          "expected_content_hash": "b900927642fed9f311d235f04c9a34f80a1140c930e2bb7811fea104da6805b1",
+          "archived_range": [
+            "1893-05-01",
+            "1906-06-10"
+          ],
+          "existing_source_ids": [
+            "09daa8f0-8f61-43a5-ad8e-d7a083430653",
+            "c878e463-7d63-43bd-95a6-541089ff50cd"
+          ],
+          "proposed_action": "Relink Seddon to Colony; he died before 1907-09-26 proclamation effective date."
+        },
+        {
+          "activity_id": "6ba96d39-bf3e-4b2b-9d9e-dc31563a3376",
+          "expected_content_hash": "16ea6e11672d1b42a5b2a04a4e6c3426c9519af7fd13a011baa519e61b2ee8b8",
+          "archived_range": [
+            1935,
+            1940
+          ],
+          "existing_source_ids": [
+            "e6ab36ab-69e1-4486-ada8-bc83e7776682"
+          ],
+          "proposed_action": "Relink Savage to Dominion, preserve year precision."
+        }
+      ],
+      "other_activity_review": "Holyoake two later periods: 1953 Realm of New Zealand was a royal style; official historical source says dominion proclamation never revoked. Do not infer third separate sovereign name until scope of Realm title is resolved."
+    },
+    {
+      "case_id": "manchukuo-1934",
+      "owner": "2c757ffd-3cb0-409c-bf53-7e2f42c9b4f9",
+      "decision": "DISTINCT_OFFICIAL_NATIONAL_NAME_CONFIRMED_TEXTUAL_EVIDENCE",
+      "candidate": {
+        "en": "Empire of Manchuria",
+        "ko": "만주제국",
+        "local": "滿洲帝國",
+        "id": null
+      },
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1932v03/d620",
+        "https://www.jacar.archives.go.jp/das/meta-en/C12120050700",
+        "https://www.jacar.archives.go.jp/das/meta-en/C12120039300",
+        "https://upload.wikimedia.org/wikipedia/commons/a/aa/NLC511-023031103090014-57310_%E5%A5%89%E5%A4%A9%E6%95%99%E8%82%B2_%E7%AC%AC31%E5%8D%B7.pdf#page=136",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e8/NDL12921701_Pros._Doc._No._1776-_%22Japan_Year_Book%22_published_by_Foreign_Affairs_Assn._of_Japan._%281936%29_part6.pdf#page=100",
+        "https://academic.oup.com/reference/62338/reference-article-abstract/554182557"
+      ],
+      "evidence_limitation": "1934 gazette and 1936 yearbook searchable text explicitly record formal renaming after March 1, 1934; PDF image screenshot retrieval failed. Japanese client-state status remains contested; this is an ATLAS historical actor separation, not endorsement of sovereignty.",
+      "activities": [
+        {
+          "activity_id": "6bc2dea9-dd79-41e9-95e7-4eb46c80792e",
+          "expected_content_hash": "2b87d9a3388b9eb703ca8d7b1de526c59c9e52a26d5ccf02b18c99e9896ac499",
+          "archived_range": [
+            1932,
+            1934
+          ],
+          "existing_source_ids": [
+            "855550c5-5836-4b02-abca-03f913113f2c"
+          ],
+          "proposed_action": "Keep Puyi chief executive on pre-imperial polity; preserve year precision unless exact dates and calendars independently reviewed."
+        },
+        {
+          "activity_id": "730aaee2-ab51-4bf2-b5a0-fd4b0dc16cf9",
+          "expected_content_hash": "4ba899b8c8f4f5236c691231789d362841f7225f52a6aa7343c31d2cc8aaf504",
+          "archived_range": [
+            1934,
+            1945
+          ],
+          "existing_source_ids": [
+            "855550c5-5836-4b02-abca-03f913113f2c"
+          ],
+          "proposed_action": "Relink existing emperor activity to Empire; preserve separate role and source."
+        },
+        {
+          "activity_id": "dca41efd-1f28-4f29-8c28-231352ccebf4",
+          "expected_content_hash": "2790815d28d2df282e9777948d297b1187d1f60c63bad60d7316d2245224008b",
+          "archived_range": [
+            "1936-10",
+            "1939-10"
+          ],
+          "existing_source_ids": [
+            "121ed9f2-42ce-429f-8e10-8b2e031d8496"
+          ],
+          "proposed_action": "Relink Kishi's administrative service to Empire; no ruler claim."
+        }
+      ],
+      "boundary": "1934-03-01"
+    },
+    {
+      "case_id": "iraq-kingdom-republic",
+      "owner": "41216d98-59ad-43da-b0a7-b2ac4931e706",
+      "decision": "DISTINCT_NATIONAL_NAME_CANDIDATE",
+      "candidate": {
+        "en": "Kingdom of Iraq",
+        "ko": "이라크 왕국",
+        "id": null
+      },
+      "evidence": [
+        "https://digitallibrary.un.org/record/860912/files/1946-E.pdf#page=172",
+        "https://history.state.gov/historicaldocuments/frus1958-60v12/d127",
+        "https://history.state.gov/countries/iraq"
+      ],
+      "activities": [
+        {
+          "activity_id": "6987eb73-8570-449f-b4ee-89f7db98d41d",
+          "expected_content_hash": "c104be48fdc6ee3decdd955bad36c0fd3e4f6df43f2a756d10f4c550efc8e799",
+          "archived_range": [
+            1921,
+            1933
+          ],
+          "existing_source_ids": [
+            "e70a2496-d065-4529-b5bb-03604a206799",
+            "f4f19294-4a61-45a7-8246-5bf06951b357"
+          ],
+          "proposed_action": "Relink Faisal I to Kingdom after exact identity/mandate review; do not imply full independence throughout."
+        },
+        {
+          "activity_id": "6cec6768-084b-4926-a62f-1799a8dbb2f4",
+          "expected_content_hash": "a7f8995d0a25d88e87c345b3ac2c2b8105edba6009b787292a5479c13424219c",
+          "archived_range": [
+            "1979-07-16",
+            "2003-04-09"
+          ],
+          "existing_source_ids": [
+            "d1b013af-afa6-4e1f-8277-047c6fa40d41",
+            "e7243e5e-14ec-4e00-8d97-c962d3489424"
+          ],
+          "proposed_action": "Retain republican owner; separate actual 1958 name adoption from 2003 regime change and verify later official name."
+        }
+      ],
+      "boundary": "1958-07-14 revolution; formal proclamation/constitutional naming exact date still to verify"
+    },
+    {
+      "case_id": "ghana-republic-transition",
+      "owner": "b581ac78-8d12-4c23-9307-9cd0e160e3e3",
+      "decision": "REVIEW_REQUIRED_FORMAL_NAME_VS_CONSTITUTIONAL_FORM",
+      "evidence": [
+        "https://www.legislation.gov.uk/ukpga/Eliz2/5-6/6/enacted",
+        "https://judicial.gov.gh/index.php/about-the-judiciary/history/after-independence",
+        "https://ghalii.org/akn/gh/act/1960/constitution/eng%401965-12-31"
+      ],
+      "activities": [
+        {
+          "activity_id": "5beaa1b0-bdc3-4490-82dc-411e03bc3f6e",
+          "expected_content_hash": "6ab3003f396ebe9a8dcb6348331407824e22c449df7fce5900fd03074716923c",
+          "archived_range": [
+            "1957-03-06",
+            "1960-07-01"
+          ],
+          "existing_source_ids": [
+            "64541b44-7ee7-49a9-b584-e772de52a522",
+            "a5d60bda-1f28-4fb5-bcf1-075146c5ca6e"
+          ],
+          "proposed_action": "Preserve prime-minister activity; 1960 boundary already exists."
+        },
+        {
+          "activity_id": "155a0e9d-a8ce-471c-91d5-fb52a8c24dc6",
+          "expected_content_hash": "4b20e48b570aa60ddb87903318a74efa3467fd3581ac359977b71533b9d33596",
+          "archived_range": [
+            "1960-07-01",
+            "1966-02-24"
+          ],
+          "existing_source_ids": [
+            "2d03135a-265d-4a9f-888c-2272b8a982fc",
+            "a5d60bda-1f28-4fb5-bcf1-075146c5ca6e"
+          ],
+          "proposed_action": "No mutation until formal name change Ghana to Republic of Ghana distinguished from state-form change; review inclusive boundary semantics."
+        }
+      ]
+    },
+    {
+      "case_id": "iceland-1918-1944",
+      "owner": "131d536c-9622-4a7d-968f-0b3f166244f5",
+      "decision": "REVIEW_REQUIRED_ACTUAL_NATIONAL_NAME_OR_DISTINCT_SUBJECT",
+      "evidence": [
+        "https://www.althingi.is/altext/116/s/0030.html",
+        "https://www.althingi.is/lagas/154c/1944033.html",
+        "https://history.state.gov/historicaldocuments/frus1944v03/d915"
+      ],
+      "activities": [
+        {
+          "activity_id": "b030e49f-15aa-46a3-a73c-61cc3f3caf47",
+          "expected_content_hash": "c23143ebe8d158542dba65016409036e3b522d054701926615617bea10440b9d",
+          "archived_range": [
+            1918,
+            1944
+          ],
+          "existing_source_ids": [
+            "84466884-733a-4c7d-887e-72d27fc23cc2",
+            "d8a8f593-a7b6-4f86-b5b7-af274a657f75"
+          ],
+          "proposed_action": "Preserve distinct crown from Denmark. Verify 1918 actual official state name versus conventional Kingdom of Iceland before any split."
+        },
+        {
+          "activity_id": "003e83e4-6fd3-4002-bd3d-7edf60ea47b8",
+          "expected_content_hash": "cbc05d22d32363dec4711489051efa53f5620f43f441b6e3e8336ac7b118a772",
+          "archived_range": [
+            "1968-08-01",
+            "1980-07-31"
+          ],
+          "existing_source_ids": [
+            "030230d8-2f3f-442b-bb4c-90e2c77339f4",
+            "d6e7175b-68a1-495b-8a49-ba52d89ac0de"
+          ],
+          "proposed_action": "Retain republican office; no automatic split based on constitutional form."
+        }
+      ],
+      "boundary": "1944-06-17",
+      "other_activity_review": "Jón Sigurðsson 1845–1879 is prior national self-government movement; separate historical ownership review."
+    }
+  ],
+  "gates": [
+    "All listed activity hashes/source IDs come from archived baseline, no live readback. Re-fetch exact owner, full row, source locator arrays and child references before manifest binding.",
+    "No candidate name UUID allocated; current exact-name/alias/designation/retirement collision checks including post-Oct11 tombstones are mandatory.",
+    "Reuse existing canonical registration/restoration/correction writer, reviewed spatial dispositions; independent review and protected dry-run mandatory. Preserve Japan/P14/#3094 holds.",
+    "No automatic merges or deletion; separately evaluate other rows and identity relation vocabulary."
+  ]
+}
