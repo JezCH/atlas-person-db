@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-tulsidas-20261216:v1",
+  "person": {
+    "canonical_name_en": "Tulsidas",
+    "display_name_ko": "툴시다스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "d4fc6a78-5076-453e-b2cd-8f21de07604e",
+    "canonical_name_en": "Mughal Empire",
+    "display_name_ko": "무굴 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "artistic_activity",
+    "role": "Devotional poet and author of Ramcharitmanas",
+    "role_display_name_ko": "힌두교 헌신시인·람차리트마나스 저자",
+    "start_year": 1574,
+    "end_year": 1574,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Tulsidas (also Tulasidas) composed the influential Awadhi devotional retelling Ramcharitmanas circa 1574 in northern India under Mughal rule. The year marks an approximate composition milestone, not exact completion or birth date. His birth chronology varies; no exact lifespan asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Kansas — Philip Lutgendorf lecture on Tulsidas and the Sufis of Avadh",
+      "canonical_url": "https://news.ku.edu/news/article/philip-lutgendorf-professor-hindi-and-modern-indian-studies-university-iowa-speak-ku-february-28th",
+      "citation_text": "Identifies poet-saint, composition in 1574 and transmission of Rama devotion."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Berkeley Center for the Study of Religion — Philip Lutgendorf, Ending with a Crow",
+      "canonical_url": "https://bcsr.berkeley.edu/news/philip-lutgendorf-ending-crow-bhushundi-r%C4%81mcaritm%C4%81nas-tulsidas",
+      "citation_text": "Dates devotional text approximately 1574 and identifies Tulsidas."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "툴시다스",
+      "url": "https://namu.wiki/w/%ED%88%B4%EC%8B%9C%EB%8B%A4%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Live polity API exact canonical UUID verified, historical polity association, no invented geography."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual source-backed review.",
+    "production_screen": "Live 2530-person identity projection screened 2026-12-16; no matching canonical identities.",
+    "domain_basis": "Religious poet-saint whose representative work transmits Rama devotion; religion rather than general culture.",
+    "namuwiki_evidence_method": "Exact indexed mirror historical-person document verified; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%ED%88%B4%EC%8B%9C%EB%8B%A4%EC%8A%A4",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
