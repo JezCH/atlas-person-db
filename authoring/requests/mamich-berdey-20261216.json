@@ -21,7 +21,7 @@
   },
   "activity": {
     "relation_type": "governs",
-    "period_basis": "activity",
+    "period_basis": "general_activity",
     "role": "Local Prince",
     "role_display_name_ko": "지방 제후",
     "start_year": 1554,
