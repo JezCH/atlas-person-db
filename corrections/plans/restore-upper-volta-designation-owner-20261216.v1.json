@@ -1,0 +1,161 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_upper_volta_designation_owner_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3118,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 comment 7466061917; existing Upper Volta original polity and Activity restoration checkpoints 7644635783",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "original_committed_receipt": {
+      "pr": 2051,
+      "run": 37573612254,
+      "artifact": 11461349799,
+      "committed": true,
+      "replay": false,
+      "source_file": "atlas-correction-evidence/responses/upper-volta-burkina-continuity-02-merge-into-burkina-20261007.v1_-apply.json",
+      "scope": "Exact assert_polity_designation exact_after bundle copied from archived committed response; not proof of current live DB state."
+    },
+    "dependency": "Original polity restore manifest blob 2af1379282741e1512ed830daaf44d9471e468a6 on polity/staged-upper-volta-national-name-20261212 must be applied and read back; #3102 owner-only preflight validator must be merged and independently reviewed; fresh protected exact-before and rollback-only preflight required. The original Sankara Activity recovery prebinding (same parent branch, blob 10f0a7cc77f8dd0884c96479879003ba50371692) remains separate, preserving its archived provenance. No premature merge/apply.",
+    "boundary_policy": "Retain exact original 1960-08-05 through 1984-08-03 designation and both source links; Burkina Faso effective 1984-08-04. No inferred start before independence or extra national-name identity. Preserve existing notes byte-for-byte as required for owner-only operation; correct outdated modeling wording separately under supported reviewed notes operation. Historical continuity is not disputed; distinct UUIDs follow the user data policy.",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-upper-volta-original-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+          "polity_id": "e29ed7c4-fe05-405f-b85e-2ddeaee79902",
+          "designation_type": "official_name",
+          "valid_from_year": 1960,
+          "valid_from_month": 8,
+          "valid_from_day": 5,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1984,
+          "valid_to_month": 8,
+          "valid_to_day": 3,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of Upper Volta is preserved as the former official name of the continuous Burkina Faso state from independence/recognition on 5 August 1960 through 3 August 1984. The Presidency of Burkina Faso records that the country was renamed Burkina Faso on 4 August 1984."
+        },
+        "names": [
+          {
+            "id": "83dc1668-36c2-410d-8200-1e16fdfc06ee",
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "locale": "en",
+            "name": "Republic of Upper Volta",
+            "is_preferred": true
+          },
+          {
+            "id": "1c33f169-7498-40bf-b438-17bba0d5ace1",
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "locale": "ko",
+            "name": "오트볼타 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "source_id": "035cfeba-cfc4-45bd-911a-c3250d8a1046",
+            "source_locator_key": "https://www.presidencedufaso.bf/thomas-sankara/"
+          },
+          {
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "source_id": "43bf3d40-6b67-474d-9612-abfa9d256201",
+            "source_locator_key": "https://history.state.gov/countries/burkina-faso"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+          "polity_id": "6d89e23a-1eaf-4af3-a310-07ed03e828d6",
+          "designation_type": "official_name",
+          "valid_from_year": 1960,
+          "valid_from_month": 8,
+          "valid_from_day": 5,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1984,
+          "valid_to_month": 8,
+          "valid_to_day": 3,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Republic of Upper Volta is preserved as the former official name of the continuous Burkina Faso state from independence/recognition on 5 August 1960 through 3 August 1984. The Presidency of Burkina Faso records that the country was renamed Burkina Faso on 4 August 1984."
+        },
+        "names": [
+          {
+            "id": "83dc1668-36c2-410d-8200-1e16fdfc06ee",
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "locale": "en",
+            "name": "Republic of Upper Volta",
+            "is_preferred": true
+          },
+          {
+            "id": "1c33f169-7498-40bf-b438-17bba0d5ace1",
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "locale": "ko",
+            "name": "오트볼타 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "source_id": "035cfeba-cfc4-45bd-911a-c3250d8a1046",
+            "source_locator_key": "https://www.presidencedufaso.bf/thomas-sankara/"
+          },
+          {
+            "polity_designation_id": "5ccc5623-f75f-4b23-93cc-75120b2e352f",
+            "source_id": "43bf3d40-6b67-474d-9612-abfa9d256201",
+            "source_locator_key": "https://history.state.gov/countries/burkina-faso"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
