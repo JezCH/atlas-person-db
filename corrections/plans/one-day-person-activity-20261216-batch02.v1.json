@@ -1,0 +1,695 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "one_day_person_activity_20261216_batch02_v1",
+  "as_of": "2026-12-16",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User requested actual historically supported Person activity intervals; exact protected before-state, source preservation and rollback-only dry-run required before merge.",
+  "baseline": {
+    "source": "2026-12-16 public compact and individual Person records",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "dunant",
+      "type": "rewrite_activity",
+      "activity_id": "5380abd5-09c9-44fa-8542-61d85d3b2f44",
+      "baseline_before": {
+        "person_id": "a67bbf85-d2f5-442e-83fb-6b26401b5e78",
+        "polity_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+        "role_id": "393598d0-6028-4efb-9703-f9b11196bb10",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1863,
+        "activity_end": 1863,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1863,
+          "month": 2,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1863,
+          "month": 2,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "5380abd5-09c9-44fa-8542-61d85d3b2f44",
+        "person_id": "a67bbf85-d2f5-442e-83fb-6b26401b5e78",
+        "polity_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+        "role_id": "393598d0-6028-4efb-9703-f9b11196bb10",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1863,
+        "activity_end": 1867,
+        "activity_start_detail": {
+          "year": 1863,
+          "month": 2,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Founding meeting on 17 February 1863 in Geneva, with Dunant as secretary of the committee that became the ICRC; resigned in 1867. This interval represents his committee service, not the entirety of his humanitarian advocacy or sole authorship of the Red Cross.",
+        "add_source_links": [
+          {
+            "source_id": "b80923de-4715-4e89-8fe4-0e33bdf94a51",
+            "source_locator_key": "https://www.peacemuseumvienna.org/profile/henry-dunant"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "santos-dumont",
+      "type": "rewrite_activity",
+      "activity_id": "58bb08fe-48d2-4707-a17d-e7b81e308098",
+      "baseline_before": {
+        "person_id": "fbbe50de-5604-436c-88b2-796bd6d81301",
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "role_id": "2754d873-7235-45ab-b689-98bce4b943ff",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1906,
+        "activity_end": 1906,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1906,
+          "month": 11,
+          "day": 12,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1906,
+          "month": 11,
+          "day": 12,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "58bb08fe-48d2-4707-a17d-e7b81e308098",
+        "person_id": "fbbe50de-5604-436c-88b2-796bd6d81301",
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "role_id": "2754d873-7235-45ab-b689-98bce4b943ff",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1898,
+        "activity_end": 1910,
+        "activity_start_detail": {
+          "year": 1898,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1910,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Representative French aeronautical experiments from the first successful airship flights in 1898 to the end of his flying career in 1910. The accredited 220-metre Paris flight on 12 November 1906 remains a discrete milestone; France denotes the place of sustained work, not nationality.",
+        "add_source_links": [
+          {
+            "source_id": "b80923de-4715-4e89-8fe4-0e33bdf94a52",
+            "source_locator_key": "https://sandiegoairandspace.org/hall-of-fame/honoree/albert-santos-dumont"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "amundsen",
+      "type": "rewrite_activity",
+      "activity_id": "28817e78-8434-4bc0-ac02-1f83765bf01f",
+      "baseline_before": {
+        "person_id": "5cbd8092-162d-4dbe-ac75-da03418433d5",
+        "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+        "role_id": "c9b9b6d0-000c-4a95-8640-2c327b816e98",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1911,
+        "activity_end": 1911,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1911,
+          "month": 12,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1911,
+          "month": 12,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "28817e78-8434-4bc0-ac02-1f83765bf01f",
+        "person_id": "5cbd8092-162d-4dbe-ac75-da03418433d5",
+        "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+        "role_id": "c9b9b6d0-000c-4a95-8640-2c327b816e98",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1910,
+        "activity_end": 1912,
+        "activity_start_detail": {
+          "year": 1910,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1912,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Norwegian-led South Pole expedition 1910–1912, as distinguished from the longer Fram voyage. Reached the South Pole on 14 December 1911; association with Norway is not a claim of territorial sovereignty over Antarctica.",
+        "add_source_links": [
+          {
+            "source_id": "b80923de-4715-4e89-8fe4-0e33bdf94a53",
+            "source_locator_key": "https://frammuseum.no/en/polar-history/expeditions/the-third-fram-expedition-1910-1914/"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "callas",
+      "type": "rewrite_activity",
+      "activity_id": "02ec8b90-246b-4ff7-bcbd-e5ab8d6be35c",
+      "baseline_before": {
+        "person_id": "a47eaf44-2493-4052-ac4c-e403200b8e6d",
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "role_id": "645b9439-51b3-4abe-bb7b-28a5a7468bf6",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1951,
+        "activity_end": 1951,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1951,
+          "month": 12,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1951,
+          "month": 12,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "02ec8b90-246b-4ff7-bcbd-e5ab8d6be35c",
+        "person_id": "a47eaf44-2493-4052-ac4c-e403200b8e6d",
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "role_id": "645b9439-51b3-4abe-bb7b-28a5a7468bf6",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1951,
+        "activity_end": 1962,
+        "activity_start_detail": {
+          "year": 1951,
+          "month": 12,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1962,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Representative La Scala association from formal season opening on 7 December 1951 in I vespri siciliani through final performances of Medea in 1962. Earlier appearances and international engagements are not excluded; the opening is a milestone, not a continuous performance.",
+        "add_source_links": [
+          {
+            "source_id": "b80923de-4715-4e89-8fe4-0e33bdf94a54",
+            "source_locator_key": "https://www.maria-callas.com/en/recordings/callas-at-la-scala-60"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pavarotti",
+      "type": "rewrite_activity",
+      "activity_id": "450e4087-8440-450b-b84d-829d25d410c2",
+      "baseline_before": {
+        "person_id": "4b8c40b6-5d3b-42f3-a81a-41c79b203666",
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "role_id": "5161d7b5-5acf-428d-b623-c2914abe757e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1961,
+        "activity_end": 1961,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1961,
+          "month": 4,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1961,
+          "month": 4,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "450e4087-8440-450b-b84d-829d25d410c2",
+        "person_id": "4b8c40b6-5d3b-42f3-a81a-41c79b203666",
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "role_id": "5161d7b5-5acf-428d-b623-c2914abe757e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1961,
+        "activity_end": 2004,
+        "activity_start_detail": {
+          "year": 1961,
+          "month": 4,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 2004,
+          "month": 3,
+          "day": 13,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Operatic stage career from debut as Rodolfo in Reggio Emilia on 29 April 1961 to final staged opera Tosca at the Metropolitan Opera on 13 March 2004, as documented by the existing Pavarotti Foundation source. Italy is his principal artistic affiliation, not the exclusive location of his international engagements. Later concerts are not staged opera.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "gagarin",
+      "type": "rewrite_activity",
+      "activity_id": "4110b4ce-0317-421e-8180-029be7f0ce6e",
+      "baseline_before": {
+        "person_id": "86f6fb40-cfaf-4602-a622-5907b322bdf8",
+        "polity_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+        "role_id": "46f80ccc-9dd4-4001-8c37-9e59760ddd32",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1961,
+        "activity_end": 1961,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1961,
+          "month": 4,
+          "day": 12,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1961,
+          "month": 4,
+          "day": 12,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "4110b4ce-0317-421e-8180-029be7f0ce6e",
+        "person_id": "86f6fb40-cfaf-4602-a622-5907b322bdf8",
+        "polity_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+        "role_id": "46f80ccc-9dd4-4001-8c37-9e59760ddd32",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start": 1960,
+        "activity_end": 1968,
+        "activity_start_detail": {
+          "year": 1960,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1968,
+          "month": 3,
+          "day": 27,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Soviet cosmonaut career from selection in 1960 to death in a training flight on 27 March 1968. Vostok 1 flight of 12 April 1961 remains a single mission milestone; the interval does not imply continuous spaceflight.",
+        "add_source_links": [
+          {
+            "source_id": "b80923de-4715-4e89-8fe4-0e33bdf94a55",
+            "source_locator_key": "https://www.esa.int/articles/about-us/who-we-are/history/yuri-gagarin"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "glenn",
+      "type": "rewrite_activity",
+      "activity_id": "81cf0192-ff5b-474b-b791-aedfccfcd28c",
+      "baseline_before": {
+        "person_id": "affda505-d444-4f7f-b491-066bf4bef28d",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "role_id": "a44fc0d2-c97c-4058-9ccd-3086d19bfc1a",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1962,
+        "activity_end": 1962,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1962,
+          "month": 2,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1962,
+          "month": 2,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "81cf0192-ff5b-474b-b791-aedfccfcd28c",
+        "person_id": "affda505-d444-4f7f-b491-066bf4bef28d",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "role_id": "a44fc0d2-c97c-4058-9ccd-3086d19bfc1a",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1959,
+        "activity_end": 1964,
+        "activity_start_detail": {
+          "year": 1959,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1964,
+          "month": 1,
+          "day": 16,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Mercury astronaut service from April 1959 selection/assignment through resignation on 16 January 1964, supported by the existing NASA biography. First American orbit on 20 February 1962 is a milestone. Subsequent Senate career and 1998 spaceflight are separate periods.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "leonov",
+      "type": "rewrite_activity",
+      "activity_id": "37e0e563-e4f6-4ae8-821c-7127a95af36a",
+      "baseline_before": {
+        "person_id": "e3461882-e358-4df4-8cea-5a2ba92055c6",
+        "polity_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+        "role_id": "088ac4e4-25d7-47ab-bea5-f266bb1ba453",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1965,
+        "activity_end": 1965,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1965,
+          "month": 3,
+          "day": 18,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1965,
+          "month": 3,
+          "day": 18,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "37e0e563-e4f6-4ae8-821c-7127a95af36a",
+        "person_id": "e3461882-e358-4df4-8cea-5a2ba92055c6",
+        "polity_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+        "role_id": "088ac4e4-25d7-47ab-bea5-f266bb1ba453",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1960,
+        "activity_end": 1982,
+        "activity_start_detail": {
+          "year": 1960,
+          "month": 3,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1982,
+          "month": 1,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Soviet cosmonaut corps service from March 1960 selection to January 1982 resignation as head of the corps. First spacewalk on 18 March 1965 and subsequent Apollo-Soyuz service are milestones; later deputy directorship is distinct.",
+        "add_source_links": [
+          {
+            "source_id": "b80923de-4715-4e89-8fe4-0e33bdf94a56",
+            "source_locator_key": "https://www.esa.int/articles/about-us/who-we-are/history/alexei-leonov-the-artistic-spaceman"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:dunant",
+      "exact_before": {
+        "source_absent_id": "b80923de-4715-4e89-8fe4-0e33bdf94a51"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b80923de-4715-4e89-8fe4-0e33bdf94a51",
+          "source_key": "source-claim:date-correction:20261216:dunant",
+          "source_type": "web_bibliographic_reference",
+          "title": "Peace Museum Vienna — Henry Dunant",
+          "canonical_url": "https://www.peacemuseumvienna.org/profile/henry-dunant",
+          "citation_text": "Records membership of the five-member founding committee in 1863 and resignation in 1867.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:santos-dumont",
+      "exact_before": {
+        "source_absent_id": "b80923de-4715-4e89-8fe4-0e33bdf94a52"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b80923de-4715-4e89-8fe4-0e33bdf94a52",
+          "source_key": "source-claim:date-correction:20261216:santos-dumont",
+          "source_type": "web_bibliographic_reference",
+          "title": "San Diego Air & Space Museum — Alberto Santos-Dumont",
+          "canonical_url": "https://sandiegoairandspace.org/hall-of-fame/honoree/albert-santos-dumont",
+          "citation_text": "Documents successful 1898 ascent over Paris, 1909 Demoiselle and end of flying career in 1910.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:amundsen",
+      "exact_before": {
+        "source_absent_id": "b80923de-4715-4e89-8fe4-0e33bdf94a53"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b80923de-4715-4e89-8fe4-0e33bdf94a53",
+          "source_key": "source-claim:date-correction:20261216:amundsen",
+          "source_type": "web_bibliographic_reference",
+          "title": "Fram Museum — The Third Fram Expedition",
+          "canonical_url": "https://frammuseum.no/en/polar-history/expeditions/the-third-fram-expedition-1910-1914/",
+          "citation_text": "Explicitly bounds the South Pole expedition to 1910–1912 and dates arrival at the pole.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:callas",
+      "exact_before": {
+        "source_absent_id": "b80923de-4715-4e89-8fe4-0e33bdf94a54"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b80923de-4715-4e89-8fe4-0e33bdf94a54",
+          "source_key": "source-claim:date-correction:20261216:callas",
+          "source_type": "web_bibliographic_reference",
+          "title": "Maria Callas official website — Callas at La Scala",
+          "canonical_url": "https://www.maria-callas.com/en/recordings/callas-at-la-scala-60",
+          "citation_text": "Identifies opening of the 1951–52 season and final La Scala appearances in 1962.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:gagarin",
+      "exact_before": {
+        "source_absent_id": "b80923de-4715-4e89-8fe4-0e33bdf94a55"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b80923de-4715-4e89-8fe4-0e33bdf94a55",
+          "source_key": "source-claim:date-correction:20261216:gagarin",
+          "source_type": "web_bibliographic_reference",
+          "title": "European Space Agency — Yuri Gagarin",
+          "canonical_url": "https://www.esa.int/articles/about-us/who-we-are/history/yuri-gagarin",
+          "citation_text": "Documents selection in 1960, Vostok flight and death on 27 March 1968.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:leonov",
+      "exact_before": {
+        "source_absent_id": "b80923de-4715-4e89-8fe4-0e33bdf94a56"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b80923de-4715-4e89-8fe4-0e33bdf94a56",
+          "source_key": "source-claim:date-correction:20261216:leonov",
+          "source_type": "web_bibliographic_reference",
+          "title": "European Space Agency — Alexei Leonov: The artistic spaceman",
+          "canonical_url": "https://www.esa.int/articles/about-us/who-we-are/history/alexei-leonov-the-artistic-spaceman",
+          "citation_text": "Records March 1960 selection and January 1982 resignation as head of cosmonaut corps.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 8,
+    "production_mutation_authorized": false
+  }
+}
