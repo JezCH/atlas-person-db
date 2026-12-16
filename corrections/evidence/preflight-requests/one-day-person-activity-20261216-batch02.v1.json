@@ -2,7 +2,7 @@
   "schema": "atlas-protected-correction-preflight/v2",
   "mode": "dry_run",
   "pr_number": 3141,
-  "head_sha": "d285a9b2e41e1e1a498b6d9be9b06ece2eef99c3",
+  "head_sha": "667a679b7d8300775764fb4b79795b7fb78a1bfd",
   "plan_path": "corrections/plans/one-day-person-activity-20261216-batch02.v1.json",
   "batch_id": "one_day_person_activity_20261216_batch02_v1",
   "activity_ids": [
