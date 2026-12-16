@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:central-african-empire-distinct-national-name:2026-12-16:v1",
+  "release_order": 3150,
+  "evidence": {
+    "decision": "RESTORE_DISTINCT. Actual 1976-12-04 constitutional adoption of Central African Empire, not merely change of Bokassa's title. Republic restored 1979-09-20. Existing Republic UUID retained for recurring name. Original name rows recovered from committed #1233 baseline, and no owned data except both names destroyed in #1235.",
+    "source_urls": [
+      "https://2009-2017.state.gov/outofdate/bgn/centralafricanrepublic/38030.htm",
+      "https://www.everycrsreport.com/reports/RS22751.html",
+      "https://www.britishmuseum.org/collection/term/BIOG181459"
+    ],
+    "original_merge": {
+      "pr": 1233,
+      "run": 35451138427,
+      "artifact": 10587190786
+    },
+    "committed_retirement": {
+      "pr": 1235,
+      "run": 35451400343,
+      "artifact": 10585799285,
+      "committed": true,
+      "owned_references": 2,
+      "external_references": 0
+    },
+    "archived_tombstone": {
+      "artifact": 11697859340,
+      "survivor_polity_id": null
+    },
+    "latest_baseline": {
+      "artifact": 16998283975,
+      "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+      "deployment_sha": "f4a05ecf40d4a3b5c95e622c4b8372530dc05578",
+      "note": "2026-12-16 12:35 UTC snapshot. Original polity and names absent; Republic and both source IDs present. Current tombstone still requires protected exact check."
+    },
+    "expected_restore_delta": {
+      "polities": 1,
+      "polity_names": 2,
+      "polity_sources": 2,
+      "activities": 0,
+      "sources": 0
+    },
+    "follow_up": {
+      "activity_id": "b8ffd135-4bb5-49eb-80cc-e8219028a26f",
+      "designation_id": "c8c9f0f5-7e29-5d55-8435-fd96b653090c",
+      "republic_id": "4470f274-7ead-4b70-9b54-78cd93cee4c5",
+      "spatial": "Both original UUIDs already mapped africa/central-africa; verify runtime. The two existing source associations are new direct links, not claimed original ownership.",
+      "boundary": "Separate review of overlap day 1976-12-04, preserve actual transition event and precision; designation currently year-granular, refine only with exact live bundle."
+    },
+    "gate": "Branch only. No merge or apply until protected rollback-only verification, independent review and normal authorization. Existing #3126 raw preflight restricts redirected retirements; this older nonredirect case needs approved compatible transport, not a bypass. Recheck release order."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-central-african-empire-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "21c2fd7d-84ee-4674-9a7e-46db1be6266c",
+        "survivor_polity_id": null,
+        "canonical_key": "Central African Empire",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:state-form-batch2-after-reviewed-merge:2026-09-20:v1",
+        "source_case_id": "polity-retire:central-african-empire-after-temporal-merge"
+      },
+      "restore_preferred_names": [
+        {
+          "id": "285e863d-ab31-4563-8083-a06b082e1c16",
+          "polity_id": "21c2fd7d-84ee-4674-9a7e-46db1be6266c",
+          "locale": "en",
+          "name": "Central African Empire",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "7fab4851-7b94-4ce4-ba2b-e264aa055799",
+          "polity_id": "21c2fd7d-84ee-4674-9a7e-46db1be6266c",
+          "locale": "ko",
+          "name": "중앙아프리카 제국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "82684cbd-0b81-444f-89e9-c55e55db781f",
+        "cd35b808-bda4-4b24-8d6f-56529f4e6a81"
+      ]
+    }
+  ]
+}
