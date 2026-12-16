@@ -1,0 +1,14 @@
+{
+  "schema": "atlas-protected-polity-restore-preflight/v1",
+  "mode": "dry_run",
+  "pr_number": 3101,
+  "head_sha": "0985f31fb139e0510d9e6d84246838ad5b8f5a69",
+  "manifest_path": "corrections/requests/restore-nigeria-pdre-distinct-national-names-20261207.v1.json",
+  "candidate_blob_sha": "79364df9c1fb2b040e7c1d92911d64b946c3fe65",
+  "request_id": "polity-restore:nigeria-pdre-distinct-national-names:2026-12-07:v1",
+  "polity_ids": [
+    "45ea6210-7f4b-4270-96a3-bec278d65ff9",
+    "9b44bca9-5696-4a2e-98eb-9f888e805634",
+    "333274e4-e616-491c-8446-c4261f8b007d"
+  ]
+}
