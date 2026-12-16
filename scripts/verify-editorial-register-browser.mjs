@@ -77,7 +77,7 @@ try{
  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
  const wait=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timeout: '+expression);};
  await call('Page.enable');
- for(const width of [1600,1440,1240,768,390]){
+ for(const width of [1600,1440,1240,1101,1100,768,390]){
   const height=width===390?844:1000;
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
   await call('Page.navigate',{url:'about:blank'});
@@ -94,6 +94,13 @@ try{
   assert.ok(measured.documentWidth<=width+2,'Document horizontal overflow '+width);
   assert.equal(measured.overflow,0,'Row overflow '+width);
   assert.ok(measured.visible>=1,'No fully visible person row '+width);
+  const railColors=await ev('[".person-era-jump-list",".person-domain-filter-list"].map(s=>getComputedStyle(document.querySelector(s)).scrollbarColor)');
+  assert.ok(railColors.every(c=>c.includes("rgb(113, 133, 139)")),'Native rail scrollbar does not use editorial palette '+width);
+  if(width>760&&width<1240){
+   const chapters=await ev('Array.from(document.querySelectorAll(".person-monumental-register .person-era-band > span")).filter(x=>x.textContent.trim().length<=4).map(x=>({text:x.textContent.trim(),height:x.getBoundingClientRect().height,line:parseFloat(getComputedStyle(x).lineHeight),width:x.getBoundingClientRect().width,scrollWidth:x.scrollWidth}))');
+   assert.ok(chapters.length>0,'Missing era chapter labels');
+   for(const chapter of chapters)assert.ok(chapter.height<=chapter.line+2&&chapter.scrollWidth<=chapter.width+2,'Wrapped or clipped chapter '+width+' '+JSON.stringify(chapter));
+  }
   if(width>=1240){assert.ok(Math.abs(measured.sidebar.w-measured.clientWidth)<=2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');assert.ok(measured.sidebar.h<=96,'Wide masthead wraps or consumes excessive height '+width);}
   if(width===390){
    assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-polity-filter")).display==="none"'));

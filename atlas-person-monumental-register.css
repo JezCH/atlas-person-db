@@ -1401,6 +1401,27 @@
   .person-monumental-register > .person-table-head { border-top-color:var(--atlas-honor-metal); border-bottom-color:var(--atlas-divider); }
 }
 
+/* Intermediate editorial register: retain full short Korean era titles and
+ * allow dates to break at word boundaries, not through syllables. */
+@media (min-width: 761px) and (max-width: 1239px) {
+  .person-card-grid.person-table-grid.person-monumental-register {
+    --atlas-register-era-width: 96px;
+  }
+  .person-monumental-register .person-era-band,
+  .person-monumental-register .person-register-era-band { padding-inline: 7px; }
+  .person-monumental-register .person-era-band > span,
+  .person-monumental-register .person-era-band-range {
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  .person-monumental-register .person-era-band-range {
+    max-width: 100%;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+}
+
 /* Wide editorial register: the era chapter gets a readable measure rather
  * than wrapping every date at the old narrow administrative rail. */
 @media (min-width: 1240px) {

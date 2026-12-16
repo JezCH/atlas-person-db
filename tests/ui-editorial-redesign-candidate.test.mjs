@@ -33,3 +33,10 @@ test("mobile facet disclosure preserves canonical filter controls and sticky geo
  assert.match(mobile,/\.person-era-filter-toggle\[aria-expanded="true"\] ~ select \{ display:block;/);
  assert.ok(mobile.indexOf("Mobile editorial reading:")<mobile.indexOf("VIS3-05T-D"));
 });
+
+test("intermediate register keeps chapter labels readable and native scrollbars in the material palette",()=>{
+ const register=read("atlas-person-monumental-register.css"), foundation=read("atlas-ui-visual-foundation.css");
+ assert.match(register,/@media \(min-width: 761px\) and \(max-width: 1239px\) \{\s*\.person-card-grid\.person-table-grid\.person-monumental-register \{\s*--atlas-register-era-width: 96px;/);
+ assert.match(register,/\.person-monumental-register \.person-era-band > span,\s*\.person-monumental-register \.person-era-band-range \{\s*word-break: keep-all;\s*overflow-wrap: normal;/);
+ assert.match(foundation,/scrollbar-color: #71858b var\(--atlas-canvas-deep\);/);
+});

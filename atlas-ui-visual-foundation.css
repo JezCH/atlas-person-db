@@ -69,6 +69,9 @@
 
 html {
   background: var(--atlas-canvas-deep);
+  /* Native scroll tracks belong to the same material system. Inherited by
+   * the era/domain rails; keep native scrollbar size and operation. */
+  scrollbar-color: #71858b var(--atlas-canvas-deep);
 }
 
 body {
