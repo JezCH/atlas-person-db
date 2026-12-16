@@ -7,11 +7,13 @@
   "decision_authority": "User requested correction of all one-day registered Person activity periods on 2026-12-16. First six individually source-reviewed candidates only. Exact protected live before-state, source reuse/absence and chronology-child checks required before release; no automatic merge or apply from draft.",
   "baseline": {
     "source": "Production public Person list and exact Person detail reads, 2026-12-16 KST",
-    "public_person_count": 2537,
-    "public_activity_count": 2961,
+    "public_person_count": 2542,
+    "public_activity_count": 2966,
     "exact_one_day_activity_count": 31,
     "protected_baseline_digest": null,
-    "protected_snapshot_status": "PENDING"
+    "protected_snapshot_status": "PENDING",
+    "public_persons_only_one_day_count": 30,
+    "public_activity_count_note": "William Marshal has a distinct longer regency 1216–1219; preserve exact 1217 battle activity."
   },
   "execution_rules": {
     "exact_live_before_snapshot_required": true,
@@ -84,7 +86,7 @@
         "chronology_status": "reviewed",
         "legacy_source_key": null,
         "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
-        "reviewed_notes": "Mabo and four other plaintiffs began the High Court proceedings on 20 May 1982; his documented litigation and advocacy continued through the subsequent hearings. This interval ends at his death on 21 January 1992, not the judgment on 3 June 1992. It represents his participation in the litigation, not continuous court attendance. Existing ADB source documents the proceedings and death.",
+        "reviewed_notes": "Mabo and four other plaintiffs initiated the High Court proceedings on 20 May 1982. His individual land claim ended after the Queensland Supreme Court findings in 1990, but the community native title case continued. This representative interval covers his land-rights campaign from the filing until his death on 21 January 1992, not continuous individual plaintiff status through the later judgment of 3 June 1992. The Australian Dictionary of Biography documents these milestones.",
         "add_source_links": []
       }
     },
@@ -131,17 +133,17 @@
         "activity_end": 1886,
         "activity_start_detail": {
           "year": 1875,
-          "month": null,
-          "day": null,
-          "granularity": "year",
+          "month": 5,
+          "day": 21,
+          "granularity": "day",
           "certainty": "exact",
           "calendar": "gregorian"
         },
         "activity_end_detail": {
           "year": 1886,
-          "month": null,
-          "day": null,
-          "granularity": "year",
+          "month": 7,
+          "day": 31,
+          "granularity": "day",
           "certainty": "exact",
           "calendar": "gregorian"
         },
@@ -149,7 +151,7 @@
         "chronology_status": "reviewed",
         "legacy_source_key": null,
         "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
-        "reviewed_notes": "The institution's official anniversary history dates Liszt's founding presidency to 1875–1886, and its memorial museum records teaching in Budapest until his death. This interval is his Academy presidency, not his whole European career. The existing 21 May 1875 appointment point is retained as prior recorded context; year precision avoids treating a potentially different administrative appointment milestone as a fully established day-level tenure boundary.",
+        "reviewed_notes": "The Liszt Academy's institutional history records his appointment as president on 21 May 1875 and his death on 31 July 1886; its memorial museum records recurring Budapest teaching until his death. This interval is his founding presidency, not his entire European career or continuous presence in Budapest.",
         "add_source_links": [
           {
             "source_id": "5c97a2eb-7619-4a38-9b7a-a80c123af61d",
@@ -223,7 +225,7 @@
         "add_source_links": [
           {
             "source_id": "2f12e856-f5dc-4962-9b65-c76ed04b9f13",
-            "source_locator_key": "https://www.saint-faustina.org/chronology/"
+            "source_locator_key": "https://www.saint-faustina.org/biographical-chronology/"
           }
         ]
       }
@@ -460,9 +462,9 @@
           "id": "2f12e856-f5dc-4962-9b65-c76ed04b9f13",
           "source_key": "source-claim:date-correction:20261216:faustina-congregation-chronology",
           "source_type": "web_bibliographic_reference",
-          "title": "Congregation of the Sisters of Our Lady of Mercy — Chronology",
-          "canonical_url": "https://www.saint-faustina.org/chronology/",
-          "citation_text": "Documents the Divine Mercy mission's later milestones during 1935–1938 and death in Kraków on 5 October 1938.",
+          "title": "Congregation of the Sisters of Our Lady of Mercy — Biographical Chronology",
+          "canonical_url": "https://www.saint-faustina.org/biographical-chronology/",
+          "citation_text": "Records the beginning of Faustina's Divine Mercy mission on 22 February 1931, subsequent documented devotional activity, and death on 5 October 1938.",
           "sha256": null,
           "bytes": null
         }
