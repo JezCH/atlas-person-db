@@ -44,7 +44,7 @@ test('spacetime topbar suppresses desktop-only explanatory subtitle and syncs th
   assert.match(navScript, /subtitle\.hidden = false/);
   assert.match(navScript, /document\.querySelector\("\.mobile-appbar-title strong"\)/);
   assert.match(navScript, /mobileTitle\.textContent = meta\?\.label \|\| personHeading\.title/);
-  assert.match(navScript, /mobileSubtitle\.textContent = "ATLAS 편집"/);
+  assert.match(navScript, /mobileSubtitle\.textContent = "문명 역사 아틀라스"/);
 });
 
 test('authority navigation resets the viewport only when the domain changes', () => {
