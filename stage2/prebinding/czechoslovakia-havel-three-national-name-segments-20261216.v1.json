@@ -1,0 +1,139 @@
+{
+  "schema": "atlas-historical-national-name-activity-split-prebinding/v1",
+  "as_of": "2026-12-16",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact": 16998283975,
+    "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6"
+  },
+  "family": {
+    "existing_polity_uuid": "ce86963f-5c1c-4b78-816e-b52e3fb20fee",
+    "existing_activities": 6,
+    "existing_national_name_absence_screen": "Three later exact canonical names absent from Dec16 catalog; protected designation/tombstone and original authoring history check remains mandatory.",
+    "proposed_new_name_phases": [
+      {
+        "en": "Czechoslovak Socialist Republic",
+        "ko": "체코슬로바키아 사회주의 공화국",
+        "from": "1960-07-11",
+        "through": "1990-03-28",
+        "allocated_polity_uuid": null,
+        "source": "https://www.zakonyprolidi.cz/cs/1960-100"
+      },
+      {
+        "en": "Czechoslovak Federative Republic",
+        "ko": "체코슬로바키아 연방공화국",
+        "from": "1990-03-29",
+        "through": "1990-04-22",
+        "allocated_polity_uuid": null,
+        "source": "https://www.zakonyprolidi.cz/cs/1990-81"
+      },
+      {
+        "en": "Czech and Slovak Federative Republic",
+        "ko": "체코·슬로바키아 연방공화국",
+        "from": "1990-04-23",
+        "through": "1992-12-31",
+        "allocated_polity_uuid": null,
+        "source": "https://www.zakonyprolidi.cz/cs/1990-101"
+      }
+    ],
+    "source_registration_required": [
+      {
+        "url": "https://www.zakonyprolidi.cz/cs/1960-100",
+        "title": "Constitutional Act No. 100/1960 Coll. — Constitution of the Czechoslovak Socialist Republic",
+        "effective": "1960-07-11",
+        "note": "Act title, promulgation and effective date, not amended Article 1 text (page is consolidated 1992 version). Original contemporary state style independently corroborated by Archontology citing the law collection."
+      },
+      {
+        "url": "https://www.zakonyprolidi.cz/cs/1990-81",
+        "title": "Constitutional Act No. 81/1990 Coll. — Change of the name of the Czechoslovak Socialist Republic",
+        "effective": "1990-03-29",
+        "note": "Articles I and III expressly change the name to Československá federativní republika, effective on promulgation."
+      },
+      {
+        "url": "https://www.zakonyprolidi.cz/cs/1990-101",
+        "title": "Constitutional Act No. 101/1990 Coll. — Change of the name of the Czechoslovak Federative Republic",
+        "effective": "1990-04-23",
+        "note": "Adopted 20 April; Articles I and IV name the Czech and Slovak Federative Republic in two equivalent languages and take effect upon promulgation. No duplicate Czech/Slovak translation UUID."
+      }
+    ],
+    "corroboration": [
+      "https://www.archontology.org/nations/czechoslovakia/01_polity_1945_90.php",
+      "https://www.archontology.org/nations/czechoslovakia/01_polity_1990_92.php",
+      "https://www.hrad.cz/en/president-of-the-cr/former-presidents/vaclav-havel",
+      "https://havel.columbia.edu/timeline.html"
+    ],
+    "other_five_activities": "Masaryk, Beneš twice, Gottwald and Štefánik pre-1960. No move for these five in this bounded 1960–1992 correction; 1938–1945 interruption and interwar actual names separately adjudicate, not a declaration of whole-family completion."
+  },
+  "exact_before": {
+    "activity": {
+      "id": "31e23fb0-a563-4249-a166-38074a2cbe80",
+      "person_id": "0248f30d-4fc2-461c-8a7c-48adce612cb1",
+      "polity_id": "ce86963f-5c1c-4b78-816e-b52e3fb20fee",
+      "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+      "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+      "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+      "activity_start": 1989,
+      "activity_start_month": null,
+      "activity_start_day": null,
+      "activity_start_granularity": "year",
+      "activity_start_certainty": "exact",
+      "activity_start_calendar": "gregorian",
+      "activity_end": 1992,
+      "activity_end_month": null,
+      "activity_end_day": null,
+      "activity_end_granularity": "year",
+      "activity_end_certainty": "exact",
+      "activity_end_calendar": "gregorian",
+      "confidence": "well_established",
+      "chronology_status": "reviewed",
+      "legacy_source_key": null,
+      "source_locator": {
+        "kind": "stage2_native_authoring",
+        "operation": "create",
+        "request_id": "authoring:vaclav-havel:czechoslovakia:president:1989-1992:v1"
+      },
+      "content_hash": "663eb39f62e1b929e4b4e067e7c53f6c02ef9e751095e15158dc389c9d72cb18",
+      "notes": "Václav Havel was elected President of Czechoslovakia in December 1989 and resigned in July 1992 as the federation approached dissolution."
+    },
+    "normalized_source_links": [
+      {
+        "person_politics_id": "31e23fb0-a563-4249-a166-38074a2cbe80",
+        "source_id": "4ef3596b-3331-4af1-8d15-a1dbbfcee2b2",
+        "source_locator_key": "https://www.vaclavhavel.cz/en/vaclav-havel/president"
+      }
+    ],
+    "chronology_claims": [],
+    "relationship_descriptions": []
+  },
+  "split_segments": [
+    {
+      "survivor": true,
+      "activity_id": "31e23fb0-a563-4249-a166-38074a2cbe80",
+      "polity_phase": 0,
+      "from": "1989-12-29",
+      "through": "1990-03-28"
+    },
+    {
+      "survivor": false,
+      "activity_id": null,
+      "polity_phase": 1,
+      "from": "1990-03-29",
+      "through": "1990-04-22"
+    },
+    {
+      "survivor": false,
+      "activity_id": null,
+      "polity_phase": 2,
+      "from": "1990-04-23",
+      "through": "1992-07-20"
+    }
+  ],
+  "source_policy": "Copy all original normalized Source semantics to all three fragments, add registered legal boundary and presidential chronology sources; no source UUID guessed. Role, person, relation and historical continuity preserved. Existing UUID retained for first fragment, other UUIDs only allocated after canonical registration and exact before-state verification.",
+  "gates": [
+    "New source records through canonical source authoring (no claim already registered), then #3106 existing registration writer and exact current collision checks including tombstones/designations. Do not create replacement retired UUIDs.",
+    "Existing draft independent review and protected rollback-only apply/readback; no executable correction file published until actual target UUIDs exist.",
+    "Each distinct national-name phase retains evidence-backed existing central-europe regional placement, reviewed spatial handshake and compiled activity placement. Havel 1992 resignation date not state dissolution date.",
+    "No gap/overlap; verified Gregorian inclusive day boundaries; no new geometry."
+  ]
+}
