@@ -1,0 +1,81 @@
+// Actual checked-out app and its canonical renderer, localhost only.
+// Fixed illustrative fixture; never queries a deployed API or writes data.
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import {spawn,execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(root,'artifacts/editorial-local-visual');
+fs.mkdirSync(out,{recursive:true});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const domains=['governance','military','science','technology','commerce','culture','religion','exploration'];
+const names=[['나르메르','Narmer',-3150,-3125,0,'고대 이집트'],['임호텝','Imhotep',-2667,-2648,3,'고대 이집트'],['엔헤두안나','Enheduanna',-2285,-2250,5,'아카드 제국'],['함무라비','Hammurabi',-1792,-1750,0,'고바빌로니아 제국'],['헤로도토스','Herodotus',-450,-425,5,'그리스'],['아르키메데스','Archimedes',-260,-212,2,'시라쿠사'],['이순신','Yi Sun-sin',1592,1598,1,'조선'],['윌리엄 셰익스피어','William Shakespeare',1590,1613,5,'잉글랜드 왕국'],['갈릴레오 갈릴레이','Galileo Galilei',1592,1642,2,'토스카나 대공국'],['마르코 폴로','Marco Polo',1271,1295,7,'베네치아 공화국'],['아담 스미스','Adam Smith',1759,1776,4,'그레이트브리튼 왕국'],['마르틴 루터','Martin Luther',1517,1546,6,'신성 로마 제국']];
+const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
+const bound=year=>({year,month:null,day:null,granularity:'year',certainty:year<0?'approximate':'exact',calendar:'unspecified_historical'});
+const facet=(id,display_name,code)=>({id:uid(id),display_name,preferred_name_ko:display_name,canonical_name_en:display_name,code});
+const persons=names.map(([ko,en,start,end,d,p],i)=>{
+ const makeActivity=(k,a,b)=>({id:uid(100+i*5+k),polity:facet(500+i,p),relation:facet(700,'소속','affiliated_with'),role:facet(710+d,['통치자','지휘관','학자','기술자','경제 사상가','저술가','종교인','탐험가'][d]),period_basis:facet(730,'주요 활동','activity'),start:bound(a),end:bound(b),confidence:'likely',chronology_status:'reviewed',source_count:1});
+ const acts=i===6?[makeActivity(0,start,1593),makeActivity(1,1593,end)]:[makeActivity(0,start,end)];
+ return {id:uid(i+1),person_type:'historical',historicity:'historical',representative_domain:domains[d],display_name:ko,preferred_name_ko:ko,canonical_name_en:en,names:[{locale:'ko',name:ko,is_preferred:true}],descriptions:[],activity_count:acts.length,first_activity_year:start,last_activity_year:end,activity_summaries:acts,timeline_disposition:{disposition:'timeline'}};
+});
+const json=(res,obj,status=200)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(obj));};
+const server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost');
+ if(u.pathname==='/api/atlas-person-read'){
+  if(u.searchParams.has('person_id')){const person=persons.find(p=>p.id===u.searchParams.get('person_id'));return json(res,{ok:!!person,mode:'detail',person},person?200:404);}
+  return json(res,{ok:true,mode:'list',projection:'compact-facets-v1',schema:'atlas-person-read/v1',source:'local-visual-fixture',persons,summary:{total:persons.length}});
+ }
+ if(u.pathname==='/api/atlas-person-domain')return json(res,{ok:true,marker:'ATLAS_PERSON_REPRESENTATIVE_DOMAIN_V2',schema:'atlas-person-domain/v2',rows:persons.map(p=>({person_id:p.id,representative_domain:p.representative_domain}))});
+ if(u.pathname.startsWith('/api/'))return json(res,{ok:false,code:'LOCAL_FIXTURE_UNAVAILABLE'},404);
+ const f=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname)));
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}
+ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};
+ res.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port;
+const bin=process.env.CHROME_BIN||execFileSync('sh',['-c','command -v google-chrome-stable || command -v google-chrome || command -v chromium || command -v chromium-browser'],{encoding:'utf8'}).trim();
+const profile=fs.mkdtempSync('/tmp/atlas-editorial-chrome-');
+const chrome=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+let ws;const evidence=[];
+try{
+ let port;
+ for(let i=0;i<100;i++){const f=path.join(profile,'DevToolsActivePort');if(fs.existsSync(f)){port=fs.readFileSync(f,'utf8').split('\n')[0];break;}await sleep(100);}
+ assert.ok(port,'Chrome debugging endpoint unavailable');
+ const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true});});
+ let id=0;const pending=new Map();
+ ws.addEventListener('message',e=>{const msg=JSON.parse(e.data);const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result);}});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});ws.send(JSON.stringify({id:key,method,params}));});
+ const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
+ const wait=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timeout: '+expression);};
+ await call('Page.enable');
+ for(const width of [1600,1440,1240,768,390]){
+  const height=width===390?844:1000;
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
+  await call('Page.navigate',{url:'about:blank'});
+  await call('Page.navigate',{url:origin+'/'});
+  await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length === 12');
+  await wait('!!document.querySelector("#personMainSearch")');
+  await sleep(400);
+  const measured=await ev('(()=>{const s=document.querySelector(".sidebar"),a=document.querySelector(".main-area"),r=[...document.querySelectorAll(".person-register-entry[data-person-id]")],n=document.querySelector(".person-era-navigator"),b=x=>{const q=x.getBoundingClientRect();return {x:q.x,y:q.y,w:q.width,h:q.height,right:q.right,bottom:q.bottom}};return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,sidebar:b(s),main:b(a),navigator:b(n),rows:r.length,visible:r.filter(x=>b(x).y>=b(n).bottom&&b(x).bottom<=innerHeight).length,overflow:r.filter(x=>b(x).right>innerWidth+2).length,brand:document.title,display:getComputedStyle(s).display}})()');
+  evidence.push({width,measured});
+  const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));
+  assert.equal(measured.rows,12);
+  assert.ok(measured.documentWidth<=width+2,'Document horizontal overflow '+width);
+  assert.equal(measured.overflow,0,'Row overflow '+width);
+  assert.ok(measured.visible>=1,'No fully visible person row '+width);
+  if(width>=1240){assert.ok(measured.sidebar.w>=width-2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');}
+  await ev('(()=>{const s=document.querySelector("#personMainSearch");s.value="이순신";s.dispatchEvent(new Event("input",{bubbles:true}));})()');
+  await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
+  assert.ok(await ev('document.querySelector(".person-register-entry").textContent.includes("이순신")'));
+ }
+ console.log('LOCAL_EDITORIAL_BROWSER_PASS',JSON.stringify(evidence));
+}finally{
+ fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify({fixture:'illustrative 12 Person, 13 Activity; not Production',evidence},null,2));
+ try{ws?.close();}catch{}chrome.kill();server.close();
+}
