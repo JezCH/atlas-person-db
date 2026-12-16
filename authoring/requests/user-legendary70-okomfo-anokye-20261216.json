@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-okomfo-anokye-20261216:v1",
+  "person": {
+    "canonical_name_en": "Okomfo Anokye",
+    "display_name_ko": "오콤포 아노키",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "e602271e-ea0a-473c-a64d-aba86268ddb9",
+    "canonical_name_en": "Asante Empire",
+    "display_name_ko": "아산테 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Priest and spiritual co-founder of Asante",
+    "role_display_name_ko": "사제·아산테 국가 형성의 종교 지도자",
+    "start_year": 1701,
+    "end_year": 1701,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Historical priest Okomfo Anokye was a spiritual and political adviser to Osei Tutu in forming the Asante state around 1701. Royal tradition associates the founding with the Golden Stool; this entry records his historical involvement, not literal supernatural events or a precisely dated ritual. Dates of birth and death vary."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Manhyia Palace — The Asante Kingdom",
+      "canonical_url": "https://manhyiapalace.org/the-asante-kingdom",
+      "citation_text": "Identifies priest as co-founder with Osei Tutu and dates Asante independence to 1701."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Africana — Okomfo Anokye",
+      "canonical_url": "https://encyclopaediaafricana.com/okomfo-anokye/",
+      "citation_text": "Distinguishes historical figure and folk hero; documents late seventeenth and early eighteenth century influence."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "John Parker, In My Time of Dying — Speaking of Death",
+      "canonical_url": "https://academic.oup.com/princeton-scholarship-online/book/40742/chapter-abstract/348523974",
+      "citation_text": "Academic discussion of Anokye as ritual specialist in Asante formation and limitations of oral traditions."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-16",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via live polity catalog; no invented spatial facts."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2542-person live identity projection screened across English and Korean aliases; Sharif Hussein, Husein Gradascevic, Hussein bin Talal, Saddam Hussein and founder Manco Capac are distinct.",
+    "domain_basis": "Priestly and ritual leadership; religion.",
+    "namuwiki_evidence_method": "Targeted exact and variant Korean/English indexed searches did not establish independent person document; no guessed link.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
