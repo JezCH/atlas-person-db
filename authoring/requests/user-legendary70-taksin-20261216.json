@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-taksin-20261216:v1",
+  "person": {
+    "canonical_name_en": "Taksin",
+    "display_name_ko": "딱신",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+    "canonical_name_en": "Thailand",
+    "display_name_ko": "태국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King of Thonburi",
+    "role_display_name_ko": "톤부리 국왕",
+    "start_year": 1767,
+    "end_year": 1782,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "King Taksin (1734–1782) established the Thonburi capital and ruled 1767–1782. Existing canonical Thailand identity already hosts Phraya Phichai's service under Taksin in 1767–1782. Thonburi is specified in role and note; no new polity or claim that modern borders apply. Day-level death disputes not asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "KMUTT Library — Royal Biography",
+      "canonical_url": "https://www.lib.kmutt.ac.th/en/king-taksin-history/",
+      "citation_text": "Establishment of Thonburi in 1767 and death in 1782."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "KMUTT Library — Chapter 17, Thonburi Period",
+      "canonical_url": "https://www.lib.kmutt.ac.th/en/king-taksin-chapter17/",
+      "citation_text": "Historical reign and Thonburi period 1767–1782."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "딱신",
+      "url": "https://namu.wiki/w/%EB%94%B1%EC%8B%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via public polity catalog. No new geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2537-person live identity projection screened 2026-12-16 with English, Korean and alternate spellings; no matching identity.",
+    "domain_basis": "King and state founder: governance.",
+    "namuwiki_evidence_method": "Indexed independent mirror person page matches identity; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EB%94%B1%EC%8B%A0",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
