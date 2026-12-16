@@ -336,7 +336,7 @@
         "activity_id": "450e4087-8440-450b-b84d-829d25d410c2",
         "person_id": "4b8c40b6-5d3b-42f3-a81a-41c79b203666",
         "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
-        "role_id": "5161d7b5-5acf-428d-b623-c2914abe757e",
+        "role_id": "c361f1f0-40cc-4f9f-91ed-aa70ffeb1cde",
         "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
         "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
         "activity_start": 1961,
@@ -361,7 +361,7 @@
         "chronology_status": "reviewed",
         "legacy_source_key": null,
         "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
-        "reviewed_notes": "Professional public singing career: operatic debut as Rodolfo in Reggio Emilia on 29 April 1961; final staged opera Tosca at the Metropolitan Opera on 13 March 2004; final public performance at the Turin Winter Olympics opening ceremony on 10 February 2006 (pre-recorded vocal track, not live singing). The existing Fondazione Luciano Pavarotti Maestro biography documents the career endpoints. Italy is his principal artistic affiliation, not the exclusive location of his international engagements. Independent corroboration: https://www.theguardian.com/music/2008/apr/07/classicalmusicandopera.italy",
+        "reviewed_notes": "Professional public singing career as an operatic tenor: operatic debut as Rodolfo in Reggio Emilia on 29 April 1961; final staged opera Tosca at the Metropolitan Opera on 13 March 2004; final public performance at the Turin Winter Olympics opening ceremony on 10 February 2006 (pre-recorded vocal track, not live singing). The existing Fondazione Luciano Pavarotti Maestro biography documents the career endpoints. Italy is his principal artistic affiliation, not the exclusive location of his international engagements. Independent corroboration: https://www.theguardian.com/music/2008/apr/07/classicalmusicandopera.italy",
         "add_source_links": []
       }
     },
