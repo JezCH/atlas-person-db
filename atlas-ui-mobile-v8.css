@@ -32,7 +32,7 @@
     padding: 8px 8px 8px 7px;
     gap: 8px;
     border-bottom-color: #2e353a;
-    background: rgba(13,16,19,.965);
+    background: rgba(11,25,34,.965);
   }
 
   .mobile-menu-button {
@@ -93,10 +93,11 @@
     gap: 4px;
     margin: 0 -1px 3px;
     padding: 5px 5px 6px;
-    border: 1px solid #30373c;
-    border-radius: 2px;
-    background: rgba(17,20,23,.975);
-    box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    border: 0;
+    border-bottom: 1px solid var(--atlas-divider);
+    border-radius: 0;
+    background: rgba(20,35,44,.975);
+    box-shadow: none;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -112,14 +113,14 @@
     border: 0;
     border-bottom: 1px solid #40484d;
     border-radius: 0;
-    background: #15191c;
+    background: #172a35;
     color: #c9c7c1;
     box-shadow: none;
     font-size: 16px;
   }
 
   .person-era-search::placeholder {
-    color: #656d72;
+    color: var(--atlas-text-muted);
   }
 
   .person-era-search:focus,
@@ -162,7 +163,7 @@
     min-height: 44px;
     padding: 6px 8px;
     border: 0;
-    border-left: 1px solid #343b40;
+    border-left: 1px solid #3a515d;
     border-radius: 0;
     background: transparent !important;
     color: #b6bfc3 !important;
@@ -281,8 +282,8 @@
     width: calc(100vw - 8px);
     max-width: calc(100vw - 8px);
     padding: 42px 16px 22px;
-    border-left: 1px solid #343b40;
-    border-right: 1px solid #343b40;
+    border-left: 1px solid #3a515d;
+    border-right: 1px solid #3a515d;
     border-radius: 2px;
   }
 
