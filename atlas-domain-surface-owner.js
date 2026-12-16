@@ -97,7 +97,7 @@
   function ensureSpacetimeDomainAssets() {
     ensureStylesheet(
       'link[data-atlas-person-spacetime-domain-colors="true"]',
-      "./atlas-person-spacetime-domain-colors.css?v=20261004-person-domain-v2",
+      "./atlas-person-spacetime-domain-colors.css?v=20261004-person-domain-v2&editorial=20261216-v3",
       "atlasPersonSpacetimeDomainColors"
     );
 

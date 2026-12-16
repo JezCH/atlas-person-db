@@ -40,7 +40,7 @@
 }
 #personMainDetail[data-representative-domain="military"] {
   --person-detail-domain-wash: rgba(184,58,58,.045);
-  --person-detail-domain-accent: var(--atlas-person-domain-military-on-dark, #e06a6a);
+  --person-detail-domain-accent: var(--atlas-person-domain-military-on-dark, #ed8585);
 }
 #personMainDetail[data-representative-domain="science"] {
   --person-detail-domain-wash: rgba(63,120,197,.045);
@@ -56,7 +56,7 @@
 }
 #personMainDetail[data-representative-domain="culture"] {
   --person-detail-domain-wash: rgba(154,91,165,.045);
-  --person-detail-domain-accent: var(--atlas-person-domain-culture-on-dark, #c07ac7);
+  --person-detail-domain-accent: var(--atlas-person-domain-culture-on-dark, #d08bd8);
 }
 #personMainDetail[data-representative-domain="religion"] {
   --person-detail-domain-wash: rgba(226,215,185,.035);
@@ -117,7 +117,7 @@
   margin: 0;
   border: 0;
   border-radius: 2px;
-  background: #111417;
+  background: #0b1922;
   box-shadow:
     0 0 0 1px var(--atlas-material-hairline-soft),
     0 18px 36px rgba(0,0,0,.24);
@@ -126,7 +126,7 @@
 .person-chronicle-hero .person-detail-portrait-neutral {
   background:
     radial-gradient(circle at 50% 24%, var(--atlas-material-wash-selected), transparent 48%),
-    linear-gradient(145deg, #1c2024, #111417);
+    linear-gradient(145deg, #1a2d38, #0b1922);
 }
 
 .person-chronicle-hero .person-detail-portrait::before {
@@ -160,7 +160,7 @@
 
 .person-detail-canonical {
   margin: 8px 0 0;
-  color: #8f969a;
+  color: var(--atlas-text-secondary);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
@@ -920,7 +920,7 @@
 .person-detail-authoring .person-portrait-upload-preview {
   border-color: #343b40;
   border-radius: 3px;
-  background: #15191c;
+  background: #172a35;
 }
 
 .person-detail-authoring .person-profile-form label > span,
@@ -935,7 +935,7 @@
 .person-detail-authoring .person-portrait-metadata-form select {
   border-color: #3a4147;
   border-radius: 3px;
-  background: #111518;
+  background: #10212b;
   color: #c9c7c1;
 }
 

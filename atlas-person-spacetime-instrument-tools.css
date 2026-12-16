@@ -4,14 +4,14 @@
  */
 
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] {
-  --spacetime-tools-ink: #121518;
-  --spacetime-tools-raised: #171b1e;
-  --spacetime-tools-raised-2: #1b2024;
-  --spacetime-tools-line: #30373c;
-  --spacetime-tools-line-soft: #252b30;
+  --spacetime-tools-ink: #14232c;
+  --spacetime-tools-raised: #172a35;
+  --spacetime-tools-raised-2: #1c303b;
+  --spacetime-tools-line: #354b56;
+  --spacetime-tools-line-soft: #293f4b;
   --spacetime-tools-text: #d6d3cc;
-  --spacetime-tools-muted: #7f888d;
-  --spacetime-tools-faint: #596166;
+  --spacetime-tools-muted: var(--atlas-text-secondary);
+  --spacetime-tools-faint: var(--atlas-text-muted);
   --spacetime-tools-metal: var(--atlas-honor-metal, #c0ae88);
   --spacetime-tools-metal-strong: var(--atlas-honor-metal-strong, #d0bc91);
   --spacetime-tools-warning: #c59c56;
@@ -172,7 +172,7 @@
   padding: 9px 11px;
   border: 1px solid #3a4247;
   border-radius: 2px;
-  background: rgba(18,21,24,.985);
+  background: rgba(20,35,44,.985);
   box-shadow: 0 14px 30px rgba(0,0,0,.30);
 }
 
@@ -336,7 +336,7 @@
   padding: 5px 8px;
   border: 1px solid #394146;
   border-radius: 2px;
-  background: rgba(18,21,24,.985);
+  background: rgba(20,35,44,.985);
   box-shadow: 0 12px 28px rgba(0,0,0,.28);
 }
 
@@ -559,10 +559,10 @@
   border-radius: 2px;
   background:
     linear-gradient(180deg, rgba(255,255,255,.012), transparent 80px),
-    #15191c;
+    #172a35;
   box-shadow: none;
   color: var(--spacetime-tools-text);
-  scrollbar-color: #454d52 #171b1e;
+  scrollbar-color: #454d52 #172a35;
   transition: border-color 220ms ease, background 220ms ease;
 }
 
@@ -571,7 +571,7 @@
   min-height: 0;
   padding: 8px 9px;
   border-color: #2e353a;
-  background: #14181b;
+  background: #14232c;
   color: #697176;
 }
 
@@ -889,7 +889,7 @@
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-content,
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-status-more-content {
   border-color: var(--atlas-material-hairline);
-  background-color: rgba(18,21,24,.985);
+  background-color: rgba(20,35,44,.985);
   background-image: linear-gradient(180deg,var(--atlas-material-sheen),transparent 74%);
   box-shadow:
     inset 0 1px 0 var(--atlas-material-sheen),
@@ -1145,7 +1145,7 @@
     width: 100%;
     margin-top: 3px;
     border: 0;
-    border-top: 1px solid #30373c;
+    border-top: 1px solid #354b56;
     background: transparent;
     box-shadow: none;
   }

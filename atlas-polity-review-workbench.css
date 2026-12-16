@@ -459,13 +459,9 @@
  * review workbench, provenance, filter and authoring semantics unchanged.
  */
 .polity-browser-card {
-  background-image:
-    linear-gradient(180deg, var(--atlas-material-sheen-strong), transparent 42%),
-    linear-gradient(0deg, var(--atlas-material-edge-dark), transparent 70%);
-  box-shadow:
-    inset 0 1px 0 var(--atlas-material-sheen-strong),
-    inset 0 -1px 0 var(--atlas-material-edge-dark-strong),
-    0 8px 24px rgba(0,0,0,.075);
+  background-image: none;
+  box-shadow: none;
+  border-radius: 0;
 }
 .polity-browser-card>summary {
   box-shadow: inset 0 1px 0 var(--atlas-material-sheen-soft);
@@ -497,3 +493,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+
+/* Editorial archive hierarchy; native disclosure and search order unchanged. */
+.polity-browser-summary h2 { font-family:var(--atlas-font-display); color:var(--atlas-text-strong); }
+.polity-browser-summary { border-radius:0; border-bottom-color:var(--atlas-honor-metal); }
