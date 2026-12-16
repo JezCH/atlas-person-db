@@ -1,0 +1,290 @@
+{
+  "schema": "atlas-historical-polity-restore-with-archived-spatial-prebinding/v1",
+  "as_of": "2026-12-16",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "identity_decision": "RESTORE_DISTINCT",
+  "historical_evidence": [
+    "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4",
+    "https://www.iranicaonline.org/articles/dawud-khan/"
+  ],
+  "original_retirement": {
+    "pr": 2989,
+    "run": 47348793453,
+    "artifact": 15848367026,
+    "request_id": "polity-retirement:afghanistan-republic-duplicate:2026-12-04:v2",
+    "operation": {
+      "type": "retire_polity_if_orphan",
+      "case_id": "afghanistan-republic-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+        "canonical_key": "Republic of Afghanistan",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Republic of Afghanistan",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "아프가니스탄 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0,
+      "expected_spatial_registration_disposition": {
+        "state": "reviewed_hold",
+        "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched.",
+        "authoring_request_id": "authoring:hoi4-critical-mohammad-daoud-khan-20261203:v1"
+      }
+    },
+    "committed": true,
+    "replay": false,
+    "actual_owned_reference_total": 2,
+    "actual_external_reference_total": 1,
+    "archived_spatial_registration_disposition": {
+      "required": true,
+      "polity_id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+      "state": "reviewed_hold",
+      "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched.",
+      "authoring_request_id": "authoring:hoi4-critical-mohammad-daoud-khan-20261203:v1",
+      "authority": "atlas_v2.spatial_registration_dispositions",
+      "materialized": true,
+      "materialized_at": "2026-12-03T01:49:00.061Z"
+    }
+  },
+  "original_names": [
+    {
+      "id": "565748e3-3f1a-4bbf-b9fe-d68a49120920",
+      "polity_id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+      "name": "아프가니스탄 공화국",
+      "locale": "ko",
+      "name_type": "display",
+      "is_preferred": true
+    },
+    {
+      "id": "d00aee79-73e2-4392-9840-6fa284742a31",
+      "polity_id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+      "name": "Republic of Afghanistan",
+      "locale": "en",
+      "name_type": "canonical",
+      "is_preferred": true
+    }
+  ],
+  "original_merge": {
+    "pr": 2968,
+    "run": 47161942518,
+    "artifact": 15752798999,
+    "committed": true,
+    "replay": false
+  },
+  "latest_activity_baseline": {
+    "artifact": 16998283975,
+    "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "notes": "Daoud Khan (1909–1978) abolished monarchy on 17 July 1973 and proclaimed the republic with himself as president. Overthrown and killed in April 1978; month precision avoids conflating coup and death dates. Constitutional transition from monarchy to republic within the same Afghan state; the later Islamic State remains separately reviewed. Earlier premiership under Zahir Shah not included.",
+    "source_locator": {
+      "kind": "stage2_native_authoring",
+      "operation": "create",
+      "request_id": "authoring:hoi4-critical-mohammad-daoud-khan-20261203:v1"
+    },
+    "content_hash": "cb7bd27a580e1298ee09ce33581c73637201f7849dca971dda144e1238f28863",
+    "source_pairs": [
+      {
+        "source_id": "8f90eb4d-f0fb-459a-8cc4-feb4fa4f0dde",
+        "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4"
+      },
+      {
+        "source_id": "fafb20cc-408b-4097-a019-82087265ca16",
+        "source_locator_key": "https://www.islam.museum/en/person/mohammed-daoud-khan/"
+      },
+      {
+        "source_id": "fe3dfd3f-df7c-437f-a69e-acb0082513d9",
+        "source_locator_key": "https://www.iranicaonline.org/articles/dawud-khan/"
+      }
+    ],
+    "chronology_claim_count": 0,
+    "description_count": 0
+  },
+  "dependent_operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-daoud-original-republic-owner",
+      "activity_id": "ec8e9480-0a14-456d-84ce-46e22e511e5c",
+      "baseline_before": {
+        "person_id": "b6cff78d-d054-4e2d-8e25-f66240fd0821",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1973,
+        "activity_end": 1978,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+        "source_count": 3,
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1973,
+          "month": 7,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1978,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "ec8e9480-0a14-456d-84ce-46e22e511e5c",
+        "person_id": "b6cff78d-d054-4e2d-8e25-f66240fd0821",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1973,
+        "activity_end": 1978,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1973,
+          "month": 7,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1978,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Daoud Khan (1909–1978) abolished monarchy on 17 July 1973 and proclaimed the Republic of Afghanistan with himself as president. Overthrown and killed in April 1978; month precision avoids conflating coup and death dates. Under the reviewed ATLAS actual national-name rule the republic is separate from the former kingdom. Earlier premiership under Zahir Shah not included.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-afghan-republic-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+          "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+          "designation_type": "state_form",
+          "valid_from_year": 1973,
+          "valid_from_month": 7,
+          "valid_from_day": 17,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1978,
+          "valid_to_month": 4,
+          "valid_to_day": null,
+          "valid_to_granularity": "month",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Bounded republican state-form interval from the 17 July 1973 proclamation until the April 1978 overthrow. Preserve month precision; no invented exact day. Later state forms are outside this correction."
+        },
+        "names": [
+          {
+            "id": "7fb998e7-9349-4839-af36-09ea15160351",
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "locale": "en",
+            "name": "Republic of Afghanistan",
+            "is_preferred": true
+          },
+          {
+            "id": "5f9d873f-a607-49ab-8f66-faa728f80b24",
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "locale": "ko",
+            "name": "아프가니스탄 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "source_id": "8f90eb4d-f0fb-459a-8cc4-feb4fa4f0dde",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4"
+          },
+          {
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "source_id": "fe3dfd3f-df7c-437f-a69e-acb0082513d9",
+            "source_locator_key": "https://www.iranicaonline.org/articles/dawud-khan/"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+          "polity_id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+          "designation_type": "state_form",
+          "valid_from_year": 1973,
+          "valid_from_month": 7,
+          "valid_from_day": 17,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1978,
+          "valid_to_month": 4,
+          "valid_to_day": null,
+          "valid_to_granularity": "month",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Bounded republican state-form interval from the 17 July 1973 proclamation until the April 1978 overthrow. Preserve month precision; no invented exact day. Later state forms are outside this correction."
+        },
+        "names": [
+          {
+            "id": "7fb998e7-9349-4839-af36-09ea15160351",
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "locale": "en",
+            "name": "Republic of Afghanistan",
+            "is_preferred": true
+          },
+          {
+            "id": "5f9d873f-a607-49ab-8f66-faa728f80b24",
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "locale": "ko",
+            "name": "아프가니스탄 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "source_id": "8f90eb4d-f0fb-459a-8cc4-feb4fa4f0dde",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1969-76ve08/d4"
+          },
+          {
+            "polity_designation_id": "e44947c3-6793-4e62-a2cc-a5e061e19bc2",
+            "source_id": "fe3dfd3f-df7c-437f-a69e-acb0082513d9",
+            "source_locator_key": "https://www.iranicaonline.org/articles/dawud-khan/"
+          }
+        ]
+      }
+    }
+  ],
+  "gates": [
+    "Existing restore writer explicitly rejects archived_spatial_registration_disposition and external_reference_total != 0. Do NOT publish as executable restore until governed support preserves archived row exactly, verifies no conflicting live disposition and uses immutable retirement receipt. Do not create replacement UUID.",
+    "Existing Afghanistan preferred names on Kingdom UUID were normalized to generic Afghanistan; restore Kingdom preferred names only after verifying exact current name rows and sources, no replacement canonical key.",
+    "Current full spatial index lacks restored original Republic mapping; preserve reviewed_hold, add source-backed regional assignment south-asia/northwest-south-asia only with actual restored UUID and reviewed compile parity. No geometry.",
+    "Parent exact restored original UUID and name rows before dependent rewrite/designation owner relink. #3102 review and protected dry-run; preserve all three Activity source pairs, original temporal precision and two designation source pairs. Current live designation bundle requires exact verification."
+  ]
+}
