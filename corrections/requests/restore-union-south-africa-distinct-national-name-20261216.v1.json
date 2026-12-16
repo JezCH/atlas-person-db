@@ -1,0 +1,94 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:union-south-africa-distinct-national-name:2026-12-16:v1",
+  "release_order": 3127,
+  "evidence": {
+    "decision": "RESTORE_DISTINCT under the 2026-12-07 user-confirmed actual national-name rule. Act 32 of 1961 section 1 explicitly adopts Republic of South Africa effective 1961-05-31; section 3 preserves legal continuity, which is not a reason to collapse distinct actual names in ATLAS. Restore the exact original Union UUID and two original preferred-name row IDs only, plus a direct link to the existing primary legislation Source (new association, not an original direct link).",
+    "original_catalog_artifact": 11419745348,
+    "committed_retirement": {
+      "pr": 1944,
+      "run": 37477006345,
+      "artifact": 11418804408,
+      "committed": true,
+      "replay": false,
+      "owned_references": 2,
+      "external_references": 0
+    },
+    "baseline_artifact": 16000722040,
+    "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+    "baseline_observation": "Historical 2026-12-07 protected catalog: original polity and both name UUIDs absent, survivor and existing legislation Source present. Not current live verification.",
+    "sources": [
+      "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25",
+      "https://digitallibrary.un.org/record/860970/files/1961-E.pdf#page=315",
+      "https://www.gov.za/sites/default/files/gcis_document/201505/act-45-1961.pdf"
+    ],
+    "expected_restore_delta": {
+      "polities": 1,
+      "polity_names": 2,
+      "polity_sources": 1,
+      "activities": 0,
+      "activity_sources": 0,
+      "sources": 0
+    },
+    "follow_up": {
+      "original_spatial_registry": {
+        "region": "africa",
+        "subregion": "southern-africa",
+        "path": "atlas-polity-spatial-index.json",
+        "observed_main": "de48b4c6344fab861362e4da0eccb0d3643be4e6",
+        "note": "Existing mapping for both UUIDs; no spatial write or historical geometry inferred. Check compiled runtime after restore."
+      },
+      "smuts_activity_ids": [
+        "5eb03673-f627-4bb8-9737-67f15f2d42bb",
+        "5d2eb36b-3325-4f4f-92a7-c82975ffcb22"
+      ],
+      "verwoerd": {
+        "surviving_activity_id": "4bfe3dec-3ae9-4996-83ac-7a2aa658db55",
+        "historical_retired_fragment_id": "e6fba1ad-99b7-4de6-bc3b-6995219e8698",
+        "note": "Prior #1941 retired fragment and #1943-era continuity rewrite require independent current exact-before and canonical activity split/restoration capability; do not reinsert automatically. The historical premiership is continuous, but affiliation changes 1961-05-31."
+      },
+      "designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+      "note": "Relink designation and two Smuts activities only after committed parent restore and fresh protected snapshot. Correct contradictory continuity notes in separate reviewed exact-before step. Review survivor preferred English national name and successor relation separately."
+    },
+    "staging_gate": "Branch-only candidate. No merge/apply or CI review trigger before applicable independent review capacity and authorization, raw protected rollback-only preflight prerequisite #3126, fresh exact-live catalog/tombstone/source checks and normal execution gates. Existing holds unchanged. Release order to recheck before publication."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-union-south-africa-distinct-national-name",
+      "expected_retirement": {
+        "retired_polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+        "survivor_polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+        "canonical_key": "Union of South Africa",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:union-of-south-africa-after-continuity-merge:2026-10-06:v1",
+        "source_case_id": "polity-retire:union-of-south-africa-after-south-africa-continuity-merge"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "0e7b8e25-12d9-4b6f-8c1a-e644ebc34a45",
+          "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+          "locale": "en",
+          "name": "Union of South Africa",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "6a105f4e-c680-4fb7-8daa-30874ce06a1f",
+          "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+          "locale": "ko",
+          "name": "남아프리카 연방",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a"
+      ]
+    }
+  ]
+}
