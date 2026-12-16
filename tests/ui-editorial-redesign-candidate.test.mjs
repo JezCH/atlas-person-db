@@ -21,3 +21,15 @@ test("editorial theme keeps chronology controls, semantic accents and native foc
  for(const d of ["governance","military","science","technology","commerce","culture","religion","exploration"]) assert.ok(reg.includes('data-representative-domain="'+d+'"'));
  assert.match(reg,/grid-template-areas:\s*"identity range"\s*"activities activities"/);
 });
+
+test("mobile facet disclosure preserves canonical filter controls and sticky geometry",()=>{
+ const nav=read("atlas-person-era-navigation.js"), mobile=read("atlas-ui-mobile-v8.css");
+ assert.match(nav,/filterToggle\.setAttribute\("aria-controls", "personEraPolityFilter personEraRelationFilter"\)/);
+ assert.match(nav,/controls\.append\(search, filterToggle, select, relation\)/);
+ assert.match(nav,/filterToggle\.setAttribute\("aria-expanded", String\(expanded\)\);\s*syncFilterDisclosureLabel\(filterToggle\);\s*syncStickyGeometry\(\);\s*scheduleViewportUpdate\(\);/);
+ assert.match(nav,/button\.setAttribute\("aria-label", count \?/);
+ assert.match(mobile,/\.person-era-filter-toggle\s*\{\s*display:none;/);
+ assert.match(mobile,/\.person-era-filter-toggle\[aria-expanded="false"\] ~ select \{ display:none;/);
+ assert.match(mobile,/\.person-era-filter-toggle\[aria-expanded="true"\] ~ select \{ display:block;/);
+ assert.ok(mobile.indexOf("Mobile editorial reading:")<mobile.indexOf("VIS3-05T-D"));
+});

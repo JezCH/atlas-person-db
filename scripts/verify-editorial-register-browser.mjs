@@ -101,8 +101,21 @@ try{
    assert.ok(await ev('document.querySelector(".person-era-filter-toggle").getAttribute("aria-expanded")==="true" && getComputedStyle(document.querySelector(".person-era-polity-filter")).display!=="none"'));
    const expanded=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'register-390-filters.png'),Buffer.from(expanded.data,'base64'));
+   const polityValue=await ev('Array.from(document.querySelector(".person-era-polity-filter").options).find(o=>o.textContent.includes("조선"))?.value');
+   assert.ok(polityValue,'Expected fixture polity option');
+   await ev('(()=>{const s=document.querySelector(".person-era-polity-filter");s.value='+JSON.stringify(polityValue)+';s.dispatchEvent(new Event("change",{bubbles:true}));})()');
+   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
+   await wait('document.querySelector(".person-era-filter-toggle").textContent==="필터 1"');
    await ev('document.querySelector(".person-era-filter-toggle").click()');
    assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-polity-filter")).display==="none"'));
+   assert.ok(await ev('document.querySelector(".person-era-filter-toggle").getAttribute("aria-label").includes("적용 중 1개")'));
+   await ev('document.querySelector(".person-era-filter-toggle").click()');
+   assert.equal(await ev('document.querySelector(".person-era-polity-filter").value'),polityValue);
+   await ev('(()=>{const s=document.querySelector(".person-era-polity-filter");s.value="";s.dispatchEvent(new Event("change",{bubbles:true}));})()');
+   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===12');
+   await ev('document.querySelector(".person-era-filter-toggle").click()');
+  } else {
+   assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-filter-toggle")).display==="none" && getComputedStyle(document.querySelector(".person-era-polity-filter")).display!=="none"'));
   }
   await ev('(()=>{const s=document.querySelector("#personMainSearch");s.value="이순신";s.dispatchEvent(new Event("input",{bubbles:true}));})()');
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');

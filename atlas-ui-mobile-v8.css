@@ -518,18 +518,6 @@
   }
 }
 
-/* VIS3-05T-D — readable secondary appbar microtype. Keep primary
- * title, 58px shell height and 40px mobile-menu hit target unchanged. */
-@media (max-width:760px) {
-  .mobile-appbar-title small {
-    color: #aab1b7;
-    font-size: 10px;
-    font-weight: 650;
-    letter-spacing: .055em;
-    line-height: 1.25;
-  }
-}
-
 /* Mobile editorial reading: search stays available, two optional facets are
  * a disclosure. No filter state is cleared when the disclosure is closed. */
 .person-era-filter-toggle { display:none; }
@@ -554,4 +542,16 @@
   #personDomainRoot .person-era-filter-toggle[aria-expanded="true"] ~ select { display:block; grid-column:1 / -1; }
   #personDomainRoot .person-era-filter-toggle:focus-visible { outline:2px solid var(--atlas-focus-ring); outline-offset:2px; }
   #personDomainRoot .person-era-navigator { box-shadow:none; background-image:none; }
+}
+
+/* VIS3-05T-D — readable secondary appbar microtype. Keep primary
+ * title, 58px shell height and 40px mobile-menu hit target unchanged. */
+@media (max-width:760px) {
+  .mobile-appbar-title small {
+    color: #aab1b7;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .055em;
+    line-height: 1.25;
+  }
 }
