@@ -1,0 +1,217 @@
+{
+  "schema": "atlas-historical-polity-registration-prebinding/v1",
+  "as_of": "2026-12-16",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact": 16998283975,
+    "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6"
+  },
+  "entries": [
+    {
+      "case": "mongolian-peoples-republic",
+      "disposition": "REGISTER_IF_CURRENT_ABSENCE_PROVEN",
+      "historical_evidence": [
+        "https://lawcat.berkeley.edu/record/367200",
+        "https://montsame.mn/en/article/mpost-356552",
+        "https://legalinfo.mn/mn/detail/367"
+      ],
+      "registration_candidate": {
+        "schema": "atlas-correction-manifest/v2",
+        "review_status": "approved",
+        "request_id": "polity-registration:mongolian-peoples-republic:2026-12-16:v1",
+        "operations": [
+          {
+            "type": "register_missing_historical_polity",
+            "case_id": "mongolian-peoples-republic",
+            "review_reason": "REVIEWED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+            "polity": {
+              "canonical_name_en": "Mongolian People's Republic",
+              "display_name_ko": "몽골 인민공화국"
+            },
+            "identity_evidence": "First constitution 1924-11-26 established the Mongolian People's Republic, 1992 Constitution of Mongolia effective 1992-02-12. Actual national-name boundary, not a merely historiographic label. Current Mongolia has Choibalsan 1939–1952, who served the MPR.",
+            "existing_sources": [
+              {
+                "source_id": "6b29e083-e670-449a-8c15-d17c9e1881ca",
+                "canonical_url": "https://www.nationalmuseum.mn/index.php?ex=21&hall=7&p=exhibitions&tab=temporary"
+              },
+              {
+                "source_id": "85728eec-6996-4f0b-856d-a10c9d46f2d3",
+                "canonical_url": "https://artsandculture.google.com/asset/marshall-choibalsan-khorloo/MwF3lcBjXGwHbA?hl=en"
+              }
+            ],
+            "spatial_disposition": {
+              "state": "reviewed_hold",
+              "evidence": "Historical identity supported; no invented geometry. Existing source polity regional assignment central-asia/eastern-central-asia-steppe; preserve regional placement for historical activity via reviewed spatial binding after actual UUID allocation."
+            }
+          }
+        ]
+      },
+      "dependent_activity": {
+        "activity_id": "d625e92b-64e2-46bb-945b-c6930c72a497",
+        "exact_before": {
+          "person_id": "4d263059-1650-44e1-a983-eefdeb23164a",
+          "polity_id": "eeb89f37-a16b-4690-81e5-da910e829ee6",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1939,
+          "activity_end": 1952,
+          "activity_start_detail": {
+            "year": 1939,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1952,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Choibalsan governed the Mongolian People's Republic as premier from 1939 until death in 1952, including Stalinist repression and one-party consolidation. Reuse existing Mongolia state identity: 1992 constitutional transition did not create a different international state. Mongolian People's Republic is historical state-form context; formal temporal designation remains separate. Not Bogd Khanate.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:hoi4-critical-khorloogiin-choibalsan-20261203:v1"
+          },
+          "content_hash": "6381e446335f891f6882f663854204cf5c791f293d0d5b90f564e8028ef58943",
+          "normalized_source_links": [
+            {
+              "person_politics_id": "d625e92b-64e2-46bb-945b-c6930c72a497",
+              "source_id": "6b29e083-e670-449a-8c15-d17c9e1881ca",
+              "source_locator_key": "https://www.nationalmuseum.mn/index.php?ex=21&hall=7&p=exhibitions&tab=temporary"
+            },
+            {
+              "person_politics_id": "d625e92b-64e2-46bb-945b-c6930c72a497",
+              "source_id": "85728eec-6996-4f0b-856d-a10c9d46f2d3",
+              "source_locator_key": "https://artsandculture.google.com/asset/marshall-choibalsan-khorloo/MwF3lcBjXGwHbA?hl=en"
+            }
+          ],
+          "chronology_claim_count": 0,
+          "description_count": 0
+        },
+        "after_owner_uuid": null,
+        "after_notes": "Choibalsan governed the Mongolian People's Republic as premier from 1939 until his death in 1952. Its 1924 and 1992 constitutional national-name boundaries are distinct under the reviewed ATLAS polity identity rule; no change to the historical premiership interval.",
+        "require_preserve_all_other_fields": true
+      }
+    },
+    {
+      "case": "peoples-republic-of-bulgaria",
+      "disposition": "REVIEW_IDENTITY_AND_DESIGNATION_COLLISION_FIRST",
+      "historical_evidence": [
+        "https://www.bta.bg/en/news/archives/1204389-september-15-1946-bulgaria-becomes-a-people-s-republic-15-september-1946",
+        "https://www.parliament.bg/en/const",
+        "https://www.gov.bg/en/About-Bulgaria/HISTORY/tabsss1"
+      ],
+      "registration_candidate": {
+        "schema": "atlas-correction-manifest/v2",
+        "review_status": "approved",
+        "request_id": "polity-registration:peoples-republic-of-bulgaria:2026-12-16:v1",
+        "operations": [
+          {
+            "type": "register_missing_historical_polity",
+            "case_id": "peoples-republic-of-bulgaria",
+            "review_reason": "REVIEWED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+            "polity": {
+              "canonical_name_en": "People's Republic of Bulgaria",
+              "display_name_ko": "불가리아 인민공화국"
+            },
+            "identity_evidence": "People's Republic of Bulgaria proclaimed 1946-09-15; national name replaced 1990-11-15 (BTA archive). Existing generic Bulgaria UUID owns Levski's 1869–1872 prestate Activity, not an available interchangeable republic UUID. Existing People's Republic designation c430d3aa-e241-4fa6-b31c-3cdf0d11f185 on Kingdom must be reviewed/moved through a governed exact operation before any collision-sensitive registration; never override #3106 guard. Resolve possible reuse of generic original UUID and prestate context before choosing new UUID.",
+            "existing_sources": [
+              {
+                "source_id": "284b189e-46b5-4444-98e3-834ef1c6b28e",
+                "canonical_url": "https://gov.bg/en/About-Bulgaria/HISTORY/tabsss1"
+              },
+              {
+                "source_id": "db8894aa-baaf-4ecd-ab22-e13c93b58264",
+                "canonical_url": "https://www.jstor.org/stable/j.ctt5vm576"
+              },
+              {
+                "source_id": "fe912a05-45df-4c19-a894-c3fbeb405187",
+                "canonical_url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dimitrov-georgi-1882-1949"
+              }
+            ],
+            "spatial_disposition": {
+              "state": "reviewed_hold",
+              "evidence": "Historical identity supported; no invented geometry. Existing source polity regional assignment europe/balkans; preserve regional placement for historical activity via reviewed spatial binding after actual UUID allocation."
+            }
+          }
+        ]
+      },
+      "dependent_activity": {
+        "activity_id": "96aa7dee-49d1-430f-8d9f-16f276a50f61",
+        "exact_before": {
+          "person_id": "743c1911-d6b3-4f3f-be09-93c10bb4d39c",
+          "polity_id": "c9c9ed4f-17ff-496a-a2b3-d949c631eb22",
+          "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+          "activity_start": 1946,
+          "activity_end": 1949,
+          "activity_start_detail": {
+            "year": 1946,
+            "month": 11,
+            "day": null,
+            "granularity": "month",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1949,
+            "month": 7,
+            "day": 2,
+            "granularity": "day",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes": "Georgi Dimitrov (1882–1949) led the Communist International in 1935–1943 and became prime minister of the People's Republic of Bulgaria in November 1946 until his death on 2 July 1949. The activity denotes his Bulgarian premiership, not the Comintern office. The People's Republic was the historical state form of Bulgaria after the abolition of monarchy in 1946, not a separately existing sovereign country alongside the former kingdom. The selection reflects institutional transition and international communist organization, not endorsement of his regime.",
+          "source_locator": {
+            "kind": "stage2_native_authoring",
+            "operation": "create",
+            "request_id": "authoring:hoi4-critical-georgi-dimitrov-20261203:v1"
+          },
+          "content_hash": "8af91141b3b376cd6627d18a2889f0f4530c62b21e22c498fee7a1d3724cf121",
+          "normalized_source_links": [
+            {
+              "person_politics_id": "96aa7dee-49d1-430f-8d9f-16f276a50f61",
+              "source_id": "284b189e-46b5-4444-98e3-834ef1c6b28e",
+              "source_locator_key": "https://gov.bg/en/About-Bulgaria/HISTORY/tabsss1"
+            },
+            {
+              "person_politics_id": "96aa7dee-49d1-430f-8d9f-16f276a50f61",
+              "source_id": "db8894aa-baaf-4ecd-ab22-e13c93b58264",
+              "source_locator_key": "https://www.jstor.org/stable/j.ctt5vm576"
+            },
+            {
+              "person_politics_id": "96aa7dee-49d1-430f-8d9f-16f276a50f61",
+              "source_id": "fe912a05-45df-4c19-a894-c3fbeb405187",
+              "source_locator_key": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dimitrov-georgi-1882-1949"
+            }
+          ],
+          "chronology_claim_count": 0,
+          "description_count": 0
+        },
+        "after_owner_uuid": null,
+        "after_notes": "Georgi Dimitrov became prime minister of the People's Republic of Bulgaria in November 1946 and served until his death on 2 July 1949. This Activity denotes the premiership, not his earlier Comintern office. Under the reviewed ATLAS actual national-name rule the People's Republic is recorded separately from the former kingdom.",
+        "require_preserve_all_other_fields": true
+      }
+    }
+  ],
+  "gates": [
+    "#3106 code-only writer is unmerged; parser validation with unused dependency stubs is not live verification.",
+    "Check current full catalog, designation and tombstone exact-name collisions, actual source URL binding; no guessed polity UUID, no arbitrary registration if existing identity is recoverable.",
+    "Bulgaria candidate is deliberately non-executable and collision expected; separate source-backed owner/context resolution first. Mongolia not present under exact name in Dec16 census and Oct11 tombstone inventory, but current protected check mandatory.",
+    "Each registration independently reviewed/authorized with rollback-only dry_run; actual UUID from committed receipt, reviewed spatial mapping, then source-preserving Activity rewrite and Runtime readback."
+  ]
+}
