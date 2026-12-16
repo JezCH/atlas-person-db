@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-ramakrishna-20261216:v1",
+  "person": {
+    "canonical_name_en": "Ramakrishna",
+    "display_name_ko": "라마크리슈나",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "82203ec1-60b7-5f5c-bab2-9b8df1fd8040",
+    "canonical_name_en": "British Raj",
+    "display_name_ko": "영국령 인도",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Hindu mystic and spiritual teacher",
+    "role_display_name_ko": "힌두교 신비주의자·종교 지도자",
+    "start_year": 1881,
+    "end_year": 1881,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ramakrishna (1836–1886), also Gadadhar Chattopadhyay, was teaching in Bengal in 1881 when Narendranath (later Vivekananda) encountered him. Representative documented teaching milestone during British Raj, not a claim that he founded the later Ramakrishna Mission."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ramakrishna Math, Dakshineshwar — Sri Ramakrishna",
+      "canonical_url": "https://dakshineshwar.rkmm.org/sri-ramakrishna",
+      "citation_text": "Biographical chronology, religious teaching and disciples."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Religions 15(8), 889 — On Swami Vivekananda and Caste Prejudice",
+      "canonical_url": "https://www.mdpi.com/2077-1444/15/8/889",
+      "citation_text": "Historical identity, dates and influence on Vivekananda during early 1880s."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "라마크리슈나",
+      "url": "https://namu.wiki/w/%EB%9D%BC%EB%A7%88%ED%81%AC%EB%A6%AC%EC%8A%88%EB%82%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Live polity API exact canonical UUID verified, historical polity association, no invented geography."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual source-backed review.",
+    "production_screen": "Live 2530-person identity projection screened 2026-12-16; no matching canonical identities.",
+    "domain_basis": "Religious teaching and Hindu devotional practice are central; religion.",
+    "namuwiki_evidence_method": "Exact indexed mirror historical-person document verified; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%9D%BC%EB%A7%88%ED%81%AC%EB%A6%AC%EC%8A%88%EB%82%98",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
