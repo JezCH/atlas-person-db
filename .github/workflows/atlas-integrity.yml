@@ -255,6 +255,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Install Korean fonts for editorial visual evidence
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'ui/atlas-editorial-redesign-20261216'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-list :lang=ko | sed -n '1,3p'
+
       - name: Render editorial candidate locally in Chrome
         if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'ui/atlas-editorial-redesign-20261216'
         run: node scripts/verify-editorial-register-browser.mjs

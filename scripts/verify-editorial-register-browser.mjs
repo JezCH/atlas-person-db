@@ -61,15 +61,16 @@ try{
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length === 12');
   await wait('!!document.querySelector("#personMainSearch")');
   await sleep(400);
-  const measured=await ev('(()=>{const s=document.querySelector(".sidebar"),a=document.querySelector(".main-area"),r=[...document.querySelectorAll(".person-register-entry[data-person-id]")],n=document.querySelector(".person-era-navigator"),b=x=>{const q=x.getBoundingClientRect();return {x:q.x,y:q.y,w:q.width,h:q.height,right:q.right,bottom:q.bottom}};return {width:innerWidth,documentWidth:document.documentElement.scrollWidth,sidebar:b(s),main:b(a),navigator:b(n),rows:r.length,visible:r.filter(x=>b(x).y>=b(n).bottom&&b(x).bottom<=innerHeight).length,overflow:r.filter(x=>b(x).right>innerWidth+2).length,brand:document.title,display:getComputedStyle(s).display}})()');
+  const measured=await ev('(()=>{const s=document.querySelector(".sidebar"),a=document.querySelector(".main-area"),r=[...document.querySelectorAll(".person-register-entry[data-person-id]")],n=document.querySelector(".person-era-navigator"),b=x=>{const q=x.getBoundingClientRect();return {x:q.x,y:q.y,w:q.width,h:q.height,right:q.right,bottom:q.bottom}};return {width:innerWidth,clientWidth:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,sidebar:b(s),main:b(a),navigator:b(n),rows:r.length,visible:r.filter(x=>b(x).y>=b(n).bottom&&b(x).bottom<=innerHeight).length,overflow:r.filter(x=>b(x).right>innerWidth+2).length,brand:document.title,display:getComputedStyle(s).display}})()');
   evidence.push({width,measured});
+  console.log('LOCAL_EDITORIAL_MEASUREMENT', JSON.stringify({width,measured}));
   const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));
   assert.equal(measured.rows,12);
   assert.ok(measured.documentWidth<=width+2,'Document horizontal overflow '+width);
   assert.equal(measured.overflow,0,'Row overflow '+width);
   assert.ok(measured.visible>=1,'No fully visible person row '+width);
-  if(width>=1240){assert.ok(measured.sidebar.w>=width-2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');}
+  if(width>=1240){assert.ok(Math.abs(measured.sidebar.w-measured.clientWidth)<=2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');}
   await ev('(()=>{const s=document.querySelector("#personMainSearch");s.value="이순신";s.dispatchEvent(new Event("input",{bubbles:true}));})()');
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
   assert.ok(await ev('document.querySelector(".person-register-entry").textContent.includes("이순신")'));
