@@ -529,3 +529,29 @@
     line-height: 1.25;
   }
 }
+
+/* Mobile editorial reading: search stays available, two optional facets are
+ * a disclosure. No filter state is cleared when the disclosure is closed. */
+.person-era-filter-toggle { display:none; }
+@media (max-width:760px) {
+  #personDomainRoot .person-era-nav-controls {
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:4px;
+  }
+  #personDomainRoot .person-era-search { grid-column:1; }
+  #personDomainRoot .person-era-filter-toggle {
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:68px; min-height:44px; padding:0 10px;
+    border:1px solid var(--atlas-divider); border-radius:3px;
+    color:var(--atlas-text-strong); background:var(--atlas-surface-1);
+    font:inherit; font-size:13px; font-weight:650; cursor:pointer;
+  }
+  #personDomainRoot .person-era-filter-toggle.is-active,
+  #personDomainRoot .person-era-filter-toggle[aria-expanded="true"] {
+    border-color:var(--atlas-honor-metal); color:var(--atlas-honor-metal-strong);
+  }
+  #personDomainRoot .person-era-filter-toggle[aria-expanded="false"] ~ select { display:none; }
+  #personDomainRoot .person-era-filter-toggle[aria-expanded="true"] ~ select { display:block; grid-column:1 / -1; }
+  #personDomainRoot .person-era-filter-toggle:focus-visible { outline:2px solid var(--atlas-focus-ring); outline-offset:2px; }
+  #personDomainRoot .person-era-navigator { box-shadow:none; background-image:none; }
+}

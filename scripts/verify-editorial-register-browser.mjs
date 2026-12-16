@@ -50,11 +50,23 @@ chrome.on('error',error=>{startupError=error;});
 let ws;const evidence=[];
 try{
  let tabs;
- for(let i=0;i<150;i++){
+ const startupDeadline=Date.now()+90000;
+ let lastConnectionError="";
+ while(Date.now()<startupDeadline){
   if(startupError||chrome.exitCode!==null)break;
-  try{const response=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(1000)});if(response.ok){const list=await response.json();if(list.some(t=>t.type==='page')){tabs=list;break;}}}catch{}
-  await sleep(200);
+  try{
+   const response=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(3000)});
+   if(response.ok){
+    const list=await response.json();
+    if(list.some(t=>t.type==='page')){tabs=list;break;}
+    const created=await fetch('http://127.0.0.1:'+port+'/json/new?about:blank',{method:'PUT',signal:AbortSignal.timeout(3000)});
+    if(created.ok){tabs=[await created.json()];break;}
+   }
+   lastConnectionError='HTTP '+response.status;
+  }catch(error){lastConnectionError=String(error);}
+  await sleep(300);
  }
+ if(!tabs)console.error('CDP connection:',lastConnectionError);
  if(!tabs){console.error(fs.readFileSync(path.join(out,'chrome-startup.log'),'utf8').slice(-6000));throw Error('Chrome startup failed: '+(startupError?.message||chrome.exitCode||'CDP timeout'));}
 
  ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
@@ -83,6 +95,15 @@ try{
   assert.equal(measured.overflow,0,'Row overflow '+width);
   assert.ok(measured.visible>=1,'No fully visible person row '+width);
   if(width>=1240){assert.ok(Math.abs(measured.sidebar.w-measured.clientWidth)<=2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');assert.ok(measured.sidebar.h<=96,'Wide masthead wraps or consumes excessive height '+width);}
+  if(width===390){
+   assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-polity-filter")).display==="none"'));
+   await ev('document.querySelector(".person-era-filter-toggle").click()');
+   assert.ok(await ev('document.querySelector(".person-era-filter-toggle").getAttribute("aria-expanded")==="true" && getComputedStyle(document.querySelector(".person-era-polity-filter")).display!=="none"'));
+   const expanded=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'register-390-filters.png'),Buffer.from(expanded.data,'base64'));
+   await ev('document.querySelector(".person-era-filter-toggle").click()');
+   assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-polity-filter")).display==="none"'));
+  }
   await ev('(()=>{const s=document.querySelector("#personMainSearch");s.value="이순신";s.dispatchEvent(new Event("input",{bubbles:true}));})()');
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
   assert.ok(await ev('document.querySelector(".person-register-entry").textContent.includes("이순신")'));
