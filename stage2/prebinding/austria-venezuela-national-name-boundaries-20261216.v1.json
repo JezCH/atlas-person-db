@@ -1,0 +1,203 @@
+{
+  "schema": "atlas-polity-national-name-review-prebinding/v1",
+  "status": "REVIEWED_BOUNDARIES_NON_EXECUTABLE",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "as_of": "2026-12-16",
+  "baseline": {
+    "artifact_id": 16998283975,
+    "run_id": 49797785799,
+    "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "polities": 1158,
+    "activities": 2973
+  },
+  "decision": "Separate actual historical official national names per latest user instruction; preserve continuous office, distinct polity owners, original UUIDs, and source links. Archived baseline is not fresh live preflight.",
+  "cases": [
+    {
+      "case_id": "venezuela-1999",
+      "existing_polity_id": "9d9ada6d-3ccd-4d69-ac6b-7dd87d9d7eba",
+      "new_identity": {
+        "en": "Bolivarian Republic of Venezuela",
+        "ko": "베네수엘라 볼리바르 공화국",
+        "local": "República Bolivariana de Venezuela",
+        "id": null
+      },
+      "evidence": [
+        "https://www.wipo.int/wipolex/en/legislation/details/3981",
+        "https://www.constituteproject.org/constitution/Venezuela_2009"
+      ],
+      "boundary": "1999-12-30",
+      "boundary_basis": "Constitution entry into force/publication; distinguish referendum 15 Dec and proclamation 20 Dec.",
+      "before": {
+        "activity_id": "a3d47e23-4366-4a3c-a77c-25e45cc7c580",
+        "person_id": "4a6a8f87-818e-4241-88cf-3171893fa843",
+        "polity_id": "9d9ada6d-3ccd-4d69-ac6b-7dd87d9d7eba",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "start": "1999-02-02",
+        "end": "2013-03-05",
+        "content_hash": "0f3d82643d80bfc526f4a23b432f075c8ef96ebaad2aed17ad6ba4f38b438341",
+        "source_links": [
+          {
+            "source_id": "167090ea-fc0f-4671-af37-addf4082befa",
+            "source_locator_key": "https://www.cidob.org/lider-politico/hugo-chavez-frias"
+          },
+          {
+            "source_id": "57eda377-e444-4249-b977-b1522b98487e",
+            "source_locator_key": "https://www.mincultura.gob.ve/noticias/venezuela-conmemora-los-68-anos-del-nacimiento-del-comandante-hugo-chavez-frias-maximo-lider-de-la-revolucion-bolivariana/"
+          }
+        ],
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:85bfa90dd6e39c5b08992a919865fb5d0afa65d3"
+        },
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      "segments": [
+        {
+          "start": "1999-02-02",
+          "end": "1999-12-29",
+          "owner": "Republic of Venezuela (resolve canonical ID)",
+          "activity_id": "a3d47e23-4366-4a3c-a77c-25e45cc7c580"
+        },
+        {
+          "start": "1999-12-30",
+          "end": "2013-03-05",
+          "owner": "Bolivarian Republic of Venezuela (resolve canonical ID)",
+          "activity_id": null
+        }
+      ],
+      "reviewed_notes": "One continuous presidential mandate, two national-name owners; April 2002 temporary removal/restoration remains contextual. Preserve both original links and add constitutional evidence. Current/tombstone checks before allocation. Pre-1999 generic owner name review includes Betancourt's two terms."
+    },
+    {
+      "case_id": "austria-1934",
+      "generic_polity_id": "ebee3963-6246-4b8e-9730-574001ec247d",
+      "restore_original_polities": [
+        {
+          "id": "ad85b693-1ee1-444d-8454-9f0f29bec36e",
+          "en": "Federal State of Austria",
+          "ko": "오스트리아 연방국",
+          "retirement_pr": 2104,
+          "retired_at": "2026-10-07T11:04:13.447424+00:00",
+          "survivor_polity_id": "ebee3963-6246-4b8e-9730-574001ec247d"
+        },
+        {
+          "id": "02e66261-7798-4144-b298-9bc41ee2215b",
+          "en": "Republic of Austria",
+          "ko": "오스트리아 공화국",
+          "retirement_pr": 1298,
+          "retired_at": "2026-09-20T07:53:11.707611+00:00",
+          "survivor_polity_id": null
+        }
+      ],
+      "boundary": "1934-05-01",
+      "federal_state_end": "1938-03-12",
+      "evidence": [
+        "https://www.parlament.gv.at/verstehen/historisches/1918-1945/ende-der-demokratie",
+        "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=BgblAlt&Dokumentnummer=bgl1934_0001_00001",
+        "https://www.parlament.gv.at/person/64201",
+        "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=BgblAlt&Dokumentnummer=bgl1938_0075_00259"
+      ],
+      "archive": {
+        "artifact_id": 11697859340,
+        "date": "2026-10-11",
+        "designation_id": "347f6f7b-6a2e-4d82-a2b6-30c775362be1",
+        "designation_owner": "ebee3963-6246-4b8e-9730-574001ec247d",
+        "designation_name_ids": [
+          "1c71a955-2f3e-4b3f-9d6b-922372a60ea8",
+          "ba686dbf-1f22-4378-aed4-4bf8f96542b1"
+        ],
+        "designation_source_ids": [
+          "2ec88ca8-f886-4e18-8d8e-2a6a186d6138",
+          "c0ba2e0e-3b4c-4f61-9630-d4e2f111e33e",
+          "f8bed220-514e-4f0d-9422-7f8c1417ce04"
+        ],
+        "historical_prs": [
+          1290,
+          1294,
+          1298,
+          2102,
+          2103,
+          2104
+        ]
+      },
+      "before": {
+        "activity_id": "d380bec7-54de-4f61-bfcb-15dae6a3dcfd",
+        "person_id": "c13581f3-d712-41ae-a859-8bea88194943",
+        "polity_id": "ebee3963-6246-4b8e-9730-574001ec247d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "6d5c65cd-baee-5cb0-b272-a9b9cb1ac355",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "start": "1932-05-20",
+        "end": "1934-07-25",
+        "content_hash": "c587abfcf6cb3199a937f1f47ca7dab548ade8e0c0add192881e408f451fabc4",
+        "source_locator": {
+          "kind": "stage2_native_authoring",
+          "operation": "create",
+          "request_id": "human-v6.1:dc8d53516419a04e8acc55e28ace3f13853d3c00"
+        },
+        "source_links": [
+          {
+            "source_id": "684fe105-7427-4042-813f-30e43ba6fbc1",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Engelbert_Dollfuss"
+          }
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      "segments": [
+        {
+          "start": "1932-05-20",
+          "end": "1934-04-30",
+          "owner_id": "02e66261-7798-4144-b298-9bc41ee2215b",
+          "activity_id": "d380bec7-54de-4f61-bfcb-15dae6a3dcfd"
+        },
+        {
+          "start": "1934-05-01",
+          "end": "1934-07-25",
+          "owner_id": "ad85b693-1ee1-444d-8454-9f0f29bec36e",
+          "activity_id": "bd482183-d37d-4e33-87b0-f36562d10dcc",
+          "retired_fragment_pr": 2102
+        }
+      ],
+      "additional_owner_review": [
+        {
+          "activity_id": "083f819b-bf62-4da2-98a1-1d883f332067",
+          "person": "Arnold Schoenberg"
+        },
+        {
+          "activity_id": "b542bcdf-fdb2-4560-b61a-d9d074593591",
+          "person": "Kurt Gödel"
+        },
+        {
+          "activity_id": "b1005e47-3599-4244-b000-079ddbbf7c2a",
+          "person": "Karl Renner"
+        },
+        {
+          "activity_id": "f05d4307-7efc-402f-894c-b14035d71d73",
+          "person": "Kurt Waldheim"
+        }
+      ],
+      "reviewed_notes": "Restore exact historical polity IDs and retired activity, original metadata from committed receipts. Null redirect Republic restoration requires supported path. Transfer designation and spatial owners only after exact preflight. Do not claim independent Austria during annexation."
+    }
+  ],
+  "screened_other": {
+    "country": "Colombia",
+    "polity_id": "9aa32dd5-9552-456e-a768-ab7ed537aff2",
+    "direct_activities": [
+      "97dcdf71-1ab8-4911-b450-c3600940a928",
+      "a6736f7b-a269-4144-86f4-896ce70d455f"
+    ],
+    "decision": "Both postdate 1886 Republic of Colombia; no interval split for these two. Generic preferred name and historical predecessor catalog not terminal.",
+    "source": "https://history.state.gov/countries/colombia"
+  },
+  "gates": [
+    "Resolve original retirement name IDs and retired Activity exact metadata from committed receipts; do not fabricate.",
+    "Fresh exact current owner/source/designation/spatial state",
+    "Canonical restore/registration and exact designation-owner support; #3126/#3102 applicable independent review",
+    "Protected rollback-only preflight, apply, compile, readback"
+  ]
+}
