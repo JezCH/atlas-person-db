@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-ip-man-20261216:v1",
+  "person": {
+    "canonical_name_en": "Ip Man",
+    "display_name_ko": "엽문",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "44d36935-11d2-407d-a0ae-6cc432a89580",
+    "canonical_name_en": "British Hong Kong",
+    "display_name_ko": "영국령 홍콩",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Wing Chun martial arts teacher",
+    "role_display_name_ko": "영춘권 무술 지도자",
+    "start_year": 1950,
+    "end_year": 1950,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ip Man (1893–1972) began teaching Wing Chun at the restaurant workers' association in Hong Kong in 1950. This is a documented teaching milestone, not a claim about fictional film fights, nationality or sole invention of Wing Chun."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "World Wing Chun Union — Brief History of Ip Man Wing Chun in Hong Kong",
+      "canonical_url": "https://www.worldwingchununion.org/14/history",
+      "citation_text": "First Hong Kong Wing Chun class in 1950."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chu Shong Tin Wing Chun Alumni — About",
+      "canonical_url": "https://www.cstalumni.hk/en/about",
+      "citation_text": "First-person recollection of Ip Man teaching at the union in 1950."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ip Ching — Introduction of Grandmaster Ip Man",
+      "canonical_url": "https://www.ipching.org/intro_E.html",
+      "citation_text": "His son's account of teaching and promotion of Wing Chun, 1950–1972."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "엽문",
+      "url": "https://namu.wiki/w/%EC%97%BD%EB%AC%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified through live polity catalog; no invented geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual source-backed review.",
+    "production_screen": "Live 2527-person identity projection screened on 2026-12-16; no matching English or Korean variants.",
+    "domain_basis": "Martial arts teaching and cultural transmission; culture, consistent with Jigoro Kano.",
+    "namuwiki_evidence_method": "Indexed exact historical-person mirror document identified, not a film or fictional character; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/엽문",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
