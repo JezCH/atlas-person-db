@@ -1,0 +1,154 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "northwest_front_nonstate_context_relink_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_NONSTATE_ORGANIZATIONAL_CONTEXT",
+  "release_order": 3154,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 7466061917 state-first and nonstate political subject rule. No separate sovereign actor existed; no deletion authorization inferred for nonduplicate organizations.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": {
+      "artifact": 16998283975,
+      "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+      "observed": "Dec16 12:35 UTC protected baseline; one Activity on Northwest Front, current USA UUID present."
+    },
+    "sources": [
+      "https://mappingmilitants.org/mmp-group/northwest-front",
+      "https://archives.lib.ku.edu/repositories/3/resources/5422",
+      "https://doi.org/10.1017/9781800105744.008"
+    ],
+    "historical_decision": "The movement advocated a future state but did not establish one; existing source notes already acknowledge this. Country of activity is the United States. Retain active_in rather than governs/serves; retain original movement context in role/notes and all provenance. Preserve existing dates, although published sources differ on founding year; chronology review is separate. Do not retire the organization UUID merely because no Activity remains. Review external dependencies and supported context retention first.",
+    "exact_before_observation": {
+      "id": "762a6463-1c77-432d-8227-72efba5b3af8",
+      "notes": "Founder of the white-supremacist Northwest Front movement, active from its 2009 formation until his death in 2018. The proposed Northwest American Republic was not an existing sovereign state.",
+      "source_locator": {
+        "kind": "stage2_native_authoring",
+        "operation": "create",
+        "request_id": "human-v6.1:6f748083e1f852e685a06dc47d561b0fbe37df9a"
+      },
+      "content_hash": "c1c5cb4f5d74785ef38bf8ac240015bf7a89159824aacdd5688be6af009e39d9",
+      "source_pairs": [
+        {
+          "source_id": "5594dd6d-06b2-4340-9f01-4ded21d06157",
+          "source_locator_key": "https://mappingmilitants.org/mmp-group/northwest-front"
+        },
+        {
+          "source_id": "f13ea29b-f288-4da0-ad55-f98955427606",
+          "source_locator_key": "https://archives.lib.ku.edu/repositories/3/resources/5422"
+        }
+      ],
+      "chronology_claim_count": 0,
+      "description_count": 0
+    },
+    "spatial": {
+      "ref": "1f2e37ed714860c4a52fb1fb7e14db056d26365e",
+      "path": "atlas-polity-spatial-index.json",
+      "old": "americas/north-america",
+      "new": "americas/north-america",
+      "activity_override_absent": true,
+      "require_exact_live_compile_placement": true
+    },
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "northwest-front-context-usa-active-in",
+      "activity_id": "762a6463-1c77-432d-8227-72efba5b3af8",
+      "baseline_before": {
+        "person_id": "32888149-313f-4deb-9ec4-52807e541448",
+        "role_id": "5f3e8185-52df-4c0f-9dc2-2ed820912788",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 2009,
+        "activity_end": 2018,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_start_detail": {
+          "year": 2009,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 2018,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "polity_id": "b21755f5-d5da-42e3-b0f7-c827d567ab21",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "32888149-313f-4deb-9ec4-52807e541448",
+        "role_id": "5f3e8185-52df-4c0f-9dc2-2ed820912788",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 2009,
+        "activity_end": 2018,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_start_detail": {
+          "year": 2009,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 2018,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_id": "762a6463-1c77-432d-8227-72efba5b3af8",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Founder of the white-supremacist Northwest Front movement, active from its 2009 formation until his death in 2018. The proposed Northwest American Republic was not an existing sovereign state. The Activity is located in the United States as civilian political activity, not service to or authority over the United States government. The movement name and role are preserved as organizational context.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
