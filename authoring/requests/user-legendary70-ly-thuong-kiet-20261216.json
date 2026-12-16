@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-ly-thuong-kiet-20261216:v1",
+  "person": {
+    "canonical_name_en": "Lý Thường Kiệt",
+    "display_name_ko": "리트엉끼엣",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "0723204f-d766-475b-9b8a-67fcdda9425b",
+    "canonical_name_en": "Đại Việt",
+    "display_name_ko": "대월",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Military commander of the Lý dynasty",
+    "role_display_name_ko": "리 왕조 군 지휘관",
+    "start_year": 1075,
+    "end_year": 1075,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Lý Thường Kiệt (1019–1105), originally Ngô Tuấn, commanded Đại Việt forces in the conflict with the Song in 1075. The representative year records his documented military command rather than a disputed exact endpoint or authorship of the patriotic poem."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge University Press — From Dai Viet to the August Revolution",
+      "canonical_url": "https://www.cambridge.org/core/books/vietnams-american-war/from-dai-viet-to-the-august-revolution/7AF21F5B668178AE16BDF3CED570FB3E",
+      "citation_text": "Identifies the general, life dates, 1075 conflict and Đại Việt."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Vietnam National Museum of History — Lý Thường Kiệt, outstanding commander",
+      "canonical_url": "https://baotanglichsuquocgia.vn/vi/Articles/3098/16192/ly-thuong-kiet-nguoi-chi-huy-kiet-xuat-cua-cuoc-khang-chien-chong-quan-tong-lan-thu-hai.html",
+      "citation_text": "Historical military command during the Song–Vietnam conflict."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hanoi National Startup Support Center — Lý Thường Kiệt",
+      "canonical_url": "https://hanoi.nssc.gov.vn/ly-thuong-kiet/",
+      "citation_text": "Identifies birth name Ngô Tuấn from historical inscriptions and chronicles."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "리트엉끼엣",
+      "url": "https://namu.wiki/w/%EB%A6%AC%ED%8A%B8%EC%97%89%EB%81%BC%EC%97%A3"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified via live catalog; no fabricated geography."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70, individually reviewed.",
+    "production_screen": "Live 2531-person identity projection checked, no matching English/Korean variants or known birth name; Humabon unrelated.",
+    "domain_basis": "Military commander, military.",
+    "namuwiki_evidence_method": "Exact indexed mirror historical-person document identity confirmed; direct original access not claimed.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EB%A6%AC%ED%8A%B8%EC%97%89%EB%81%BC%EC%97%A3",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
