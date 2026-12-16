@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-legendary70-husayn-ibn-ali-20261216:v1",
+  "request_id": "authoring:user-legendary70-husayn-ibn-ali-20261216:v2",
   "person": {
     "canonical_name_en": "Husayn ibn Ali",
     "display_name_ko": "후세인 이븐 알리",
@@ -21,10 +21,10 @@
     "historicity": "historical"
   },
   "activity": {
-    "relation_type": "opposes",
+    "relation_type": "active_in",
     "period_basis": "general_activity",
-    "role": "Shia Imam and opponent of Umayyad rule",
-    "role_display_name_ko": "시아파 이맘·우마이야 정권 반대자",
+    "role": "Shia Imam",
+    "role_display_name_ko": "시아파 이맘",
     "start_year": 680,
     "end_year": 680,
     "start_month": null,
@@ -37,7 +37,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Husayn ibn Ali (626–680), grandson of Muhammad and third Imam in Twelver Shiism, opposed Yazid and died at Karbala in 680. The polity identifies the government he opposed; no claim of Umayyad service or office. Year granularity avoids calendar conversion ambiguity."
+    "notes": "Husayn ibn Ali (626–680), grandson of Muhammad and third Imam in Twelver Shiism, refused allegiance to Yazid and died at Karbala in 680. active_in identifies the historical territorial setting of his own religious and political activity, not allegiance, service or office under the Umayyads. Prior v1 primary opposes relation was blocked; the historical opposition is retained explicitly in this note."
   },
   "sources": [
     {
@@ -77,6 +77,7 @@
     "domain_basis": "Religious leadership and importance in Shiism; religion.",
     "namuwiki_evidence_method": "Search returned indexed independent mirror page with exact title and matching historical identity. Direct original not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%ED%9B%84%EC%84%B8%EC%9D%B8%20%EC%9D%B4%EB%B8%90%20%EC%95%8C%EB%A6%AC",
-    "phfc_status": "No PHFC-4.3 closure claimed."
+    "phfc_status": "No PHFC-4.3 closure claimed.",
+    "revision_basis": "Apply 49775690442 blocked only v1 with HUMAN_AUTHORING_PRIMARY_OPPOSES_FORBIDDEN before a canonical write; neutral active_in reflects geographic activity and preserves opposition in notes. Existing polity and source evidence unchanged."
   }
 }
