@@ -1,0 +1,141 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "tsenacomoco_confirmed_spelling_duplicate_relink_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_TRUE_SPELLING_DUPLICATE",
+  "release_order": 3151,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User #1895 7466061917 actual national-name rule; 2026-12-03 genuine unreferenced duplicate retirement authorization.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": {
+      "artifact": 16998283975,
+      "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+      "observed": "Both polity UUIDs live, each owns one Activity. Both records link identical existing NPS Source and refer to same chiefdom and same chief. Both maps americas/north-america."
+    },
+    "historical_sources": [
+      "https://encyclopediavirginia.org/entries/tsenacomoco-powhatan-paramount-chiefdom/",
+      "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570524332",
+      "https://home.nps.gov/people/powhatan.htm"
+    ],
+    "decision": "Tsenacommacah and Tsenacomoco are spellings of one contemporaneous chiefdom, not distinct national names. Proposed survivor is original concise Tsenacommacah UUID, same source and map; confirm exact current dependencies before any retirement. This plan relinks only the Activity, not Person or retirement. Preserve both Person UUIDs and both Activity UUIDs; same-person duplication separately reviewed by Person owner. Preserve alternate English/Korean names by governed name transfer and/or tombstone redirect after reference audit; no deletion while references or owned evidence remain.",
+    "exact_observed_activity": {
+      "id": "5e6a3ec9-31a9-4641-9da1-df7c5c59e698",
+      "source_locator": {
+        "kind": "stage2_native_authoring",
+        "operation": "create",
+        "request_id": "authoring:wahunsenacawh-powhatan:tsenacomoco:1607-1618:v1"
+      },
+      "content_hash": "3c6fae36a18d6a5fcefd39aa401d8ba01ebd26cdebe2893765668e864574c2e4",
+      "notes": "Wahunsenacawh, called Powhatan by the English, was paramount chief of Tsenacomoco and had united dozens of Tidewater Virginia communities before the English arrival. ATLAS uses 1607–1618 as the securely documented contact-era leadership window rather than inventing an accession date in the late sixteenth century.",
+      "source_pair": {
+        "source_id": "373b7c66-87ba-4d7f-8538-8d2bd267b4cb",
+        "source_locator_key": "https://www.nps.gov/people/powhatan.htm"
+      },
+      "chronology_claim_count": 0,
+      "description_count": 0
+    },
+    "other_existing_activity": "ebcda400-d395-492a-87f8-124451f9ecd6",
+    "other_existing_person": "0553f890-92af-44de-bef5-a0fad7b8e2e0",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "relink-tsenacomoco-spelling-duplicate",
+      "activity_id": "5e6a3ec9-31a9-4641-9da1-df7c5c59e698",
+      "baseline_before": {
+        "person_id": "d3c21c7f-8700-4079-819d-7b721b995729",
+        "role_id": "c8d2bf14-84cc-412b-a55c-a711105f9dd2",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1607,
+        "activity_end": 1618,
+        "activity_start_detail": {
+          "year": 1607,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1618,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8392e1bb-429d-403c-a94c-913b169f8e4f",
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "d3c21c7f-8700-4079-819d-7b721b995729",
+        "role_id": "c8d2bf14-84cc-412b-a55c-a711105f9dd2",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1607,
+        "activity_end": 1618,
+        "activity_start_detail": {
+          "year": 1607,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1618,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "5e6a3ec9-31a9-4641-9da1-df7c5c59e698",
+        "polity_id": "a211569c-8078-4ed5-9cf0-3563b7df07d4",
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
