@@ -1,0 +1,396 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_union_south_africa_activity_designation_owners_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3128,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User #1895 comment 7466061917; exact original Union restore candidate a9fd4e8c4a65f1662db3d2d7eec04199affc6ca4",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "committed_original_repair": {
+      "run": 37476473097,
+      "artifact": 11419745348,
+      "committed": true,
+      "replay": false
+    },
+    "archived_baseline": {
+      "artifact": 16000722040,
+      "digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
+      "note": "All persisted Smuts fields including original notes, content hashes and exact normalized source pairs match original committed receipt. Malan from later 2026-12-02 authoring in protected archive. All three have zero chronology claims and descriptions; archive not current live. Designation bundle from exact committed original response; fresh live check required."
+    },
+    "source_pairs_preserved": [
+      {
+        "activity_id": "5eb03673-f627-4bb8-9737-67f15f2d42bb",
+        "links": [
+          {
+            "source_id": "519ba792-00cc-4f51-ac16-fb0d79419a85",
+            "source_locator_key": "https://sahistory.org.za/people/general-jan-christiaan-smuts"
+          },
+          {
+            "source_id": "9b458547-a815-4264-bfb8-85b3981b497d",
+            "source_locator_key": "https://sahistory.org.za/dated-event/smuts-becomes-prime-minister"
+          }
+        ]
+      },
+      {
+        "activity_id": "5d2eb36b-3325-4f4f-92a7-c82975ffcb22",
+        "links": [
+          {
+            "source_id": "10335f73-e472-479a-a0d2-0b6ecab891f5",
+            "source_locator_key": "https://www.presidency.gov.za/history"
+          },
+          {
+            "source_id": "17418d3d-293b-4d9d-bb62-339d2f979600",
+            "source_locator_key": "https://sahistory.org.za/people/general-jan-christiaan-smuts"
+          }
+        ]
+      },
+      {
+        "activity_id": "5d3ae089-9049-4e78-9982-a08a02abbb7a",
+        "links": [
+          {
+            "source_id": "1975332e-9789-4e5b-bb59-65c565dde8e6",
+            "source_locator_key": "https://www.thepresidency.gov.za/history"
+          },
+          {
+            "source_id": "367ec58f-7679-4b1c-80ea-bdb309410b14",
+            "source_locator_key": "https://dacb.org/stories/southafrica/malan-daniel2/"
+          },
+          {
+            "source_id": "3c251ad4-6380-44ea-aa15-d0d5a0ef7611",
+            "source_locator_key": "https://scielo.org.za/scielo.php?pid=S0259-01902010000100005&script=sci_arttext"
+          }
+        ]
+      }
+    ],
+    "malan_original_notes": "Daniel François Malan (1874–1959) led the National Party government after the 1948 election and institutionalized apartheid, building on earlier racial segregation. The existing South Africa identity has a Union of South Africa designation for 1910–1961; this activity therefore belongs to the Union phase, not the post-1961 republic. Official presidency chronology establishes the term, correcting a conflicting summary ending in 1953.",
+    "malan_original_content_hash": "ec3cbc6525bbc0c484632dbecc0985e6ce4a196536a8261fa9109aa1e5aa5103",
+    "dependency": "Parent restore exact blob 486795718c3c78f45792c2585f86dc3357c80ccd must be committed and read back first; #3102 and fresh protected exact-before dry-run and independent review required. No premature main push. Designation relink preserves old notes verbatim; separate notes correction required. Verify spatial mapping africa/southern-africa and runtime placement. Verwoerd crossing 1961 needs governed split and original retired fragment evidence; remaining three post-1961 activities unchanged.",
+    "expected_count_delta": {
+      "activities": 0,
+      "activity_sources": 0,
+      "chronology_claims": 0,
+      "relationship_descriptions": 0,
+      "polity_relations": 0,
+      "polity_relation_sources": 0,
+      "sources": 0,
+      "polity_sources": 0,
+      "governance_contexts": 0,
+      "governance_context_names": 0,
+      "governance_periods": 0,
+      "governance_sources": 0,
+      "designations": 0,
+      "designation_names": 0,
+      "designation_sources": 0,
+      "identity_relations": 0,
+      "identity_relation_sources": 0
+    }
+  },
+  "operations": [
+    {
+      "case_id": "restore-union-owner-smuts-1919-1924",
+      "type": "rewrite_activity",
+      "activity_id": "5eb03673-f627-4bb8-9737-67f15f2d42bb",
+      "baseline_before": {
+        "person_id": "b3feccc3-210e-4549-b970-d093a319c6b6",
+        "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1919,
+        "activity_end": 1924,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1919,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1924,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "5eb03673-f627-4bb8-9737-67f15f2d42bb",
+        "person_id": "b3feccc3-210e-4549-b970-d093a319c6b6",
+        "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1919,
+        "activity_start_detail": {
+          "year": 1919,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end": 1924,
+        "activity_end_detail": {
+          "year": 1924,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "case_id": "restore-union-owner-smuts-1939-1948",
+      "type": "rewrite_activity",
+      "activity_id": "5d2eb36b-3325-4f4f-92a7-c82975ffcb22",
+      "baseline_before": {
+        "person_id": "b3feccc3-210e-4549-b970-d093a319c6b6",
+        "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1939,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1939,
+          "month": 9,
+          "day": 5,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1948,
+          "month": 6,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "5d2eb36b-3325-4f4f-92a7-c82975ffcb22",
+        "person_id": "b3feccc3-210e-4549-b970-d093a319c6b6",
+        "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1939,
+        "activity_start_detail": {
+          "year": 1939,
+          "month": 9,
+          "day": 5,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end": 1948,
+        "activity_end_detail": {
+          "year": 1948,
+          "month": 6,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-union-owner-malan-1948-1954",
+      "activity_id": "5d3ae089-9049-4e78-9982-a08a02abbb7a",
+      "baseline_before": {
+        "person_id": "f5652fef-7051-4961-b458-251cc5b8de00",
+        "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1948,
+        "activity_end": 1954,
+        "activity_start_detail": {
+          "year": 1948,
+          "month": 6,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1954,
+          "month": 11,
+          "day": 30,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3
+      },
+      "after": {
+        "person_id": "f5652fef-7051-4961-b458-251cc5b8de00",
+        "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1948,
+        "activity_end": 1954,
+        "activity_start_detail": {
+          "year": 1948,
+          "month": 6,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1954,
+          "month": 11,
+          "day": 30,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "5d3ae089-9049-4e78-9982-a08a02abbb7a",
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Daniel François Malan (1874–1959) led the National Party government after the 1948 election and institutionalized apartheid, building on earlier racial segregation. His premiership from 4 June 1948 to 30 November 1954 belongs to the Union of South Africa, not the Republic of South Africa established on 31 May 1961. Official presidency chronology establishes the term, correcting a conflicting summary ending in 1953.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-union-south-africa-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+          "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+          "designation_type": "state_form",
+          "valid_from_year": 1910,
+          "valid_from_month": 5,
+          "valid_from_day": 31,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1961,
+          "valid_to_month": 5,
+          "valid_to_day": 30,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Union of South Africa is preserved as the temporal state-form/designation of the continuous South Africa polity from establishment on 31 May 1910 through 30 May 1961. Act 32 of 1961 made the Union a republic under the name Republic of South Africa from 31 May 1961 and preserved legal continuity by construing pre-Republic references to the Union/State as references to the Republic."
+        },
+        "names": [
+          {
+            "id": "1d8af264-92a3-47db-b16a-2a0f16b7d5ce",
+            "polity_designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+            "locale": "en",
+            "name": "Union of South Africa",
+            "is_preferred": true
+          },
+          {
+            "id": "6f9b2aa1-9f01-4f70-8c9a-4e2d1cf7e833",
+            "polity_designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+            "locale": "ko",
+            "name": "남아프리카 연방",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+            "source_id": "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a",
+            "source_locator_key": "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+          "polity_id": "3d88574b-0196-4678-a3b1-88ae5f37b7bf",
+          "designation_type": "state_form",
+          "valid_from_year": 1910,
+          "valid_from_month": 5,
+          "valid_from_day": 31,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1961,
+          "valid_to_month": 5,
+          "valid_to_day": 30,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Union of South Africa is preserved as the temporal state-form/designation of the continuous South Africa polity from establishment on 31 May 1910 through 30 May 1961. Act 32 of 1961 made the Union a republic under the name Republic of South Africa from 31 May 1961 and preserved legal continuity by construing pre-Republic references to the Union/State as references to the Republic."
+        },
+        "names": [
+          {
+            "id": "1d8af264-92a3-47db-b16a-2a0f16b7d5ce",
+            "polity_designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+            "locale": "en",
+            "name": "Union of South Africa",
+            "is_preferred": true
+          },
+          {
+            "id": "6f9b2aa1-9f01-4f70-8c9a-4e2d1cf7e833",
+            "polity_designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+            "locale": "ko",
+            "name": "남아프리카 연방",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
+            "source_id": "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a",
+            "source_locator_key": "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 3,
+    "designation_relinks": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}
