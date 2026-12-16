@@ -1,0 +1,142 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "evidence": {
+    "status": "BRANCH-ONLY STAGED; review_status is the canonical parser contract, not evidence of independent review or permission to release.",
+    "rule": "#1895 user-confirmed 7466061917: actual adopted historical national names are distinct Polity UUIDs even with international continuity. No unrelated deletions.",
+    "current_baseline": {
+      "artifact": 16998283975,
+      "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+      "polities": 1158,
+      "activities": 2973,
+      "all_three_targets_absent": true,
+      "all_four_existing_sources_present": true
+    },
+    "original_catalogs": [
+      {
+        "artifact": 10600910240,
+        "pr": 1237
+      },
+      {
+        "artifact": 11457744649,
+        "pr": 2020
+      }
+    ],
+    "committed_retirement_receipts": [
+      {
+        "artifact": 10600951413,
+        "pr": 1286,
+        "committed": true,
+        "replay": false,
+        "owned_names_per_target": 2,
+        "external_per_target": 0
+      },
+      {
+        "artifact": 11458947613,
+        "pr": 2029,
+        "committed": true,
+        "replay": false,
+        "owned_names": 2,
+        "external": 0
+      }
+    ],
+    "retirement_census": {
+      "artifact": 11697859340,
+      "verified_original_tombstone_fields": true,
+      "limitation": "2026-10-11, not current live snapshot"
+    },
+    "source_links": "New direct associations to existing source IDs verified in original committed designation bundles and present in December catalog; not recovered original direct polity sources. Preserve all Activity source links.",
+    "execution_gate": "Do not merge/apply until independent review, exact head CI, fresh authoritative preflight and protected rollback-only dry run are available. The current #3126 preflight candidate is redirect-only; null-survivor group needs the appropriate governed extension/route; do not bypass. Follow-up original Activity/designation owners and spatial verification separate.",
+    "sources": [
+      "https://repositorio.bne.gob.ec/xmlui/handle/34000/245?show=full",
+      "https://repositorio.bne.gob.ec/xmlui/handle/34000/17979",
+      "https://agerpres.ro/documentare/2021/03/14/anul-1881-in-istoria-romaniei-parlamentul-a-votat-legea-prin-care-romania-devenea-regat--677717",
+      "https://www.archontology.org/nations/romania/01_polity.php",
+      "https://ambasadat.gov.al/unov-osbe/en/historiku-i-parlamentarizmit-shqiptar/",
+      "https://www.archontology.org/nations/albania/00_polity.php",
+      "https://history.state.gov/historicaldocuments/frus1928v01/d709"
+    ],
+    "decision": "RESTORE_DISTINCT: Ecuador 1830 Estado del Ecuador versus 1835 República del Ecuador (contemporary constitution titles); Romania 1881 proclamation expressly put the name in accordance with the independent state's rank, Regatul României distinct from 1866 România. Do not treat the 1881 rank change alone as evidence; actual adoption is documented. Preserve original UUIDs. Null-survivor tombstones exactly as archived.",
+    "expected_delta": {
+      "polities": 2,
+      "polity_names": 4,
+      "polity_sources": 2,
+      "activities": 0,
+      "sources": 0
+    }
+  },
+  "request_id": "polity-restore:ecuador-romania-original-national-names:2026-12-16:v1",
+  "release_order": 3127,
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-state-of-ecuador-after-temporal-merge",
+      "expected_retirement": {
+        "retired_polity_id": "29b6b4bd-f767-4995-9e36-d50ecba7db88",
+        "survivor_polity_id": null,
+        "canonical_key": "State of Ecuador",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:state-form-batch3-after-reviewed-merge:2026-09-20:v1",
+        "source_case_id": "polity-retire:state-of-ecuador-after-temporal-merge"
+      },
+      "restore_preferred_names": [
+        {
+          "id": "c91eae8c-f219-4d27-9d05-e1cd50a77e29",
+          "polity_id": "29b6b4bd-f767-4995-9e36-d50ecba7db88",
+          "locale": "en",
+          "name": "State of Ecuador",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "dd7321b0-b1e9-4fe8-9329-6b106f12b99e",
+          "polity_id": "29b6b4bd-f767-4995-9e36-d50ecba7db88",
+          "locale": "ko",
+          "name": "에콰도르국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "9e0f4fbe-e2a5-4290-a44b-a55db6697171"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-kingdom-of-romania-after-temporal-merge",
+      "expected_retirement": {
+        "retired_polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+        "survivor_polity_id": null,
+        "canonical_key": "Kingdom of Romania",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:state-form-batch3-after-reviewed-merge:2026-09-20:v1",
+        "source_case_id": "polity-retire:kingdom-of-romania-after-temporal-merge"
+      },
+      "restore_preferred_names": [
+        {
+          "id": "034bfb50-3701-4585-815a-b83885513517",
+          "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+          "locale": "en",
+          "name": "Kingdom of Romania",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "93193983-8076-4229-9b35-a05ff4218901",
+          "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+          "locale": "ko",
+          "name": "루마니아 왕국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "b3e7b14a-4e53-4306-bc1c-5ba989a7598a"
+      ]
+    }
+  ]
+}
