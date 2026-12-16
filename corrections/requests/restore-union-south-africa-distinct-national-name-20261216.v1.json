@@ -19,9 +19,7 @@
     "baseline_digest": "sha256:b656b4f960c68df06ed6d619d1802234da65d8ae36dbc6f3e5d20fae7d44c9e4",
     "baseline_observation": "Historical 2026-12-07 protected catalog: original polity and both name UUIDs absent, survivor and existing legislation Source present. Not current live verification.",
     "sources": [
-      "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25",
-      "https://digitallibrary.un.org/record/860970/files/1961-E.pdf#page=315",
-      "https://www.gov.za/sites/default/files/gcis_document/201505/act-45-1961.pdf"
+      "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
     ],
     "expected_restore_delta": {
       "polities": 1,
@@ -49,7 +47,8 @@
         "note": "Prior #1941 retired fragment and #1943-era continuity rewrite require independent current exact-before and canonical activity split/restoration capability; do not reinsert automatically. The historical premiership is continuous, but affiliation changes 1961-05-31."
       },
       "designation_id": "9c1e6a23-7d48-4bc4-a7be-2b3cc857da11",
-      "note": "Relink designation and two Smuts activities only after committed parent restore and fresh protected snapshot. Correct contradictory continuity notes in separate reviewed exact-before step. Review survivor preferred English national name and successor relation separately."
+      "note": "Relink designation and three pre-1961 activities (two Smuts, one Malan) only after committed parent restore and fresh protected snapshot. Malan was registered 2026-12-02, after the original continuity merge. Correct contradictory continuity notes with reviewed exact-before. Review survivor preferred English national name and successor relation separately.",
+      "additional_malan_activity_id": "5d3ae089-9049-4e78-9982-a08a02abbb7a"
     },
     "staging_gate": "Branch-only candidate. No merge/apply or CI review trigger before applicable independent review capacity and authorization, raw protected rollback-only preflight prerequisite #3126, fresh exact-live catalog/tombstone/source checks and normal execution gates. Existing holds unchanged. Release order to recheck before publication."
   },
