@@ -7,7 +7,7 @@
     /* No uncovered viewport strip above the pinned navigation. */
     top: 0;
     z-index: 50;
-    background-color: #14232c;
+    background-color: var(--atlas-canvas);
   }
 
   #personDomainRoot .person-card-grid.person-table-grid.person-monumental-register > .person-table-head {
@@ -15,11 +15,11 @@
     position: sticky;
     top: var(--person-table-sticky-top, 0px);
     z-index: 40;
-    background-color: #14232c;
+    background-color: var(--atlas-canvas);
   }
 
   #personDomainRoot .person-card-grid.person-table-grid.person-monumental-register > .person-table-head .person-table-head-cell {
     /* Opaque cells prevent scrolled names from showing through. */
-    background-color: #14232c;
+    background-color: var(--atlas-canvas);
   }
 }

@@ -28,7 +28,7 @@ test("UI V8 gives Person mobile controls sequential hierarchy instead of three c
   const css = read("atlas-ui-mobile-v8.css");
 
   assert.match(css, /\.person-era-navigator \{[\s\S]*?top: 58px/);
-  assert.match(css, /background: rgba\(17,20,23,\.975\)/);
+  assert.match(css, /background: rgba\(20,35,44,\.975\)/);
   assert.match(css, /\.person-era-search,[\s\S]*?border-bottom: 1px solid #40484d/);
   assert.match(css, /@media \(max-width: 520px\)[\s\S]*?\.person-era-nav-controls \{[\s\S]*?grid-template-columns: minmax\(0,1fr\) minmax\(0,1fr\)/);
   assert.match(css, /\.person-era-search \{\n    grid-column: 1 \/ -1;/);
@@ -111,7 +111,7 @@ test("UI V8 syncs mobile appbar title with the active authority domain", () => {
   assert.match(nav, /const mobileTitle = document\.querySelector\("\.mobile-appbar-title strong"\)/);
   assert.match(nav, /const mobileSubtitle = document\.querySelector\("\.mobile-appbar-title small"\)/);
   assert.match(nav, /mobileTitle\.textContent = meta\?\.label \|\| personHeading\.title/);
-  assert.match(nav, /mobileSubtitle\.textContent = "ATLAS 편집"/);
+  assert.match(nav, /mobileSubtitle\.textContent = "문명 역사 아틀라스"/);
 });
 
 test("UI V8 leaves Spacetime geometry constants and data paths unchanged", () => {
