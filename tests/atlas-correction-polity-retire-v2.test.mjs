@@ -41,6 +41,9 @@ const NAMES = Object.freeze([
   Object.freeze({ locale: "ko", name: "도쿠가와 막부", is_preferred: true })
 ]);
 
+const ORIGINAL_NAME_ROWS = NAMES.map((row,index) => ({...row,polity_id:POLITY_ID,id:index===0?"76534f7e-9247-5644-b5ad-9525c3d4f5d6":"86534f7e-9247-5644-b5ad-9525c3d4f5d6",name_type:index===0?"canonical":"display"}));
+const ORIGINAL_SOURCE_ROWS = [{polity_id:POLITY_ID,source_id:"96534f7e-9247-5644-b5ad-9525c3d4f5d6"}];
+
 const FK_ROWS = [
   { source_schema: "atlas_v2", source_table: "person_politics_v2", source_column: "polity_id", constraint_name: "person_politics_v2_polity_id_fkey", target_column: "id", source_key_count: 1, target_key_count: 1 },
   { source_schema: "atlas_v2", source_table: "polity_descriptions", source_column: "polity_id", constraint_name: "polity_descriptions_polity_id_fkey", target_column: "id", source_key_count: 1, target_key_count: 1 },
@@ -70,7 +73,7 @@ function manifest(overrides = {}) {
   };
 }
 
-function fakeClient({ externalReferences = 0, registryReady = true, spatialReview = null, contextRows = [] } = {}) {
+function fakeClient({ externalReferences = 0, registryReady = true, spatialReview = null, contextRows = [], archiveSourceRows = ORIGINAL_SOURCE_ROWS } = {}) {
   const state = {
     deleted: false,
     ledger: null,
@@ -234,6 +237,13 @@ function fakeClient({ externalReferences = 0, registryReady = true, spatialRevie
       if (lower.includes("from atlas_v2.polity_identity_retirement_names") && lower.includes("where retired_polity_id=$1::uuid")) {
         return { rows: state.retirementNames.map(({ locale, name, is_preferred }) => ({ locale, name, is_preferred })) };
       }
+      if (lower.startsWith("select id::text,polity_id::text,locale,name,name_type,is_preferred from atlas_v2.polity_names")) {
+        return {rows:state.deleted?[]:structuredClone(ORIGINAL_NAME_ROWS)};
+      }
+      if (lower.startsWith("select id::text,polity_id::text,locale,content from atlas_v2.polity_descriptions")) return {rows:[]};
+      if (lower.startsWith("select polity_id::text,source_id::text from atlas_v2.polity_sources")) {
+        return {rows:state.deleted?[]:structuredClone(archiveSourceRows)};
+      }
       if (lower.includes("from atlas_v2.polity_names") && lower.includes("where polity_id=$1::uuid") && lower.includes("is_preferred=true")) {
         return { rows: state.deleted ? [] : NAMES.map((row) => ({ ...row })) };
       }
@@ -314,6 +324,7 @@ test("dry-run deletes only inside the serializable transaction and rolls back", 
   assert.equal(outcome.committed, false);
   assert.equal(outcome.replay, false);
   assert.equal(outcome.result.polities_removed, 1);
+  assert.deepEqual(outcome.result.operations[0].owned_row_archive, {polity_names:ORIGINAL_NAME_ROWS,polity_descriptions:[],polity_sources:ORIGINAL_SOURCE_ROWS});
   assert.deepEqual(outcome.result.owned_rows_removed, { polity_names: 2, polity_descriptions: 0, polity_sources: 1 });
   assert.equal(client.state.deleted, false);
   assert.equal(client.state.ledger, null);
@@ -374,6 +385,7 @@ test("apply writes one correction ledger and replay requires the polity to remai
   const second = await service.execute(manifest(), { dryRun: false });
   assert.equal(second.committed, true);
   assert.equal(second.replay, true);
+  assert.deepEqual(second.result.operations[0].owned_row_archive,first.result.operations[0].owned_row_archive);
   assert.equal(client.state.deleted, true);
 });
 
@@ -498,4 +510,22 @@ test("context move requires explicit same-identity opt-in, exact row and absent 
     assert.deepEqual(client.state.contextRows,options.contextRows);
     assert.equal(client.state.retirement,null);
   }
+});
+
+
+test("retirement refuses to delete if owned source archive disagrees with audited counts", async()=>{
+  const client=fakeClient({archiveSourceRows:[]});
+  await assert.rejects(()=>createCorrectionPolityRetireV2Service({client}).execute(manifest()),/OWNED_ARCHIVE_DRIFT:polity_sources/);
+  assert.equal(client.state.deleted,false);
+  assert.equal(client.state.ledger,null);
+  assert.equal(client.statements.some(({sql})=>/^\s*delete from atlas_v2\.polities/i.test(sql)),false);
+});
+test("legacy retirement receipt without an owned archive still replays without fabricated provenance",async()=>{
+  const client=fakeClient();
+  const service=createCorrectionPolityRetireV2Service({client});
+  await service.execute(manifest());
+  delete client.state.ledger.result_snapshot.operations[0].owned_row_archive;
+  const replay=await service.execute(manifest());
+  assert.equal(replay.replay,true);
+  assert.equal(Object.hasOwn(replay.result.operations[0],"owned_row_archive"),false);
 });

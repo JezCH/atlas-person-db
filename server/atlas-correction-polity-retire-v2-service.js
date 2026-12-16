@@ -234,6 +234,37 @@ async function loadIdentityNames(client, polityId, { forUpdate = false } = {}) {
   })));
 }
 
+// Preserve exact cascade-deleted owned rows in the existing immutable correction
+// receipt, not just labels and counts. Historical v1 receipts remain readable:
+// absence of this field means provenance was not captured, never zero rows.
+async function loadOwnedRowArchive(client, polityId, references, identityNames) {
+  const archive = {};
+  for (const [table, columns, order] of [
+    ["polity_names", "id::text,polity_id::text,locale,name,name_type,is_preferred", "id"],
+    ["polity_descriptions", "id::text,polity_id::text,locale,content", "id"],
+    ["polity_sources", "polity_id::text,source_id::text", "source_id"]
+  ]) {
+    const ref = references.references.find(row => OWNED_COUNT_KEYS[row.reference_key] === table);
+    if (!ref) throw new Error("CORRECTION_POLITY_RETIRE_OWNED_ARCHIVE_REFERENCE_MISSING:" + table);
+    const result = await client.query(
+      `select ${columns} from atlas_v2.${table} where polity_id=$1::uuid order by ${order} for update`,
+      [polityId]
+    );
+    const rows = result.rows;
+    const key = table === "polity_sources" ? "source_id" : "id";
+    if (rows.length !== ref.count || rows.some(row => row.polity_id !== polityId || !UUID_RE.test(row[key] || "")) ||
+        new Set(rows.map(row => row[key])).size !== rows.length) {
+      throw new Error("CORRECTION_POLITY_RETIRE_OWNED_ARCHIVE_DRIFT:" + table);
+    }
+    archive[table] = Object.freeze(rows.map(row => Object.freeze({...row})));
+  }
+  const projectedNames = archive.polity_names.map(({locale,name,is_preferred}) => ({locale,name,is_preferred}))
+    .sort((a,b) => a.locale.localeCompare(b.locale) || a.name.localeCompare(b.name));
+  const originalNames = identityNames.slice().sort((a,b) => a.locale.localeCompare(b.locale) || a.name.localeCompare(b.name));
+  if (!exactEqual(projectedNames, originalNames)) throw new Error("CORRECTION_POLITY_RETIRE_OWNED_ARCHIVE_NAME_DRIFT");
+  return Object.freeze(archive);
+}
+
 async function loadRetirement(client, retiredPolityId, { forUpdate = false } = {}) {
   const result = await client.query(
     `select retired_polity_id::text,survivor_polity_id::text,canonical_key,polity_type,historicity,
@@ -449,7 +480,8 @@ async function assertPreflight(client, operation) {
   if (references.owned_reference_total !== operation.expected_owned_reference_total) {
     throw new Error(`CORRECTION_POLITY_RETIRE_OWNED_REFERENCE_TOTAL_DRIFT:${operation.expected_polity.id}`);
   }
-  return Object.freeze({ polity, survivor, preferred_names: preferredNames, identity_names: identityNames, references,
+  const ownedRowArchive = await loadOwnedRowArchive(client, operation.expected_polity.id, references, identityNames);
+  return Object.freeze({ polity, survivor, preferred_names: preferredNames, identity_names: identityNames, references, owned_row_archive: ownedRowArchive,
     ...(contextBefore ? { context_before: Object.freeze({...contextBefore}) } : {}) });
 }
 
@@ -623,6 +655,7 @@ function createCorrectionPolityRetireV2Service({ client } = {}) {
           expected_polity: operation.expected_polity,
           preferred_names: before.preferred_names,
           retired_names: before.identity_names,
+          owned_row_archive: before.owned_row_archive,
           reference_snapshot: before.references,
           ...(operation.expected_context_relink ? { context_relink: {
             before:before.context_before,
