@@ -112,7 +112,7 @@
   justify-content: flex-start;
   padding-left: 6px;
   background: transparent;
-  color: #666f76;
+  color: var(--atlas-text-secondary);
 }
 
 .person-monumental-register > .person-table-head .person-table-col-identity {
@@ -126,14 +126,14 @@
 
 .person-monumental-register > .person-table-head .person-table-head-title {
   padding: 5px 9px 3px;
-  color: #687178;
+  color: var(--atlas-text-secondary);
   font-size: 11px;
   letter-spacing: .07em;
 }
 
 .person-monumental-register > .person-table-head .person-table-activity-subhead {
   border-top: 1px solid rgba(48, 54, 59, .62);
-  color: #7f878d;
+  color: var(--atlas-text-secondary);
   font-size: 11px;
 }
 
@@ -143,7 +143,7 @@
 }
 
 .person-monumental-register > .person-table-head .person-table-sort-button {
-  color: #858d92;
+  color: var(--atlas-text-secondary);
 }
 
 .person-monumental-register > .person-table-head .person-table-sort-button:hover,
@@ -1399,4 +1399,17 @@
   .person-monumental-register .person-era-group, .person-monumental-register .person-register-era { border-top:1px solid var(--atlas-honor-metal); }
   .person-monumental-register .person-era-band, .person-monumental-register .person-register-era-band { background:linear-gradient(90deg,var(--atlas-surface-1),transparent); }
   .person-monumental-register > .person-table-head { border-top-color:var(--atlas-honor-metal); border-bottom-color:var(--atlas-divider); }
+}
+
+/* Wide editorial register: the era chapter gets a readable measure rather
+ * than wrapping every date at the old narrow administrative rail. */
+@media (min-width: 1240px) {
+  .person-card-grid.person-table-grid.person-monumental-register {
+    --atlas-register-era-width: 112px;
+    --atlas-register-person-columns: minmax(200px, 1fr) minmax(140px, .62fr) minmax(380px, 2.15fr) 52px;
+  }
+  .person-monumental-register .person-era-band-range { max-width: 102px; }
+  .person-monumental-register .person-era-band > span { font-size: 17px; }
+  .person-monumental-register > .person-table-head .person-table-col-era { padding-left: 10px; }
+  .person-monumental-register .person-era-band, .person-monumental-register .person-register-era-band { padding-left: 10px; }
 }

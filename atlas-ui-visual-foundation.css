@@ -856,12 +856,12 @@ textarea:focus {
   .workspace-shell .sidebar .brand span:not(.brand-mark span) { font-size:10px; color:var(--atlas-text-secondary); letter-spacing:.10em; }
   .workspace-shell .sidebar .sidebar-collapse-toggle { display:none; }
   .workspace-shell .sidebar .nav-list { display:flex; flex:1 1 auto; min-width:0; align-items:stretch; justify-content:flex-end; flex-wrap:wrap; gap:0 5px; margin:0; }
-  .workspace-shell .sidebar .nav-list .nav-item { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-content:center; align-items:center; min-width:0; min-height:48px; padding:6px 9px; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; font-size:13px; color:var(--atlas-text-secondary); column-gap:5px; row-gap:2px; }
+  .workspace-shell .sidebar .nav-list .nav-item { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-content:center; align-items:center; min-width:0; min-height:48px; padding:6px 9px; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; font-size:13px; color:var(--atlas-text); column-gap:5px; row-gap:2px; }
   .workspace-shell .sidebar .nav-list .nav-item small { grid-column:2; grid-row:2; width:auto; min-width:0; margin:0; text-align:left; font-size:10px; color:var(--atlas-text-muted); }
   .workspace-shell .sidebar .nav-list .nav-item > span:first-child { color:var(--atlas-honor-metal); }
   .workspace-shell .sidebar .nav-list .nav-item:hover:not(:disabled) { color:var(--atlas-text-strong); background:var(--atlas-material-wash-hover); }
   .workspace-shell .sidebar .nav-list .nav-item.active { color:var(--atlas-text-strong); border-bottom-color:var(--atlas-honor-metal-strong); background:var(--atlas-material-wash-selected); }
   .workspace-shell .sidebar .nav-list .nav-item::after { display:none; }
   .workspace-shell .sidebar .sidebar-foot { display:none; }
-  .workspace-shell .main-area { padding:24px clamp(24px,3vw,56px) 40px; }
+  .workspace-shell .main-area { padding:18px clamp(24px,3vw,56px) 40px; }
 }

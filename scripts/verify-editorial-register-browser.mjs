@@ -38,13 +38,25 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
 const bin=process.env.CHROME_BIN||execFileSync('sh',['-c','command -v google-chrome-stable || command -v google-chrome || command -v chromium || command -v chromium-browser'],{encoding:'utf8'}).trim();
 const profile=fs.mkdtempSync('/tmp/atlas-editorial-chrome-');
-const chrome=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+// Use the same explicit CDP endpoint strategy as the established visual verifier.
+const reservation=http.createServer();
+await new Promise(r=>reservation.listen(0,'127.0.0.1',r));
+const port=reservation.address().port;
+await new Promise(r=>reservation.close(r));
+const log=fs.openSync(path.join(out,'chrome-startup.log'),'w');
+const chrome=spawn(bin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--remote-debugging-address=127.0.0.1','--remote-debugging-port='+port,'--user-data-dir='+profile,'about:blank'],{stdio:['ignore',log,log]});
+let startupError=null;
+chrome.on('error',error=>{startupError=error;});
 let ws;const evidence=[];
 try{
- let port;
- for(let i=0;i<100;i++){const f=path.join(profile,'DevToolsActivePort');if(fs.existsSync(f)){port=fs.readFileSync(f,'utf8').split('\n')[0];break;}await sleep(100);}
- assert.ok(port,'Chrome debugging endpoint unavailable');
- const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ let tabs;
+ for(let i=0;i<150;i++){
+  if(startupError||chrome.exitCode!==null)break;
+  try{const response=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(1000)});if(response.ok){const list=await response.json();if(list.some(t=>t.type==='page')){tabs=list;break;}}}catch{}
+  await sleep(200);
+ }
+ if(!tabs){console.error(fs.readFileSync(path.join(out,'chrome-startup.log'),'utf8').slice(-6000));throw Error('Chrome startup failed: '+(startupError?.message||chrome.exitCode||'CDP timeout'));}
+
  ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
  await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true});});
  let id=0;const pending=new Map();
@@ -78,5 +90,5 @@ try{
  console.log('LOCAL_EDITORIAL_BROWSER_PASS',JSON.stringify(evidence));
 }finally{
  fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify({fixture:'illustrative 12 Person, 13 Activity; not Production',evidence},null,2));
- try{ws?.close();}catch{}chrome.kill();server.close();
+ try{ws?.close();}catch{}chrome.kill();fs.closeSync(log);server.close();
 }
