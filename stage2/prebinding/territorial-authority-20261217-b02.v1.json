@@ -1,0 +1,396 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "status": "REVIEWED_CANDIDATES_NOT_RELEASED",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact_id": 16998283975,
+    "baseline_digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "deployment_sha": "f4a05ecf40d4a3b5c95e622c4b8372530dc05578",
+    "polities": 1158,
+    "polity_names": 2317,
+    "activities": 2973
+  },
+  "scope": "12 distinct archived polity UUIDs, 14 direct Activity records, reviewed political owner only. Existing #1895 Overhill and Haudenosaunee reviews excluded. Japan existing HOLD remains in force; no apply or retirement.",
+  "rows": [
+    {
+      "polity_id": "45b5c3f2-f28b-42ea-857d-2d3450132dbe",
+      "canonical_key": "Amago clan",
+      "decision": "REVIEWED_LABEL_CORRECTION_CANDIDATE",
+      "reason": "Shimane prefectural museum explicitly describes territorial rule under Haruhisa, not merely descent. Preserve the polity UUID and activity; descriptive label, not a claim of a formal state name.",
+      "refs": [
+        "https://www.izm.ed.jp/cms/cms.php?id=196&mode=v"
+      ],
+      "activities": [
+        {
+          "activity_id": "dd87c76f-5ec1-44b9-b39d-aef3e4176fe2",
+          "content_hash": "26383fd1737ee428f9d575535067f56496a5daafa2ff8572697b1d53964b414c",
+          "source_ids": [
+            "5e6fde89-473f-4493-aa23-c85329b84dc9"
+          ]
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "expected_preferred_name_id": "69c9e8ab-5f16-432f-83a7-0bacd82a1818",
+          "expected_name": "Amago clan",
+          "replacement_name": "Amago territorial authority"
+        },
+        {
+          "locale": "ko",
+          "expected_preferred_name_id": "7425ee82-31ea-4b45-920d-5c88958a18f1",
+          "expected_name": "아마고 가문",
+          "replacement_name": "아마고 세력권"
+        }
+      ]
+    },
+    {
+      "polity_id": "bf8dea9e-a39d-4251-9ccb-25259ecb3acb",
+      "canonical_key": "Mogami clan",
+      "decision": "REVIEWED_LABEL_CORRECTION_CANDIDATE",
+      "reason": "Yamagata municipal history records Yoshiaki's territorial lordship and post-Sekigahara grant. Describe the territorial actor without retrojecting an Edo-period domain over the whole activity.",
+      "refs": [
+        "https://www.city.yamagata-yamagata.lg.jp/kakuka/machizukuri/koen/sogo/yamagatajo/history/"
+      ],
+      "activities": [
+        {
+          "activity_id": "c8ee5b85-89f4-4728-9418-506ca95d6925",
+          "content_hash": "fa5d5e98829c5077310c53cc6d8f9b6b370e36273cdb497946db778fc14315c0",
+          "source_ids": [
+            "aac0409f-ba95-4b26-89cb-06d21c2699db"
+          ]
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "expected_preferred_name_id": "e625e840-4994-4617-abb4-0d15f252457c",
+          "expected_name": "Mogami clan",
+          "replacement_name": "Mogami territorial authority"
+        },
+        {
+          "locale": "ko",
+          "expected_preferred_name_id": "cc8b9ca7-8743-4bbf-8346-b8dad1c344b5",
+          "expected_name": "모가미 가문",
+          "replacement_name": "모가미 세력권"
+        }
+      ]
+    },
+    {
+      "polity_id": "ed526f12-378c-4327-a7d7-e28a004aa24c",
+      "canonical_key": "Nanbu clan",
+      "decision": "REVIEWED_LABEL_CORRECTION_CANDIDATE",
+      "reason": "Hirosaki municipal history distinguishes independent Hachinohe and other Nanbu branches from the Sannohe main line. Harumasa's actor is not every member of the clan. Proposed scope-specific descriptive label; no new UUID.",
+      "refs": [
+        "https://adeac.jp/hirosaki-lib/texthtml/d100010/mp000020-100010/ht030540",
+        "https://adeac.jp/hirosaki-lib/texthtml/d100010/mp000020-100010/ht030530"
+      ],
+      "activities": [
+        {
+          "activity_id": "5009dacc-ff01-4818-b5b0-487adf67a2c5",
+          "content_hash": "1361d3b55821433c14eb853920d991700e1ba8b186169939c5e186b80672cbe8",
+          "source_ids": [
+            "832c98de-a570-444e-9705-7a4d0d34097a",
+            "93d0988d-e830-47fd-b86b-c2421d657abb"
+          ]
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "expected_preferred_name_id": "99047695-d394-4a20-86b2-6021ab35bb69",
+          "expected_name": "Nanbu clan",
+          "replacement_name": "Sannohe Nanbu territorial authority"
+        },
+        {
+          "locale": "ko",
+          "expected_preferred_name_id": "6399a6d5-ca50-44a3-89a0-ce8f59fdd698",
+          "expected_name": "난부씨",
+          "replacement_name": "산노헤 난부 세력권"
+        }
+      ]
+    },
+    {
+      "polity_id": "a6a534bb-8bd6-4b7e-9ba8-9359efe3cb32",
+      "canonical_key": "Satake clan",
+      "decision": "REVIEWED_LABEL_CORRECTION_CANDIDATE",
+      "reason": "Kashima city heritage history documents Satake power in northern Hitachi and southern Oshu. Do not retroject Yoshinobu's subsequent unification over Yoshishige's entire tenure; descriptive territorial label only.",
+      "refs": [
+        "https://www.city.kashima.ibaraki.jp/site/bunkazai/50050.html",
+        "https://www.lib.pref.ibaraki.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001001448842"
+      ],
+      "activities": [
+        {
+          "activity_id": "52e97ba5-a8ed-4034-ba63-e1bf3c4a0e1f",
+          "content_hash": "22cc03f978b8ad4b731db3ebf6386ad985a2e5b9d55bb080375f9862a11914dd",
+          "source_ids": [
+            "586af47b-9774-4059-be5f-c896f7ce55fe"
+          ]
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "expected_preferred_name_id": "bea38a31-2efe-43fc-9934-422b3abe5aea",
+          "expected_name": "Satake clan",
+          "replacement_name": "Satake territorial authority"
+        },
+        {
+          "locale": "ko",
+          "expected_preferred_name_id": "6322847d-2633-4509-8063-8dbf645783ec",
+          "expected_name": "사타케씨",
+          "replacement_name": "사타케 세력권"
+        }
+      ]
+    },
+    {
+      "polity_id": "bbc7a658-9288-415d-b5e2-b163e5405e5a",
+      "canonical_key": "Tachibana clan",
+      "decision": "REVIEW_REQUIRED_DEPENDENT_CASTELLAN_SCOPE",
+      "reason": "Fukuoka city confirms Ginchiyo's inheritance of Tachibana Castle headship with Ōtomo permission. Actual castle authority, not necessarily independent territorial polity. Compare existing Ōtomo Sōrin territorial authority 2faaf05f-7144-4195-abc8-55c7db869ffe (formal handover 1576) and successor phase; do not infer full-term relink or sovereign rule.",
+      "refs": [
+        "https://www.city.fukuoka.lg.jp/shicho/koho/fsdweb/reiwa7_dayori/0715/20higashi1504.html"
+      ],
+      "activities": [
+        {
+          "activity_id": "4dcdda3c-eb83-4859-a6cf-a65395f76fae",
+          "content_hash": "0b95524a75a274973f36b686162b73d0ae37e5051df6d252519cc28b1f69e853",
+          "source_ids": [
+            "d2899601-c3fe-45a4-a3a2-d406064a66dd"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "5afc1462-f44e-4f4e-a036-2ab7c591afc1",
+      "canonical_key": "Shimazu clan",
+      "decision": "REVIEW_REQUIRED_SHARED_AUTHORITY",
+      "reason": "Yoshihiro activity 1587–1602 records contested headship and senior command. Prefectural sources identify common Shimazu territorial expansion; after submission, separate regional grants and actual control need verification. Compare existing Shimazu territorial authority and Satsuma Domain, no automatic merge or retirement.",
+      "refs": [
+        "https://www.pref.kagoshima.jp/ab23/pr/gaiyou/rekishi/tyuusei/sansyu.html",
+        "https://www.kagoshima-kankou.com/feature/shimadu2019/introduction1-2",
+        "https://kotobank.jp/word/%E5%B3%B6%E6%B4%A5%E7%BE%A9%E4%B9%85-75150"
+      ],
+      "activities": [
+        {
+          "activity_id": "8381385e-d389-4fdb-985c-fa1addc86f66",
+          "content_hash": "f75487bfb3d80110e64e86594aa5a2b344878b049df1cf2b3b2117732193ef97",
+          "source_ids": [
+            "1b9e6e92-b09d-425f-b986-74660ec51d50",
+            "f5f2ad04-2d50-4242-9309-adb4ce959623"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "17ae3c87-d037-424d-9c3d-e1ea5c48b4b0",
+      "canonical_key": "Shimazu territorial authority",
+      "decision": "KEEP_EXISTING_REVIEW_SUCCESSION_SCOPE",
+      "reason": "Yoshihisa's 1566–1587 independent expansion remains valid existing owner. Korean label personalizes a common territorial authority; consider neutral label only after post-1587 scope resolved. Do not assert that Toyotomi submission alone extinguished political identity.",
+      "refs": [
+        "https://www.pref.kagoshima.jp/reimeikan/josetsu/theme/chusei/sanshu/index.html",
+        "https://kotobank.jp/word/%E5%B3%B6%E6%B4%A5%E7%BE%A9%E4%B9%85-75150"
+      ],
+      "activities": [
+        {
+          "activity_id": "5b87dd67-d349-4398-82fd-ff4d6a4ca483",
+          "content_hash": "7edec5d6c99e0d30237a0588e8f84fe94dc290c0f10a9c0fd5b890eaaeac098a",
+          "source_ids": [
+            "a843e020-f67b-47de-8572-42ac6940b0dc"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "1703b520-bebd-454f-bb79-2357d7fc479e",
+      "canonical_key": "Chōsokabe Domain",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Kochi city history confirms territorial expansion from Tosa to much of Shikoku. Existing descriptive label reflects authority; no separate national-name evidence or forced fragmentation on changing territory.",
+      "refs": [
+        "https://www.city.kochi.kochi.jp/site/kanko/motochika.html",
+        "https://www.city.kochi.kochi.jp/soshiki/90/cas-pref-2400500.html"
+      ],
+      "activities": [
+        {
+          "activity_id": "21733945-d497-4255-a85b-8707953c0458",
+          "content_hash": "08b28b523aab59426631555e3c4d749e9b00d3a125f778f1c547e6897b5682df",
+          "source_ids": [
+            "5f0ff2aa-c54e-40d1-baea-3d95e303dab6"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "141bf465-2754-4dcb-907a-8fb20784e272",
+      "canonical_key": "Wallowa band of the Nez Perce",
+      "decision": "KEEP_DISTINCT",
+      "reason": "NPS and Oregon Encyclopedia identify Joseph as a leader of the Wallowa band, not overall Nez Perce ruler. Retain historically specific owner; exile and advocacy after 1877 must not imply continuing territorial sovereignty.",
+      "refs": [
+        "https://www.nps.gov/laro/learn/historyculture/people.htm",
+        "https://www.oregonencyclopedia.org/articles/chief_joseph_heinmot_tooyalakekt_1840_1904_/"
+      ],
+      "activities": [
+        {
+          "activity_id": "652394b1-44d6-4273-bbc3-e053642e5730",
+          "content_hash": "2936e00a95a80fc887976b757b8e6e8aa8e68942e355f3872ecf8fca19c7239c",
+          "source_ids": [
+            "6b7f22f6-eff2-4d26-82a1-92ba2d8126b2",
+            "a1e5d220-c6cb-49cb-ae3d-43c99ff67013"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "486460ce-17c8-44ff-bd8b-e8fef9fe3103",
+      "canonical_key": "Modoc people",
+      "decision": "KEEP_DISTINCT_REVIEW_SUBGROUP_SCOPE",
+      "reason": "Oregon Historical Society describes Kintpuash as a principal headman and a leader of a coalition of Modoc bands, not chief of a centralized state. Retain active_in affiliation; no automatic new coalition UUID without exact institutional boundary.",
+      "refs": [
+        "https://www.oregonencyclopedia.org/articles/kintpuash_captain_jack/"
+      ],
+      "activities": [
+        {
+          "activity_id": "c7aa5cf0-060b-4547-b9ad-49a02de6ac19",
+          "content_hash": "732144f7d187cda6fa0a21653f9ae50266af339cdcef71eb27b4d73e79d97935",
+          "source_ids": [
+            "8e66ecfc-bfe6-4fc1-98e4-bfff42f985ec",
+            "93254168-30ba-46ea-ad0d-62dc36cafc01"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "efd4c9de-ff9f-4cb2-9d71-a7240100be59",
+      "canonical_key": "Crow Nation",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Smithsonian identifies Plenty Coups as last traditional principal chief of all three Crow bands, while NPS confirms chief by age 28. Preserve existing polity for all three archived Activity owners, not separate artificial polities for military or historian roles. Exact date of appointment as principal chief is outside this identity review.",
+      "refs": [
+        "https://www.si.edu/object/archives/components/sova-nmai-ac-001-033-ref248",
+        "https://www.nps.gov/bica/learn/historyculture/chief-plenty-coups.htm"
+      ],
+      "activities": [
+        {
+          "activity_id": "1acc30ed-77ef-4672-8487-9128043db2b8",
+          "content_hash": "8dbd1283d3db8b0a3c0b6caec8f4d8959a8b39671750aacf58db158616f04d99",
+          "source_ids": [
+            "26794c6e-8458-4797-bbd8-e61b052fafaa",
+            "d5622c95-631a-4bec-8b8f-fc962a8f544e"
+          ]
+        },
+        {
+          "activity_id": "88d84737-45f8-4b53-831c-5e82c7b9ffb1",
+          "content_hash": "545fac30efc0c7567a95c2f034d755575ed61493c0bc97c70929311c49a74df1",
+          "source_ids": [
+            "1580ec0e-f232-40dd-8cae-08106c2fa87b",
+            "4da33804-5826-4aa5-94b1-3d02bb7f4dcb",
+            "d6643c13-d287-4583-83a1-111de7ba997d"
+          ]
+        },
+        {
+          "activity_id": "c9824df9-7ca7-46e6-b82a-f2dbf9c3c111",
+          "content_hash": "d4781756cfc51e129dde4e062fe19853bbb3859f4be7c466cfbaa82070b70810",
+          "source_ids": [
+            "6f3b9a6c-72e2-491b-90ae-c23c3e1314c8",
+            "d73cb23a-4627-4d80-9997-830c45a008bf"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "e3b60092-c15d-42e0-9095-5cbe42f4bb7b",
+      "canonical_key": "Oriental Province",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Uruguayan government historical account and legislature record actual 1825 representative assembly, provisional government and Lavalleja office, declaration of independence from foreign power and union with Provinces of Río de la Plata. Do not retroject later sovereign republic; keep local actor, review union relation separately.",
+      "refs": [
+        "https://www.gub.uy/intendencia-florida/politicas-y-gestion/bicentenario-instalacion-del-gobierno-provisorio-provincia-oriental",
+        "https://www.juntamaldonado.gub.uy/index.php/documentos/versiones-taquigraficas/versiones-2011/ago2511"
+      ],
+      "activities": [
+        {
+          "activity_id": "46ffcf0a-dc4e-4699-ab19-aa0c18e344e8",
+          "content_hash": "ab33c60b52f4ac697a28a38c69dfab2666c6fa9e59a6c5b21e4139eb3ac3c038",
+          "source_ids": [
+            "c8f56563-1779-4c72-b9a6-b7fea792215c",
+            "fc531cde-6b61-484f-9c34-62118ae013be"
+          ]
+        }
+      ]
+    }
+  ],
+  "proposed_name_operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:45b5c3f2-f28b-42ea-857d-2d3450132dbe:en",
+      "polity_id": "45b5c3f2-f28b-42ea-857d-2d3450132dbe",
+      "locale": "en",
+      "expected_preferred_name_id": "69c9e8ab-5f16-432f-83a7-0bacd82a1818",
+      "expected_name": "Amago clan",
+      "replacement_name": "Amago territorial authority"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:45b5c3f2-f28b-42ea-857d-2d3450132dbe:ko",
+      "polity_id": "45b5c3f2-f28b-42ea-857d-2d3450132dbe",
+      "locale": "ko",
+      "expected_preferred_name_id": "7425ee82-31ea-4b45-920d-5c88958a18f1",
+      "expected_name": "아마고 가문",
+      "replacement_name": "아마고 세력권"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:bf8dea9e-a39d-4251-9ccb-25259ecb3acb:en",
+      "polity_id": "bf8dea9e-a39d-4251-9ccb-25259ecb3acb",
+      "locale": "en",
+      "expected_preferred_name_id": "e625e840-4994-4617-abb4-0d15f252457c",
+      "expected_name": "Mogami clan",
+      "replacement_name": "Mogami territorial authority"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:bf8dea9e-a39d-4251-9ccb-25259ecb3acb:ko",
+      "polity_id": "bf8dea9e-a39d-4251-9ccb-25259ecb3acb",
+      "locale": "ko",
+      "expected_preferred_name_id": "cc8b9ca7-8743-4bbf-8346-b8dad1c344b5",
+      "expected_name": "모가미 가문",
+      "replacement_name": "모가미 세력권"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:ed526f12-378c-4327-a7d7-e28a004aa24c:en",
+      "polity_id": "ed526f12-378c-4327-a7d7-e28a004aa24c",
+      "locale": "en",
+      "expected_preferred_name_id": "99047695-d394-4a20-86b2-6021ab35bb69",
+      "expected_name": "Nanbu clan",
+      "replacement_name": "Sannohe Nanbu territorial authority"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:ed526f12-378c-4327-a7d7-e28a004aa24c:ko",
+      "polity_id": "ed526f12-378c-4327-a7d7-e28a004aa24c",
+      "locale": "ko",
+      "expected_preferred_name_id": "6399a6d5-ca50-44a3-89a0-ce8f59fdd698",
+      "expected_name": "난부씨",
+      "replacement_name": "산노헤 난부 세력권"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:a6a534bb-8bd6-4b7e-9ba8-9359efe3cb32:en",
+      "polity_id": "a6a534bb-8bd6-4b7e-9ba8-9359efe3cb32",
+      "locale": "en",
+      "expected_preferred_name_id": "bea38a31-2efe-43fc-9934-422b3abe5aea",
+      "expected_name": "Satake clan",
+      "replacement_name": "Satake territorial authority"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "territorial:a6a534bb-8bd6-4b7e-9ba8-9359efe3cb32:ko",
+      "polity_id": "a6a534bb-8bd6-4b7e-9ba8-9359efe3cb32",
+      "locale": "ko",
+      "expected_preferred_name_id": "6322847d-2633-4509-8063-8dbf645783ec",
+      "expected_name": "사타케씨",
+      "replacement_name": "사타케 세력권"
+    }
+  ],
+  "validation": "Actual mounted ZIP parsed. Archived preferred name replacements checked case-insensitively against all 2317 live name rows; zero collisions. Exact original preferred name row UUIDs and activity hashes from archive. No fresh live snapshot, current tombstone/designation checks, CI or protected dry-run. Reuse existing alias-preserving writer where applicable; no generic clan alias that would misrepresent broader genealogical scope. Explicitly confirm Japan HOLD boundary before release. No approval or release_order assigned."
+}
