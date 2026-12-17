@@ -1,0 +1,228 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "status": "REVIEWED_CANDIDATES_NOT_RELEASED",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact_id": 16998283975,
+    "baseline_digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "polities": 1158,
+    "activities": 2973
+  },
+  "scope": "10 archived polity IDs and 33 direct activity rows examined in ancient actor lane; Song family excluded from new unit because already reviewed. Includes Wei under Cao Cao previously identified as subordinate authority, not claimed entirely new. Only one existing-owner execution plan, seven additional affected rows requiring actor/boundary review. No new IDs or destructive writes.",
+  "cases": [
+    {
+      "id": "2f6e890f-1704-5c76-aa94-f18d7f905e06",
+      "name": "Macedonian Empire",
+      "decision": "RELINK_PREPARED_NO_RETIREMENT",
+      "rows": [
+        "1aff946b-e4fa-560c-9eff-37571baf8199"
+      ],
+      "reason": "Alexander inherited the Macedonian throne in 336 BCE. Conquests do not establish a separate state on accession. Preserve distinct Asian sovereignty questions and spatial coverage; canonical owner correction plan prepared separately.",
+      "sources": [
+        "https://academic.oup.com/edited-volume/61673/chapter-abstract/548059801",
+        "https://academic.oup.com/book/39231/chapter-abstract/338749176"
+      ]
+    },
+    {
+      "id": "87517d54-5a6f-42f0-88aa-12c2239bf36f",
+      "name": "Macedon",
+      "decision": "KEEP_RELINK_TARGET",
+      "rows": [
+        "1c8228d2-3eda-444a-b54d-793f3d45f51d",
+        "398ccec7-119e-4c1d-bbde-58f4c02c6d1f",
+        "41efed75-f728-4806-b725-f9d92ae4cf88",
+        "5505d9d7-601d-45c0-ba7b-16b9648efa35",
+        "5fc6f574-57c9-4372-a80d-7e54924955e5",
+        "99114a09-062f-4c11-8449-2952f0e62b75",
+        "c8dcffaf-e957-437f-af85-777a2b83a42a",
+        "d2de628e-5f6e-4d1e-8695-a667890b161d"
+      ],
+      "reason": "Retain all eight current rows; Alexander's actual Macedonian kingship fits this existing actor. Later dynastic and succession changes not themselves national-name changes.",
+      "sources": [
+        "https://academic.oup.com/book/39231/chapter-abstract/338749176",
+        "https://www.cambridge.org/core/books/abs/cambridge-companion-to-alexander-the-great/macedonia/615E3FE4B0559DBAB80853C70CDDE304"
+      ]
+    },
+    {
+      "id": "7d896087-e1ff-5c01-8e2f-ad984098135e",
+      "name": "Shu Han",
+      "decision": "PRE_IMPERIAL_OWNER_REVIEW_REQUIRED",
+      "rows": [
+        "0f71d721-19da-493a-9995-0f1878e89ec8",
+        "14a5ca41-096a-4bb2-bdfc-cca0a3e5a67f",
+        "36deb337-b5f8-40ef-879d-e1b007ffe736",
+        "5f42b189-e024-5d29-9d0c-cea41d3e653d",
+        "66942c9b-212b-4b25-baad-d7ba583a6267",
+        "6c7e7c3a-54f7-45aa-89e1-45a6f50c3c6e",
+        "7d765097-0cf9-46b3-a9a6-6729003045c3",
+        "95b81a2f-cbd6-45f4-af77-6030b912b283",
+        "bbfebf06-2417-4dd0-acdf-209c14c31408"
+      ],
+      "reason": "The Sanguozhi explicitly records Liu Bei's 219 royal investiture and territories of his kingdom; emperor of Han in 221 is a distinct establishment from the subordinate royal authority. Five pre-221 or boundary-crossing activities require distinct actor ownership, including Zhao Yun 211–229. Four exclusively imperial activities retain owner. Before registration, distinguish 211–219 territorial faction, 219–221 kingdom and exact existing Hanzhong UUID dba36ddf-d186-53b4-bba9-d0aff581eeda for Zhang Lu rather than treating the place name as identity. No date invented from year precision.",
+      "sources": [
+        "https://ctext.org/text.pl?if=gb&node=603400",
+        "https://ctext.org/text.pl?if=gb&node=603430&remap=gb"
+      ],
+      "affected": [
+        {
+          "id": "0f71d721-19da-493a-9995-0f1878e89ec8",
+          "hash": "d791936d51050f77b656d2ee325a733732a9b9086004853b8d85d24456262768",
+          "source_ids": [
+            "49255450-6b90-4d84-9349-96ca87e18ae7",
+            "d32b963b-6b99-44c6-9589-430269117b30"
+          ],
+          "action": "Pre-imperial faction and 219 royal phase review; preserve warlord activity without inventing sovereign office."
+        },
+        {
+          "id": "14a5ca41-096a-4bb2-bdfc-cca0a3e5a67f",
+          "hash": "ccbeb7704c5592cc3b2832c1c7ff2ff6a65195c5e2fca72fc16fb77bba11bd9a",
+          "source_ids": [
+            "9adb73ee-b2c4-4f31-92bd-8e00643717d7"
+          ],
+          "action": "Pre-imperial adviser owner."
+        },
+        {
+          "id": "36deb337-b5f8-40ef-879d-e1b007ffe736",
+          "hash": "a3d0f0e6aac8b8adccceee7b0dc5fcaa9c1a25180447193574ce9c722057865a",
+          "source_ids": [
+            "49255450-6b90-4d84-9349-96ca87e18ae7"
+          ],
+          "action": "219–221 King of Hanzhong; do not reuse Zhang Lu's Hanzhong solely by name."
+        },
+        {
+          "id": "6c7e7c3a-54f7-45aa-89e1-45a6f50c3c6e",
+          "hash": "253dc9cd1262528f2f457e6d24394f89fd2876a4fcdc5ef2ea1e016fae53cdc2",
+          "source_ids": [
+            "a2ea8dbc-0bda-4bfe-bcf1-47ed2feb944a",
+            "e40dff1b-3b9d-49ed-b928-f5608152ac5d"
+          ],
+          "action": "Review exact 221 transition and death before split."
+        },
+        {
+          "id": "95b81a2f-cbd6-45f4-af77-6030b912b283",
+          "hash": "563c483b27029c2d76c965b54aad998d39a4b79483a3a8f3f5d6ab8087de72d2",
+          "source_ids": [
+            "02f6cabf-a6f8-4408-8f41-9dfa95037f71",
+            "e40dff1b-3b9d-49ed-b928-f5608152ac5d"
+          ],
+          "action": "Crosses 221 imperial establishment; review pre-imperial/imperial fragment boundaries."
+        }
+      ]
+    },
+    {
+      "id": "8768ce4f-26fe-5de9-a501-c19525461fdb",
+      "name": "Eastern Wu",
+      "decision": "PRE_STATE_OWNER_REVIEW_REQUIRED",
+      "rows": [
+        "016870c8-e6d2-5c34-a60d-3b259379265f",
+        "71cad27c-9baa-5b4b-a5f1-3e7450d3a67b",
+        "d450eb20-462f-5510-a092-4759a16989f8",
+        "f1031265-c6ef-4ccc-9354-db6671de8e07"
+      ],
+      "reason": "Sun Ce's Jiangdong power precedes the established Wu state; Shi Xie's submission to Sun Quan in 210 is attested in the Sanguozhi, but the 210–226 record crosses the foundation. Determine distinct actual pre-Wu actor and exact transition without treating 229 royal-to-imperial title alone as new national name. Retain Sun Quan's two rows pending any verified actual state-name evidence.",
+      "sources": [
+        "https://ctext.org/text.pl?if=gb&node=603909",
+        "https://ctext.org/text.pl?if=gb&node=604033"
+      ],
+      "affected": [
+        {
+          "id": "d450eb20-462f-5510-a092-4759a16989f8",
+          "hash": "d8e8acbfe10d383153a565dd1e4f714f743a12b604ac0017e8e23d2311afdd15",
+          "source_ids": [
+            "542dea9e-a382-55f2-b522-d8865223a851"
+          ],
+          "action": "Review Jiangdong authority under Sun Ce, not anachronistic Eastern Wu."
+        },
+        {
+          "id": "016870c8-e6d2-5c34-a60d-3b259379265f",
+          "hash": "ff9a057635d16b661e6e75c0fc958bdd90a7574c357c481707baf99d33d4f14b",
+          "source_ids": [
+            "7ac4efc8-06b9-42a9-aea9-017e10813641"
+          ],
+          "action": "Review actual service relationship to Sun Quan before/after state formation; no arbitrary precision."
+        }
+      ]
+    },
+    {
+      "id": "8053a905-8cee-4b43-8f56-c827291f7498",
+      "name": "Wei under Cao Cao",
+      "decision": "KEEP_EXISTING_SUBORDINATE_AUTHORITY",
+      "rows": [
+        "c264831d-8133-43c2-8120-56a7876855be",
+        "ec3097e7-adce-4bf3-b6e9-1642c3535cef"
+      ],
+      "reason": "Wei duke and king under Han; existing separate political actor from the imperial foundation is supported by the investiture text. Keep both offices; no new identity merely for the title change.",
+      "sources": [
+        "https://ctext.org/text.pl?if=gb&node=601875"
+      ]
+    },
+    {
+      "id": "3d57e0c5-f656-5bf4-9bf1-b485cefd5f9c",
+      "name": "Cao Wei",
+      "decision": "KEEP_EXISTING_IMPERIAL_ACTOR",
+      "rows": [
+        "50759a08-23d7-5f7d-a43a-d6fe06815130",
+        "693c3d12-1a81-4004-9f15-3104330f8b38",
+        "ac111de0-6f81-4c37-8308-3333f40341e9"
+      ],
+      "reason": "Existing rows after 220 imperial foundation. No owner change in these rows.",
+      "sources": [
+        "https://ctext.org/sanguozhi"
+      ]
+    },
+    {
+      "id": "a90248ce-3f17-41d7-a638-7d842297f79d",
+      "name": "Babylon",
+      "decision": "KEEP_PENDING_SCOPE_REVIEW",
+      "rows": [
+        "4790fa18-21af-49cf-8fa0-fb3629c955fd"
+      ],
+      "reason": "Iranica attests Cambyses appointed king of Babylon in 538 with actual authority limited to city and northern territory; Cyrus held wider empire. Preserve subordinate kingship and do not equate Babylon to all Babylonia automatically.",
+      "sources": [
+        "https://www.iranicaonline.org/articles/babylonia/babylonia-i/",
+        "https://www.iranicaonline.org/articles/cambyses-opers/cambyses-ii-cambyses-ii/"
+      ]
+    },
+    {
+      "id": "2075ceb6-e162-45aa-ba3a-525b316c09c4",
+      "name": "Babylonia",
+      "decision": "REVIEW_REQUIRED_SCOPE_AND_SUBJECT",
+      "rows": [
+        "1821d2e3-1251-4507-8d39-60290ec9c3b1",
+        "bd05ac68-0ffd-4a51-8121-b7ec7b08f4b2",
+        "d79554fa-89b3-4fbd-979c-1961f6cc2d78"
+      ],
+      "reason": "Three activities represent Assyrian ruler's concurrent Babylonian crown and Seleucus's earlier satrapal/restored territorial authority centuries later. Do not infer one continuous political identity from the geographic label. Exact independent actor status and succession need review; preserve distinct offices and exile break.",
+      "sources": [
+        "https://www.iranicaonline.org/articles/babylonia/babylonia-i/"
+      ]
+    },
+    {
+      "id": "70d9fd6b-cfe4-4da0-ad24-946c6c2ee10e",
+      "name": "Gurjara Kingdom",
+      "decision": "KEEP_DISTINCT",
+      "rows": [
+        "cc5cf38a-9172-437a-aca4-8f8b8e16ed05"
+      ],
+      "reason": "Brahmagupta's 628 Bhillamala work belongs to earlier Gurjara kingdom, not automatically the later imperial Pratihara actor; avoid common ethnonym merger.",
+      "sources": [
+        "https://jainqq.org/pagetext/Indian_Antiquary_Vol_57/032549/206"
+      ]
+    },
+    {
+      "id": "5138ccd3-07ae-46c9-9965-5e074df695e5",
+      "name": "Gurjara-Pratihara Empire",
+      "decision": "KEEP_DISTINCT",
+      "rows": [
+        "65af694b-6121-4e86-934c-207fc030cce9"
+      ],
+      "reason": "Mihira Bhoja's ninth-century imperial context differs from the earlier kingdom; preserve separate actor unless actual continuity evidence changes adjudication.",
+      "sources": [
+        "https://jainqq.org/pagetext/Indian_Antiquary_Vol_57/032549/206"
+      ]
+    }
+  ],
+  "correction_plan": "corrections/plans/macedon-alexander-owner-20261217.v1.json",
+  "limitations": "Source URLs support specific decisions; not registered sources. Full current identity, tombstone, spatial, relation, child-reference and date precision checks remain before execution. No production change."
+}
