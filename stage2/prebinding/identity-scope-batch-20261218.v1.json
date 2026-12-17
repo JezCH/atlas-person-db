@@ -1,0 +1,234 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact_id": 16998283975,
+    "baseline_digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "polities": 1158,
+    "activities": 2973
+  },
+  "screen": {
+    "method": "Group all archived Activities by person UUID, role UUID, relation UUID, start year and end year; retain groups with distinct polity IDs. This is a limited duplicate signal, not a proof of all duplicate or normal records.",
+    "groups": 12,
+    "existing_oman_case": "PR #2361 explicitly requires separate retirement approval; exact duplicate remains in archive, not new review or mutation. Other groups include separate crowns and distinct 1897 Aguinaldo offices; no mass merging."
+  },
+  "cases": [
+    {
+      "polity_id": "947beea0-6665-44cc-89d6-12e6631c6d47",
+      "name": "Diné",
+      "decision": "OWNER_RELINK_PREPARED",
+      "activities": [
+        {
+          "activity_id": "43293237-b407-4b29-bbd1-fbada2758e37",
+          "content_hash": "a09ddbb0f658d25c4352e859722b5d65dcbf4328d7f5f27fd0162e3f4ab2ab49",
+          "source_ids": [
+            "00750e8d-f351-4e1b-b4d3-3b3584ef08ed"
+          ]
+        }
+      ],
+      "reason": "Narbona broad Diné/Navajo affiliation; exact owner candidate prepared, preserve local authority caveat and approximate start. Stop if destination is explicitly restricted to post-treaty governance; no retirement."
+    },
+    {
+      "polity_id": "8458c4a0-1a73-4919-ad7b-a325741f993d",
+      "name": "Navajo",
+      "decision": "KEEP_RELINK_TARGET_SUBJECT_TO_SCOPE",
+      "activities": [
+        {
+          "activity_id": "1eafc255-7b6e-4475-93a9-aaf68b40ce0e",
+          "content_hash": "527fa877aea9544c567fdc903a876c333585e6c3586203a3964801652600e0d9",
+          "source_ids": [
+            "2cdb2bfa-f9b4-4a34-bb7b-d94b5c0c7c90",
+            "d39c494e-f9c2-4aae-a24c-ea9eec8a7e6e"
+          ]
+        },
+        {
+          "activity_id": "733c20c3-df3d-4cf0-9355-385705509928",
+          "content_hash": "3d2ecc79153d4d14a9854bf5b5087ff6d49bad409255e56eae08b57e95da696d",
+          "source_ids": [
+            "4684a9f4-d72a-4da3-84b5-defd84c05f4f",
+            "e6c5919b-fc7d-4189-ae73-721f62a41dfe"
+          ]
+        }
+      ],
+      "reason": "Smithsonian names Barboncito and Manuelito as representatives of Navajo (Diné). Existing broad active_in rows do not assert centralized sole chiefship. Prior #7472211073 label review not duplicated as new historical adjudication; this unit advances the owner decision."
+    },
+    {
+      "polity_id": "5102be0f-78fb-44cc-be1c-fe5eccab519f",
+      "name": "Rhodesia",
+      "decision": "KEEP_EXISTING_OWNER_REVIEW_1970_ACTUAL_NAME",
+      "activities": [
+        {
+          "activity_id": "3466a86b-c1b2-4624-99fb-6ea193783d06",
+          "content_hash": "2ed866b34b6f33cdebe020da8a2c3de81508395642ee0409c7f1821266e6cc95",
+          "source_ids": [
+            "3fdd4b9b-4569-45e3-816e-48b96d5436cc",
+            "c4d9e881-0708-474b-ade8-f585118d1ad7"
+          ]
+        }
+      ],
+      "reason": "1965 UDI and 1979 Zimbabwe Rhodesia transition are distinct from colonial and later recognized independence. 1970 republican constitution does not alone prove actual new official national name. Current 1979-06-01 boundary records transition; review endpoint convention and actual 1970 title evidence before splitting."
+    },
+    {
+      "polity_id": "515ecbf7-0c13-41c9-8dd4-1bad81d18482",
+      "name": "Southern Rhodesia",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "activity_id": "d16eceef-b34a-4eab-a1e6-c7d71c274b85",
+          "content_hash": "9034d6ffe55405f3f675bf061bc7e756a450da7e55e39d7c764fd7819255537e",
+          "source_ids": [
+            "6365a806-c8d6-40a8-a260-881cf733cb15",
+            "dbe62b99-752d-438c-bb2a-4bc55f7a663e"
+          ]
+        }
+      ],
+      "reason": "Colonial premiership before UDI is a distinct historical authority, retain. Actual British legal continuity and 1979 restoration are context, not grounds for merging de facto actors."
+    },
+    {
+      "polity_id": "4b3b1761-c473-4b06-895d-14db3f653f14",
+      "name": "Zimbabwe",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "activity_id": "bacb5ce3-e233-47c3-bad4-fb5a5fa31f7f",
+          "content_hash": "6847fd011495a7f8013d1e3183a1ba814f574830b9564c205c471e202c4c86e0",
+          "source_ids": [
+            "87652de1-b86f-4ec6-ab80-5c04098b9329"
+          ]
+        },
+        {
+          "activity_id": "fd31e11c-89df-4612-b76c-f7051ddcd428",
+          "content_hash": "ede416baa4de99a363d1945baca974ed99788b73bd78e1a719b5a9adf3e305c7",
+          "source_ids": [
+            "62b27dd4-c0b2-42af-a5a7-a6ebe874b585",
+            "e7233bd4-c3c3-4a8b-a015-e9435b5ea771"
+          ]
+        }
+      ],
+      "reason": "Zimbabwe Act explicitly names Zimbabwe at independence; 1987 executive presidency changes office rather than established new national name. Preserve two offices. Zimbabwe Rhodesia 1979 distinct historical name supported, but no current direct Activity in this three-polity cohort requires it; avoid empty speculative registration."
+    },
+    {
+      "polity_id": "5247c9c0-ca50-452b-9e5a-d7e5585f096d",
+      "name": "European Communities",
+      "decision": "KEEP_DISTINCT_CONTEXT_BOUNDARY",
+      "activities": [
+        {
+          "activity_id": "ca7d34a1-8816-48eb-8b44-917e5bd06ade",
+          "content_hash": "667f2eb89c97838b378b1894c69215d4e5bc8efb46161de26c9c0fced7447526",
+          "source_ids": [
+            "d6fdca77-1387-4a50-83f6-ec3380a5025c",
+            "f532a54a-715e-4ab8-8505-7af080a14850"
+          ]
+        }
+      ],
+      "reason": "Distinct treaty framework before Maastricht; common institutions later served EU framework. Do not claim all Communities ceased in 1993. Review shared office and relation semantics without treating Delors as a national ruler."
+    },
+    {
+      "polity_id": "cbe32fde-c91c-4071-b360-bdc77e27d47d",
+      "name": "European Union",
+      "decision": "KEEP_DISTINCT_CONTEXT_BOUNDARY",
+      "activities": [
+        {
+          "activity_id": "3d9c5974-da2f-4b57-98e4-8f6080b3263a",
+          "content_hash": "7a3af99047e8baab92a6c5103a53b5257c390f91f161584fb83a34da4230a1a0",
+          "source_ids": [
+            "34e345c1-1327-4007-bf96-a6849be68540",
+            "9ceaf946-2c10-4930-8e9a-ce03de5e134f"
+          ]
+        }
+      ],
+      "reason": "Maastricht created EU in 1993; Lisbon replaced European Community in 2009. Existing 1993–95 EU framework note valid with this caveat; no automatic duplicate deletion or period rewriting."
+    },
+    {
+      "polity_id": "52baf3d3-4c6a-4fe8-be80-c9e6cff58c4f",
+      "name": "Duchy of Limburg",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "activity_id": "116e8ef7-fa97-48f1-8426-908f646aab8c",
+          "content_hash": "950c35430eeddb07acba33f26a3ad63e238093d7badbd5a21edfd2915cefc95b",
+          "source_ids": [
+            "02e4a271-092d-4d95-ab44-69b5aa49d704",
+            "182d3e64-1296-4d18-87c5-f0691903a4dc"
+          ]
+        }
+      ],
+      "reason": "Medieval duchy and concurrent Brabant title; do not merge with 1839 namesake."
+    },
+    {
+      "polity_id": "60a7d552-3f31-464d-b1e5-3d4be4f8f0ef",
+      "name": "Duchy of Limburg (1839–1867)",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "activity_id": "2bf6c6eb-836d-4e82-9354-a0f2d92ef410",
+          "content_hash": "f50fb95f7fae97863e9fb3121aa5de163dff9cfd1b28ef1e1854541db7126c64",
+          "source_ids": [
+            "110d4d62-4469-4532-8cca-20e087f44eea",
+            "4d91e225-4885-4b0c-a758-3a8bf852addc",
+            "cc689ad8-1a14-4502-889b-b61966931f13"
+          ]
+        }
+      ],
+      "reason": "1839 settlement and German Confederation membership constitute distinct historical authority; not automatically an independent sovereign state. Retain date disambiguator."
+    },
+    {
+      "polity_id": "fd766155-572c-4169-868b-3150f493bd49",
+      "name": "Mahdist Movement",
+      "decision": "KEEP_PENDING_TRANSITION_SCOPE",
+      "activities": [
+        {
+          "activity_id": "1c912ec7-c7c5-4163-8e34-1fca52de64a1",
+          "content_hash": "09c140df93e66506415e00c6577b00e07d50c837480cc3973667b57bce9360be",
+          "source_ids": [
+            "0e5bf977-a57d-41f6-a9b4-23ddee164cbc"
+          ]
+        }
+      ],
+      "reason": "Movement to actual state was gradual. Existing year-precision movement activity ends in 1885. No forced day-level split; retain role distinction pending review of 1883 territorial/state institutions."
+    },
+    {
+      "polity_id": "d8c1e879-5135-424c-b169-fc48a7084b3e",
+      "name": "Mahdist State",
+      "decision": "KEEP_PENDING_TRANSITION_SCOPE",
+      "activities": [
+        {
+          "activity_id": "f78ebc20-ed39-40c2-a7e4-6d9a8bb67291",
+          "content_hash": "5234416a6f6c414ce9c4983d54fd254453fae1a33a1fb3dead08c6436bad2d7d",
+          "source_ids": [
+            "3a6ecb0f-e7b7-4b7a-88cf-34b05bd07c4b",
+            "4860ad56-8e09-45db-a36e-0af245def4f0"
+          ]
+        }
+      ],
+      "reason": "Existing exact 1885 Khartoum-to-death state activity has source support, but earlier state institutions require evidence before declaring polity formation or movement extinction exactly 1885-01-26."
+    }
+  ],
+  "evidence": {
+    "dine": [
+      "https://americanindian.si.edu/nk360/navajo/evidence/evidence.cshtml",
+      "https://ehillerman.unm.edu/1455",
+      "https://openaz-tst.library.arizona.edu/read/45514920-ff01-4c03-8cb2-af6e29533a5f/section/f8f1d45b-4104-45b1-9cd9-fe1579b8355d"
+    ],
+    "rhodesia": [
+      "https://www.legislation.gov.uk/ukpga/1979/60/enacted",
+      "https://www.naa.gov.au/help-your-research/fact-sheets/independence-zimbabwe",
+      "https://2009-2017.state.gov/outofdate/bgn/zimbabwe/80335.htm"
+    ],
+    "eu": [
+      "https://www.consilium.europa.eu/en/policies/how-eu-treaties-shaped-the-council-of-the-eu-and-the-european-council/",
+      "https://www.europarl.europa.eu/factsheets/en/sheet/3/what-is-the-european-union"
+    ],
+    "limburg": [
+      "https://history.state.gov/historicaldocuments/frus1919Parisv04/d48",
+      "https://hansard.parliament.uk/lords/1848-08-04/debates/b5496a2f-aca4-4087-b89c-3e872ec5bf38/TheGermanicConfederation"
+    ],
+    "mahdist": [
+      "https://onlinelibrary.wiley.com/doi/10.1002/9781444338232.wbeow380",
+      "https://academic.oup.com/book/50086/chapter-abstract/422504264"
+    ]
+  },
+  "correction_plan": "corrections/plans/dine-navajo-owner-20261218.v1.json",
+  "limitations": "Archive rather than fresh production; no claim of new coverage for all reviewed IDs, existing Diné label review advanced. Original identifiers preserved, no destructive changes, no geometry. Actual writer preflight, independent review, current scope/tombstone/relations checks remain."
+}
