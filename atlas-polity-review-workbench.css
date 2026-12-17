@@ -497,3 +497,136 @@
 /* Editorial archive hierarchy; native disclosure and search order unchanged. */
 .polity-browser-summary h2 { font-family:var(--atlas-font-display); color:var(--atlas-text-strong); }
 .polity-browser-summary { border-radius:0; border-bottom-color:var(--atlas-honor-metal); }
+
+/* EDITORIAL-POLITY — continuous historical catalogue, not nested metric cards.
+ * Only the canonical browser/dossier: review decisions and data stay unchanged. */
+.polity-browser-shell .polity-browser-list {
+  gap: 0;
+  border-top: 1px solid var(--atlas-divider);
+}
+.polity-browser-shell .polity-browser-card {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.polity-browser-shell .polity-browser-card > summary {
+  position: relative;
+  min-height: 64px;
+  padding: 12px 44px 12px 16px;
+}
+.polity-browser-shell .polity-browser-card > summary::after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  color: var(--atlas-honor-metal-strong);
+  font-size: 20px;
+  line-height: 1.3;
+}
+.polity-browser-shell .polity-browser-card[open] > summary::after {
+  content: "−";
+}
+.polity-browser-shell .polity-browser-card > summary:focus-visible {
+  outline: 2px solid var(--atlas-focus-ring);
+  outline-offset: -2px;
+}
+.polity-browser-shell .polity-browser-title strong {
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.polity-browser-shell .polity-browser-title code {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.polity-browser-shell .polity-browser-card-stats span {
+  border: 0;
+  border-left: 1px solid var(--atlas-divider-soft);
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  font-size: 12px;
+}
+.polity-browser-shell .polity-browser-card-stats .polity-browser-observed {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.polity-browser-shell .polity-browser-observed small {
+  color: var(--atlas-text-secondary);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.polity-browser-shell .polity-browser-observed b {
+  color: var(--atlas-honor-metal-strong);
+  overflow-wrap: anywhere;
+}
+.polity-browser-shell .polity-dossier {
+  gap: 18px;
+}
+.polity-browser-shell .polity-dossier-overview > div,
+.polity-browser-shell .polity-dossier-identity > span,
+.polity-browser-shell .polity-dossier-designations article,
+.polity-browser-shell .polity-dossier-sources article {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-width: 0;
+}
+.polity-browser-shell .polity-dossier-section-head h4 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+.polity-browser-shell .polity-dossier-section-head p {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.polity-browser-shell .polity-dossier-designations article > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.polity-browser-shell .polity-dossier-designations article > span:first-of-type,
+.polity-browser-shell .polity-dossier-person li b {
+  color: var(--atlas-honor-metal-strong);
+  font-variant-numeric: tabular-nums;
+}
+.polity-browser-shell .polity-dossier-designations strong,
+.polity-browser-shell .polity-dossier-sources strong {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.polity-browser-shell .polity-dossier-person {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.polity-browser-shell .polity-dossier-person > header {
+  background: var(--atlas-surface-2);
+  box-shadow: none;
+}
+.polity-browser-shell .polity-dossier-person > header strong {
+  font-size: 15px;
+  color: var(--atlas-text-strong);
+}
+.polity-browser-shell .polity-dossier-person li span,
+.polity-browser-shell .polity-dossier-person li b,
+.polity-browser-shell .polity-dossier-sources small {
+  font-size: 12px;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .polity-browser-shell .polity-browser-card > summary {
+    gap: 7px;
+    padding: 10px 34px 10px 12px;
+  }
+  .polity-browser-shell .polity-browser-title strong {
+    font-size: 18px;
+  }
+  .polity-browser-shell .polity-dossier-overview {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}

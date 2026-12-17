@@ -78,3 +78,14 @@ test("editorial world maintains readable context and distinguishes era and regio
  assert.match(browser,/fixtureSpatialIndex/);
  assert.match(browser,/world\.selected,uid\(7\)/);
 });
+
+test("editorial polity distinguishes observed activities from actual polity duration and preserves dossier",()=>{
+ const css=read("atlas-polity-review-workbench.css"), js=read("atlas-polity-review-workbench.js"), dossier=read("atlas-polity-dossier-view.js"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ assert.match(js,/class="polity-browser-observed"><small>관측 활동 범위<\/small><b>/);
+ assert.match(dossier,/표시 범위는 명칭 자체의 존속기간이 아니라/);
+ assert.match(css,/\.polity-browser-shell \.polity-browser-card > summary::after \{\s*content: "\+"/);
+ assert.match(css,/\.polity-browser-shell \.polity-browser-card\[open\] > summary::after \{\s*content: "−"/);
+ assert.match(css,/\.polity-browser-shell \.polity-dossier-section-head h4 \{\s*font-size: 17px;/);
+ assert.match(browser,/polity\.sections,5/);
+ assert.match(browser,/polity\.activities,2/);
+});

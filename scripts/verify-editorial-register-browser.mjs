@@ -24,10 +24,16 @@ const persons=names.map(([ko,en,start,end,d,p],i)=>{
 const fixtureRegions=['africa','africa','west-asia','west-asia','europe','europe','east-asia','europe','europe','europe','europe','europe'];
 const fixtureSubregions=['nile-valley','nile-valley','mesopotamia','mesopotamia','balkans','italy','korean-peninsula','britain-ireland','italy','italy','britain-ireland','central-europe'];
 const fixtureSpatialIndex={schema:'atlas-polity-spatial-index/v2',polity_geography:Object.fromEntries(fixtureRegions.map((region,i)=>[uid(500+i),region])),polity_subregions:Object.fromEntries(fixtureSubregions.map((region,i)=>[uid(500+i),region])),place_function_records:[],review_queue:[]};
+// Polity API fixture uses the same illustrative Person/Activity identities.
+const fixturePolities=persons.map((p,i)=>({id:uid(500+i),display_name:names[i][5],preferred_name_ko:names[i][5],canonical_name_en:i===6?'Joseon':names[i][5],canonical_key:'local-fixture-'+i,polity_type:'state',historicity:'historical',names:[{name:names[i][5],locale:'ko',is_preferred:true}],first_activity_year:p.first_activity_year,last_activity_year:p.last_activity_year,activity_count:p.activity_count,person_count:1,unresolved_activity_count:0,has_ongoing_activity:false,activities:p.activity_summaries.map(a=>({id:a.id,person_id:p.id,person_display_name:p.display_name,activity_start:a.start.year,activity_end:a.end.year,role_name:a.role.display_name,relation_code:a.relation.code,period_basis:a.period_basis.code,polity_designation_name_ko:names[i][5]})),governance_periods:[],direct_sources:[]}));
 const json=(res,obj,status=200)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(obj));};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/atlas-polity-spatial-index.json')return json(res,fixtureSpatialIndex);
+ if(u.pathname==='/api/atlas-polity-read'){
+  if(u.searchParams.has('polity_id')){const polity=fixturePolities.find(p=>p.id===u.searchParams.get('polity_id'));return json(res,{ok:!!polity,mode:'detail',polity},polity?200:404);}
+  return json(res,{ok:true,mode:'list',source:'local-visual-fixture',polities:fixturePolities,summary:{total_polities:12,linked_polities:12,orphan_polities:0,activity_count:13,unique_linked_persons:12,ongoing_polities:0},navigation_collections:[]});
+ }
  if(u.pathname==='/api/atlas-person-read'){
   if(u.searchParams.has('person_id')){const person=persons.find(p=>p.id===u.searchParams.get('person_id'));return json(res,{ok:!!person,mode:'detail',person:person?{...person,activities:person.activity_summaries,sources:[],descriptions:[{locale:'ko',content:'화면 검증을 위한 예시 설명입니다. 실제 등록 데이터가 아닙니다.'}]}:null},person?200:404);}
   return json(res,{ok:true,mode:'list',projection:'compact-facets-v1',schema:'atlas-person-read/v1',source:'local-visual-fixture',persons,summary:{total:persons.length}});
@@ -173,6 +179,27 @@ try{
    assert.ok(await ev('document.querySelector(".spacetime-precision-legend").open && document.querySelector(".spacetime-precision-content").textContent.includes("실제 이동 경로가 아닙니다")'));
    const legendImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
+   await ev('window.ATLAS_MAIN_AUTHORITY_NAV.showDomain("polities")');
+   await wait('document.querySelectorAll(".polity-browser-card[data-polity-id]").length===12');
+   await ev('window.scrollTo(0,0)');
+   const polityList=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'polity-list-'+width+'.png'),Buffer.from(polityList.data,'base64'));
+   await ev('(()=>{const s=document.querySelector("[data-polity-search]");s.value="조선";s.dispatchEvent(new Event("input",{bubbles:true}));})()');
+   await wait('document.querySelectorAll(".polity-browser-card[data-polity-id]").length===1');
+   await ev('document.querySelector(".polity-browser-card > summary").click()');
+   await wait('!!document.querySelector(".polity-browser-card[open] .polity-dossier") && document.querySelectorAll(".polity-dossier-person li").length===2');
+   const polity=await ev('(()=>{const c=document.querySelector(".polity-browser-card[open]"),d=c.querySelector(".polity-dossier"),r=c.querySelector(".polity-browser-observed"),b=d.querySelector("[data-polity-person-id]");return {id:c.dataset.polityId,observed:r.textContent,person:b.dataset.polityPersonId,sections:d.querySelectorAll(".polity-dossier-section").length,activities:d.querySelectorAll(".polity-dossier-person li").length,headingSize:parseFloat(getComputedStyle(d.querySelector("h4")).fontSize),width:document.documentElement.scrollWidth,summaryHeight:c.querySelector("summary").getBoundingClientRect().height,personHeight:b.getBoundingClientRect().height}})()');
+   assert.equal(polity.id,uid(506));
+   assert.equal(polity.person,uid(7));
+   assert.ok(polity.observed.includes("관측 활동 범위")&&polity.observed.includes("1592"));
+   assert.equal(polity.sections,5);
+   assert.equal(polity.activities,2);
+   assert.ok(polity.headingSize>=17&&polity.width<=width+2&&polity.summaryHeight>=44&&polity.personHeight>=44,'Polity layout '+JSON.stringify(polity));
+   evidence.push({width,polity});
+   await ev('document.querySelector(".polity-browser-card[open]").scrollIntoView({block:"start",behavior:"instant"})');
+   await sleep(200);
+   const polityDetail=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'polity-detail-'+width+'.png'),Buffer.from(polityDetail.data,'base64'));
   }
  }
  console.log('LOCAL_EDITORIAL_BROWSER_PASS',JSON.stringify(evidence));
