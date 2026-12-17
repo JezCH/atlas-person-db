@@ -79,8 +79,9 @@ test("UI V8 loads Spacetime mobile CSS after V7 and keeps the toolbar two-tier",
   assert.ok(nav.indexOf(v7) < nav.indexOf(v8));
   assert.match(css, /Two-tier toolbar: search first, camera second/);
   assert.match(css, /\.spacetime-controls \{[\s\S]*?grid-template-columns: minmax\(0,1fr\)/);
-  assert.match(css, /\.spacetime-camera \{[\s\S]*?grid-template-columns: 34px 38px minmax\(58px,auto\) 38px minmax\(48px,auto\)/);
-  assert.match(css, /\.spacetime-precision-legend \{\n    display: none;/);
+  assert.match(css, /\.spacetime-camera \{[\s\S]*?grid-template-columns: 34px 44px minmax\(52px,1fr\) 44px minmax\(48px,auto\)/);
+  assert.match(css, /\.spacetime-precision-legend \{\n    display: block;/);
+  assert.match(css, /\.spacetime-precision-legend\[open\] \.spacetime-precision-content \{\s*position: static;/);
 });
 
 test("UI V8 prioritizes macroregions on mobile and lets existing semantic LOD restore subregions above overview", () => {

@@ -53,3 +53,15 @@ test("editorial chronicle separates exploration from authoring while preserving 
  assert.match(browser,/activities:person\.activity_summaries/);
  assert.match(browser,/detail\.actionHeight>=44&&detail\.closeHeight>=44/);
 });
+
+test("editorial spacetime keeps uncertainty disclosure available on mobile and touch controls readable",()=>{
+ const mobile=read("atlas-person-spacetime-mobile-v8.css"), canvas=read("atlas-person-spacetime-monumental-canvas.css"), tools=read("atlas-person-spacetime-instrument-tools.css"), view=read("atlas-person-spacetime-view.js");
+ assert.match(mobile,/\.spacetime-precision-legend \{\s*display: block;/);
+ assert.match(mobile,/\.spacetime-precision-legend\[open\] \.spacetime-precision-content \{\s*position: static;\s*display: grid;/);
+ assert.match(mobile,/\.spacetime-precision-legend > summary \{\s*height: 44px;/);
+ assert.match(mobile,/\.spacetime-camera button,\s*[^\n]+\.spacetime-camera output \{\s*height: 44px;/);
+ assert.match(mobile,/\.spacetime-year-jump button \{\s*min-height: 44px;/);
+ assert.match(canvas,/scrollbar-color: #71858b var\(--atlas-canvas-deep\);/);
+ assert.match(tools,/\.spacetime-controls input::placeholder \{\s*color: var\(--atlas-text-muted\);/);
+ assert.match(view,/점선은 배치 정밀도 범위이며 실제 이동 경로가 아닙니다/);
+});

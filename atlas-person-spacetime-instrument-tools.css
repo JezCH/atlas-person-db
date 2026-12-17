@@ -62,7 +62,7 @@
 }
 
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls input::placeholder {
-  color: #626a6f;
+  color: var(--atlas-text-muted);
 }
 
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls input:hover {
@@ -185,7 +185,7 @@
 }
 
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-content > small {
-  color: #697176;
+  color: var(--atlas-text-secondary);
 }
 
 /* SEARCH RESULTS — register strips rather than mini cards. */

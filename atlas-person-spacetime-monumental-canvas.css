@@ -29,7 +29,7 @@
   background:
     linear-gradient(180deg, rgba(255,255,255,.007), transparent 180px),
     var(--spacetime-ink);
-  scrollbar-color: #41484d #172a35;
+  scrollbar-color: #71858b var(--atlas-canvas-deep);
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-scroll:focus-visible {
