@@ -1,0 +1,105 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "macedon_alexander_owner_20261217_v1",
+  "as_of": "2026-12-17",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATE_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User's country-first historical polity identity precision rule #1895 comment 7466061917; same political actor not separated for territorial growth alone.",
+  "baseline": {
+    "source": "Protected Correction Apply archive 16998283975, baseline-a.json",
+    "protected_baseline_digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "alexander-macedonian-kingship",
+      "type": "rewrite_activity",
+      "activity_id": "1aff946b-e4fa-560c-9eff-37571baf8199",
+      "baseline_before": {
+        "person_id": "afe59ea0-afac-5c0f-b767-b6aeaa680456",
+        "role_id": "fef17285-d4dd-5ebe-a216-546be5c6c7fd",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -336,
+        "activity_end": -323,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records.json:3:8608c2789843bc90",
+        "polity_id": "2f6e890f-1704-5c76-aa94-f18d7f905e06",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": -336,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": -323,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "1aff946b-e4fa-560c-9eff-37571baf8199",
+        "person_id": "afe59ea0-afac-5c0f-b767-b6aeaa680456",
+        "role_id": "fef17285-d4dd-5ebe-a216-546be5c6c7fd",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -336,
+        "activity_end": -323,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records.json:3:8608c2789843bc90",
+        "polity_id": "87517d54-5a6f-42f0-88aa-12c2239bf36f",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": -336,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -323,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "evidence": {
+    "archived_content_hash": "8608c2789843bc905910e3a29e073f465c9a65023161f48dc328a8b3b3d1dfd5",
+    "existing_source_links": [
+      {
+        "source_id": "a30be4b7-5a35-5781-8a41-eb6c1d836180",
+        "source_locator_key": "pending-records.json:3"
+      }
+    ],
+    "external_review_sources": [
+      "https://academic.oup.com/edited-volume/61673/chapter-abstract/548059801",
+      "https://academic.oup.com/book/39231/chapter-abstract/338749176",
+      "https://www.cambridge.org/core/books/abs/cambridge-companion-to-alexander-the-great/macedonia/615E3FE4B0559DBAB80853C70CDDE304"
+    ],
+    "decision": "Alexander inherited Philip's Macedonian throne in 336 BCE; his expansion and new claims to rule Asia do not establish that he abandoned or renamed Macedon at accession. Existing record covers all 336–323. Rebind Macedonian kingship; preserve imperial-conquest notes. Separate possible Asian royal office requires distinct evidence and activity, not retroactive reclassification of the entire tenure. Do not retire imperial UUID until its sources, temporal extent, functions, references and map representation are examined; do not change geometry. Archived target semantic collision check returned zero using person/role/relation/period/year boundaries; target has eight original rows. This is not a live protected preflight. Check current exact row/child references and geographic context before release."
+  }
+}
