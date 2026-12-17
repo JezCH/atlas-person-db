@@ -1,0 +1,239 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "production_executable": false,
+  "baseline": {
+    "artifact_id": 16998283975,
+    "digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "polities": 1158,
+    "activities": 2973,
+    "archived_at": "2026-12-16T12:35Z"
+  },
+  "policy": "#1895 comment 7466061917; source-backed actual national names, retain original UUIDs, separate state-form-only changes, no destructive mutation",
+  "cases": [
+    {
+      "case": "vietnam-state",
+      "decision": "RESTORE_DISTINCT",
+      "current_owner": "4d6cea58-b611-47ba-96c4-b51c7bed1400",
+      "original_polity": {
+        "id": "90d03d94-41bc-42b6-b910-f6c0c498bd20",
+        "canonical_key": "State of Vietnam",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "preferred_names": {
+          "en": "State of Vietnam",
+          "ko": "베트남국"
+        },
+        "retirement_request": "polity-retirement:state-form-batch2-after-reviewed-merge:2026-09-20:v1",
+        "retirement_case": "polity-retire:state-of-vietnam-after-temporal-merge",
+        "survivor_polity_id": null,
+        "expected_old_owned_refs": 2,
+        "expected_old_external_refs": 0,
+        "original_name_row_ids": null
+      },
+      "old_prs": [
+        1233,
+        1235
+      ],
+      "old_designation": {
+        "id": "fe65f0f3-67db-564f-b0f7-5d2fe20d5ed6",
+        "archived_from_year": 1954,
+        "archived_to_year": 1955,
+        "action": "Review transfer to restored polity or preserve as historical context, not merely extend on wrong owner; fresh exact designation evidence required."
+      },
+      "evidence": [
+        "https://history.state.gov/historicaldocuments/frus1949v07p1/d63",
+        "https://history.state.gov/historicaldocuments/frus1955-57v01/d278"
+      ],
+      "boundary": "1955-10-26",
+      "activities": [
+        {
+          "activity_id": "5f1a7139-0d26-45fe-bcce-8057a5b410c8",
+          "expected_content_hash": "b8f2e842e2abdb98fe26de77921cc6c5624fa73d0fdc684880cb4c4b588eb966",
+          "source_ids": [
+            "0e57c3e0-be89-4024-8e20-8b6609e59358",
+            "a552557e-8caa-4aeb-9f6a-c5ddf43c3e2c",
+            "b70b2e23-1356-46bb-88fc-904607ece413"
+          ],
+          "action": "Relink Bảo Đại to original State of Vietnam, preserve date granularity. Replace obsolete reuse-of-Republic rationale in notes."
+        },
+        {
+          "activity_id": "609221ab-0208-48e0-85f4-3f3db04de98d",
+          "expected_content_hash": "915172c0b6aaaa680a0eb359f958704f637edf9812947eff217ab80002229cae",
+          "source_ids": [
+            "dc1dddef-d97e-430d-96d2-d11631ec8106"
+          ],
+          "action": "Restore Diem premiership owner to original State of Vietnam; 1954-06-26–1955-10-25 unchanged."
+        },
+        {
+          "activity_id": "c4134fb5-5601-4b28-9e28-bb53899b435f",
+          "expected_content_hash": "4fc69e61305520619ec140e98056e4fbf782ed40adadd9ff48c2d21decd3cc05",
+          "source_ids": [
+            "dc1dddef-d97e-430d-96d2-d11631ec8106"
+          ],
+          "action": "Keep Republic presidency 1955-10-26 onward unchanged."
+        }
+      ],
+      "gate": "Null survivor old tombstone; original name IDs and committed retirement receipt needed. Do not create replacement UUID or use redirect-only #3126 as-is."
+    },
+    {
+      "case": "tanganyika-zanzibar-union",
+      "decision": "DISTINCT_NATIONAL_NAME_CONFIRMED_BOUNDARY_REVIEW_REQUIRED",
+      "current_owner": "31062c39-be42-400b-87f5-ee06c8c86ad3",
+      "candidate_name": {
+        "en": "United Republic of Tanganyika and Zanzibar",
+        "ko": "탕가니카 잔지바르 연합공화국",
+        "id": null
+      },
+      "evidence": [
+        "https://www.un.org/en/node/122916",
+        "https://digitallibrary.un.org/record/1282128",
+        "https://polis.bunge.go.tz/uploads/bills/acts/1565177316-The%20Union%20of%20Tanganyika%20and%20Zanzibar%20Act%2C%201964.pdf"
+      ],
+      "date_evidence": {
+        "union": "1964-04-26",
+        "UN_effective_name": "1964-11-01",
+        "statute_assent": "1964-12-10",
+        "statute_commencement": "1964-12-11",
+        "retrospective_lawful_use_from": "1964-10-28"
+      },
+      "limitation": "Parliament PDF text extracted, screenshot failed; actual constitutional name adoption boundary must reconcile October/November/December evidence; no exact split yet.",
+      "activities": [
+        {
+          "activity_id": "783e3db5-8245-4634-bd1d-702b86fe7358",
+          "expected_content_hash": "b9573529bee0cc298e3f983999b766bc1ad2aaff1a3970e9084fce0003151840",
+          "source_ids": [
+            "34d91fa5-43eb-4482-a928-92491c1bd444",
+            "a49230f9-3757-45a4b72ca6cd",
+            "f1dd72c4-f49c-4160-9cfa-d9e18967f857"
+          ],
+          "action": "Split Nyerere united-state presidency at reviewed actual name boundary; original year-only date granularity not upgraded by inference."
+        },
+        {
+          "activity_id": "9ffe4411-6c5f-43bd-bfb2-7e4bba89fa90",
+          "expected_content_hash": "169d6fcd9dd53177f4596fa56ccf222c64101477b030d1840058cbe78457feca",
+          "source_ids": [
+            "f87f3825-1ffd-45a3-8502-77f2d208bb8e"
+          ],
+          "action": "Keep later Tanzania presidency unchanged."
+        }
+      ]
+    },
+    {
+      "case": "laos-1975",
+      "decision": "PREFERRED_NAME_CORRECTION",
+      "current_owner": "34896c16-a481-44b9-9b78-ac7260ed069d",
+      "evidence": [
+        "https://www.un.org/en/about-us/member-states/lao-peoples-democratic-republic",
+        "https://na.gov.la/history-of-the-national-assembly/?lang=en",
+        "https://www.wipo.int/wipolex/en/text/496296"
+      ],
+      "boundary": "1975-12-02",
+      "activities": [
+        {
+          "activity_id": "74d77576-35d9-422b-82dd-aba96b5b9405",
+          "expected_content_hash": "3e6a58829e208f2369baa246c43f012aa9827e21b9abe38592c6856351f379e8",
+          "source_ids": [
+            "0cb6ac01-439e-40a5-a441-9711d465ff9e",
+            "65bdf9da-b64e-4153-a4a6-feda5ea4b6f3"
+          ],
+          "action": "Keep titular presidency and owner."
+        },
+        {
+          "activity_id": "a8eada40-5909-4b4c-898d-eb267a1f1030",
+          "expected_content_hash": "7b2edc67a23490309138ae48a4202c928bacc9ea05c2bb93cf65bffe6d9750b3",
+          "source_ids": [
+            "0cb6ac01-439e-40a5-a441-9711d465ff9e",
+            "65bdf9da-b64e-4153-a4a6-feda5ea4b6f3"
+          ],
+          "action": "Keep presidency; both existing rows exclusively post-proclamation. No former kingdom attached."
+        }
+      ],
+      "name_operations": [
+        {
+          "type": "replace_polity_preferred_name",
+          "case_id": "lao-pdr-en",
+          "polity_id": "34896c16-a481-44b9-9b78-ac7260ed069d",
+          "locale": "en",
+          "expected_name": "Laos",
+          "replacement_name": "Lao People's Democratic Republic",
+          "expected_preferred_name_id": "37b0006d-792c-427a-ae19-6b3e73792fc6"
+        },
+        {
+          "type": "replace_polity_preferred_name",
+          "case_id": "lao-pdr-ko",
+          "polity_id": "34896c16-a481-44b9-9b78-ac7260ed069d",
+          "locale": "ko",
+          "expected_name": "라오스",
+          "replacement_name": "라오스 인민민주공화국",
+          "expected_preferred_name_id": "9b8dc751-cf4b-480a-ab58-d8ebfd61678e"
+        }
+      ],
+      "collision_check": "No case-insensitive exact live name collisions in archived catalog; no matching Oct11 tombstone. Current full retirement/designation checks pending. Generic historical label not added as timeless alias."
+    },
+    {
+      "case": "jordan-transjordan",
+      "decision": "REVIEW_REQUIRED_NO_AUTOMATIC_SPLIT",
+      "current_owner": "3209f9ae-445d-4923-b40c-b416cb69e772",
+      "evidence": [
+        "https://history.state.gov//historicaldocuments/frus1949v06/d714",
+        "https://www.palquest.org/en/historictext/40634/public-notice-jordan%E2%80%99s-name",
+        "https://assets.publishing.service.gov.uk/media/694152af5431f4f94d7f0aca/Jordan_Toponymic_Factfile.pdf"
+      ],
+      "reason": "June 1 1949 gazette explicitly says May 25 1946 declaration named the Hashemite Kingdom of the Jordan; UK later account describes 1948 change. Resolve contradictory actual adoption evidence before any split; earlier emirate not in this Activity.",
+      "activities": [
+        {
+          "activity_id": "dbc1351e-a32b-4c3f-9cb0-6fa2fa2974df",
+          "expected_content_hash": "c8ab95765647ee9d6881c7ee4acdd65ae3b07e5a1e2ff9b8f5eb3847ec12ce47",
+          "source_ids": [
+            "6cf0719a-b875-40ef-be18-d82abb3e139d",
+            "bd573b60-fbaf-4b8d-b254-fdafb4170c07",
+            "dae5c784-5ae1-4329-9902-aeac1c7fba16"
+          ],
+          "action": "Preserve Abdullah's 1946–1951 kingship until primary naming discrepancy resolved."
+        },
+        {
+          "activity_id": "f0fe5def-0333-4990-85b5-9687078fb4ff",
+          "expected_content_hash": "774ff0e3d2b9253afc2bae2d4b678dd23a5de6255330501fb335eb71f0d9dd79",
+          "source_ids": [
+            "72dbc1bb-9a33-4b01-82d1-fd50ae1ff252"
+          ],
+          "action": "Preserve Hussein's later kingship."
+        }
+      ]
+    },
+    {
+      "case": "kenya-1963-1964",
+      "decision": "REVIEW_REQUIRED_FORMAL_NAME_NOT_JUST_STATE_FORM",
+      "current_owner": "4d56294b-c22d-4e54-9f55-fc7852765226",
+      "evidence": [
+        "https://www.legislation.gov.uk/ukpga/1963/54",
+        "https://www.presidentiallibrary.go.ke/blogs/final-steps-nationhood",
+        "https://kenyalaw.org/akn/ke/act/2010/constitution/eng"
+      ],
+      "boundary": "1964-12-12",
+      "reason": "Independence and republic dates verified, but constitutional form alone is not sufficient for split. Review original 1964 instrument's actual adopted national name and concurrent short name.",
+      "activities": [
+        {
+          "activity_id": "15d7a35b-b42d-467d-91df-84a4789dd9fb",
+          "expected_content_hash": "95e2ecf659845ae341f43165a68493cc00ca55019bd4db61ff6efc3a3e33deac",
+          "source_ids": [
+            "ed87d7db-689a-49ce-b2f2-58c14872dc66"
+          ],
+          "action": "Keep prime minister activity; current year granularity."
+        },
+        {
+          "activity_id": "821b7b91-c4e1-4038-a5cc-140ca02b0328",
+          "expected_content_hash": "0d5ee98b653ba14acea314cbd92d719679d5875facb4c97939328738be4da3f0",
+          "source_ids": [
+            "ed87d7db-689a-49ce-b2f2-58c14872dc66"
+          ],
+          "action": "Keep president activity until name evidence resolved."
+        }
+      ]
+    }
+  ],
+  "gates": [
+    "Exact current live before state, full normalized source locator arrays, current tombstones/designations and relevant spatial/relations before canonical mutation.",
+    "No production write; no allocated replacement ID; no geometry or HOLD bypass."
+  ]
+}
