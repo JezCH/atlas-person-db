@@ -28,7 +28,10 @@
         "survivor_polity_id": null,
         "expected_old_owned_refs": 2,
         "expected_old_external_refs": 0,
-        "original_name_row_ids": null
+        "original_name_row_ids": {
+          "ko": "9a6e3857-4ffa-463f-ac1b-b3a775675feb",
+          "en": "e5fba68b-040c-42f2-8bae-e59d1d587b00"
+        }
       },
       "old_prs": [
         1233,
@@ -73,7 +76,19 @@
           "action": "Keep Republic presidency 1955-10-26 onward unchanged."
         }
       ],
-      "gate": "Null survivor old tombstone; original name IDs and committed retirement receipt needed. Do not create replacement UUID or use redirect-only #3126 as-is."
+      "gate": "Original UUID and both name UUIDs now recovered directly from pre-retirement catalog; committed receipt confirms two owned names only and zero external references. Null-survivor old tombstone; restore writer/preflight must explicitly support it and exact current state. Do not create replacement UUID or use redirect-only #3126 as-is.",
+      "receipt": {
+        "before_catalog_artifact": 10587190786,
+        "committed_retirement_artifact": 10585799285,
+        "committed": true,
+        "replay": false,
+        "owned_names": 2,
+        "owned_descriptions": 0,
+        "owned_sources": 0,
+        "external_refs": 0,
+        "reference_classes": 12,
+        "redirect": null
+      }
     },
     {
       "case": "tanganyika-zanzibar-union",
