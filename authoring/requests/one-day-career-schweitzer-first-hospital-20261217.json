@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:one-day-career:schweitzer-first-hospital:20261217:v1",
+  "request_id": "authoring:one-day-career:schweitzer-first-hospital:20261217:v2",
   "person": {
     "canonical_name_en": "Albert Schweitzer",
     "display_name_ko": "알베르트 슈바이처",
@@ -51,7 +51,7 @@
       "source_type": "web_bibliographic_reference",
       "title": "Dictionary of African Christian Biography — Schweitzer, Albert (B)",
       "canonical_url": "https://dacb.org/stories/gabon/schweitzer1-albert/",
-      "citation_text": "Documents 1917–1918 internment in France and return to Lambaréné in 1924."
+      "citation_text": "Medical mission in Gabon began 1913; interned in Europe from 1917, returned to Lambaréné in 1924 and worked there until death."
     },
     {
       "source_type": "web_bibliographic_reference",
@@ -77,6 +77,7 @@
     "person_reuse_id": "1d4d0276-7a28-49ff-aecf-0149d4004fb0",
     "relationship_to_original": "Add disjoint first hospital phase 1913–1917; reuse existing Person, polity and role; no overwrite or gap fill.",
     "preflight_required": true,
-    "auto_continue_after_preflight": false
+    "auto_continue_after_preflight": false,
+    "revision_basis": "Run 50082833558 preflight blocked v1 before mutation because the existing DACB canonical URL had a different citation_text. Reuse exact prior source assertion from applied #3152, no change to dates or other sources."
   }
 }
