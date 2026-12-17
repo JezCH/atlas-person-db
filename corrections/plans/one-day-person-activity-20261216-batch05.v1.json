@@ -1,0 +1,209 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "one_day_person_activity_20261216_batch05_v1",
+  "as_of": "2026-12-16",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User requested comprehensive correction of one-day Person activity periods; exact protected baseline, existing source preservation and rollback-only dry-run required.",
+  "baseline": {
+    "source": "2026-12-16 exact public Person detail and source-backed scholarly/archival review",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "jayanasa",
+      "type": "rewrite_activity",
+      "activity_id": "0dab2db7-0a78-44e7-8cb2-80babfa7ffd7",
+      "baseline_before": {
+        "person_id": "a0c0ae18-3392-4f33-b6ef-46f757796033",
+        "polity_id": "7db22a38-3fa8-456e-9def-4a94d3acb78c",
+        "role_id": "e73f8555-0a58-4bf6-a754-a58d50de9948",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 684,
+        "activity_end": 684,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 684,
+          "month": 3,
+          "day": 23,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 684,
+          "month": 3,
+          "day": 23,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "0dab2db7-0a78-44e7-8cb2-80babfa7ffd7",
+        "person_id": "a0c0ae18-3392-4f33-b6ef-46f757796033",
+        "polity_id": "7db22a38-3fa8-456e-9def-4a94d3acb78c",
+        "role_id": "e73f8555-0a58-4bf6-a754-a58d50de9948",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start": 684,
+        "activity_end": 686,
+        "activity_start_detail": {
+          "year": 684,
+          "month": 3,
+          "day": 23,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 686,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The Talang Tuwo inscription names Sri Jayanasa (Jayanaga) on 23 March 684; historian Jennifer L. Gaynor attributes the 686 Kota Kapur inscription to the same ruler. Record this as a conservative representative interval of attested and attributed rule, not a full reign, and do not treat the uncertain attribution of the anonymous Kedukan Bukit ruler in 682 as an exact accession. The end is approximate because individual attribution is scholarly reconstruction.",
+        "add_source_links": [
+          {
+            "source_id": "a84032c7-d5ab-4bc6-8b1d-6dd8a86d1201",
+            "source_locator_key": "https://worldhistoryconnected.press.uillinois.edu/17.3/Gaynor.html"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "arkhipov",
+      "type": "rewrite_activity",
+      "activity_id": "2639aa64-aba7-4a72-8066-3c8115015bb9",
+      "baseline_before": {
+        "person_id": "88155117-6866-41a8-8a40-c80ad3e16589",
+        "polity_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+        "role_id": "42ae5d94-9db2-4583-aeb4-c81ba656b74c",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1962,
+        "activity_end": 1962,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1962,
+          "month": 10,
+          "day": 27,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1962,
+          "month": 10,
+          "day": 27,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "2639aa64-aba7-4a72-8066-3c8115015bb9",
+        "person_id": "88155117-6866-41a8-8a40-c80ad3e16589",
+        "polity_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+        "role_id": "42ae5d94-9db2-4583-aeb4-c81ba656b74c",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start": 1962,
+        "activity_end": 1962,
+        "activity_start_detail": {
+          "year": 1962,
+          "month": 10,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1962,
+          "month": 12,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The translated contemporary Northern Fleet report identifies Arkhipov as chief of staff of the 69th submarine brigade and bounds its 1962 deployment to October–December. Use the documented deployment period at month precision, not a full naval career or an exact appointment/relief date. The 27 October 1962 crisis incident is preserved as a discrete milestone; no counterfactual certainty about preventing world war is implied.",
+        "add_source_links": [
+          {
+            "source_id": "a84032c7-d5ab-4bc6-8b1d-6dd8a86d1202",
+            "source_locator_key": "https://nsarchive.gwu.edu/document/29079-document-2-excerpt-report-undated-circa-december-1962-prepared-ussr-northern-fleet"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:jayanasa",
+      "exact_before": {
+        "source_absent_id": "a84032c7-d5ab-4bc6-8b1d-6dd8a86d1201"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a84032c7-d5ab-4bc6-8b1d-6dd8a86d1201",
+          "source_key": "source-claim:date-correction:20261216:jayanasa",
+          "source_type": "web_bibliographic_reference",
+          "title": "Jennifer L. Gaynor — Giving up the ghost: Rethinking Southeast Asia's maritime past and its place in world history",
+          "canonical_url": "https://worldhistoryconnected.press.uillinois.edu/17.3/Gaynor.html",
+          "citation_text": "The Srivijaya section explicitly attributes the 686 Kota Kapur inscription to Jayanaga.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:arkhipov",
+      "exact_before": {
+        "source_absent_id": "a84032c7-d5ab-4bc6-8b1d-6dd8a86d1202"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a84032c7-d5ab-4bc6-8b1d-6dd8a86d1202",
+          "source_key": "source-claim:date-correction:20261216:arkhipov",
+          "source_type": "web_bibliographic_reference",
+          "title": "National Security Archive — Northern Fleet contemporary report on the 69th Submarine Brigade, October–December 1962",
+          "canonical_url": "https://nsarchive.gwu.edu/document/29079-document-2-excerpt-report-undated-circa-december-1962-prepared-ussr-northern-fleet",
+          "citation_text": "Identifies Arkhipov as chief of staff and describes the October–December 1962 operation.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 2,
+    "production_mutation_authorized": false
+  }
+}
