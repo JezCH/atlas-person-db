@@ -24,7 +24,7 @@ const json=(res,obj,status=200)=>{res.writeHead(status,{'content-type':'applicat
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(u.pathname==='/api/atlas-person-read'){
-  if(u.searchParams.has('person_id')){const person=persons.find(p=>p.id===u.searchParams.get('person_id'));return json(res,{ok:!!person,mode:'detail',person},person?200:404);}
+  if(u.searchParams.has('person_id')){const person=persons.find(p=>p.id===u.searchParams.get('person_id'));return json(res,{ok:!!person,mode:'detail',person:person?{...person,activities:person.activity_summaries,sources:[],descriptions:[{locale:'ko',content:'화면 검증을 위한 예시 설명입니다. 실제 등록 데이터가 아닙니다.'}]}:null},person?200:404);}
   return json(res,{ok:true,mode:'list',projection:'compact-facets-v1',schema:'atlas-person-read/v1',source:'local-visual-fixture',persons,summary:{total:persons.length}});
  }
  if(u.pathname==='/api/atlas-person-domain')return json(res,{ok:true,marker:'ATLAS_PERSON_REPRESENTATIVE_DOMAIN_V2',schema:'atlas-person-domain/v2',rows:persons.map(p=>({person_id:p.id,representative_domain:p.representative_domain}))});
@@ -127,6 +127,27 @@ try{
   await ev('(()=>{const s=document.querySelector("#personMainSearch");s.value="이순신";s.dispatchEvent(new Event("input",{bubbles:true}));})()');
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
   assert.ok(await ev('document.querySelector(".person-register-entry").textContent.includes("이순신")'));
+  // Exercise the existing list -> selected Person route, not a recreated DOM.
+  if(width===1440||width===390){
+   await ev('document.querySelector(".person-register-entry[data-person-id]").click()');
+   await wait('document.querySelector("#personMainDetail:not([hidden]) .person-chronicle-identity h2")?.textContent==="이순신" && document.querySelectorAll("#personMainDetail .person-chronicle-activity").length===2');
+   await wait('!!document.querySelector("#personMainDetail > .person-detail-overlay-close")');
+   const detail=await ev('(()=>{const d=document.querySelector("#personMainDetail"),a=d.querySelector(".person-activity-actions"),w=a.querySelector(".person-activity-world-link"),c=d.querySelector(".person-detail-overlay-close"),h=d.querySelector(".person-chronicle-section h3");return {width:d.clientWidth,scrollWidth:d.scrollWidth,opacity:getComputedStyle(a).opacity,actionHeight:w.getBoundingClientRect().height,closeHeight:c.getBoundingClientRect().height,sectionSize:parseFloat(getComputedStyle(h).fontSize),activities:d.querySelectorAll(".person-chronicle-activity").length}})()');
+   assert.equal(detail.activities,2);
+   assert.ok(detail.scrollWidth<=detail.width+2,'Chronicle horizontal overflow '+width+' '+JSON.stringify(detail));
+   assert.equal(detail.opacity,"1",'Exploration action faded');
+   assert.ok(detail.actionHeight>=44&&detail.closeHeight>=44,'Chronicle control target below 44px '+width);
+   assert.ok(detail.sectionSize>=16,'Chronicle section heading too small');
+   evidence.push({width,detail});
+   const hero=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'detail-'+width+'.png'),Buffer.from(hero.data,'base64'));
+   await ev('document.querySelector("#personMainDetail .person-chronicle-activities").scrollIntoView({block:"start",behavior:"instant"})');
+   await sleep(200);
+   const timeline=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'detail-activities-'+width+'.png'),Buffer.from(timeline.data,'base64'));
+   await ev('document.querySelector("#personMainDetail > .person-detail-overlay-close").click()');
+   await wait('document.querySelector("#personMainDetail").hidden');
+  }
  }
  console.log('LOCAL_EDITORIAL_BROWSER_PASS',JSON.stringify(evidence));
 }finally{

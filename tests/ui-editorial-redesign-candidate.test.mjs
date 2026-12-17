@@ -40,3 +40,16 @@ test("intermediate register keeps chapter labels readable and native scrollbars 
  assert.match(register,/\.person-monumental-register \.person-era-band > span,\s*\.person-monumental-register \.person-era-band-range \{\s*word-break: keep-all;\s*overflow-wrap: normal;/);
  assert.match(foundation,/scrollbar-color: #71858b var\(--atlas-canvas-deep\);/);
 });
+
+test("editorial chronicle separates exploration from authoring while preserving existing detail DOM",()=>{
+ const css=read("atlas-person-chronicle-detail.css"), js=read("atlas-person-main.js"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ const editorial=css.slice(css.indexOf("/* EDITORIAL-CHRONICLE"));
+ assert.match(editorial,/#personMainDetail \.person-chronicle-activity \.person-activity-actions \{[^}]*opacity: 1;/);
+ assert.match(editorial,/#personMainDetail \.person-chronicle-activity \.person-activity-world-link \{\s*min-height: 44px;/);
+ assert.match(editorial,/#personMainDetail > \.person-detail-overlay-close \{\s*width: 44px;\s*height: 44px;/);
+ assert.match(editorial,/\.person-activity-actions \.mini-btn\.delete:focus-visible/);
+ assert.match(js,/data-person-open-activity=/);
+ assert.match(js,/data-authoring-action="delete"/);
+ assert.match(browser,/activities:person\.activity_summaries/);
+ assert.match(browser,/detail\.actionHeight>=44&&detail\.closeHeight>=44/);
+});
