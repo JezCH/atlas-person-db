@@ -20,9 +20,14 @@ const persons=names.map(([ko,en,start,end,d,p],i)=>{
  const acts=i===6?[makeActivity(0,start,1593),makeActivity(1,1593,end)]:[makeActivity(0,start,end)];
  return {id:uid(i+1),person_type:'historical',historicity:'historical',representative_domain:domains[d],display_name:ko,preferred_name_ko:ko,canonical_name_en:en,names:[{locale:'ko',name:ko,is_preferred:true}],descriptions:[],activity_count:acts.length,first_activity_year:start,last_activity_year:end,activity_summaries:acts,timeline_disposition:{disposition:'timeline'}};
 });
+// Illustrative fixture geography only; the production index is never modified.
+const fixtureRegions=['africa','africa','west-asia','west-asia','europe','europe','east-asia','europe','europe','europe','europe','europe'];
+const fixtureSubregions=['nile-valley','nile-valley','mesopotamia','mesopotamia','balkans','italy','korean-peninsula','britain-ireland','italy','italy','britain-ireland','central-europe'];
+const fixtureSpatialIndex={schema:'atlas-polity-spatial-index/v2',polity_geography:Object.fromEntries(fixtureRegions.map((region,i)=>[uid(500+i),region])),polity_subregions:Object.fromEntries(fixtureSubregions.map((region,i)=>[uid(500+i),region])),place_function_records:[],review_queue:[]};
 const json=(res,obj,status=200)=>{res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(obj));};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
+ if(u.pathname==='/atlas-polity-spatial-index.json')return json(res,fixtureSpatialIndex);
  if(u.pathname==='/api/atlas-person-read'){
   if(u.searchParams.has('person_id')){const person=persons.find(p=>p.id===u.searchParams.get('person_id'));return json(res,{ok:!!person,mode:'detail',person:person?{...person,activities:person.activity_summaries,sources:[],descriptions:[{locale:'ko',content:'화면 검증을 위한 예시 설명입니다. 실제 등록 데이터가 아닙니다.'}]}:null},person?200:404);}
   return json(res,{ok:true,mode:'list',projection:'compact-facets-v1',schema:'atlas-person-read/v1',source:'local-visual-fixture',persons,summary:{total:persons.length}});
@@ -147,6 +152,27 @@ try{
    fs.writeFileSync(path.join(out,'detail-activities-'+width+'.png'),Buffer.from(timeline.data,'base64'));
    await ev('document.querySelector("#personMainDetail > .person-detail-overlay-close").click()');
    await wait('document.querySelector("#personMainDetail").hidden');
+   // Reopen the actual selected record and use its existing exploration route.
+   await ev('document.querySelector(".person-register-entry[data-person-id]").click()');
+   await wait('!!document.querySelector("#personMainDetail:not([hidden]) [data-person-open-spacetime]")');
+   await ev('document.querySelector("#personMainDetail [data-person-open-spacetime]").click()');
+   await wait('!!document.querySelector(".spacetime-frame[data-spacetime-visual=chronology-v6]") && document.querySelector("[data-spacetime-inspector-name]")?.textContent==="이순신"');
+   await wait('!!document.querySelector(".spacetime-track-rail.is-selected")');
+   const world=await ev('(()=>{const f=document.querySelector(".spacetime-frame"),s=f.querySelector(".spacetime-scroll"),r=f.querySelector(".spacetime-track-rail.is-selected"),b=document.querySelector("#spacetimeCameraZoomIn"),l=document.querySelector(".spacetime-precision-legend"),g=f.querySelector(".spacetime-era-boundary");return {zoom:Number(f.dataset.spacetimeZoom),selected:r.dataset.spacetimePerson,scrollWidth:s.scrollWidth,viewport:s.clientWidth,bodyWidth:document.documentElement.scrollWidth,legend:getComputedStyle(l).display,zoomHeight:b.getBoundingClientRect().height,eraGradient:getComputedStyle(g).backgroundImage,selectedRail:getComputedStyle(r).backgroundColor}})()');
+   assert.equal(world.selected,uid(7));
+   assert.ok(world.scrollWidth>=world.viewport&&world.bodyWidth<=width+2,'Spacetime page overflow '+width);
+   assert.notEqual(world.legend,"none",'Precision disclosure unavailable');
+   if(width===390)assert.ok(world.zoomHeight>=44,'Mobile zoom control target');
+   assert.ok(world.eraGradient.includes("187, 164, 122"),'Missing editorial era line');
+   evidence.push({width,world});
+   const worldImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'spacetime-'+width+'.png'),Buffer.from(worldImage.data,'base64'));
+   await ev('document.querySelector("#spacetimeCameraZoomIn").click()');
+   await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+world.zoom);
+   await ev('document.querySelector(".spacetime-precision-legend > summary").click()');
+   assert.ok(await ev('document.querySelector(".spacetime-precision-legend").open && document.querySelector(".spacetime-precision-content").textContent.includes("실제 이동 경로가 아닙니다")'));
+   const legendImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
   }
  }
  console.log('LOCAL_EDITORIAL_BROWSER_PASS',JSON.stringify(evidence));

@@ -445,12 +445,19 @@
   color: #c7b997;
 }
 
-/* A selected Person is isolated by luminance, not by changing semantic hue. */
+/* Selection is a readable hierarchy, not the disappearance of contemporaries.
+ * Preserve the renderer's spatial and chronological coordinates and all domain
+ * hues. Keep supporting names more visible than auxiliary geometry. */
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-track-rail:not(.is-selected),
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-activity-glyph:not(.is-selected),
-.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-spatial-uncertainty:not(.is-selected),
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-spatial-uncertainty:not(.is-selected) {
+  opacity: .42 !important;
+}
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-track-label:not(.is-selected) {
-  opacity: .22 !important;
+  opacity: .68 !important;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-track-label:not(.is-selected):is(:hover,:focus-visible) {
+  opacity: 1 !important;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-meanwhile-line {
@@ -731,4 +738,35 @@
   .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-guide {
     transition: none;
   }
+}
+
+/* EDITORIAL-WORLD — distinguish geographic partitions, historical chapters,
+ * and selected activity without adding marks or changing their coordinates. */
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-line {
+  background: var(--atlas-divider);
+  box-shadow: 1px 0 0 rgba(0,0,0,.22);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-subregion-line {
+  background: var(--atlas-divider-soft);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-boundary {
+  background-image: linear-gradient(90deg,
+    var(--atlas-honor-metal) 0%,
+    var(--atlas-material-rail) 14%,
+    var(--atlas-material-hairline-strong) 100%);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-boundary b {
+  color: var(--atlas-honor-metal-strong);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band strong {
+  color: var(--atlas-text-strong);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-subregion .spacetime-region-head-band strong {
+  color: var(--atlas-text-secondary);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-activity-glyph.is-activity-selected {
+  border-color: var(--atlas-honor-metal-strong);
+  color: var(--atlas-text-strong);
+  box-shadow: inset 0 -1px 0 var(--atlas-honor-metal-strong),
+    0 0 0 1px var(--atlas-material-hairline-strong);
 }

@@ -65,3 +65,16 @@ test("editorial spacetime keeps uncertainty disclosure available on mobile and t
  assert.match(tools,/\.spacetime-controls input::placeholder \{\s*color: var\(--atlas-text-muted\);/);
  assert.match(view,/점선은 배치 정밀도 범위이며 실제 이동 경로가 아닙니다/);
 });
+
+test("editorial world maintains readable context and distinguishes era and region boundaries",()=>{
+ const canvas=read("atlas-person-spacetime-monumental-canvas.css"), ticks=read("atlas-person-spacetime-precision-ticks-v2.css"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ assert.match(canvas,/\.spacetime-canvas\.has-person-selection \.spacetime-track-label:not\(\.is-selected\) \{\s*opacity: \.68 !important;/);
+ assert.match(canvas,/\.spacetime-track-label:not\(\.is-selected\):is\(:hover,:focus-visible\) \{\s*opacity: 1 !important;/);
+ const world=canvas.slice(canvas.indexOf("/* EDITORIAL-WORLD"));
+ assert.match(world,/\.spacetime-region-line \{\s*background: var\(--atlas-divider\);/);
+ assert.match(world,/\.spacetime-era-boundary \{[^}]*var\(--atlas-honor-metal\)/);
+ assert.doesNotMatch(world,/\b(?:width|height|top|left|position|transform|font-size|z-index)\s*:|--spacetime-person-domain-[a-z-]+\s*:/);
+ assert.match(ticks,/span\.is-major \{\s*color: var\(--atlas-text-strong\);/);
+ assert.match(browser,/fixtureSpatialIndex/);
+ assert.match(browser,/world\.selected,uid\(7\)/);
+});
