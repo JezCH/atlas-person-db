@@ -1,0 +1,303 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "production_executable": false,
+  "baseline": {
+    "artifact_id": 16998283975,
+    "sha256": "9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "polities": 1158,
+    "activities": 2973
+  },
+  "scope": "New nonstate and premodern authority review, direct archive extraction; these 14 distinct current Polity IDs and 16 Activity rows only, no cumulative claim.",
+  "rows": [
+    {
+      "polity_id": "169ef1c2-86eb-4591-a777-7c7b5437f183",
+      "name": "Lombard League",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Societas Lombardie was a regional collective entity of communes beyond a mere military alliance; a league rector's collective office cannot be represented as a ruler of one member city or medieval Italy. Retain existing Activity; individual office source needs additional review before any date change.",
+      "refs": [
+        "https://www.jstor.org/stable/jj.31732143.1"
+      ],
+      "activities": [
+        {
+          "activity_id": "bb04494b-b667-4fd1-bd27-a63ef7b67547",
+          "content_hash": "f92c8f8338c0d575786c9a573ee363fe493a6ffd959e0a162118f013955aa056",
+          "source_ids": [
+            "a1e5d9d6-cbc5-4a20-80ed-26cff9dd979e",
+            "bf941976-7d11-4f7b-a1f5-0b752f1db9ce"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "59ca6fbe-507c-4d97-8edc-a8fbb9d236c4",
+      "name": "Almohad movement",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Ibn Tumart's organized religio-political movement precedes the empire, not a mere religious sect or an office of the opposing Almoravid state. Do not back-project the caliphate.",
+      "refs": [
+        "https://academic.oup.com/reference/62361/reference-article-abstract/554575890",
+        "https://academic.oup.com/edited-volume/61663/chapter-abstract/553457838"
+      ],
+      "activities": [
+        {
+          "activity_id": "698ae676-698e-48b7-a4c4-b3705a4325d6",
+          "content_hash": "4737aecc267ef0f447d79522fe8d72cf3e867ad9c7baeff31811d7a448fbb8b9",
+          "source_ids": [
+            "7d481f49-3169-4279-afc9-886c161df7a5",
+            "f98d89be-8733-479c-be20-f19c65f80480"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "79fa797b-a418-43c7-8947-ddf920c93216",
+      "name": "Almohad Caliphate",
+      "decision": "KEEP_DISTINCT_BOUNDARY_REVIEW",
+      "reason": "Abd al-Mumin succeeded the founder and developed the caliphate. Conventional reign from 1130 versus 1132 recognition and subsequent empire formation are not interchangeable. Preserve Ibn Rushd 1169; review exact transition before splitting the founder-successor Activity.",
+      "refs": [
+        "https://www.cambridge.org/core/books/abs/new-cambridge-history-of-islam/almohads-52466811301269-and-the-hafsids-62793212291526/33AB094C705956528D653C06AA7BFCC2",
+        "https://academic.oup.com/edited-volume/61663/chapter-abstract/553457838"
+      ],
+      "activities": [
+        {
+          "activity_id": "c3defbb6-62d3-4dab-8b78-91d7fb1b2d6f",
+          "content_hash": "6b7850796fc1514b5cce7f267fcc9047a0caa2677eb45d78ac54f1dd5f1135e1",
+          "source_ids": [
+            "bbdc47e6-2fa2-40f3-a802-b769f9a48a41"
+          ]
+        },
+        {
+          "activity_id": "e2ee0af2-f479-45c3-b411-470956286109",
+          "content_hash": "c466999540a9d5fde5ca7888bdb62790dbbbad52c6e5e29043f56efe76a21beb",
+          "source_ids": [
+            "5acbb721-4f30-463a-9337-0838b57ce7db"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "44a197bb-1b80-484e-9ea2-e29c3f9904fc",
+      "name": "East India Company",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Clive's 1757 command was of Company forces, not the ordinary British state army or Bengal Nawab's army. UK Parliament documents Company's territorial-political authority after Plassey and Buxar; do not conflate Company and Crown.",
+      "refs": [
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/parliament-and-the-east-india-company/",
+        "https://www.nam.ac.uk/explore/battle-plassey"
+      ],
+      "activities": [
+        {
+          "activity_id": "7fad023c-4544-4675-ad74-0ff44dd0d67a",
+          "content_hash": "3ce298dd5ec291aafa65067b1cf083e94a7a765183e735883614db2d4c59513e",
+          "source_ids": [
+            "47a3203f-4010-4c62-935f-1daadf930b7e",
+            "8cb83d81-982c-4187-9d05-a4403a90ef12"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "fe17946c-d8d8-4ccd-ab80-af91740d1fd2",
+      "name": "Bengal Presidency",
+      "decision": "KEEP_DISTINCT_ADMINISTRATIVE_SCOPE",
+      "reason": "Clive's two governorships were Company Bengal Presidency offices, distinct from military command. Do not collapse this territorial jurisdiction into company or autonomous Nawab's Bengal Subah; evaluate governance relationship instead.",
+      "refs": [
+        "https://academic.oup.com/yale-scholarship-online/book/31526/chapter-abstract/264673854"
+      ],
+      "activities": [
+        {
+          "activity_id": "1c469f5a-162b-447d-b42d-a1f0f2558a9e",
+          "content_hash": "5323400732067586b95743b91f8c6e76dcea1db97d558d81f55a99feb5f1ed34",
+          "source_ids": [
+            "47a3203f-4010-4c62-935f-1daadf930b7e",
+            "8cb83d81-982c-4187-9d05-a4403a90ef12"
+          ]
+        },
+        {
+          "activity_id": "d6947e03-6326-404a-84fe-a2846f276eaa",
+          "content_hash": "16f6d2f593125cf734794bbca3469912de6b8dc5dcf2b6d961e844bfe5570f3f",
+          "source_ids": [
+            "47a3203f-4010-4c62-935f-1daadf930b7e",
+            "8cb83d81-982c-4187-9d05-a4403a90ef12"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "a405607e-c7d4-4bd8-a57f-aced63b00b4e",
+      "name": "Bosnian Autonomy Movement",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Croatian biographical lexicon documents proclamation of autonomy and election as provincial governor with vizier rank in 1831. Self-proclaimed local political authority not ordinary Ottoman appointment; retain bounded autonomy actor, no sovereignty claim.",
+      "refs": [
+        "https://hbl.lzmk.hr/clanak/gradascevic-husein-beg",
+        "https://dergipark.org.tr/en/pub/balkar/article/1397638"
+      ],
+      "activities": [
+        {
+          "activity_id": "96690412-3e69-4450-b078-da5b66a6d838",
+          "content_hash": "e74edd1a1928aa06a48912cf170a524f22ce907c6cd347992fbfddda47a16793",
+          "source_ids": [
+            "2ec061af-dcbb-4f33-b783-d5d864f0e85b"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "bdf20b00-637d-4885-9fc4-cda061afb746",
+      "name": "Bougainville Independence Movement",
+      "decision": "KEEP_DISTINCT_REVIEW_INTERNAL_BOUNDARY",
+      "reason": "Australian Parliament and UN mission report establish separate secessionist actor and 1990 interim government. Do not assign Ona to Papua New Guinea government. Distinguish 1988 landowner/armed movement from 1990 declaration and Interim Government role; additional evidence required for actual office dates, identity continuity and 1998 endpoint.",
+      "refs": [
+        "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Completed_Inquiries/jfadt/bougainville/BV_chap2",
+        "https://hrlibrary.umn.edu/commission/country52/4-add2.htm",
+        "https://www.c-r.org/accord/papua-new-guinea%E2%80%93bougainville/phases-negotiations"
+      ],
+      "activities": [
+        {
+          "activity_id": "9c6ce010-0db6-4382-82a6-c2ab97ebabfb",
+          "content_hash": "3663310efbe84b2d092a4e82c9cb5c5fa2da0c6b6cf596e700e31eedc8033a79",
+          "source_ids": [
+            "cc21ea6b-dfbc-461c-a929-f86221d2eb33",
+            "e4bf9743-d17e-4df3-8771-2b3ddd786e63"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "e055cb04-0ad7-4c48-b520-6ec9a81e475e",
+      "name": "O'Malley Clan",
+      "decision": "KEEP_DISTINCT",
+      "reason": "Irish National Maritime Museum identifies territorial clan authority across Clew Bay and adjacent lands. Not just genealogy and not a claim to rule Ireland as queen. Retain approximate activity.",
+      "refs": [
+        "https://www.mariner.ie/grace-omalley/",
+        "https://www.dib.ie/biography/omalley-grainne-grace-granuaile-a6886"
+      ],
+      "activities": [
+        {
+          "activity_id": "dde240e1-26c3-4084-9d2f-63e5dbdd95f1",
+          "content_hash": "ad5f16e8c2db4660aa2066f89e6e6c6cae5b9ac88bec18b6423d278a5e260f1c",
+          "source_ids": [
+            "01a8a68e-3355-4618-a38d-886201d2fe65",
+            "b1bb7426-844a-4e7c-945e-c3c1c7dd475c"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "ff9063a6-3ca1-4f4c-bf73-991bf621c0eb",
+      "name": "Gumatj clan",
+      "decision": "KEEP_DISTINCT",
+      "reason": "NAIDOC and Australian government explicitly identify Yunupingu as Gumatj clan leader since 1979. His role was not a government office of Australia; preserve actual represented community, not sovereign-state claim.",
+      "refs": [
+        "https://www.naidoc.org.au/awards/winner-profiles/galarrwuy-yunupingu",
+        "https://formerministers.dss.gov.au/13008/indigenous-australians-recognised-at-naidoc-awards/"
+      ],
+      "activities": [
+        {
+          "activity_id": "d36ce511-fec0-4aa1-a6e0-325794be7142",
+          "content_hash": "35d22bdf26f6b975eca1af811272a850b1d8a8094076cf48c835bf87b54bf63c",
+          "source_ids": [
+            "034299cc-92b6-4dd1-8b5d-cb5de188896c",
+            "0bd67a22-59d2-43a8-adfd-8a008d82f2e3"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "72ae9197-d8cd-4360-b21a-6a07f54bbfe8",
+      "name": "Nassau pirate community",
+      "decision": "REVIEW_REQUIRED_SCOPE_DUPLICATION",
+      "reason": "Nassau community includes Hornigold and Blackbeard, but 1713–18 captain activity is not necessarily identical to collective Nassau authority throughout. Compare Republic of Pirates label and Blackbeard's later independent activity; no merge without precise scope.",
+      "refs": [
+        "https://www.nassauparadiseisland.com/blog/a-history-of-nassaus-pirates-the-golden-age"
+      ],
+      "activities": [
+        {
+          "activity_id": "246ac6fc-2e77-4ca5-936e-7d184de735b5",
+          "content_hash": "66a4e11a6b216b3b4a3ac7e043170880aa9fa28ac64df888a5011a36b3e85194",
+          "source_ids": [
+            "aa09ee17-2002-4b13-a556-814f9594151b",
+            "bcd16990-54bd-4243-85a8-fcbd75d7b419"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "aa2811b8-a509-5db2-82e8-5e133d99ae40",
+      "name": "Republic of Pirates",
+      "decision": "REVIEW_REQUIRED_SCOPE_DUPLICATION",
+      "reason": "Existing Blackbeard notes concern independent captaincy, not established presidency or ruler of Nassau. Compare Nassau collective political actor versus his separate captain activity before relink/retirement. No assertion Republic was a formally adopted national name.",
+      "refs": [
+        "https://www.nassauparadiseisland.com/blog/a-history-of-nassaus-pirates-the-golden-age"
+      ],
+      "activities": [
+        {
+          "activity_id": "b43cfb03-3d45-5566-a7d8-cabb37c93115",
+          "content_hash": "e396d4fc2c23db9b5f05aa52919b13957a6cffe7fa973bc7d0890da339b7e32e",
+          "source_ids": [
+            "521297b7-7252-548d-b600-4dc89b9b651b",
+            "6ab43c8c-2d16-526a-8a2f-8159877becfe"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "83dafb84-acce-4405-935a-a29890c480b2",
+      "name": "Cristero movement",
+      "decision": "REVIEW_REQUIRED_POLITICAL_AUTHORITY",
+      "reason": "Mexican archival portal confirms organized religious rebellion and National League; no automatic classification as national independence polity. Determine whether military leadership represents distinct political authority or organization context within Mexico, rather than force relink before evidence.",
+      "refs": [
+        "https://memoricamexico.gob.mx/es/memorica/La_Guerra_Cristera_ENG",
+        "https://www.cambridge.org/core/journals/americas/article/martyrs-fanatics-and-pious-militants-religious-violence-and-the-secular-state-in-1930s-mexico/F17C673ED7A92D3BB986310369040649"
+      ],
+      "activities": [
+        {
+          "activity_id": "d98974e8-bb34-41d8-a792-60bc0970f5b8",
+          "content_hash": "f90ae0d6cc068cfc9b8f66c1edf61360ee311ff609f113378a9106a34435b316",
+          "source_ids": [
+            "64748261-d625-4d7f-8f68-04a0a26ea12e",
+            "c066c501-38d7-4e9e-b588-cc6e11e5349f"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "8d91aa0d-7a55-42d5-a2a8-919b91cfd9c3",
+      "name": "Hanseatic League",
+      "decision": "OWNER_RELINK_PREPARED_NO_RETIREMENT",
+      "reason": "Wullenwever acted for Lübeck; actual League city envoys were separate political actors who sought his fall. No League-wide office evidenced. Preserve active_in foreign-policy activity separately from existing governs burgomaster office and retain League organizational context. Actual correction plan on same branch; no retirement.",
+      "refs": [
+        "https://www.deutsche-biographie.de/pnd118635573.html",
+        "https://www.deutsche-biographie.de/sfz86242.html"
+      ],
+      "activities": [
+        {
+          "activity_id": "0f94fb93-10ab-49ca-aebe-ed0301954aa5",
+          "content_hash": "6f22ea2f64d0c6492bad8a5d44a0461f0597aa958f11b956ef64febb7f80c71e",
+          "source_ids": [
+            "642d259b-2d15-4c84-81a3-0a1e98b4fea9"
+          ]
+        }
+      ]
+    },
+    {
+      "polity_id": "8272e9a1-9564-451a-91ae-f6f0f1e3b279",
+      "name": "Free Imperial City of Lübeck",
+      "decision": "KEEP_DISTINCT_RELINK_TARGET",
+      "reason": "Existing formal burgomaster Activity remains untouched. City is the political owner of Wullenwever's foreign-policy activity.",
+      "refs": [
+        "https://www.deutsche-biographie.de/pnd118635573.html"
+      ],
+      "activities": [
+        {
+          "activity_id": "9c331f7b-a7ac-42f4-b660-15b87cb7b263",
+          "content_hash": "a3e291bf436ef7c7088b0b46386da898d466670034a2f89b3d0dccf02ea05bc4",
+          "source_ids": [
+            "642d259b-2d15-4c84-81a3-0a1e98b4fea9",
+            "8d31e28b-738d-43bb-952e-b68d8e2c3121"
+          ]
+        }
+      ]
+    }
+  ],
+  "correction_plan": "corrections/plans/lubeck-hanseatic-activity-owner-20261217.v1.json",
+  "limitations": "Archived source IDs and row hashes not live proof. External references are supplemental evidence, not new registered source links. No terminal approval of dates or ownership where indicated HOLD; preserve current IDs and no deletions."
+}
