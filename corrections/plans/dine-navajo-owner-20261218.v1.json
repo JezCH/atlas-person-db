@@ -1,0 +1,106 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "dine_navajo_owner_20261218_v1",
+  "as_of": "2026-12-18",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATE_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User's actual political identity standard #1895 comment 7466061917; same broad political affiliation under two names, not a merger of distinct bands.",
+  "baseline": {
+    "source": "Protected archive 16998283975 baseline-a.json",
+    "protected_baseline_digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "narbona-dine-navajo-affiliation",
+      "type": "rewrite_activity",
+      "activity_id": "43293237-b407-4b29-bbd1-fbada2758e37",
+      "baseline_before": {
+        "person_id": "877d7da5-3a2b-440b-b727-3ae07f443993",
+        "role_id": "3356e052-5bf8-4e6c-a2b9-859a0043beea",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1822,
+        "activity_end": 1849,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "947beea0-6665-44cc-89d6-12e6631c6d47",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1822,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1849,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "43293237-b407-4b29-bbd1-fbada2758e37",
+        "person_id": "877d7da5-3a2b-440b-b727-3ae07f443993",
+        "role_id": "3356e052-5bf8-4e6c-a2b9-859a0043beea",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1822,
+        "activity_end": 1849,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8458c4a0-1a73-4919-ad7b-a325741f993d",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1822,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1849,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "evidence": {
+    "archived_content_hash": "a09ddbb0f658d25c4352e859722b5d65dcbf4328d7f5f27fd0162e3f4ab2ab49",
+    "existing_source_links": [
+      {
+        "source_id": "00750e8d-f351-4e1b-b4d3-3b3584ef08ed",
+        "source_locator_key": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000175.pdf"
+      }
+    ],
+    "existing_notes": "Narbona was an influential Diné/Navajo leader rather than a centralized ruler of all Navajo people. ATLAS uses the period after the 1822 killing of prominent Navajo leaders as an approximate start for his well-documented senior leadership, ending with his death in 1849.",
+    "external_review_sources": [
+      "https://americanindian.si.edu/nk360/navajo/evidence/evidence.cshtml",
+      "https://ehillerman.unm.edu/1455",
+      "https://openaz-tst.library.arizona.edu/read/45514920-ff01-4c03-8cb2-af6e29533a5f/section/f8f1d45b-4104-45b1-9cd9-fe1579b8355d"
+    ],
+    "decision": "Both current polity names describe broad Diné/Navajo affiliation, not two established named political actors. Existing Narbona record already explicitly refers to Diné/Navajo; historical research identifies his local leadership, so retain active_in and existing caveat, not governs/rules. The 1868 treaty does not prove centralized political sovereignty before 1868; check whether the destination's full metadata or relations specifically restrict its identity to post-treaty governance. If so, stop rather than erase distinct pre-treaty scope. Archived destination has two activities and no semantic collision by person/role/relation/period/year tuple. Do not retire Diné or alter geography until current names, references, scope and explicit approval are checked. Proposed owner rewrite only."
+  }
+}
