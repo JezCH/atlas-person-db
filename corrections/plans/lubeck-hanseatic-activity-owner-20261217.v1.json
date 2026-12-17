@@ -1,0 +1,112 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "lubeck_hanseatic_activity_owner_20261217_v1",
+  "as_of": "2026-12-17",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATE_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User's 2026-12-07 country-first precision rule, #1895 comment 7466061917, and current whole-population correction request.",
+  "baseline": {
+    "source": "Protected Correction Apply archive 16998283975, directly extracted baseline-a.json",
+    "protected_baseline_digest": "sha256:9cd33e32e8096cc6cd0d482fc91d9f5de7ea0d6251a2e3044b7dc2339dd073f6",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "wullenwever-lubeck-foreign-policy",
+      "type": "rewrite_activity",
+      "activity_id": "0f94fb93-10ab-49ca-aebe-ed0301954aa5",
+      "baseline_before": {
+        "person_id": "e63755de-3533-4126-8bd3-f815cf9df804",
+        "role_id": "fb7d37b0-537f-4750-a14b-dbe9267971c1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1533,
+        "activity_end": 1535,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8d91aa0d-7a55-42d5-a2a8-919b91cfd9c3",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1533,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1535,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "0f94fb93-10ab-49ca-aebe-ed0301954aa5",
+        "person_id": "e63755de-3533-4126-8bd3-f815cf9df804",
+        "role_id": "fb7d37b0-537f-4750-a14b-dbe9267971c1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1533,
+        "activity_end": 1535,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8272e9a1-9564-451a-91ae-f6f0f1e3b279",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1533,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1535,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Wullenwever conducted foreign policy as burgomaster of the Free Imperial City of Lübeck, pursuing its Baltic interests and Hanseatic influence. His policy activity is assigned to Lübeck, not a separate League-wide office or sovereignty. This active_in policy role is distinct from the already recorded governs burgomaster office; it does not represent a second tenure. Preserve the League as organizational context, not a sovereign owner.",
+        "add_source_links": []
+      }
+    }
+  ],
+  "evidence": {
+    "archived_content_hash": "6f22ea2f64d0c6492bad8a5d44a0461f0597aa958f11b956ef64febb7f80c71e",
+    "existing_normalized_source_links": [
+      {
+        "source_id": "642d259b-2d15-4c84-81a3-0a1e98b4fea9",
+        "source_locator_key": "https://de.wikipedia.org/wiki/J%C3%BCrgen_Wullenwever"
+      }
+    ],
+    "existing_separate_office": {
+      "activity_id": "9c331f7b-a7ac-42f4-b660-15b87cb7b263",
+      "content_hash": "a3e291bf436ef7c7088b0b46386da898d466670034a2f89b3d0dccf02ea05bc4",
+      "polity_id": "8272e9a1-9564-451a-91ae-f6f0f1e3b279",
+      "role": "burgomaster",
+      "relation": "governs"
+    },
+    "external_review_sources": [
+      "https://www.deutsche-biographie.de/pnd118635573.html",
+      "https://www.deutsche-biographie.de/sfz86242.html",
+      "https://worldbusinessmuseum.com/lives/jurgen-wullenwever/"
+    ],
+    "scope": "Preserve both activities and both polity UUIDs; verify distinct role/relation and timeline representation. Do not retire the League merely because it has no direct activity after relink. Fresh exact live before and semantic collision preflight, independent review and protected dry run required."
+  }
+}
