@@ -9,9 +9,9 @@ const register = fs.readFileSync(new URL("../atlas-person-monumental-register.cs
 
 test("Person scroll keeps one viewport scroller and pins an opaque navigation/header stack", () => {
   assert.match(css, /@media \(min-width: 761px\)/);
-  assert.match(css, /#personDomainRoot \.person-era-navigator\s*\{[^}]*top: 0;[^}]*z-index: 50;[^}]*background-color: #121518;/);
-  assert.match(css, /\.person-monumental-register > \.person-table-head\s*\{[^}]*position: sticky;[^}]*top: var\(--person-table-sticky-top, 0px\);[^}]*z-index: 40;[^}]*background-color: #121518;/);
-  assert.match(css, /\.person-table-head \.person-table-head-cell\s*\{[^}]*background-color: #121518;/);
+  assert.match(css, /#personDomainRoot \.person-era-navigator\s*\{[^}]*top: 0;[^}]*z-index: 50;[^}]*background-color: var\(--atlas-canvas\);/);
+  assert.match(css, /\.person-monumental-register > \.person-table-head\s*\{[^}]*position: sticky;[^}]*top: var\(--person-table-sticky-top, 0px\);[^}]*z-index: 40;[^}]*background-color: var\(--atlas-canvas\);/);
+  assert.match(css, /\.person-table-head \.person-table-head-cell\s*\{[^}]*background-color: var\(--atlas-canvas\);/);
   assert.doesNotMatch(css, /overflow(?:-y)?:\s*(?:auto|scroll)|max-height:|height:\s*100vh/);
 });
 

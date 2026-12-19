@@ -7,7 +7,7 @@ const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "
 test("UI V11 loads Dashboard Monumental presentation after the canonical Dashboard CSS", () => {
   const nav = read("atlas-main-authority-nav.js");
   const base = nav.indexOf('appendStylesheetOnce("./atlas-dashboard.css?v=20261001-canonical-nontimeline-v1');
-  const v11 = nav.indexOf('appendStylesheetOnce("./atlas-dashboard-monumental-v11.css?v=20261010-vis3-05t-d-kpi-caption-v1")');
+  const v11 = nav.indexOf('appendStylesheetOnce("./atlas-dashboard-monumental-v11.css?v=20261010-vis3-05t-d-kpi-caption-v1&editorial=20261216-v3")');
   assert.ok(base >= 0);
   assert.ok(v11 > base);
 });
@@ -19,13 +19,13 @@ test("UI V11 removes bright SaaS card material from Dashboard hero, KPI, panels,
   assert.match(css, /\.dashboard-hero \{/);
   assert.match(css, /border-left: 2px solid rgba\(192,174,136,\.68\)/);
   assert.match(css, /\.dashboard-kpi \{/);
-  assert.match(css, /#171b1e !important/);
+  assert.match(css, /#172a35 !important/);
   assert.match(css, /\.dashboard-panel,/);
   assert.match(css, /\.dashboard-loading-grid span \{/);
-  assert.match(css, /linear-gradient\(90deg,#15191c 0%,#1d2226 48%,#15191c 100%\)/);
+  assert.match(css, /linear-gradient\(90deg,#172a35 0%,#1d2226 48%,#172a35 100%\)/);
   assert.doesNotMatch(css, /background:\s*#fff\b/i);
   assert.doesNotMatch(css, /background:\s*white\b/i);
-  assert.match(css, /\.dashboard-namuwiki-legend-item \{[\s\S]*background: #15191c/);
+  assert.match(css, /\.dashboard-namuwiki-legend-item \{[\s\S]*background: #172a35/);
   assert.match(css, /\.dashboard-polity-toolbar > div \{[\s\S]*background: #121619/);
 });
 

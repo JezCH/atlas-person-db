@@ -188,8 +188,8 @@
     if (window.ATLAS_DASHBOARD) return Promise.resolve(window.ATLAS_DASHBOARD);
     if (dashboardAssetsPromise) return dashboardAssetsPromise;
     appendStylesheetOnce("./atlas-dashboard.css?v=20261001-canonical-nontimeline-v1&ui=20261120-readable-matrices-v1");
-    appendStylesheetOnce("./atlas-dashboard-monumental-v11.css?v=20261010-vis3-05t-d-kpi-caption-v1");
-    appendVis211FinishLast("./atlas-vis2-11-polity-dashboard-archive.css?v=20261009-vis2-11-v1");
+    appendStylesheetOnce("./atlas-dashboard-monumental-v11.css?v=20261010-vis3-05t-d-kpi-caption-v1&editorial=20261216-v3");
+    appendVis211FinishLast("./atlas-vis2-11-polity-dashboard-archive.css?v=20261009-vis2-11-v1&editorial=20261216-v3");
     dashboardAssetsPromise = ensureSpacetimeModel()
       .then(() => loadScriptOnce("./atlas-dashboard-model.js?v=20261001-canonical-nontimeline-v1", () => Boolean(window.ATLAS_DASHBOARD_MODEL)))
       .then(() => loadScriptOnce("./atlas-dashboard.js?v=20261001-canonical-nontimeline-v1&ui=20261120-readable-matrices-v1", () => Boolean(window.ATLAS_DASHBOARD)))
@@ -220,9 +220,9 @@
     if (window.ATLAS_PERSON_SPACETIME_VIEW) return Promise.resolve(window.ATLAS_PERSON_SPACETIME_VIEW);
     if (spacetimeAssetsPromise) return spacetimeAssetsPromise;
     appendStylesheetOnce("./atlas-person-spacetime-view.css?v=20260923-runtime-ownership-v1&ui06b=roundtrip-v1&read=20261120-hierarchy-v1");
-    appendStylesheetOnce("./atlas-person-spacetime-monumental-canvas.css?v=20261008-spacetime-l1-chronograph-v1&ui=20261119-ui03a-readability-v1&names=20261120-ui03-readable-person-label-v1&read=20261120-hierarchy-v1&ui03p2=20261120-header-empty-v1&ui03p3=20261120-place-header-clusters-v1&association=20261120-selected-connector-v1&homeband=20261121-centered-rail-origin-v1&inspector=20261121-activity-focus-v1");
-    appendStylesheetOnce("./atlas-person-spacetime-instrument-tools.css?v=20261008-spacetime-l2-instrument-finish-v1&ui=20261119-ui03a-readability-v1&region=20261119-ui06a-v1&nav=20261119-person-spacetime-crosslink-v1&year=20261120-ui06a-direct-year-v1&ui06b=roundtrip-v1&activity=20261120-moment-return-v1&polity=20261120-ui06a-id-filter-v1&ui06bmobile=20261120-touch-return-v1&read=20261120-hierarchy-v1&overflow=20261121-dense-fullnames-v1&overflowfocus=20261121-identity-v1");
-    appendStylesheetOnce("./atlas-person-spacetime-mobile-v8.css?v=20261007-spacetime-m4-mobile-material-v1&ui=20261119-ui03a-readability-v1&ui06b=roundtrip-v1&names=20261120-ui03-readable-person-label-v1&ui03p2=20261120-header-empty-v1");
+    appendStylesheetOnce("./atlas-person-spacetime-monumental-canvas.css?v=20261008-spacetime-l1-chronograph-v1&ui=20261119-ui03a-readability-v1&names=20261120-ui03-readable-person-label-v1&read=20261120-hierarchy-v1&ui03p2=20261120-header-empty-v1&ui03p3=20261120-place-header-clusters-v1&association=20261120-selected-connector-v1&homeband=20261121-centered-rail-origin-v1&inspector=20261121-activity-focus-v1&editorial=20261217-v11");
+    appendStylesheetOnce("./atlas-person-spacetime-instrument-tools.css?v=20261008-spacetime-l2-instrument-finish-v1&ui=20261119-ui03a-readability-v1&region=20261119-ui06a-v1&nav=20261119-person-spacetime-crosslink-v1&year=20261120-ui06a-direct-year-v1&ui06b=roundtrip-v1&activity=20261120-moment-return-v1&polity=20261120-ui06a-id-filter-v1&ui06bmobile=20261120-touch-return-v1&read=20261120-hierarchy-v1&overflow=20261121-dense-fullnames-v1&overflowfocus=20261121-identity-v1&editorial=20261217-v10");
+    appendStylesheetOnce("./atlas-person-spacetime-mobile-v8.css?v=20261007-spacetime-m4-mobile-material-v1&ui=20261119-ui03a-readability-v1&ui06b=roundtrip-v1&names=20261120-ui03-readable-person-label-v1&ui03p2=20261120-header-empty-v1&editorial=20261217-v10");
     appendStylesheetOnce("./atlas-person-spacetime-compare-crosslink.css?v=20261120-ui07-spacetime-v1&ui07touch=20261120-44px-v1");
     spacetimeAssetsPromise = ensureSpacetimeModel()
       .then(() => loadScriptOnce("./atlas-person-spacetime-view.js?v=20261119-meanwhile-all-activities-v1&region=20261119-ui06a-v1&fix=meanwhile-panel-only-v1&ui=20261119-person-crosslink-v1&year=20261120-ui06a-direct-year-v1&ui06b=roundtrip-v1&activity=20261120-moment-return-v1&history=20261120-v1&ui07=20261120-cross-compare-v1&polity=20261120-ui06a-id-filter-v1&names=20261120-ui03-readable-person-label-v1&read=20261120-hierarchy-v1&ui03p2=20261120-header-empty-v1&ui03p3=20261120-place-header-clusters-v1&association=20261120-selected-connector-v1&homeband=20261121-centered-rail-origin-v1&canvasfocus=20261121-a11y-v1&virtualfocus=20261121-uncertainty-v1&associationfix=20261121-domband-v1&guard=20261121-valid-ordinal-v1&dense=20261121-historical-tick-year-v1&overflow=20261121-dense-fullnames-v1&edge=20261121-visible-rail-v1&overflowfocus=20261121-identity-v1", () => Boolean(window.ATLAS_PERSON_SPACETIME_VIEW)))
@@ -284,12 +284,12 @@
   function ensurePolityAssets() {
     if (window.ATLAS_POLITY_BROWSER_VIEW && window.ATLAS_POLITY_REVIEW_PANEL) return Promise.resolve(Object.freeze({ browser: window.ATLAS_POLITY_BROWSER_VIEW, review: window.ATLAS_POLITY_REVIEW_PANEL }));
     if (polityAssetsPromise) return polityAssetsPromise;
-    appendStylesheetOnce("./atlas-polity-review-workbench.css?v=20261118-polity-direct-sources-v1&ui=20261119-dossier-readability-v1&vis03=polity-search-first-v1");
-    appendVis211FinishLast("./atlas-vis2-11-polity-dashboard-archive.css?v=20261009-vis2-11-v1");
+    appendStylesheetOnce("./atlas-polity-review-workbench.css?v=20261118-polity-direct-sources-v1&ui=20261119-dossier-readability-v1&vis03=polity-search-first-v1&editorial=20261218-v12");
+    appendVis211FinishLast("./atlas-vis2-11-polity-dashboard-archive.css?v=20261009-vis2-11-v1&editorial=20261216-v3");
     polityAssetsPromise = loadScriptOnce("./atlas-polity-browser-reader.js?v=20260925-polity-frontier-v3", () => Boolean(window.ATLAS_POLITY_BROWSER_READER))
       .then(() => loadScriptOnce("./atlas-polity-dossier-view.js?v=20261118-polity-direct-sources-v1&polityYear=20261121-valid-historical-year-v1", () => Boolean(window.ATLAS_POLITY_DOSSIER_VIEW)))
       .then(() => loadScriptOnce("./atlas-polity-review-registry.js?v=20261005-polity-registry-v3&rocReview=20261125-v1", () => Boolean(window.ATLAS_POLITY_REVIEW_REGISTRY)))
-      .then(() => loadScriptOnce("./atlas-polity-review-workbench.js?v=20260926-polity-atlas-v1&vis03=polity-search-first-v1&year=20261121-no-zero-v1", () => Boolean(window.ATLAS_POLITY_BROWSER_VIEW)))
+      .then(() => loadScriptOnce("./atlas-polity-review-workbench.js?v=20260926-polity-atlas-v1&vis03=polity-search-first-v1&year=20261121-no-zero-v1&editorial=20261218-v12", () => Boolean(window.ATLAS_POLITY_BROWSER_VIEW)))
       .then(() => loadScriptOnce("./atlas-polity-review-panel.js?v=20260925-polity-frontier-v3", () => Boolean(window.ATLAS_POLITY_REVIEW_PANEL)))
       .then(() => Object.freeze({ browser: window.ATLAS_POLITY_BROWSER_VIEW, review: window.ATLAS_POLITY_REVIEW_PANEL }))
       .catch((error) => {
@@ -339,7 +339,7 @@
     const mobileTitle = document.querySelector(".mobile-appbar-title strong");
     const mobileSubtitle = document.querySelector(".mobile-appbar-title small");
     if (mobileTitle) mobileTitle.textContent = meta?.label || personHeading.title;
-    if (mobileSubtitle) mobileSubtitle.textContent = "ATLAS 편집";
+    if (mobileSubtitle) mobileSubtitle.textContent = "문명 역사 아틀라스";
     topbar.hidden = domain === "persons";
     if (domain === "persons") {
       if (eyebrow) eyebrow.textContent = personHeading.eyebrow;
