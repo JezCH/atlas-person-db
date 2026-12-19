@@ -48,9 +48,9 @@
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Britain-Nepal Academic Council — Annual Nepal Lecture 2020",
-      "canonical_url": "https://www.bnac.ac.uk/activity/bnac-20th-anniversary-celebration-and-annual-nepal-lecture-2020",
-      "citation_text": "University of Vienna scholar Martin Gaenszle describes the new Kiranti religion founded by Phalgunanda."
+      "title": "University of Vienna — Ritual and Border Dynamics",
+      "canonical_url": "https://cirdis-archive.univie.ac.at/limbu-rituals/ritual-and-border-dynamics/index.html",
+      "citation_text": "Identifies Phalgunanda Lingden (1885–1949) as initiator of the Satyahangma reform movement and describes temple construction and ritual reforms."
     },
     {
       "source_type": "web_bibliographic_reference",
@@ -73,7 +73,7 @@
   "review_context": {
     "task": "User explicitly approved continuation of the two reviewed Limbu historical-person registrations on 2026-12-19. Do not conflate eighteenth-century Sirijanga with the legendary ninth-century ruler.",
     "production_screen": "2026-12-19 live person search for Sirijanga, Sirijunga, Rupihang, Phalgunanda and Phalgunand returned no matches; live polity search for Sikkim returned zero; Kingdom of Nepal exact canonical UUID verified.",
-    "namuwiki_evidence_method": "External indexed searches on namu.wiki and namu.moe for English and Korean variants; no exact independent document found.",
+    "namuwiki_evidence_method": "2026-12-19 indexed searches for Phalgunanda/Phalgunand and Korean variants on namu.wiki and namu.moe returned no independent exact document.",
     "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
   }
 }
