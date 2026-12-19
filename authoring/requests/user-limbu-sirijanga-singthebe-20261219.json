@@ -34,7 +34,7 @@
     "end_certainty": "approximate",
     "start_calendar": "unspecified_historical",
     "end_calendar": "unspecified_historical",
-    "confidence": "reasonable",
+    "confidence": "likely",
     "chronology_status": "reviewed",
     "notes": "Sirijanga Singthebe (Rupihang Raya, c.1704–1741) traveled from Tellok to Sikkim around 1730 to promote Limbu literature and writing, according to the Cambridge Hodgson papers inventory. His death is conventionally placed around 1741; both boundaries are approximate, not a claim of exact continuous residence. He is distinct from the legendary ninth-century Sirijanga Hang; no historical kingship or invention in that century is asserted. Culture is selected for literary and linguistic revival."
   },
@@ -72,7 +72,7 @@
   "review_context": {
     "task": "User explicitly approved continuation of the two reviewed Limbu historical-person registrations on 2026-12-19. Do not conflate eighteenth-century Sirijanga with the legendary ninth-century ruler.",
     "production_screen": "2026-12-19 live person search for Sirijanga, Sirijunga, Rupihang, Phalgunanda and Phalgunand returned no matches; live polity search for Sikkim returned zero; Kingdom of Nepal exact canonical UUID verified.",
-    "namuwiki_evidence_method": "External indexed searches on namu.wiki and namu.moe for English and Korean variants; no exact independent document found.",
+    "namuwiki_evidence_method": "2026-12-19 indexed searches for Sirijanga/Sirijunga and Korean variants on namu.wiki and namu.moe returned no independent exact document.",
     "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
   }
 }
