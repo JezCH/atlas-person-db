@@ -1001,3 +1001,99 @@
     font-size: 10px;
   }
 }
+
+/* EDITORIAL-DASHBOARD — distribution access and readable analytical register.
+ * Canonical counts, domain hue ownership and operational actions stay intact. */
+.dashboard-control-center .dashboard-distribution-index {
+  display: grid;
+  grid-template-columns: minmax(88px,auto) repeat(3,minmax(0,1fr));
+  align-items: center;
+  border-block: 1px solid var(--atlas-divider);
+  gap: 4px;
+  padding: 4px 0;
+}
+.dashboard-control-center .dashboard-distribution-index > strong {
+  padding-inline: 12px;
+  font-size: 13px;
+  color: var(--atlas-honor-metal-strong);
+}
+.dashboard-control-center .dashboard-distribution-index button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px;
+  color: var(--atlas-text-strong);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--atlas-divider-soft);
+  border-radius: 0;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dashboard-control-center .dashboard-distribution-index button:hover {
+  background: var(--atlas-material-wash-hover);
+}
+.dashboard-control-center .dashboard-distribution-index button:focus-visible,
+.dashboard-control-center [id$="Distribution"]:focus-visible {
+  outline: 2px solid var(--atlas-focus-ring);
+  outline-offset: -2px;
+}
+.dashboard-control-center [id$="Distribution"] {
+  scroll-margin-top: 96px;
+}
+.dashboard-control-center .dashboard-domain-row {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  min-height: 56px;
+  padding: 10px 8px;
+  gap: 5px 8px;
+}
+.dashboard-control-center .dashboard-domain-row span:nth-child(2) {
+  font-size: 13px;
+}
+.dashboard-control-center .dashboard-domain-row b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dashboard-control-center .dashboard-domain-share-track {
+  grid-column: 2 / -1;
+  height: 4px;
+  background: var(--atlas-divider-soft);
+}
+.dashboard-control-center .dashboard-domain-share-track i {
+  display: block;
+  height: 100%;
+  background: var(--dashboard-domain-color);
+}
+.dashboard-control-center .dashboard-heatmap-wrap,
+.dashboard-control-center .dashboard-completeness-wrap {
+  scrollbar-color: #71858b var(--atlas-canvas-deep);
+}
+.dashboard-control-center .dashboard-panel-head > span,
+.dashboard-control-center .dashboard-progress-meta {
+  color: var(--atlas-text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dashboard-control-center .dashboard-panel-head h3 {
+  font-family: var(--atlas-font-display);
+  font-size: 19px;
+  line-height: 1.4;
+}
+@media (max-width:600px) {
+  .dashboard-control-center .dashboard-distribution-index {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .dashboard-control-center .dashboard-distribution-index > strong {
+    grid-column: 1 / -1;
+    padding: 4px 8px;
+  }
+  .dashboard-control-center .dashboard-distribution-index button:first-of-type {
+    border-left: 0;
+  }
+  .dashboard-control-center .dashboard-panel-head h3 {
+    font-size: 17px;
+  }
+}

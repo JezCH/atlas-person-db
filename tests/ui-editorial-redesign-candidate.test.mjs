@@ -89,3 +89,19 @@ test("editorial polity distinguishes observed activities from actual polity dura
  assert.match(browser,/polity\.sections,5/);
  assert.match(browser,/polity\.activities,2/);
 });
+
+test("editorial dashboard provides native distribution jumps and truthful whole-person shares",()=>{
+ const css=read("atlas-dashboard-monumental-v11.css"), js=read("atlas-dashboard.js"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ assert.match(js,/const domainTotal = k\.persons;/);
+ assert.match(js,/Number\.isFinite\(count\) && Number\.isFinite\(domainTotal\) && domainTotal > 0/);
+ assert.match(js,/전체 등록 인물 대비/);
+ assert.match(js,/미분류 <b>/);
+ for(const id of ["dashboardDomainDistribution","dashboardEraRegionDistribution","dashboardPolityDistribution"]){
+   assert.ok(js.includes('data-dashboard-section="'+id+'"'));
+   assert.ok(js.includes('id="'+id+'"'));
+ }
+ assert.match(js,/section\.focus\(\{preventScroll:true\}\);/);
+ assert.match(css,/\.dashboard-control-center \.dashboard-domain-share-track i \{[^}]*background: var\(--dashboard-domain-color\);/);
+ assert.match(browser,/dashboard\.bars,8/);
+ assert.match(browser,/document\.activeElement\.id/);
+});

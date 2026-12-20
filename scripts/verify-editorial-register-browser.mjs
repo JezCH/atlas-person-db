@@ -200,6 +200,25 @@ try{
    await sleep(200);
    const polityDetail=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'polity-detail-'+width+'.png'),Buffer.from(polityDetail.data,'base64'));
+   await ev('window.ATLAS_MAIN_AUTHORITY_NAV.showDomain("dashboard")');
+   await wait('document.querySelectorAll(".dashboard-domain-row[data-domain]").length===8 && document.querySelectorAll("[data-dashboard-section]").length===3');
+   const dashboard=await ev('(()=>{const r=document.querySelector(".dashboard-control-center"),buttons=Array.from(r.querySelectorAll("[data-dashboard-section]"));return {kpis:r.querySelectorAll(".dashboard-kpi").length,domains:r.querySelectorAll(".dashboard-domain-row").length,bars:r.querySelectorAll(".dashboard-domain-share-track i").length,bodyWidth:document.documentElement.scrollWidth,buttonHeights:buttons.map(b=>b.getBoundingClientRect().height),targets:buttons.every(b=>!!document.getElementById(b.dataset.dashboardSection)),heatmap:!!r.querySelector(".dashboard-heatmap")}})()');
+   assert.equal(dashboard.kpis,6);
+   assert.equal(dashboard.domains,8);
+   assert.equal(dashboard.bars,8);
+   assert.ok(dashboard.targets&&dashboard.heatmap&&dashboard.bodyWidth<=width+2&&dashboard.buttonHeights.every(h=>h>=44),'Dashboard layout '+JSON.stringify(dashboard));
+   await ev('document.querySelector(".dashboard-distribution-index").scrollIntoView({block:"center",behavior:"instant"})');
+   await sleep(200);
+   const dashTop=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   fs.writeFileSync(path.join(out,'dashboard-index-'+width+'.png'),Buffer.from(dashTop.data,'base64'));
+   for(const target of ['dashboardDomainDistribution','dashboardEraRegionDistribution','dashboardPolityDistribution']){
+     await ev('document.querySelector("[data-dashboard-section='+target+']").click()');
+     assert.equal(await ev('document.activeElement.id'),target);
+     await sleep(100);
+     const screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+     fs.writeFileSync(path.join(out,target+'-'+width+'.png'),Buffer.from(screenshot.data,'base64'));
+   }
+   evidence.push({width,dashboard});
   }
  }
  console.log('LOCAL_EDITORIAL_BROWSER_PASS',JSON.stringify(evidence));
