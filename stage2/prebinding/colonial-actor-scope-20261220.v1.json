@@ -1,0 +1,269 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "status": "REVIEWED_CANDIDATE_NOT_RELEASED",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact_id": 17135295976,
+    "run_id": 50094134949,
+    "baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "deployment_sha": "101e606a1db0840fa2866ca7b4932ecac1243c94",
+    "polities": 1161,
+    "polity_names": 2323,
+    "activities": 2980,
+    "activity_source_links": 4881,
+    "persons": 2552
+  },
+  "cases": [
+    {
+      "polity_id": "bc522558-7594-48b4-84b6-fda85af1af9e",
+      "name": "Sierra Leone Colony",
+      "decision": "PREFERRED_NAME_CORRECTION_CANDIDATE",
+      "activities": [
+        {
+          "id": "8fd22750-f282-4c48-90da-f9df502fab5b",
+          "hash": "542048fc38cddda51eedf5132e67d8b12bfccd13c4af0033b8f3937eeb1285d6",
+          "sources": [
+            "fb7d3feb-27b1-48d3-a522-7bcb02b14b36"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/582567890",
+        "https://loyalist.lib.unb.ca/record/sessional-papers-sierra-leone-co-270-1792-1801",
+        "https://www.biographi.ca/en/bio/peters_thomas_4F.html"
+      ],
+      "reason": "Oxford reference and UNB archive catalogue independently state Province of Freedom preceded the Sierra Leone Colony name adopted in July 1799. Only current archived Activity is 1792 company-era Freetown founding, with notes explicitly excluding 1808 Crown Colony. Preserve actual actor, no new UUID, no implied independent sovereign state, preserve all source and activity identities. Existing canonical key remains unchanged, Korean descriptive disambiguator is editorial, not a historical official Korean name. Do not attach later national/colonial name as timeless alias. Current full owner scope and exact live name row checks still required."
+    },
+    {
+      "polity_id": "b9303501-e0a6-5d8a-82dc-0f92eb1e8e26",
+      "name": "Province of Pennsylvania",
+      "decision": "REVIEW_REQUIRED_REVOLUTIONARY_CONTEXT",
+      "activities": [
+        {
+          "id": "5f8351b5-6a9e-56f4-b2d8-afbe83d42ef5",
+          "hash": "15f6e5721bbe960dd35dd26a4f4c9b9d4fdf3de708e2428b989413a90c4e63a7",
+          "sources": [
+            "6ab43c8c-2d16-526a-8a2f-8159877becfe"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://www.loc.gov/exhibits/franklin/franklin-congress.html",
+        "https://archives.house.state.pa.us/people/member-biography?ID=9484",
+        "https://diplomacy.state.gov/encyclopedia/benjamin-franklin-first-american-minister/"
+      ],
+      "reason": "Existing composite 1757–1776 colonial service is too broad for a sole colonial-agent office: agent 1757–62 and 1764–75, Continental Congress delegation from 1775 and state constitutional activity in 1776. Do not mechanically truncate entire composite or silently shift 1775 to the post-independence United States. Define specific revolutionary actor/role and retain overlapping genuine colonial assembly service; no unsupported new polity or dates."
+    },
+    {
+      "polity_id": "bb87c6d6-bc33-4a57-a01c-c6cbfa3b7ee3",
+      "name": "German Confederation",
+      "decision": "REVIEW_REQUIRED_PARLIAMENTARY_ACTOR",
+      "activities": [
+        {
+          "id": "19220d11-77c2-4519-ad56-509790d5f966",
+          "hash": "ff457da991044ec878bcece7981999a963d5ecbe9dde98661a2967019059faeb",
+          "sources": [
+            "a3e47cc1-fc7c-4ec6-8b21-cb83f0a83b16",
+            "efba8c98-2312-4b86-8f16-6f6e5bedf1fd"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://www.bundestag.de/en/parliament/history/parliamentarism/1800_1848",
+        "https://www.bundestag.de/en/parliament/history/parliamentarism/1848/1848-200350"
+      ],
+      "reason": "National Assembly distinct from confederate Federal Diet; existing active_in contextual relation may be defensible but deputy role is specifically Frankfurt parliamentary movement. Review provisional central power and constitutional actor chronology before any relink, not the 1871 Empire."
+    },
+    {
+      "polity_id": "5c44fda5-d3de-4a7e-a1cd-63bd39c11873",
+      "name": "Xinjiang Province",
+      "decision": "KEEP_EXISTING_AUTHORITY_REVIEW_SUBORDINATION",
+      "activities": [
+        {
+          "id": "9e3842dd-7b30-4758-97d2-963b212edd59",
+          "hash": "8eea3084e0cfc04c1b90465c8fe60103181b2762ac54b3b1fe32cfffcee57fa6",
+          "sources": [
+            "f5295783-585b-427e-a6b3-894c36e8892c"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://www.cambridge.org/core/journals/social-science-history/article/nationalism-or-geopolitics-the-rise-of-guerillas-and-patterns-of-military-conflict-during-the-expansion-of-the-ili-rebellion-194446/A44019B5514041E39CF32D6675504B32/share/328e704727a64841d1afa2810c81fba42e8ca38b"
+      ],
+      "reason": "Current de facto regional rule distinct from national office; shift of allegiance during war requires actual degree of autonomous authority review, not immediate new national name or automatic merger. Current 1933–44 scope retained pending corroboration."
+    },
+    {
+      "polity_id": "4758cbf5-3f11-4f4d-9cce-489a1b17f8e5",
+      "name": "Bechuanaland Protectorate",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "id": "290a3340-326c-4ae9-bd13-f5d9ba142412",
+          "hash": "c672d237ebe388692e35768c4e514ed9bb5ad6bbc42cfa615316c10ac1ca8232",
+          "sources": [
+            "77320c46-b64c-4309-86c9-ec7b3f953493"
+          ]
+        }
+      ],
+      "reason": "Archived Britannica citation and notes explicitly place Khama as PM of self-governing Bechuanaland before 1966 independence; not modern Botswana presidency."
+    },
+    {
+      "polity_id": "2a68349d-a92c-4e3a-abed-b3a8869b2837",
+      "name": "Botswana",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "id": "39275263-4262-4c72-9549-5844a4440d5d",
+          "hash": "2aea37be3ef3f751699facd9a736532fe7ba32550206bae420ac7323208a0d74",
+          "sources": [
+            "5ee07076-642b-4e8d-9931-b29761a56473"
+          ]
+        }
+      ],
+      "reason": "Archived Botswana government source records independence and first presidency 30 September 1966; preserve separate owner and office."
+    },
+    {
+      "polity_id": "519ae002-2f1d-4e1c-aadb-52027d428d5b",
+      "name": "West Indies Federation",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "id": "6bceaf51-fe48-478d-90e9-96fe413785b0",
+          "hash": "8fcf8d790b20614c162c7acbad11e667b5f0401a1be5b66e1d89835ad7f7f32d",
+          "sources": [
+            "d9794636-1d1b-47e8-8f3c-8abee9dea7aa",
+            "f576d35b-a23a-4c92-af73-b7f869a3d672"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://caricom.org/the-west-indies-federation/"
+      ],
+      "reason": "CARICOM documents actual federal legislature, executive/governor general and civil service; not just regional label or a single constituent island. Retain federation."
+    },
+    {
+      "polity_id": "454a0abe-8160-4ba0-b88b-b5e4674414e4",
+      "name": "Colony of New South Wales",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "id": "88f3d836-3609-4223-aa33-c79bed19f34f",
+          "hash": "ae1cf87778f7012d7f666b7a87f676f28aa772b4dc316900dfd145e5a435bca6",
+          "sources": [
+            "46b9eb0d-5243-48c1-ae7c-6a9640639482",
+            "882fab0b-5e18-43a3-bb87-a5f38570de72",
+            "91b300a0-953e-4d1c-986c-b2dc19aefe7c"
+          ]
+        },
+        {
+          "id": "a76e50b7-19b3-4d74-b55c-939f843cc664",
+          "hash": "a65d55aa93f4480fe9a2f167aa21eac00ee687fd7f9529390701d36c1c44e092",
+          "sources": [
+            "05cf2382-819c-470b-b3f4-21ccb0663d53"
+          ]
+        }
+      ],
+      "reason": "Archived NSW Parliament and ADB citations distinguish normal governorship and temporary de facto administration after Rum Rebellion. Same colonial actor unless separate institutional identity established; no artificial Macarthur polity."
+    },
+    {
+      "polity_id": "ba453e0c-a8d3-4cde-aead-0efd52291697",
+      "name": "Colony of the Bahamas",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "id": "18127b3e-4dd3-4f44-addf-d70183d258d3",
+          "hash": "bd31f89e2323585c65b90b51e5e200f19982655df7f7c016b738545d4641b286",
+          "sources": [
+            "aa09ee17-2002-4b13-a556-814f9594151b",
+            "bcd16990-54bd-4243-85a8-fcbd75d7b419"
+          ]
+        },
+        {
+          "id": "7a9a8829-fa1d-42fb-9952-dcce2f6ab36e",
+          "hash": "e20b93057ddaf7bbb28ef928e6d7e0c357dc02a0fd3c2f90797ad01c0fb6dd08",
+          "sources": [
+            "7c3e12b7-51de-5c00-960d-eb447d8afe3d"
+          ]
+        }
+      ],
+      "reason": "Hornigold's post-pardon colonial service and Duke of Windsor's actual colonial governorship are distinct from pirate command and British kingship; retain colonial actor. Earlier Nassau pirate actor review not duplicated."
+    },
+    {
+      "polity_id": "dc21fc5e-049e-43dd-af58-ef11a5a7727c",
+      "name": "Cape Colony",
+      "decision": "KEEP_DISTINCT",
+      "activities": [
+        {
+          "id": "23573ebd-9d07-4a92-b419-790a446c56ed",
+          "hash": "d81bd6bff664c8b369f6353d9b507e43fdd7d5f5f9a64d3a28186bc4bd6a3dfe",
+          "sources": [
+            "76acff48-7c2c-4623-9b33-e3ebd0cf7547"
+          ]
+        }
+      ],
+      "reason": "Archived South African national archive authority confirms Rhodes's colonial premiership, not later Union/Republic; maintain distinct identity."
+    },
+    {
+      "polity_id": "00ec4b0c-6002-5791-825c-43465632102d",
+      "name": "India",
+      "decision": "REVIEW_REQUIRED_GEOGRAPHY_NOT_POLITY",
+      "partial_owner_review": true,
+      "activities": [
+        {
+          "id": "f5eec78b-8740-46fd-8e68-35fd2b2c3705",
+          "hash": "5a5ef4fc10ef4d60ebc7ab779603024b670ecbe1bc0dc2f9f9d6d1275bc1af87",
+          "sources": [
+            "4deeb776-94e6-45ce-b028-0c6e2e4931cf",
+            "59b8594f-293e-4bd8-9420-9da5ed893862"
+          ]
+        }
+      ],
+      "evidence": [
+        "https://mathshistory.st-andrews.ac.uk/Biographies/Bhaskara_II/",
+        "https://www.academia.edu/30896037/Kim_Plofker_Mathematics_in_India_Princeton_University_Press_2009_"
+      ],
+      "reason": "Existing notes admit broad geographic/civilizational affiliation rather than actual modern state or medieval dynasty. MacTutor Ujjain association conflicts with Kim Plofker's warning of undocumented observatory connection; no inferred Paramara or Yadava owner. Resolve scholarly context representation without inventing a fake polity. Other seven India Activities outside this unit."
+    }
+  ],
+  "candidate_manifest": {
+    "schema": "atlas-correction-manifest/v2",
+    "review_status": "pending",
+    "request_id": "polity-preferred-name:province-of-freedom:2026-12-20:v1",
+    "operations": [
+      {
+        "type": "replace_polity_preferred_name",
+        "case_id": "province-of-freedom-en",
+        "polity_id": "bc522558-7594-48b4-84b6-fda85af1af9e",
+        "locale": "en",
+        "expected_name": "Sierra Leone Colony",
+        "replacement_name": "Province of Freedom"
+      },
+      {
+        "type": "replace_polity_preferred_name",
+        "case_id": "province-of-freedom-ko",
+        "polity_id": "bc522558-7594-48b4-84b6-fda85af1af9e",
+        "locale": "ko",
+        "expected_name": "시에라리온 식민지",
+        "replacement_name": "자유주(프리타운)"
+      }
+    ]
+  },
+  "name_row_guards": [
+    {
+      "locale": "en",
+      "id": "49916944-84c3-4bfc-8a33-60094b4279a2"
+    },
+    {
+      "locale": "ko",
+      "id": "cb317142-4b27-4cca-b58a-b0dd337a642f"
+    }
+  ],
+  "offline_checks": {
+    "replacement_name_casefold_collisions": 0,
+    "archived_october_retirement_matches": 0,
+    "unique_activity_ids": 13,
+    "parser": "actual parser accepts hypothetical approved two-op payload and rejects pending payload; no DB execution"
+  },
+  "release_gate": "Not in corrections/requests, no release_order. Confirm exact current preferred UUIDs, later-name scope, current designations/relations/tombstones, independent review and protected apply requirements; do not bypass. Preserve old values in immutable correction ledger. The existing main preferred-name writer is independent of #3126 restoration but raw manifest transport approval is not presumed. No new polity, no retirement."
+}
