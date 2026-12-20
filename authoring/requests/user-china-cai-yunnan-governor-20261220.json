@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-china-cai-yunnan-governor-20261220:v1",
+  "person": {
+    "canonical_name_en": "Cai E",
+    "display_name_ko": "차이어",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Yunnan Clique",
+    "display_name_ko": "윈난 군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "3df30c69-5adc-49bb-b5ed-70b1bcbb9a86"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Military Governor of Yunnan",
+    "role_display_name_ko": "윈난 군정 통치자",
+    "start_year": 1911,
+    "start_month": 10,
+    "start_day": null,
+    "end_year": 1913,
+    "end_month": 9,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Yunnan revolutionary military government formed in late October/early November 1911; departure from the military governorship in 1913. Month-level start reflects uprising and formation transition, not an exact appointment date. Identity variants: 蔡鍔; 蔡锷; 채악; Tsai O; Cai Genyin; Songpo."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Cai E",
+      "canonical_url": "https://www.cmcarchive.org/figures/cai-e",
+      "citation_text": "Biography identifies Cai's Yunnan governorship, First Army command in the National Protection War and subsequent Sichuan military and civil governorship before his departure for treatment."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The National Protection War and the Intellectual Foundations of Chinese Warlordism",
+      "canonical_url": "https://journals.sagepub.com/doi/10.1177/00977004231153331",
+      "citation_text": "Peer-reviewed study documents Cai as Yunnan military governor in 1913, anti-monarchical war and Yuan's abandonment of monarchy on 22 March 1916 without relinquishing the presidency."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "차이어",
+      "url": "https://namu.wiki/w/%EC%B0%A8%EC%9D%B4%EC%96%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused after bounded live catalog check."
+  },
+  "review_context": {
+    "task": "User explicitly selected three historical persons for registration after review of eleven distinct activities; 2026-12-20.",
+    "production_screen": "Live bounded canonical person and alternative-name searches returned no exact existing identity; Republic of China, Qing Dynasty and Yunnan Clique exact catalog IDs verified; Fengtian Clique and Empire of China absent from bounded search.",
+    "namuwiki_evidence_method": "Exact indexed mirror person article checked.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%B0%A8%EC%9D%B4%EC%96%B4?from=%EC%B1%84%EC%95%85",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count claimed."
+  }
+}
