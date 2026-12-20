@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-li-acting-president-20261220:v1",
+  "person": {
+    "canonical_name_en": "Li Zongren",
+    "display_name_ko": "리쭝런",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of China",
+    "display_name_ko": "중화민국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "71bb422d-a182-5615-9eec-d00d92994155"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "term",
+    "role": "Acting President",
+    "role_display_name_ko": "총통 대행",
+    "start_year": 1949,
+    "start_month": 1,
+    "start_day": null,
+    "end_year": 1949,
+    "end_month": 12,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Assumed presidential powers in January 1949; departed mainland for medical treatment in December. This is effective exercise of presidential powers, not a claim that formal constitutional status ended in December. Identity variants: 李宗仁; 이종인; Li Tsung-jen."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Li Zongren",
+      "canonical_url": "https://www.cmcarchive.org/figures/li-zongren",
+      "citation_text": "Documents the New Guangxi Clique's 1924–1925 consolidation, Li's military leadership, vice presidency and assumption of acting presidential powers in January 1949."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "리쭝런",
+      "url": "https://namu.wiki/w/%EB%A6%AC%EC%AD%9D%EB%9F%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A6%AC%EC%AD%9D%EB%9F%B0",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}
