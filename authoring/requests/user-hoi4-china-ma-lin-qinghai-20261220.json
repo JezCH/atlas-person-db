@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-ma-lin-qinghai-20261220:v1",
+  "person": {
+    "canonical_name_en": "Ma Lin",
+    "display_name_ko": "마린",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Qinghai Ma clique",
+    "display_name_ko": "칭하이 마가군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "e8ab76cf-c305-48e9-a88c-cd4c167b6340"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Qinghai Ma clique ruler",
+    "role_display_name_ko": "칭하이 마가군벌 통치자",
+    "start_year": 1931,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1936,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Succeeded Ma Qi in 1931 and ceded effective control to Ma Bufang in 1936; formal office chronology sometimes extends to 1938. Identity variants: 馬麟; 马麟; Ma Lin (1873–1945)."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Peng Hai — Arms of ethnocracy: Hui Muslims and modern China's gun control",
+      "canonical_url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/arms-of-ethnocracy-hui-muslims-and-modern-chinas-gun-control/1CAD86276FCFAF431F1FB82DDE58B369",
+      "citation_text": "Modern Asian Studies documents Ma Lin's succession in 1931 and transfer of effective power to Ma Bufang in 1936."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "마린(1873)",
+      "url": "https://namu.wiki/w/%EB%A7%88%EB%A6%B0(1873)"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A7%88%EB%A6%B0(1873)",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}
