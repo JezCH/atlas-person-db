@@ -1,0 +1,120 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "liszt_hungary_affiliation_20261221_v1",
+  "as_of": "2026-12-21",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATE_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User country-first actual affiliation rule #3093 / #1895 comment 7466061917.",
+  "baseline": {
+    "source": "Protected archive 17135295976 / run 50094134949 baseline-a.json",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "liszt-hungarian-royal-academy-presidency",
+      "type": "rewrite_activity",
+      "activity_id": "18320ce6-74e0-431b-b64b-9e6a09d2428d",
+      "baseline_before": {
+        "person_id": "5ed0665c-80e2-41e5-9135-0ca98a764f87",
+        "role_id": "ad549d10-36ce-4584-a1ac-6d9c739d5807",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1875,
+        "activity_end": 1886,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "2dc72079-950c-49b7-bf95-1107f0990c66",
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1875,
+          "month": 5,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1886,
+          "month": 7,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "18320ce6-74e0-431b-b64b-9e6a09d2428d",
+        "person_id": "5ed0665c-80e2-41e5-9135-0ca98a764f87",
+        "role_id": "ad549d10-36ce-4584-a1ac-6d9c739d5807",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1875,
+        "activity_end": 1886,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1875,
+          "month": 5,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1886,
+          "month": 7,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archived_content_hash": "5b5449d8c76a068dd07193d6076287558146ee505224296b76909c2633267fb5",
+    "source_links": [
+      {
+        "source_id": "5c97a2eb-7619-4a38-9b7a-a80c123af61d",
+        "source_locator_key": "https://uni.lisztacademy.hu/about-us/the-liszt-ferenc-memorial-museum-114423"
+      },
+      {
+        "source_id": "9f085512-d400-484c-8cda-7520a2c124b1",
+        "source_locator_key": "https://www.klassik-stiftung.de/en/liszt-house/"
+      },
+      {
+        "source_id": "dd1580a4-d423-45be-ae76-3f2df2886a43",
+        "source_locator_key": "https://uni.lisztacademy.hu/about-us/honorary-presidents-and-professors-114453"
+      },
+      {
+        "source_id": "e003f76a-9fa1-470e-901d-93c8abbe5300",
+        "source_locator_key": "https://uni.lisztacademy.hu/history/the-music-academy-of-liszt-and-erkel-114457"
+      }
+    ],
+    "external_review_sources": [
+      "https://lfze.hu/egyetem-tortenet_2362/150-years-of-the-liszt-academy-126977",
+      "https://lisztmuseum.hu/previous_exhibitions/ferenc-erkel-the-director-of-the-academy-of-music-119937",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4959110/"
+    ],
+    "decision": "The Royal National Hungarian Academy of Music presidency is an internal Hungarian institution-specific office; post-1867 Hungary retained separate parliament, government and administration. Existing target Hungary already owns Franz Joseph's Hungarian kingship 1867–1916. Preserve the actual office span and notes, including international travel caveat; not a nationality reassignment of his entire career. Preserve common Austro-Hungarian identity and all other activities. Archive full person/role/relation/period/year/month/day tuple comparison: target collisions zero. Fresh scope, semantic key and exact live before-state protected preflight required."
+  }
+}
