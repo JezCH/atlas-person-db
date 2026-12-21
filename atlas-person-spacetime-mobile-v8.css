@@ -32,20 +32,20 @@
     gap: 5px;
     width: 100%;
     align-items: center;
-    color: #6e767b;
-    font-size: 8px;
+    color: var(--atlas-text-secondary);
+    font-size: 11px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls input {
     width: 100%;
     min-width: 0;
-    height: 34px;
+    height: 44px;
     font-size: 16px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera {
     display: grid;
-    grid-template-columns: 34px 38px minmax(58px,auto) 38px minmax(48px,auto);
+    grid-template-columns: 34px 44px minmax(52px,1fr) 44px minmax(48px,auto);
     width: 100%;
     padding-left: 0;
     border-left: 0;
@@ -55,13 +55,13 @@
     display: flex;
     align-items: center;
     margin: 0;
-    color: #6e767b;
-    font-size: 8px;
+    color: var(--atlas-text-secondary);
+    font-size: 11px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera button,
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera output {
-    height: 34px;
+    height: 44px;
     min-width: 0;
     border-left: 1px solid var(--atlas-material-hairline-soft);
   }
@@ -75,8 +75,49 @@
     margin-left: 0;
   }
 
+  /* Editorial instrument: never hide the meaning of spatial uncertainty.
+   * The existing disclosure opens in flow rather than over the history field. */
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-legend {
-    display: none;
+    display: block;
+    margin: 3px 0 0;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-legend > summary {
+    height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-top: 1px solid var(--atlas-material-hairline-soft);
+    color: var(--atlas-text-secondary);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-legend > summary::after {
+    margin-left: auto;
+    color: var(--atlas-text-secondary);
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-legend[open] .spacetime-precision-content {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+    gap: 7px;
+    padding: 10px;
+    white-space: normal;
+    box-shadow: none;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-content > strong,
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-content > span,
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-content > small {
+    white-space: normal;
+    color: var(--atlas-text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls .spacetime-year-jump input {
+    height: 44px;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-jump button {
+    min-height: 44px;
   }
 
   /* Search results stay horizontally browsable, but never force page overflow. */
@@ -365,7 +406,7 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera {
-    grid-template-columns: 30px 36px minmax(52px,auto) 36px minmax(43px,auto);
+    grid-template-columns: 30px 44px minmax(48px,1fr) 44px minmax(44px,auto);
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-scroll {

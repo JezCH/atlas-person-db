@@ -144,7 +144,12 @@
     allRelations.value = "";
     allRelations.textContent = "모든 관계";
     relation.append(allRelations);
-    controls.append(search, select, relation);
+    const filterToggle = makeButton("person-era-filter-toggle", "필터", "정치체·관계 필터 펼치기");
+    filterToggle.setAttribute("aria-expanded", "false");
+    filterToggle.setAttribute("aria-controls", "personEraPolityFilter personEraRelationFilter");
+    select.id = "personEraPolityFilter";
+    relation.id = "personEraRelationFilter";
+    controls.append(search, filterToggle, select, relation);
     top.append(intro, controls);
 
     const track = document.createElement("div");
@@ -294,6 +299,13 @@
       const selectedExists = !state.selectedRelationId || state.relationOptions.some((item) => item.id === state.selectedRelationId);
       relation.value = selectedExists ? state.selectedRelationId : "";
     }
+    const filterToggle = nav.querySelector(".person-era-filter-toggle");
+    if (filterToggle) {
+      const count = Number(Boolean(state.selectedPolityId)) + Number(Boolean(state.selectedRelationId));
+      filterToggle.textContent = count ? `필터 ${count}` : "필터";
+      filterToggle.classList.toggle("is-active", count > 0);
+      syncFilterDisclosureLabel(filterToggle);
+    }
     renderDomainControls(nav);
     if (summary) summary.textContent = `인물 ${state.visibleCount}명 · 정치체 ${state.visiblePolityCount}개`;
   }
@@ -382,7 +394,23 @@
     jumpToEra(codes[nextIndex]);
   }
 
+  function syncFilterDisclosureLabel(button) {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    const count = Number(Boolean(state.selectedPolityId)) + Number(Boolean(state.selectedRelationId));
+    const action = expanded ? "정치체·관계 필터 접기" : "정치체·관계 필터 펼치기";
+    button.setAttribute("aria-label", count ? `${action} · 적용 중 ${count}개` : action);
+  }
+
   function onNavigatorClick(event) {
+    const filterToggle = event.target?.closest?.(".person-era-filter-toggle");
+    if (filterToggle) {
+      const expanded = filterToggle.getAttribute("aria-expanded") !== "true";
+      filterToggle.setAttribute("aria-expanded", String(expanded));
+      syncFilterDisclosureLabel(filterToggle);
+      syncStickyGeometry();
+      scheduleViewportUpdate();
+      return;
+    }
     const domainButton = event.target?.closest?.("button[data-domain-filter]");
     if (domainButton) {
       window.dispatchEvent(new CustomEvent(DOMAIN_EVENT, { detail: { domain: String(domainButton.dataset.domainFilter || "") } }));
