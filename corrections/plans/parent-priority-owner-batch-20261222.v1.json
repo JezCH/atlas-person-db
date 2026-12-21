@@ -1,0 +1,461 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_20261222_v1",
+  "as_of": "2026-12-22",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly approved historical parent-polity priority and requested corrections and application; active issue #1895; policy PR #3169. Preserve actual distinct crowns and historical names. This draft is not release authorization.",
+  "baseline": {
+    "source": "Protected Correction Apply artifact 17135295976, run 50094134949, baseline-a.json (direct archive extraction)",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "101e606a1db0840fa2866ca7b4932ecac1243c94"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "nansen-fram",
+      "type": "rewrite_activity",
+      "activity_id": "f264a5d9-a869-4d6e-a4c3-6b84c5083e9a",
+      "baseline_before": {
+        "person_id": "347bfa00-63df-4dcc-9f1a-1bfd1abb8897",
+        "role_id": "fbd3c393-8706-4102-a956-5fa09327ab8e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1893,
+        "activity_end": 1896,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1893,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1896,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "f264a5d9-a869-4d6e-a4c3-6b84c5083e9a",
+        "person_id": "347bfa00-63df-4dcc-9f1a-1bfd1abb8897",
+        "role_id": "fbd3c393-8706-4102-a956-5fa09327ab8e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1893,
+        "activity_end": 1896,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1893,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1896,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Fridtjof Nansen (1861–1930) led the scientific work of the first Fram expedition (1893–1896); Otto Sverdrup was ship captain. Nansen did not reach the North Pole. The expedition had Norwegian parliamentary and royal support during the union with Sweden. Norway remains the expedition's specific national affiliation; the Sweden–Norway union is its overarching historical political context under the ATLAS representative-polity rule, not a claim of Arctic territorial sovereignty or union-wide funding. His subsequent diplomacy and humanitarian work are distinct activities.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "nobel-1867",
+      "type": "rewrite_activity",
+      "activity_id": "61103d74-a83f-4ad8-bae0-5ee6f95eeaa8",
+      "baseline_before": {
+        "person_id": "651d1013-a4ec-4bf1-9426-3ba94c339433",
+        "role_id": "19173090-f129-4b3b-b8fc-cdca7c2b0c05",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1867,
+        "activity_end": 1867,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "93613017-b4c4-5f82-8e96-3ce6b2d3a61e",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "61103d74-a83f-4ad8-bae0-5ee6f95eeaa8",
+        "person_id": "651d1013-a4ec-4bf1-9426-3ba94c339433",
+        "role_id": "19173090-f129-4b3b-b8fc-cdca7c2b0c05",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1867,
+        "activity_end": 1867,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "ATLAS uses 1867 as Nobel's representative technological milestone year: the development and patenting of dynamite. The original record specifically describes his Swedish patent; the Swedish technological setting is retained within the contemporary Sweden–Norway union, not a claim that the union issued one common patent or that his whole multinational industrial career took place there.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "copernicus-warmia",
+      "type": "rewrite_activity",
+      "activity_id": "11dbfb97-46c7-41ca-b849-6dfc632c94ad",
+      "baseline_before": {
+        "person_id": "d2fa20c9-e747-4d25-b3d4-a62d713a9c5f",
+        "role_id": "b09119c2-a949-485f-acb8-348febf3e0a9",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1503,
+        "activity_end": 1543,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "71a35164-1f10-4a5f-b769-ae646da62693",
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1503,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1543,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "11dbfb97-46c7-41ca-b849-6dfc632c94ad",
+        "person_id": "d2fa20c9-e747-4d25-b3d4-a62d713a9c5f",
+        "role_id": "b09119c2-a949-485f-acb8-348febf3e0a9",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1503,
+        "activity_end": 1543,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "97b7e996-cb8f-5527-b171-6ea28d9991d3",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1503,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1543,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Copernicus returned from Italy to Warmia in 1503 and, while serving at Bishop Lucas Watzenrode's court in Lidzbark Warmiński, developed an early outline of his astronomical system before 1510. From 1510 he worked principally at Frombork, continuing observations and calculations while holding offices in the Warmian cathedral chapter. His De revolutionibus orbium coelestium was published in Nuremberg in 1543, the year of his death. This Activity models sustained intellectual and astronomical work rather than his entire lifespan or ecclesiastical office. Warmia was an autonomous prince-bishopric within Royal Prussia and the Polish Crown; preserve that immediate institutional and territorial setting while using the Kingdom of Poland as the overarching historical representative polity. No claim of a separate royal or ecclesiastical office is made by this Activity.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "augustine-hippo",
+      "type": "rewrite_activity",
+      "activity_id": "8e9b0cf8-432c-4bcf-bd54-5ba618bc282b",
+      "baseline_before": {
+        "person_id": "4bf8192e-0e44-43f7-8971-05b0b1f74111",
+        "role_id": "4e2953c3-27b0-4fa4-932c-81e8817e0f94",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 396,
+        "activity_end": 430,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "94ae5d33-1ba5-46f9-be5a-121b76f63a08",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 396,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 430,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "after": {
+        "activity_id": "8e9b0cf8-432c-4bcf-bd54-5ba618bc282b",
+        "person_id": "4bf8192e-0e44-43f7-8971-05b0b1f74111",
+        "role_id": "4e2953c3-27b0-4fa4-932c-81e8817e0f94",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 396,
+        "activity_end": 430,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "54e73d73-15ca-431f-b7b4-904bd48f6183",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 396,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 430,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Augustine was ordained priest at Hippo in 391 and succeeded to the bishopric about 396, serving until his death during the Vandal siege in 430. This Activity records his major ecclesiastical office in Roman Africa within the Western Roman Empire, not an imperial, provincial, Romano-Maghreb, or Phoenician rulership. Preserve the African church, Hippo and Vandal siege as local historical context.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "namatjira-painting",
+      "type": "rewrite_activity",
+      "activity_id": "62c6940d-b0e3-4ad9-8374-34c77f0f8f44",
+      "baseline_before": {
+        "person_id": "d27b8690-89b9-440c-b04f-60539bd2a699",
+        "role_id": "b98bf031-4761-45b6-b7d0-aaa4960782fb",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1938,
+        "activity_end": 1959,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "3cc77732-c317-4c82-b5ae-ee800a620622",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1938,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "62c6940d-b0e3-4ad9-8374-34c77f0f8f44",
+        "person_id": "d27b8690-89b9-440c-b04f-60539bd2a699",
+        "role_id": "b98bf031-4761-45b6-b7d0-aaa4960782fb",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1938,
+        "activity_end": 1959,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1938,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Western Arrernte artist's nationally recognized career from the 1938 solo exhibition until 1959. His Western Arrernte identity, ancestral Country and cultural knowledge are essential to his work, and racial discrimination and restrictions shaped his life. Australia is the overarching contemporary political context for this artistic Activity, not a claim of political sovereignty, a denial of Indigenous identity or a claim of equal legal status throughout the period.",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archive_semantic_tuple_collision_count": 0,
+    "archived_activities": [
+      {
+        "activity_id": "f264a5d9-a869-4d6e-a4c3-6b84c5083e9a",
+        "content_hash": "6375e9c8ac3033d0cac9e0f3e07120a670941a3667093360ef0cd78b26a15d1e",
+        "source_links": [
+          {
+            "source_id": "41d24857-94eb-40c5-926d-3f92697caa30",
+            "source_locator_key": "https://snl.no/Fridtjof_Nansen"
+          },
+          {
+            "source_id": "7a8a4a68-d7c8-4210-be1e-df4ed663979b",
+            "source_locator_key": "https://frammuseum.no/en/polar-history/expeditions/the-first-fram-expedition-1893-1896/"
+          },
+          {
+            "source_id": "d46a3b0e-3aac-402a-95e1-c79f77feda2a",
+            "source_locator_key": "https://www.uib.no/en/arts-and-gardens/77660/fridtjof-nansen"
+          }
+        ],
+        "review_sources": [
+          "https://frammuseum.no/en/polar-history/vessels/the-polar-ship-fram/",
+          "https://www.stortinget.no/en/in-english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "61103d74-a83f-4ad8-bae0-5ee6f95eeaa8",
+        "content_hash": "3e8635284f1dfe7937cd091de2df7384009d7e5229a7518c9fe3fb4e60604419",
+        "source_links": [
+          {
+            "source_id": "9e4ca68b-cc55-49bc-84af-fa7794bd78de",
+            "source_locator_key": "https://www.nobelprize.org/alfred-nobel/"
+          }
+        ],
+        "review_sources": [
+          "https://www.kva.se/en/prizes/nobel-prizes/alfred-nobel/",
+          "https://www.nobelpeaceprize.org/nobel-peace-prize/history/alfred-nobel",
+          "https://www.stortinget.no/en/in-english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "11dbfb97-46c7-41ca-b849-6dfc632c94ad",
+        "content_hash": "0f2517ed2d1efde471ca505018ce8ce3272d7fb4da582f9a7d1147c3a21c2889",
+        "source_links": [
+          {
+            "source_id": "12e91b0a-9b6c-4dba-b69c-7b38d27cda7a",
+            "source_locator_key": "https://muzeumkopernika.pl/mikolaj-kopernik/"
+          },
+          {
+            "source_id": "24383cc9-6eb9-4cd2-a8c0-def3498eeade",
+            "source_locator_key": "https://muzeumkopernika.pl/mikolaj-kopernik-zycie-i-dzielo/"
+          },
+          {
+            "source_id": "35f66156-2d40-44a5-ac66-0ffc70e37c38",
+            "source_locator_key": "https://www.cambridge.org/core/journals/science-in-context/article/abs/copernicuss-development-in-context-politics-astrology-cosmology-and-a-princebishopric/E19F8E61D47B54478A3C8C392DA37A31"
+          },
+          {
+            "source_id": "6adf7c1d-5d44-44c9-9f76-afb9aae5187e",
+            "source_locator_key": "https://www.loc.gov/item/46031925"
+          }
+        ],
+        "review_sources": [
+          "https://web.astronomicalheritage.net/index.php/show-entity?identity=254&idsubentity=1&tmpl=system",
+          "https://pomorskie.travel/en/articles/wizyty-mikolaja-kopernika-w-dzisiejszym-wojewodztwie-pomorskim-czesc-1/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "8e9b0cf8-432c-4bcf-bd54-5ba618bc282b",
+        "content_hash": "1ceecd4b85fffdff42538c65f46fb2319b7a3e9ddafad9ff65c23eed1cf62774",
+        "source_links": [
+          {
+            "source_id": "12b34920-0e09-45aa-88f5-0ce56d798df9",
+            "source_locator_key": "https://plato.stanford.edu/entries/augustine/"
+          }
+        ],
+        "review_sources": [
+          "https://plato.stanford.edu/entries/augustine/",
+          "https://experts.umn.edu/en/publications/augustine-as-a-bishop-hippo/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "62c6940d-b0e3-4ad9-8374-34c77f0f8f44",
+        "content_hash": "187ab8763a5b681136a1c0f2de6c1e3cc90438181302c236aae5220011676a86",
+        "source_links": [
+          {
+            "source_id": "3f4fe1cb-ccba-4801-9ad1-2666ba5c098f",
+            "source_locator_key": "https://adb.anu.edu.au/biography/namatjira-albert-elea-11217"
+          }
+        ],
+        "review_sources": [
+          "https://adb.anu.edu.au/biography/namatjira-albert-elea-11217",
+          "https://portrait.gov.au/portrait.php?portraitID=144",
+          "https://www.samuseum.sa.gov.au/collection/archives/provenances/aa229"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "scope": "Five existing Activity UUIDs, 10 existing normalized source links. All count deltas zero; only owner and notes changed. No retirements, source additions/deletions or geometry changes. Check exact live content/links, target historical scope and relation/spatial compatibility before protected rollback-only preflight. #3165/#3167/#3168 are closed superseded; do not reopen. Cantor, Pachomius, Athanasius not part of this batch; separately adjudicate 1870 federal transition and pre-395 Roman identity boundary."
+  }
+}
