@@ -114,3 +114,12 @@ test("editorial cross-screen QA keeps native polity control ink readable and bot
  assert.match(dash,/전체 등록 인물 대비 · 분야 8색 체계 적용/);
  assert.match(browser,/polityContrast\.filter>=4\.5&&polityContrast\.placeholder>=4\.5/);
 });
+
+test("editorial heatmap QA overrides light-theme ink and measures the actual density overlay",()=>{
+ const css=read("atlas-dashboard-monumental-v11.css"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ const qa=css.slice(css.indexOf("/* EDITORIAL-HEATMAP-QA"));
+ assert.match(qa,/\.dashboard-heatmap tbody td > strong,[\s\S]*?color: var\(--atlas-text-strong\);/);
+ assert.match(qa,/data-level="5"\] \{ background: color-mix\(in srgb, #4276bd 76%, #14232c\)/);
+ assert.match(browser,/getComputedStyle\(cell,"::before"\)/);
+ assert.match(browser,/heatmapContrast\.minimum>=4\.5/);
+});

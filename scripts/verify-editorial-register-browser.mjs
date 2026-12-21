@@ -219,6 +219,28 @@ try{
    assert.equal(dashboard.kpis,6);
    assert.equal(dashboard.domains,8);
    assert.equal(dashboard.bars,8);
+   // Measure the rendered text against the composited heat overlay, including
+   // the pseudo-element ignored by a plain element-background contrast probe.
+   const heatmapContrast=await ev(`(()=>{
+     const rgba=s=>(s.match(/[0-9.]+/g)||[]).map(Number);
+     const mix=(fg,bg,alpha=1)=>fg.slice(0,3).map((v,i)=>v*(fg[3]??1)*alpha+bg[i]*(1-(fg[3]??1)*alpha));
+     const L=rgb=>rgb.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+     const cells=Array.from(document.querySelectorAll(".dashboard-heatmap td"));
+     let minimum=Infinity, measured=0;
+     const levels=new Set();
+     for(const cell of cells){
+       const ink=getComputedStyle(cell),heat=getComputedStyle(cell,"::before");
+       const back=mix(rgba(heat.backgroundColor),rgba(ink.backgroundColor),Number(heat.opacity));
+       if(cell.dataset.heatmapLevel!=null)levels.add(cell.dataset.heatmapLevel);
+       for(const el of cell.querySelectorAll("strong,small")){
+         const a=L(mix(rgba(getComputedStyle(el).color),back)),b=L(back);
+         minimum=Math.min(minimum,(Math.max(a,b)+.05)/(Math.min(a,b)+.05));measured++;
+       }
+     }
+     return {minimum,measured,levels:[...levels]};
+   })()`);
+   assert.ok(heatmapContrast.measured>0&&heatmapContrast.levels.includes("0")&&heatmapContrast.levels.includes("5")&&heatmapContrast.minimum>=4.5,"Heatmap ink contrast "+JSON.stringify(heatmapContrast));
+   evidence.push({width,heatmapContrast});
    assert.ok(dashboard.targets&&dashboard.heatmap&&dashboard.bodyWidth<=width+2&&dashboard.buttonHeights.every(h=>h>=44),'Dashboard layout '+JSON.stringify(dashboard));
    await ev('document.querySelector(".dashboard-distribution-index").scrollIntoView({block:"center",behavior:"instant"})');
    await sleep(200);
