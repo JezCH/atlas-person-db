@@ -1,0 +1,66 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:koni-nivkh-noteto-1809:v1",
+  "person": {
+    "canonical_name_en": "Kōni",
+    "display_name_ko": "코니",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-21",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Nivkh",
+    "display_name_ko": "니브흐족",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Local chief",
+    "role_display_name_ko": "지역 수장",
+    "start_year": 1809,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1809,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Brett L. Walker identifies Kōni as a Nivkh chief at Noteto on Sakhalin in 1809. He hosted Mamiya Rinzō, shared knowledge of the northern territories, and accompanied Mamiya to the Qing trading outpost of Deren via the Amur River. The year is an attested activity point, not the start or end of his tenure or life. Nivkh denotes the historical indigenous community, not a centralized sovereign state; the role is local, not ruler of all Nivkh."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Brett L. Walker — Mamiya Rinzō and the Japanese Exploration of Sakhalin Island: Cartography and Empire",
+      "canonical_url": "https://doi.org/10.1017/S1557466013026090",
+      "citation_text": "Walker identifies Kōni as a Nivkh chief at Noteto, his provision of local knowledge, and their 1809 journey to Deren."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kuniko McVey and Yamada — Rinzō's travel to Sakhalin (Kitaezo) and Eastern Tartar (Todatsu)",
+      "canonical_url": "https://www.eajrs.net/files/happyo/mcvey_kuniko_yamada_22.pdf",
+      "citation_text": "Presentation chronology identifies Koni as the Nivkh chief at Nodeto who hosted Rinzō in 1809."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-21",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Walker documents the locality Noteto on Sakhalin and journey to Deren in 1809. Nivkh is an indigenous community, not a unified state with a documented capital. No verified canonical Place UUID or approved display binding has been resolved; do not invent coordinates or territorial boundaries."
+  }
+}
