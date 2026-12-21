@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:preproduction-20261019:shibusawa:representative:v2",
+  "person": {
+    "canonical_name_en": "Shibusawa Eiichi",
+    "display_name_ko": "시부사와 에이이치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-19",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "commerce",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7f146e58-c3e9-5af5-8cb8-346f03cd7cf6",
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Banking entrepreneur",
+    "role_display_name_ko": "은행업 기업가",
+    "start_year": 1873,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1873,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1873 founding of the First National Bank in Tokyo. A representative business institution, not a sovereign polity or every later company as a separate Activity. Distinct from present-day descendants such as Shibusawa Ken."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Shibusawa Eiichi Memorial Foundation — activities and achievements Q&A",
+      "canonical_url": "https://www.shibusawa.or.jp/eiichi/answer02.html",
+      "citation_text": "1873 founding of the First National Bank in Tokyo."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-19",
+      "document_title": "시부사와 에이이치",
+      "url": "https://namu.wiki/w/%EC%8B%9C%EB%B6%80%EC%82%AC%EC%99%80%20%EC%97%90%EC%9D%B4%EC%9D%B4%EC%B9%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Empire of Japan UUID 7f146e58-c3e9-5af5-8cb8-346f03cd7cf6; historical context of prior Empire of Japan is preserved, no new polity or coordinate."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PREFLIGHT",
+    "production_access": true,
+    "source_review_only": false,
+    "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%8B%9C%EB%B6%80%EC%82%AC%EC%99%80%20%EC%97%90%EC%9D%B4%EC%9D%B4%EC%B9%98",
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:shibusawa:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
+  }
+}
