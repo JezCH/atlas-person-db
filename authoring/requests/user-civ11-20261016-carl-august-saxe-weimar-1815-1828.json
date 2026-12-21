@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-civ11-20261016:carl-august-saxe-weimar-1815-1828:v2",
+  "person": {
+    "canonical_name_en": "Carl August, Grand Duke of Saxe-Weimar-Eisenach",
+    "display_name_ko": "카를 아우구스트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-16",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Saxe-Weimar-Eisenach",
+    "display_name_ko": "작센바이마르아이제나흐",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Grand Duke of Saxe-Weimar-Eisenach",
+    "role_display_name_ko": "작센바이마르아이제나흐 대공",
+    "start_year": 1815,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "end_year": 1828,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Carl August's grand-ducal title and rule after the 1815 elevation until his death 1828. His earlier titles/rules are separate: Dukes of Saxe-Weimar and Saxe-Eisenach in personal union since 1758 (under Anna Amalia regency until 1775), consolidated Duchy of Saxe-Weimar-Eisenach 1809–1815. These three earlier political-office records are separately staged in the same PR; do not collapse them into the Grand Duchy or invent polity identities. The 1809 union and 1815 elevation are separate office phases on the same continuous united polity identity; the rank change alone does not create a new polity. Do not treat pre-1809 personal-union duchies as the already unified state."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Klassik Stiftung Weimar — Carl August",
+      "canonical_url": "https://goethe.klassik-stiftung.de/de/personen/carl-august/",
+      "citation_text": "Born 1757, became personally governing duke in 1775, promoted to Grand Duke in April 1815, died 1828."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Rulers.org — German states before 1945, Weimar and Eisenach",
+      "canonical_url": "https://www.rulers.org/gerstat1.html",
+      "citation_text": "Carl August held Saxe-Weimar and Saxe-Eisenach since 1758 in personal union (Anna Amalia regent until September 1775), united Duchy from September 1809, and Grand Duchy from April 1815.",
+      "locator": "Carl August 1758–1809 in Saxe-Weimar/Eisenach personal union, consolidated Duchy from September 1809 and Grand Duchy from April 1815."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-10-16",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Current live Saxe/Weimar/Eisenach/Saxony and Korean queries found only distinct Albertine Saxony and Weimar-era Germany; no matching Ernestine duchy. Rulers.org and original historical source establish the separate personal-union duchies until 1809, then united Saxe-Weimar-Eisenach, elevated 1815 without new polity. Three historically distinct polity identities, four office Activities; no guessed coordinates or Place UUID. Protected duplicate checks remain mandatory."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-civ11-20261016:carl-august-saxe-weimar-1815-1828:v1",
+    "production_screen": "2026-12-21 live identity name/alias screen no match; current canonical polity name/alias screen completed.",
+    "apply_gate": "User-requested recovery of these two explicitly selected historical people only. Original historical activities and NamuWiki retained; current polity continuity principle applied to the 1809 unified polity. Protected preflight and readback required. No PHFC completion claim."
+  }
+}
