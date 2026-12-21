@@ -1,0 +1,264 @@
+{
+  "schema": "atlas-polity-family-review-prebinding/v1",
+  "production_executable": false,
+  "production_mutation_authorized": false,
+  "baseline": {
+    "artifact_id": 17135295976,
+    "run_id": 50094134949,
+    "digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "polities": 1161,
+    "activities": 2980
+  },
+  "scope": "9 exact polity IDs including a previously reviewed union and partially reviewed Norway target; 17 exact archived activity bindings, one unchanged union activity reference. Not a census of historical decisions.",
+  "rows": [
+    {
+      "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+      "name": "Sweden–Norway",
+      "decision": "OWNER_RELINK_TWO_KEEP_UNION",
+      "activities": [
+        {
+          "activity_id": "392f0406-dfbb-4f7f-b5d9-86a2d803446b",
+          "content_hash": "88a756b407156ef887b7d256b3f6aa07b6ffc207f422968dead12fa2cd8c3cb6",
+          "source_ids": [
+            "b5b28ef9-9bf5-4075-b4f3-225bae3c4afe"
+          ]
+        },
+        {
+          "activity_id": "c6161676-8f3b-4793-b3a5-4a308feb2a9c",
+          "content_hash": "39ae6094d4eb733d0a956f46a5092f7268af0dfb67c0d3d326bbee21f684b7ba",
+          "source_ids": [
+            "419d2e19-fcf3-410e-a9cc-fefba4528662"
+          ]
+        }
+      ],
+      "unchanged_activity_ids": [
+        "dd5e3223-fc90-498d-821e-d625ab744dba"
+      ],
+      "reason": "National intellectual activity rebind to existing Norway, retain union-level joint crown. Existing October review verified presentation, not current country-first review of these intellectual activities."
+    },
+    {
+      "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+      "name": "Norway",
+      "decision": "RELINK_TARGET_EXISTING_PARTIAL_REVIEW",
+      "reason": "Existing 24 direct rows include union-era Nansen and Oscar II. Preserve existing owner, do not claim all 24 reviewed. See exact two-op correction plan.",
+      "sources": [
+        "https://www.stortinget.no/en/in-english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/",
+        "https://www.cambridge.org/core/books/abs/monetary-history-of-norway-18162016/long-promise-18161850/D9196B2147DFB852D8C21C5ADF4042E2"
+      ]
+    },
+    {
+      "polity_id": "9c04281a-3c30-4199-99a6-f21b6c80bb4b",
+      "name": "Guyana",
+      "decision": "DISTINCT_NATIONAL_NAME_BOUNDARY_REVIEW_REQUIRED",
+      "activities": [
+        {
+          "activity_id": "96abe3a6-35e6-45fc-b5d9-06259107ca63",
+          "content_hash": "f1dbc6950342eeb9796efcbd7e6daceabf8a4ef8ad16ffca5fa9503ccfe56b2a",
+          "source_ids": [
+            "16d3b4bd-5846-4452-a680-b5943b94a63e",
+            "994683d1-190e-4523-9077-1f5395c0de78"
+          ]
+        },
+        {
+          "activity_id": "c011d7b7-eec0-4c71-9790-873fd883285c",
+          "content_hash": "1acde64c392533166b10afcd6678c58ef21929e94001221cdd5040e71859541f",
+          "source_ids": [
+            "4b93df86-ed94-468d-bbc4-a75ac24c0d6b",
+            "6e16b33d-35dc-429b-b29a-77cd28f8a0d3"
+          ]
+        },
+        {
+          "activity_id": "f033ff39-fe22-4d0a-b34b-d7d22a74183a",
+          "content_hash": "b95ec6c17fa2a7177fac6ba84da996624cf1e42b491ab6a88580313ebfe9f799",
+          "source_ids": [
+            "16d3b4bd-5846-4452-a680-b5943b94a63e",
+            "994683d1-190e-4523-9077-1f5395c0de78"
+          ]
+        }
+      ],
+      "reason": "1966 independence name Guyana; Parliament account identifies Republic of Guyana in 1970, 1980 Constitution art 1 explicitly adopts Co-operative Republic of Guyana (effective 6 Oct 1980). Archontology identifies occasional official nonconstitutional earlier cooperative name; UK HMG and Guyana DPI attribute it to 1970. Distinguish actual earlier adoption from constitutional codification before allocating two new identities or splitting 1966–1980 PM Activity. Post-1980 presidential owners demonstrably cooperative-republic period. Do not use 2018 UN notification as adoption date.",
+      "sources": [
+        "https://www.parliament.gov.gy/parliamentcorner/detail",
+        "https://www.wipo.int/wipolex/en/text/215362",
+        "https://www.wipo.int/wipolex/en/legislation/details/21212",
+        "https://archontology.org/nations/guyana/01_polity.php",
+        "https://www.gov.uk/government/publications/country-names/timeline-of-country-name-changes-in-hmg-use-1919-to-present",
+        "https://dpi.gov.gy/constitution-of-the-cooperative-republic-of-guyana/",
+        "https://www.un.org/en/about-us/member-states/guyana"
+      ]
+    },
+    {
+      "polity_id": "2d3c3bab-9e67-4018-bba4-59b025822700",
+      "name": "British Guiana",
+      "decision": "KEEP_SEPARATE",
+      "activities": [
+        {
+          "activity_id": "a37e33b7-03b4-478f-8187-b7c511e5ab24",
+          "content_hash": "2a0ddda70713d83d1468a60517073e3edb715fa5fe45375cbfed3525e0f84c32",
+          "source_ids": [
+            "2d81fe54-e3a7-4289-aa5a-82342afd8ce8",
+            "881a6532-1168-4fd3-99e0-e4607cf6f844"
+          ]
+        },
+        {
+          "activity_id": "b7538418-a5d6-4a29-b5cf-6ecb82aa41cb",
+          "content_hash": "1ea64b136938617e1e0555352e2223b3f4496e629a7cd9f1fecf23c3cec296bc",
+          "source_ids": [
+            "5997c312-e97f-4a03-a476-1c0650af644d",
+            "881a6532-1168-4fd3-99e0-e4607cf6f844"
+          ]
+        },
+        {
+          "activity_id": "de0e5316-83a6-4d48-a9f6-3c60cfc33a0b",
+          "content_hash": "7725af5644e4829597ddb6192af7a9b7b97de3132f88a1f99cd08104b8b1aef3",
+          "source_ids": [
+            "5799f9ca-13e8-4c8d-9396-8114897000fd",
+            "6e16b33d-35dc-429b-b29a-77cd28f8a0d3"
+          ]
+        }
+      ],
+      "reason": "All three Jagan offices predate independence and belong to British Guiana.",
+      "sources": [
+        "https://parliament.gov.gy/about-parliament/history-of-parliament",
+        "https://archontology.org/nations/guyana/01_polity.php"
+      ]
+    },
+    {
+      "polity_id": "f2dcb5c8-08cb-4d46-995f-d3a5ca7f1808",
+      "name": "Eritrea",
+      "decision": "REVIEW_REQUIRED_LIBERATION_ACTOR",
+      "activities": [
+        {
+          "activity_id": "25674896-b008-45f9-b237-3d3c8571a588",
+          "content_hash": "f1c520fe7dce93c2761f133107f14d46a8fa34577edd3f13672a024eadbd6413",
+          "source_ids": [
+            "26b8ae53-45f6-4b92-ab23-fda28a0c3a94"
+          ]
+        }
+      ],
+      "reason": "Sole archived Activity 1961–1962 Awate, no independent state yet. Eritrean Ministry confirms establishment of ELF and his resistance, but his precise affiliation/command relationship at outset needs evidence rather than retroactive assumption. Do not rename broad Eritrea UUID to ELF or reassign to Ethiopia without actor proof.",
+      "sources": [
+        "https://shabait.com/2010/08/20/hamed-idris-awate-and-the-launch-of-the-armed-struggle-for-liberation/",
+        "https://shabait.com/2019/05/06/hamid-idris-awate-the-legend/"
+      ]
+    },
+    {
+      "polity_id": "a8da3802-9698-4e4b-b7b8-57e9da746403",
+      "name": "Ejisu",
+      "decision": "KEEP_SEPARATE",
+      "activities": [
+        {
+          "activity_id": "679e6254-c892-4909-ba3e-4080412ff8ab",
+          "content_hash": "9740038afbf07a528dbd74310d7795c1a8d595cbcf01cfdce628ddbd13710405",
+          "source_ids": [
+            "1d069b87-7967-41bd-8980-3e6115e4505d",
+            "44fe77f2-0324-48b9-ab46-78569b310047",
+            "f0a1eef4-7fb8-4cd7-8d8e-58cc567481c0",
+            "f28057e4-b9d6-42f8-9a19-9c1e9b0c007b"
+          ]
+        }
+      ],
+      "reason": "Regency of constituent chiefdom not sovereign kingship of entire Asante; preserve local actual authority.",
+      "sources": [
+        "https://academic.oup.com/edited-volume/61663/chapter-abstract/553482896",
+        "https://www.cambridge.org/core/journals/africa/article/abs/life-and-afterlife-of-yaa-asantewaa/9D3289217FC580A7310EE7A35E6F50FA"
+      ]
+    },
+    {
+      "polity_id": "e602271e-ea0a-473c-a64d-aba86268ddb9",
+      "name": "Asante Empire",
+      "decision": "KEEP_SEPARATE",
+      "activities": [
+        {
+          "activity_id": "30d27cef-9b69-46db-a7e0-eaab208b080d",
+          "content_hash": "479b62305e4eae7b31b3c4a8201e8e2da760fff76b16b113df853c56bc09d312",
+          "source_ids": [
+            "54abb9c3-dc94-4beb-b6c1-5f0b9a006abb",
+            "8ef5e1a5-9851-4c8d-8d31-006ac1ce116a"
+          ]
+        },
+        {
+          "activity_id": "4549f3c5-bb3b-413e-b48b-93a1ced5fca8",
+          "content_hash": "298d412ac9b25a89fca1b78bf15ff7e9a26e6090de84931ada16780a6fdb85ff",
+          "source_ids": [
+            "8a9df220-4dc0-4137-91fb-e5a14d1fb528",
+            "d000b968-ece4-4b6a-8a78-f0d106ebc868",
+            "ebbb2e54-eaa6-45ac-943c-aedc259d7161"
+          ]
+        },
+        {
+          "activity_id": "c5f17f7d-4008-4d83-853b-b308d588b952",
+          "content_hash": "0df0a6bbf7d5b86a50698c7a9183bcc06ea38c170e4521cf32d6e9399eba3c3c",
+          "source_ids": [
+            "383ebfe7-56f3-40e0-a97c-a527d1738cf4",
+            "5fcedf4d-0750-44a2-ba36-7f4783c45782",
+            "6fdf31a3-b3e4-467b-b0dc-14a6cf3f1f18",
+            "b6a18923-178c-40b2-8c01-e949f2cc9c85"
+          ]
+        }
+      ],
+      "reason": "Asante-wide army command of Yaa Asantewaa correctly distinct from local regency. Preserve founding reign/co-founder rows; date precision not re-adjudicated.",
+      "sources": [
+        "https://academic.oup.com/edited-volume/61663/chapter-abstract/553482896"
+      ]
+    },
+    {
+      "polity_id": "727787e4-637c-4751-84c0-6463a8c93716",
+      "name": "Nicaragua",
+      "decision": "REVIEW_REQUIRED_RESISTANCE_ACTOR",
+      "activities": [
+        {
+          "activity_id": "2454b9cf-1adb-497a-81a1-e69d51ef39c3",
+          "content_hash": "ff20b62954391c8c0e91b4f44ef867c916e1899449815c91389b9af1eca50d84",
+          "source_ids": [
+            "157d2cad-8d16-4ba2-b2e8-179d1c074847"
+          ]
+        },
+        {
+          "activity_id": "4f310e4b-f11f-4a49-8961-7e996d039041",
+          "content_hash": "9b8fdf06efda6867a6aa2fad79e76e465f1eb033cd50b81c8597dc5bbe895740",
+          "source_ids": [
+            "219b8b6b-a962-4283-b21e-754c15fd3ad1",
+            "724fb0b5-f3b8-4426-8a59-5bf30bfe9a59",
+            "7b7cf382-a417-4b5d-9e76-ea642259bc95"
+          ]
+        },
+        {
+          "activity_id": "d4fea32f-0fec-4303-a022-ab8b850c8c13",
+          "content_hash": "64e0615293ac87adb94e109d543de0d0bceab41fd7d37a20161213f11e62c270",
+          "source_ids": [
+            "219b8b6b-a962-4283-b21e-754c15fd3ad1",
+            "724fb0b5-f3b8-4426-8a59-5bf30bfe9a59",
+            "7b7cf382-a417-4b5d-9e76-ea642259bc95"
+          ]
+        }
+      ],
+      "reason": "Sandino's EDSNN formed 2 Sep 1927 per Nicaragua army historical account; actual independent anti-intervention political-military authority merits distinct actor review, not government office. Existing 1927–1933 year-level row may include earlier activity; retain two Somoza presidential records. No forced split or new UUID until exact registration and scope review.",
+      "sources": [
+        "https://www.ejercito.mil.ni/contenido/noticias/2026-02/cg-np018-conmemoracion-92-paso-inmortalidad-sandino.html",
+        "https://www.sandinorebellion.com/EDSNDocs/1928a/edsn280104b.html"
+      ]
+    },
+    {
+      "polity_id": "92bfddd6-90ab-4544-9250-3dd10d6d0326",
+      "name": "Alash Autonomy",
+      "decision": "KEEP_SEPARATE",
+      "activities": [
+        {
+          "activity_id": "0d5f20a2-61ce-4416-b88d-7fdb8dc28742",
+          "content_hash": "cf3e5327b696156d05c6d42421c310d1a57e82b6d04ce9d02c07f366dd8415ff",
+          "source_ids": [
+            "a8e4a7b2-093a-4b65-a5c4-731fee8c9b20"
+          ]
+        }
+      ],
+      "reason": "Alash national-territorial autonomy established its own government in Dec 1917; not merely a political party or modern Kazakhstan. Preserve existing authority, do not infer internationally recognized sovereign status.",
+      "sources": [
+        "https://www.gov.kz/org/mfa-brussels/press/article/details/78148?lang=en",
+        "https://www.cambridge.org/core/journals/nationalities-papers/article/political-and-social-transformation-of-kazakhstan-during-the-years-of-revolutions/F970DCC6E85B91203FB46E0EA6671B5F"
+      ]
+    }
+  ],
+  "correction_plan": "corrections/plans/norwegian-affiliation-20261221.v1.json",
+  "limitations": "No current DB mutation, no allocated new polity IDs, no retirement, no forced exact chronology. Prior records checked for candidate overlap; Norway remains partial; Guyana adoption conflict retained explicitly."
+}
