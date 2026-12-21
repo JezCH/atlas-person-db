@@ -1,0 +1,186 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "norwegian_affiliation_20261221_v1",
+  "as_of": "2026-12-21",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User's country-first historical identity precision rule #1895 comment 7466061917 / #3093. Actual national affiliation rather than union-level context.",
+  "baseline": {
+    "source": "Protected correction archive 17135295976, run 50094134949, baseline-a.json",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "101e606a1db0840fa2866ca7b4932ecac1243c94"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "ibsen-norwegian-literary-milestone",
+      "type": "rewrite_activity",
+      "activity_id": "392f0406-dfbb-4f7f-b5d9-86a2d803446b",
+      "baseline_before": {
+        "person_id": "b7f3c0c0-c021-4e71-b7c2-0f0006ce2482",
+        "role_id": "8f4c6113-20b3-47cd-adcd-94855b1380ff",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1892,
+        "activity_end": 1892,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1892,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1892,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "392f0406-dfbb-4f7f-b5d9-86a2d803446b",
+        "person_id": "b7f3c0c0-c021-4e71-b7c2-0f0006ce2482",
+        "role_id": "8f4c6113-20b3-47cd-adcd-94855b1380ff",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1892,
+        "activity_end": 1892,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1892,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1892,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "abel-norwegian-mathematical-milestone",
+      "type": "rewrite_activity",
+      "activity_id": "c6161676-8f3b-4793-b3a5-4a308feb2a9c",
+      "baseline_before": {
+        "person_id": "06104c76-4dbe-472e-8f64-97f74a4e18c7",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1824,
+        "activity_end": 1824,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1824,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1824,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "c6161676-8f3b-4793-b3a5-4a308feb2a9c",
+        "person_id": "06104c76-4dbe-472e-8f64-97f74a4e18c7",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1824,
+        "activity_end": 1824,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1824,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1824,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "historical_context": [
+      "https://www.stortinget.no/en/in-english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/",
+      "https://www.regjeringen.no/en/the-government/previous-governments/historiske-artikler/offices/the-establishing-of-the-norwegian-state/id410040/",
+      "https://www.cambridge.org/core/books/abs/monetary-history-of-norway-18162016/long-promise-18161850/D9196B2147DFB852D8C21C5ADF4042E2"
+    ],
+    "decision": "Norway retained its own constitution, parliament, domestic institutions and national political identity in the 1814–1905 union. Existing Norway owner already contains Nansen's 1893–1896 Norwegian expedition and Oscar II's Norwegian kingship during the union. Ibsen's 1892 writing in Christiania and Abel's 1824 Norwegian mathematical milestone are national intellectual activities, not union institutions. Retain both Polity UUIDs and Bernadotte's union-level kingship unchanged, no retirement or territorial edits. Do not expand these representative-year activities in this polity-only plan.",
+    "archived_rows": [
+      {
+        "activity_id": "392f0406-dfbb-4f7f-b5d9-86a2d803446b",
+        "content_hash": "88a756b407156ef887b7d256b3f6aa07b6ffc207f422968dead12fa2cd8c3cb6",
+        "source_id": "b5b28ef9-9bf5-4075-b4f3-225bae3c4afe",
+        "source_locator_key": "https://ibsenmt.no/en/the-home-of-henrik-ibsen",
+        "review_source": "https://www.hf.uio.no/is/english/services/virtual-ibsen-centre/on-ibsen-s-work/bs/index.html"
+      },
+      {
+        "activity_id": "c6161676-8f3b-4793-b3a5-4a308feb2a9c",
+        "content_hash": "39ae6094d4eb733d0a956f46a5092f7268af0dfb67c0d3d326bbee21f684b7ba",
+        "source_id": "419d2e19-fcf3-410e-a9cc-fefba4528662",
+        "source_locator_key": "https://mathshistory.st-andrews.ac.uk/Biographies/Abel/",
+        "review_source": "https://mathshistory.st-andrews.ac.uk/Biographies/Abel/"
+      }
+    ],
+    "archived_semantic_collision_count": 0,
+    "expected_count_delta": "All counts zero; two existing owner UUID fields change, source links and notes remain intact. Protected current-state check mandatory."
+  }
+}
