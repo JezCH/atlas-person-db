@@ -58,4 +58,8 @@
     "state": "reviewed_hold",
     "evidence": "Reviewed 1609 Leiden original publication and Dutch Republic political context; no exact existing person-specific Place/PolityPlaceFunction UUID is verified."
   }
+,
+  "review_context": {
+    "recovery_20261221": "Previously user-approved registration; original Apply stopped before write at Production runtime readiness. Re-screened current Production identities, no match. Re-submit original request ID and unchanged normalized historical payload through current protected preflight/apply/readback."
+  }
 }

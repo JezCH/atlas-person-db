@@ -64,4 +64,8 @@
     "state": "reviewed_hold",
     "evidence": "Independent 1613 Hirado English trading post and Tokugawa diplomacy are historically attested, but an exact personal PlaceFunction or specific authoritative UUID/coordinate was not reviewed; location mapping held, no invented point."
   }
+,
+  "review_context": {
+    "recovery_20261221": "Previously user-approved registration; original Apply stopped before write at Production runtime readiness. Re-screened current Production identities, no match. Re-submit original request ID and unchanged normalized historical payload through current protected preflight/apply/readback."
+  }
 }
