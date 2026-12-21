@@ -192,7 +192,7 @@
     appendVis211FinishLast("./atlas-vis2-11-polity-dashboard-archive.css?v=20261009-vis2-11-v1&editorial=20261216-v3");
     dashboardAssetsPromise = ensureSpacetimeModel()
       .then(() => loadScriptOnce("./atlas-dashboard-model.js?v=20261001-canonical-nontimeline-v1", () => Boolean(window.ATLAS_DASHBOARD_MODEL)))
-      .then(() => loadScriptOnce("./atlas-dashboard.js?v=20261001-canonical-nontimeline-v1&ui=20261120-readable-matrices-v1&editorial=20261220-v13", () => Boolean(window.ATLAS_DASHBOARD)))
+      .then(() => loadScriptOnce("./atlas-dashboard.js?v=20261001-canonical-nontimeline-v1&ui=20261120-readable-matrices-v1&editorial=20261221-qa1", () => Boolean(window.ATLAS_DASHBOARD)))
       .then(() => window.ATLAS_DASHBOARD)
       .catch((error) => {
         dashboardAssetsPromise = null;
@@ -284,7 +284,7 @@
   function ensurePolityAssets() {
     if (window.ATLAS_POLITY_BROWSER_VIEW && window.ATLAS_POLITY_REVIEW_PANEL) return Promise.resolve(Object.freeze({ browser: window.ATLAS_POLITY_BROWSER_VIEW, review: window.ATLAS_POLITY_REVIEW_PANEL }));
     if (polityAssetsPromise) return polityAssetsPromise;
-    appendStylesheetOnce("./atlas-polity-review-workbench.css?v=20261118-polity-direct-sources-v1&ui=20261119-dossier-readability-v1&vis03=polity-search-first-v1&editorial=20261218-v12");
+    appendStylesheetOnce("./atlas-polity-review-workbench.css?v=20261118-polity-direct-sources-v1&ui=20261119-dossier-readability-v1&vis03=polity-search-first-v1&editorial=20261221-qa1");
     appendVis211FinishLast("./atlas-vis2-11-polity-dashboard-archive.css?v=20261009-vis2-11-v1&editorial=20261216-v3");
     polityAssetsPromise = loadScriptOnce("./atlas-polity-browser-reader.js?v=20260925-polity-frontier-v3", () => Boolean(window.ATLAS_POLITY_BROWSER_READER))
       .then(() => loadScriptOnce("./atlas-polity-dossier-view.js?v=20261118-polity-direct-sources-v1&polityYear=20261121-valid-historical-year-v1", () => Boolean(window.ATLAS_POLITY_DOSSIER_VIEW)))

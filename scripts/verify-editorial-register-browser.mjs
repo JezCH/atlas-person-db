@@ -181,6 +181,19 @@ try{
    fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
    await ev('window.ATLAS_MAIN_AUTHORITY_NAV.showDomain("polities")');
    await wait('document.querySelectorAll(".polity-browser-card[data-polity-id]").length===12');
+   // Verify actual composited foreground/background contrast, not just a CSS token.
+   const polityContrast=await ev(`(()=>{
+     const button=document.querySelector(".polity-browser-filters button:not(.is-active)");
+     const input=document.querySelector(".polity-browser-controls input[type=search]");
+     const rgba=s=>(s.match(/[\\d.]+/g)||[]).map(Number);
+     const mix=(fg,bg)=>fg.slice(0,3).map((v,i)=>v*(fg[3]??1)+bg[i]*(1-(fg[3]??1)));
+     const bg=el=>{const stack=[];for(let n=el;n;n=n.parentElement)stack.push(rgba(getComputedStyle(n).backgroundColor));return stack.reverse().reduce((a,b)=>b.length>=3?mix(b,a):a,[255,255,255])};
+     const L=rgb=>rgb.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+     const contrast=(color,el)=>{const back=bg(el),a=L(mix(rgba(color),back)),b=L(back);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+     return {filter:contrast(getComputedStyle(button).color,button),placeholder:contrast(getComputedStyle(input,"::placeholder").color,input)};
+   })()`);
+   assert.ok(polityContrast.filter>=4.5&&polityContrast.placeholder>=4.5,"Polity controls contrast "+JSON.stringify(polityContrast));
+   evidence.push({width,polityContrast});
    await ev('window.scrollTo(0,0)');
    const polityList=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'polity-list-'+width+'.png'),Buffer.from(polityList.data,'base64'));

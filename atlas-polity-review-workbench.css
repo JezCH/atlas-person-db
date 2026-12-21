@@ -630,3 +630,16 @@
     grid-template-columns: repeat(2, minmax(0,1fr));
   }
 }
+
+/* EDITORIAL-QA — explicit control ink; native button defaults are dark in Chrome.
+ * Keep the existing gold selected state and expose the real search placeholder. */
+.polity-browser-shell .polity-browser-filters button:not(.is-active) {
+  color: var(--atlas-text-strong);
+}
+.polity-browser-shell .polity-browser-controls input[type="search"]::placeholder {
+  color: var(--atlas-text-secondary);
+  opacity: 1;
+}
+.polity-browser-shell .polity-browser-card {
+  scroll-margin-top: 96px;
+}

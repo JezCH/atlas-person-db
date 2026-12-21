@@ -830,7 +830,7 @@
 
       <section class="dashboard-lower-grid">
         <article id="dashboardDomainDistribution" class="dashboard-panel card" tabindex="-1" aria-label="대표 분야 분포">
-          <div class="dashboard-panel-head"><div><p class="eyebrow">인물 대표 분야</p><h3>대표 분야 분포</h3></div><span>전체 등록 인물 대비</span></div>
+          <div class="dashboard-panel-head"><div><p class="eyebrow">인물 대표 분야</p><h3>대표 분야 분포</h3></div><span>전체 등록 인물 대비 · 분야 8색 체계 적용</span></div>
           <div class="dashboard-domain-list">${domainRows}</div>
           <div class="dashboard-progress-meta"><span>전체 인물 <b>${value(domainTotal)}</b>명</span><span>미분류 <b>${value(w.domain.remaining)}</b>명</span><span>— = 원본 확인 불가 또는 분모 없음</span></div>
         </article>

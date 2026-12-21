@@ -105,3 +105,12 @@ test("editorial dashboard provides native distribution jumps and truthful whole-
  assert.match(browser,/dashboard\.bars,8/);
  assert.match(browser,/document\.activeElement\.id/);
 });
+
+test("editorial cross-screen QA keeps native polity control ink readable and both dashboard explanations",()=>{
+ const css=read("atlas-polity-review-workbench.css"), dash=read("atlas-dashboard.js"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ const qa=css.slice(css.indexOf("/* EDITORIAL-QA"));
+ assert.match(qa,/\.polity-browser-filters button:not\(\.is-active\) \{\s*color: var\(--atlas-text-strong\);/);
+ assert.match(qa,/input\[type="search"\]::placeholder \{\s*color: var\(--atlas-text-secondary\);/);
+ assert.match(dash,/전체 등록 인물 대비 · 분야 8색 체계 적용/);
+ assert.match(browser,/polityContrast\.filter>=4\.5&&polityContrast\.placeholder>=4\.5/);
+});
