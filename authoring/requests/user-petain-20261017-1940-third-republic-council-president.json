@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-petain-20261017:1940-third-republic-council-president:v2",
+  "request_id": "authoring:user-selected-petain-20261017:1940-third-republic-council-president:v3",
   "person": {
     "canonical_name_en": "Philippe Pétain",
     "display_name_ko": "필리프 페탱",
@@ -41,10 +41,8 @@
   },
   "sources": [
     {
-      "source_type": "web_bibliographic_reference",
-      "title": "French National Assembly — 10 July 1940 constitutional vote",
-      "canonical_url": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/deuxieme-guerre-mondiale/des-decrets-lois-du-gouvernement-daladier-au-vote-par-la-chambre-des-deputes-et-le-senat-des-pleins-pouvoirs-au-marechal-petain",
-      "citation_text": "Assembly documents Pétain succeeding Reynaud as president of council on 16 June, July 10 full constitutional powers vote and July 11 implementation distinct."
+      "source_id": "232d4e27-fd52-4514-8313-1815b176c493",
+      "locator": "Assembly documents Pétain succeeding Reynaud as president of council on 16 June, July 10 full constitutional powers vote and July 11 implementation distinct."
     },
     {
       "source_type": "web_bibliographic_reference",
@@ -68,6 +66,7 @@
   },
   "review_context": {
     "original_approved_request_id": "authoring:user-selected-petain-20261017:1940-third-republic-council-president:v1",
-    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2526. Current live existing Person UUID 46826175-e985-4e8a-ad85-2b01e2fdc088; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim."
+    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2526. Current live existing Person UUID 46826175-e985-4e8a-ad85-2b01e2fdc088; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim.",
+    "recovery_source_conflict_20261222": "Apply 51076865426 blocked exactly these two before commit on already registered French Assembly constitutional-vote source. Reuse exact source UUID from merged and verified #2196/#2198 Vichy governing-period correction; reuse Article 7 source UUID from same proof. Preserve activity-specific citation locators, all other fields and previous approval. No replay of 12 committed activities. Canonical source existence and preflight required."
   }
 }
