@@ -345,6 +345,204 @@
         "reviewed_notes": "Western Arrernte artist's nationally recognized career from the 1938 solo exhibition until 1959. His Western Arrernte identity, ancestral Country and cultural knowledge are essential to his work, and racial discrimination and restrictions shaped his life. Australia is the overarching contemporary political context for this artistic Activity, not a claim of political sovereignty, a denial of Indigenous identity or a claim of equal legal status throughout the period.",
         "add_source_links": []
       }
+    },
+    {
+      "case_id": "pachomius-roman-monastic-communities",
+      "type": "rewrite_activity",
+      "activity_id": "d560a531-d658-4e9e-897a-f1a0e3060845",
+      "baseline_before": {
+        "person_id": "1b9cf127-1cd2-43c7-8260-99650754ea42",
+        "role_id": "af847f51-a19b-41da-afcf-717db9a68998",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 320,
+        "activity_end": 346,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b2a9d4a0-a2f3-402a-ba3e-f617109ac92d",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 320,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 346,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "d560a531-d658-4e9e-897a-f1a0e3060845",
+        "person_id": "1b9cf127-1cd2-43c7-8260-99650754ea42",
+        "role_id": "af847f51-a19b-41da-afcf-717db9a68998",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 320,
+        "activity_end": 346,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 320,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 346,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Pachomius established the major cenobitic monastic community at Tabennisi around 320 and directed an expanding federation until his death in 346. He was not a ruler of Egypt. Roman Egypt remains the specific geographical and institutional setting of this religious activity within the Roman imperial state. The representative owner is the existing Rome identity (canonical key Roman Empire), as used for other fourth-century activities before the conventional 395 eastern/western political boundary; this is not a claim that the imperial government was centralized under a single emperor throughout his lifetime.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "athanasius-roman-festal-letter",
+      "type": "rewrite_activity",
+      "activity_id": "fb58317a-eeca-4b54-9570-68f8b8efd67c",
+      "baseline_before": {
+        "person_id": "923ed6a2-ee96-4434-9fdd-4b651120a95e",
+        "role_id": "80ed8cd4-2d4c-4aa3-be91-da374ee79fe3",
+        "period_basis_id": "71d6a7c6-2bbe-53b6-b898-067623ab27dc",
+        "activity_start": 367,
+        "activity_end": 367,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b2a9d4a0-a2f3-402a-ba3e-f617109ac92d",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "fb58317a-eeca-4b54-9570-68f8b8efd67c",
+        "person_id": "923ed6a2-ee96-4434-9fdd-4b651120a95e",
+        "role_id": "80ed8cd4-2d4c-4aa3-be91-da374ee79fe3",
+        "period_basis_id": "71d6a7c6-2bbe-53b6-b898-067623ab27dc",
+        "activity_start": 367,
+        "activity_end": 367,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Thirty-ninth Festal Letter of 367 on biblical canon; not uninterrupted episcopal tenure despite exiles. Alexandria and Roman Egypt are retained as the specific setting of his episcopal and theological activity in the eastern administrative part of the Roman Empire. The existing Rome identity represents the wider pre-395 Roman imperial political context rather than a claim of provincial sovereignty or an office of the imperial government.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "beccaria-habsburg-monarchy",
+      "type": "rewrite_activity",
+      "activity_id": "5eb91743-c681-4c43-8881-e383447abc99",
+      "baseline_before": {
+        "person_id": "74d914dc-3c46-444b-ab23-f1b9c124a569",
+        "role_id": "ba8eb132-06fd-4543-8b57-58d3eb42fd3b",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1762,
+        "activity_end": 1770,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1762,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1770,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "5eb91743-c681-4c43-8881-e383447abc99",
+        "person_id": "74d914dc-3c46-444b-ab23-f1b9c124a569",
+        "role_id": "ba8eb132-06fd-4543-8b57-58d3eb42fd3b",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1762,
+        "activity_end": 1770,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "f75ab5c8-b947-56f9-9344-ae46fb589d43",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1762,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1770,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Cesare Beccaria was a Milanese jurist, economist, and leading figure of the Milanese Enlightenment. ATLAS bounds his principal published intellectual activity from 1762, when his first economic essay on the monetary disorders of the State of Milan appeared, through 1770, when he published Ricerche intorno alla natura dello stile, identified by Treccani as his last publication. His influential Dei delitti e delle pene was written in 1763–1764 and published in 1764. From 1768 he also held the chair of political economy at Milan's Scuole Palatine, and from 1771 his career shifted into Habsburg public administration. The Duchy of Milan under Austrian Habsburg rule is the historically specific local context; the Habsburg Monarchy is the overarching representative polity for this intellectual activity. Preserve Milan's institutions and the local Enlightenment context; this does not abolish its distinct political offices or retroject the Austrian Empire founded in 1804. His later administrative career is retained as context rather than extending this intellectual_activity to his death in 1794.",
+        "add_source_links": []
+      }
     }
   ],
   "stage2_assertions": [],
@@ -454,8 +652,112 @@
         ],
         "chronology_claim_count": 0,
         "description_count": 0
+      },
+      {
+        "activity_id": "d560a531-d658-4e9e-897a-f1a0e3060845",
+        "content_hash": "113d3f0d2fd7311ae43b9592ffdb5ab25dcbd5fd68ba08b9b0e55ac075fa3944",
+        "source_links": [
+          {
+            "source_id": "619cf070-b564-4c7d-bc16-6a8206419917",
+            "source_locator_key": "https://www.degruyterbrill.com/document/doi/10.1525/9780520341692/html"
+          }
+        ],
+        "review_sources": [
+          "https://escholarship.org/uc/item/8tq0h18g",
+          "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/dynasty-of-theodosius/13877E996427028C87E955CCD1948F9C"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "fb58317a-eeca-4b54-9570-68f8b8efd67c",
+        "content_hash": "fb7ad05407a481f8956d64686751ca70967d508c41f81c02035cc9b9e7b43673",
+        "source_links": [
+          {
+            "source_id": "659c52d9-9945-48e9-b652-aee0edc85415",
+            "source_locator_key": "https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/canon-formation-and-social-conflict-in-fourthcentury-egypt-athanasius-of-alexandrias-thirtyninth-festal-letter/32DE04D9904E7E77475FB529FA4B67BD"
+          },
+          {
+            "source_id": "badabc0c-464c-4718-a097-6a5af8d1fb76",
+            "source_locator_key": "https://dacb.org/stories/egypt/athanasius/"
+          }
+        ],
+        "review_sources": [
+          "https://escholarship.org/uc/item/8tq0h18g",
+          "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/dynasty-of-theodosius/13877E996427028C87E955CCD1948F9C"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "5eb91743-c681-4c43-8881-e383447abc99",
+        "content_hash": "53118b8208bf2f9808eca97adced45adc1df328e72bc37cf4a200b9513691fde",
+        "source_links": [
+          {
+            "source_id": "10689ef1-6c40-48aa-bd41-8467563bcd3d",
+            "source_locator_key": "https://www.cambridge.org/core/journals/austrian-history-yearbook/article/abs/italian-nationality-problem-of-the-austrian-empire1/684FE8FBA69E886CBBA311001720A7DD"
+          },
+          {
+            "source_id": "607337a7-6239-4280-be8a-dc7313b4c84c",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/cesare-beccaria_%28Dizionario-di-Storia%29/"
+          },
+          {
+            "source_id": "73344c46-21f4-4411-9a67-ee96ab4a2806",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/cesare-beccaria_%28Il-Contributo-italiano-alla-storia-del-Pensiero%3A-Economia%29/"
+          },
+          {
+            "source_id": "90b78dcf-2fc4-419f-9e0d-519e1925fd4e",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/milano_%28Dizionario-di-Storia%29/"
+          }
+        ],
+        "review_sources": [
+          "https://www.cambridge.org/core/journals/austrian-history-yearbook/article/abs/italian-nationality-problem-of-the-austrian-empire1/684FE8FBA69E886CBBA311001720A7DD",
+          "https://radicalt-os.kdl.kcl.ac.uk/database/agents/2647/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
       }
     ],
-    "scope": "Five existing Activity UUIDs, 10 existing normalized source links. All count deltas zero; only owner and notes changed. No retirements, source additions/deletions or geometry changes. Check exact live content/links, target historical scope and relation/spatial compatibility before protected rollback-only preflight. #3165/#3167/#3168 are closed superseded; do not reopen. Cantor, Pachomius, Athanasius not part of this batch; separately adjudicate 1870 federal transition and pre-395 Roman identity boundary."
+    "scope": "Eight existing Activity UUIDs, 17 original normalized source links. All count deltas zero; only owner and notes change. No retirements, source additions/deletions or geometry changes. Check exact live content/links, target historical scope and relation/spatial compatibility before protected rollback-only preflight. #3165/#3167/#3168 are closed superseded; do not reopen.",
+    "parent_scope_adjudication": {
+      "roman_empire": {
+        "target_uuid": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "current_preferred_name": "Rome",
+        "archived_target_pre395_examples": [
+          "Constantine I 306–337",
+          "Julian 361–363",
+          "Basil of Caesarea 370",
+          "Gregory of Nazianzus 380",
+          "Theodosius I 379–395"
+        ],
+        "reason": "Use existing Roman Empire canonical UUID for fourth-century religious activity. Separate eastern imperial administration and multiple emperors did exist before 395; the overall Roman state remains adequate. This is not a determination of the Roman Republic/Empire historical-name family or authorization to retire Roman Egypt. Stop if the live target no longer has the reviewed pre-395 scope."
+      },
+      "cantor": {
+        "status": "REVIEW_REQUIRED_NEW_POLITY_DEPENDENCY",
+        "activity_id": "6b9bd32a-b64f-4a02-a1ff-daa72772a8eb",
+        "current_owner": "a5982b52-4f13-53c3-93f6-3cfe5075d630",
+        "archived_content_hash": "4c1aa4b7c39444443f57d5ddedcf4e730c6c294d639bb8c63fcec0bff36f7bce",
+        "proposed_periods": [
+          {
+            "start_year": 1870,
+            "end_year": 1870,
+            "polity": "North German Confederation",
+            "polity_uuid": null
+          },
+          {
+            "start_year": 1871,
+            "end_year": 1897,
+            "polity": "German Empire",
+            "polity_uuid": "4203b03f-524f-5466-b718-37b72ae61e38"
+          }
+        ],
+        "reason": "The protected catalog has no separate North German Confederation UUID. Existing German Confederation is 1815–1866, not a valid replacement. Bundestag and 1871 constitutional source substantiate the federation and 1871 change; preserve Cantor's full 1870–1897 scientific interval and all existing sources. Historical year granularity retained in proposed intervals, no invented exact Activity dates; require current catalog/tombstone check and canonical registration, exact split plan and fresh protected preflight. No new UUID allocated, no Cantor mutation in this batch.",
+        "refs": [
+          "https://www.bundestag.de/besuche/ausstellungen/verfassung/tafel12",
+          "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/constitution-of-the-german-empire-april-16-1871",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/"
+        ]
+      }
+    }
   }
 }
