@@ -123,3 +123,14 @@ test("editorial heatmap QA overrides light-theme ink and measures the actual den
  assert.match(browser,/getComputedStyle\(cell,"::before"\)/);
  assert.match(browser,/heatmapContrast\.minimum>=4\.5/);
 });
+
+test("phase II identity uses a single geometric vector mark with an accessible forced-colors fallback",()=>{
+ const css=read("atlas-ui-phase3-ornaments.css"), html=read("index.html"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ const s=css.slice(css.indexOf("/* EDITORIAL-IDENTITY-II"));
+ assert.match(s,/data:image\/svg\+xml,/);
+ assert.match(s,/opacity:calc\(1 - var\(--atlas-o-ornament-presence\)\)/);
+ assert.match(s,/@media \(forced-colors:active\)[\s\S]*?opacity:1;color:CanvasText/);
+ assert.equal((html.match(/atlas-o-shell-signet" data-atlas-o-decor aria-hidden="true"/g)||[]).length,2);
+ assert.match(html,/identity=20261222-v1/);
+ assert.match(browser,/identity\.every\(m=>m\.vector/);
+});
