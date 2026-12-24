@@ -28,7 +28,7 @@ test('title, appbar, version and status remain unobstructed DOM with working nav
 });
 test('only brand signet and dashboard corner reuse original safe SVG; accessibility and toggle preserved',()=>{
  assert.ok(scope.length>1000);
- for(const file of ['atlas-compass-rosette.svg','atlas-corner-filigree.svg'])
+ for(const file of ['atlas-identity-seal.svg','atlas-corner-filigree.svg'])
   assert.ok(scope.includes('assets/ui-ornaments/'+file));
  assert.doesNotMatch(scope,/atlas-cartouche\.svg|atlas-folio-plaque\.svg|atlas-chapter-divider\.svg/);
  assert.match(scope,/opacity:calc\(var\(--atlas-o-ornament-presence\) \* \.44\)/);

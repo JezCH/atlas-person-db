@@ -886,3 +886,30 @@ textarea:focus {
   letter-spacing: .075em;
   line-height: 1.4;
 }
+
+/* EDITORIAL-COLOR-II — gallery surfaces use the established Midnight/Ivory
+ * material roles; gold marks selection, not the ordinary navigation ink.
+ * Canonical Person domain tokens and the M0–M3 palette remain unchanged. */
+.workspace-shell .sidebar .nav-list .nav-item:not(.active),
+.mobile-drawer .mobile-nav button:not(.active) {
+  color: var(--atlas-text-secondary);
+}
+.workspace-shell .sidebar .nav-list .nav-item:not(.active) > span:first-child,
+.mobile-drawer .mobile-nav button:not(.active) > span:first-child {
+  color: var(--atlas-text-muted);
+}
+.workspace-shell .sidebar .nav-list .nav-item small,
+.mobile-drawer .mobile-nav button small,
+.mobile-drawer .mobile-drawer-version {
+  color: var(--atlas-text-muted);
+}
+@media (min-width:1240px) {
+  .workspace-shell .sidebar {
+    background: linear-gradient(100deg, var(--atlas-surface-1), var(--atlas-canvas-deep) 42%);
+    border-bottom-color: var(--atlas-divider);
+  }
+  .workspace-shell .sidebar .nav-list .nav-item.active {
+    border-bottom-color: var(--atlas-honor-metal-strong);
+    background: var(--atlas-material-wash-selected);
+  }
+}

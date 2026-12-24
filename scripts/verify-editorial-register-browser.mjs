@@ -106,6 +106,10 @@ try{
   const typography=await ev('(()=>{const n=document.querySelector(".person-monumental-register .person-table-identity > strong"),d=document.querySelector(".person-monumental-register .person-register-range, .person-monumental-register .person-table-range"),h=document.querySelector(".topbar h1");return {nameKerning:getComputedStyle(n).fontKerning,dateNumerals:getComputedStyle(d).fontVariantNumeric,headingKerning:getComputedStyle(h).fontKerning}})()');
   assert.ok(typography.nameKerning==="normal"&&typography.headingKerning==="normal"&&typography.dateNumerals.includes("tabular-nums"),"Editorial type roles "+JSON.stringify(typography));
   evidence.push({width,typography});
+  const material=await ev('(()=>{const r=document.documentElement,nav=document.querySelector(".sidebar .nav-item:not(.active)"),rail=document.querySelector(".person-monumental-register > .person-table-head");const probe=document.createElement("span");document.body.append(probe);const rgb=t=>{probe.style.color="var("+t+")";return getComputedStyle(probe).color};const x={nav:getComputedStyle(nav).color,expectedNav:rgb("--atlas-text-secondary"),register:getComputedStyle(rail).backgroundColor,expectedRegister:rgb("--atlas-canvas-deep")};probe.remove();return x})()');
+  assert.equal(material.nav,material.expectedNav,"Neutral nav ink "+width);
+  assert.equal(material.register,material.expectedRegister,"Register depth "+width);
+  evidence.push({width,material});
   console.log('LOCAL_EDITORIAL_MEASUREMENT', JSON.stringify({width,measured}));
   const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));

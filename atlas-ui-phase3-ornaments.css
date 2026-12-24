@@ -94,7 +94,7 @@
 }
 .atlas-ornament-v3 .atlas-o-shell-signet::before {
   inset:0;
-  background:url("./assets/ui-ornaments/atlas-compass-rosette.svg") center / contain no-repeat;
+  background:url("./assets/ui-ornaments/atlas-identity-seal.svg") center / contain no-repeat;
 }
 .atlas-ornament-v3 .atlas-o-shell-signet > span {
   position:relative;z-index:1;
@@ -276,10 +276,6 @@
  * Same 34px shell slots, original text fallback, local packaged SVG.
  * Drawn as a neutral precision seal: meridian, index ticks, letter A.
  * The historical rosette remains available for the other ornament primitives. */
-.atlas-ornament-v3 .atlas-o-shell-signet::before {
-  background-image:url("./assets/ui-ornaments/atlas-identity-seal.svg");
-  background-size:contain;
-}
 .atlas-ornament-v3 .atlas-o-shell-signet > span {
   opacity:calc(1 - var(--atlas-o-ornament-presence));
   margin:0;

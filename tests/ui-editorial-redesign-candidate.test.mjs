@@ -127,14 +127,14 @@ test("editorial heatmap QA overrides light-theme ink and measures the actual den
 test("phase II identity uses a single geometric vector mark with an accessible forced-colors fallback",()=>{
  const css=read("atlas-ui-phase3-ornaments.css"), html=read("index.html"), browser=read("scripts/verify-editorial-register-browser.mjs");
  const s=css.slice(css.indexOf("/* EDITORIAL-IDENTITY-II"));
- assert.match(s,/assets\/ui-ornaments\/atlas-identity-seal\.svg/);
+ assert.match(css,/\.atlas-o-shell-signet::before \{\s*inset:0;\s*background:url\("\.\/assets\/ui-ornaments\/atlas-identity-seal\.svg"\)/);
  const seal=read("assets/ui-ornaments/atlas-identity-seal.svg");
  assert.match(seal,/viewBox="0 0 36 36"/);
  assert.doesNotMatch(seal,/<(?:script|image|foreignObject|text)\b/);
  assert.match(s,/opacity:calc\(1 - var\(--atlas-o-ornament-presence\)\)/);
  assert.match(s,/@media \(forced-colors:active\)[\s\S]*?opacity:1;color:CanvasText/);
  assert.equal((html.match(/atlas-o-shell-signet" data-atlas-o-decor aria-hidden="true"/g)||[]).length,2);
- assert.match(html,/identity=20261224-v2/);
+ assert.match(html,/identity=20261224-v3/);
  assert.match(browser,/identity\.every\(m=>m\.vector/);
 });
 
@@ -144,4 +144,15 @@ test("phase II typography preserves semantic ink while separating inscriptions f
  assert.match(register,/font-variant-numeric: lining-nums tabular-nums/);
  assert.match(detail,/font-variant-numeric: lining-nums tabular-nums/);
  assert.match(browser,/typography\.dateNumerals\.includes\("tabular-nums"\)/);
+});
+
+test("phase II material harmony uses established neutral roles without changing semantic domain ownership",()=>{
+ const foundation=read("atlas-ui-visual-foundation.css"), reg=read("atlas-person-monumental-register.css"), dash=read("atlas-dashboard-monumental-v11.css"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ for(const css of [foundation,reg,dash]){
+   const block=css.slice(css.indexOf("/* EDITORIAL-COLOR-II"));
+   assert.ok(block.includes("var(--atlas-"));
+   assert.doesNotMatch(block,/--atlas-person-domain-[a-z-]+\s*:/);
+ }
+ assert.match(browser,/assert.equal\(material.nav,material.expectedNav/);
+ assert.match(browser,/assert.equal\(material.register,material.expectedRegister/);
 });

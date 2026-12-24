@@ -1465,3 +1465,21 @@
   font-weight: 500;
   line-height: 1.4;
 }
+
+/* EDITORIAL-COLOR-II — separate the catalogue header from the reading field
+ * without adding new cards, stronger category washes or a second palette. */
+.person-monumental-register > .person-table-head {
+  background: var(--atlas-canvas-deep);
+  border-bottom-color: var(--atlas-divider);
+}
+.person-monumental-register > .person-table-head .person-table-activity-subhead {
+  border-top-color: var(--atlas-divider-soft);
+}
+.person-monumental-register > .person-table-head .person-table-activity-subhead > span {
+  border-right-color: var(--atlas-divider-soft);
+}
+.person-monumental-register > .person-table-head .person-table-head-cell.is-sort-active,
+.person-monumental-register > .person-table-head .person-table-activity-subhead > span.is-sort-active {
+  background: var(--atlas-material-wash-selected);
+  color: var(--atlas-text-strong);
+}

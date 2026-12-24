@@ -1149,3 +1149,28 @@
   font-size: 12px;
   min-height: 44px;
 }
+
+/* EDITORIAL-COLOR-II — consistent ledger depth and neutral table ink.
+ * Leave heatmap density colors and all eight domain swatches unchanged. */
+.dashboard-control-center .dashboard-heatmap-wrap,
+.dashboard-control-center .dashboard-completeness-wrap,
+.dashboard-control-center .dashboard-runtime-exclusion-wrap {
+  background: var(--atlas-canvas-deep);
+  border-color: var(--atlas-divider);
+}
+.dashboard-control-center .dashboard-heatmap thead th,
+.dashboard-control-center .dashboard-completeness thead th,
+.dashboard-control-center .dashboard-runtime-exclusion-table th {
+  background: var(--atlas-surface-2);
+  color: var(--atlas-text-secondary);
+  border-color: var(--atlas-divider-soft);
+}
+.dashboard-control-center .dashboard-heatmap .dashboard-heatmap-total-cell,
+.dashboard-control-center .dashboard-heatmap tfoot th,
+.dashboard-control-center .dashboard-heatmap tfoot td {
+  background: var(--atlas-surface-1);
+}
+.dashboard-control-center .dashboard-completeness tbody th small,
+.dashboard-control-center .dashboard-runtime-exclusion-table td small {
+  color: var(--atlas-text-muted);
+}
