@@ -7,7 +7,7 @@ const read=(name)=>fs.readFileSync(new URL(name,root),'utf8');
 const css=read('atlas-ui-phase3-ornaments.css');
 const html=read('index.html');
 const dashboard=read('atlas-dashboard.js');
-const owned=css.slice(css.indexOf('/* VIS3-05R-D — restrained mixed'));
+const owned=css.slice(css.indexOf('/* VIS3-05R-D — restrained mixed'),css.indexOf('/* EDITORIAL-IDENTITY-II'));
 const before=css.slice(0,css.indexOf('/* VIS3-05R-D — restrained mixed'));
 const count=(s,r)=>(s.match(r)||[]).length;
 

@@ -1444,3 +1444,24 @@
   .person-monumental-register .person-era-band-range { font-weight:500; font-size:11px; letter-spacing:0; }
   .person-monumental-register .person-table-activity-period { font-weight:500; }
 }
+
+/* EDITORIAL-TYPE-II — preserve domain ink and every existing row column.
+ * Names remain the leading inscription; dates are aligned factual notation. */
+.person-monumental-register .person-table-identity > strong {
+  font-family: var(--atlas-font-display, Georgia, serif);
+  font-kerning: normal;
+  letter-spacing: -.015em;
+}
+.person-monumental-register .person-table-range,
+.person-monumental-register .person-register-range,
+.person-monumental-register .person-table-activity-period,
+.person-monumental-register .person-era-band-range {
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+}
+.person-monumental-register .person-table-identity > .person-card-canonical {
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-weight: 500;
+  line-height: 1.4;
+}

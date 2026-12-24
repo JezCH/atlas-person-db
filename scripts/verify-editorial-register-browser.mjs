@@ -98,10 +98,14 @@ try{
   await sleep(400);
   const measured=await ev('(()=>{const s=document.querySelector(".sidebar"),a=document.querySelector(".main-area"),r=[...document.querySelectorAll(".person-register-entry[data-person-id]")],n=document.querySelector(".person-era-navigator"),b=x=>{const q=x.getBoundingClientRect();return {x:q.x,y:q.y,w:q.width,h:q.height,right:q.right,bottom:q.bottom}};return {width:innerWidth,clientWidth:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,sidebar:b(s),main:b(a),navigator:b(n),rows:r.length,visible:r.filter(x=>b(x).y>=b(n).bottom&&b(x).bottom<=innerHeight).length,overflow:r.filter(x=>b(x).right>innerWidth+2).length,brand:document.title,display:getComputedStyle(s).display}})()');
   evidence.push({width,measured});
-  const identity=await ev('(()=>{const marks=[...document.querySelectorAll(".atlas-o-shell-signet")];return marks.map(m=>{const s=getComputedStyle(m),p=getComputedStyle(m,"::before"),t=getComputedStyle(m.querySelector("span"));return {w:parseFloat(s.width),h:parseFloat(s.height),vector:p.backgroundImage.includes("data:image/svg+xml"),fallbackOpacity:Number(t.opacity),ariaHidden:m.getAttribute("aria-hidden")}})})()');
+  const identity=await ev('(()=>{const marks=[...document.querySelectorAll(".atlas-o-shell-signet")];return marks.map(m=>{const s=getComputedStyle(m),p=getComputedStyle(m,"::before"),t=getComputedStyle(m.querySelector("span"));return {w:parseFloat(s.width),h:parseFloat(s.height),vector:p.backgroundImage.includes("atlas-identity-seal.svg"),fallbackOpacity:Number(t.opacity),ariaHidden:m.getAttribute("aria-hidden")}})})()');
   assert.equal(identity.length,2);
+  assert.ok(await ev('new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src="/assets/ui-ornaments/atlas-identity-seal.svg";})()'),"Packaged brand vector failed to load");
   assert.ok(identity.every(m=>m.vector&&m.fallbackOpacity===0&&m.ariaHidden==="true"&&m.w===34&&m.h===34),"Identity geometry "+JSON.stringify(identity));
   evidence.push({width,identity});
+  const typography=await ev('(()=>{const n=document.querySelector(".person-monumental-register .person-table-identity > strong"),d=document.querySelector(".person-monumental-register .person-register-range, .person-monumental-register .person-table-range"),h=document.querySelector(".topbar h1");return {nameKerning:getComputedStyle(n).fontKerning,dateNumerals:getComputedStyle(d).fontVariantNumeric,headingKerning:getComputedStyle(h).fontKerning}})()');
+  assert.ok(typography.nameKerning==="normal"&&typography.headingKerning==="normal"&&typography.dateNumerals.includes("tabular-nums"),"Editorial type roles "+JSON.stringify(typography));
+  evidence.push({width,typography});
   console.log('LOCAL_EDITORIAL_MEASUREMENT', JSON.stringify({width,measured}));
   const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));

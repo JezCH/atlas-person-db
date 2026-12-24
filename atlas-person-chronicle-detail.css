@@ -1288,3 +1288,17 @@
     font-size: 16px;
   }
 }
+
+/* EDITORIAL-TYPE-II — the chronicle title and chapter headings are
+ * inscriptions; factual dates and readable prose retain separate roles. */
+#personMainDetail .person-chronicle-identity h2 {
+  font-kerning: normal;
+  letter-spacing: -.018em;
+}
+#personMainDetail .person-chronicle-section h3 small {
+  color: var(--atlas-text-secondary);
+}
+#personMainDetail .person-chronicle-activity .person-activity-period-display {
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-petain-20261017:1915-second-army:v2",
+  "person": {
+    "canonical_name_en": "Philippe Pétain",
+    "display_name_ko": "필리프 페탱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Commander of French Second Army",
+    "role_display_name_ko": "프랑스 제2군 사령관",
+    "start_year": 1915,
+    "start_month": 6,
+    "start_day": 21,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1916,
+    "end_month": 5,
+    "end_day": 1,
+    "end_certainty": "approximate",
+    "end_calendar": "gregorian",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "National Archives record Second Army command from 21 June 1915; also directed defense at Verdun from 25–26 Feb 1916. By 2 May 1916 Nivelle succeeded him in direct Second Army command. 1 May 1916 end is an approximate last-full-day transition, NOT precise death/other reign; no separate new polity. Activity domain emphasis: military."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archives nationales — Pétain person authority record",
+      "canonical_url": "https://rdf.archives-nationales.culture.gouv.fr/garance/entities/agent/051652/",
+      "citation_text": "French National Archives chronology establishes Second Army from 21 June 1915, Verdun 25 February 1916, commander-in-chief 15 May 1917 and 1920, 1925 later career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Mémorial de Verdun — The Battle of Verdun",
+      "canonical_url": "https://memorial-verdun.fr/en/ressources/la-bataille-de-verdun",
+      "citation_text": "Memorial describes Pétain commanding Verdun defense in February 1916 until early May 1916, succeeded by Nivelle."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "필리프 페탱",
+      "url": "https://namu.wiki/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Current live exact polity UUID b138f5e4-ff83-40f6-bdb1-83b08c0256cb programmatically extracted. No new polity or place. Existing governance context boundaries preserved."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-petain-20261017:1915-second-army:v1",
+    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2526. Current live existing Person UUID 46826175-e985-4e8a-ad85-2b01e2fdc088; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim."
+  }
+}

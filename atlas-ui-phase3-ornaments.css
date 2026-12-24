@@ -273,11 +273,11 @@
 }
 
 /* EDITORIAL-IDENTITY-II — a single cartographic monogram, not layered ornament.
- * Same 34px shell slots, original text fallback, no new image requests.
+ * Same 34px shell slots, original text fallback, local packaged SVG.
  * Drawn as a neutral precision seal: meridian, index ticks, letter A.
  * The historical rosette remains available for the other ornament primitives. */
 .atlas-ornament-v3 .atlas-o-shell-signet::before {
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2215%22%20stroke%3D%22%23b7a27b%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M18%201v5m0%2024v5M1%2018h5m24%200h5%22%20stroke%3D%22%23d9c59a%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M9.5%2026.5%2018%208.5l8.5%2018M13%2020h10%22%20stroke%3D%22%23e5d6b7%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M5.8%2018h4.3m15.8%200h4.3%22%20stroke%3D%22%23b7a27b%22%20stroke-width%3D%221.1%22%2F%3E%3C%2Fsvg%3E");
+  background-image:url("./assets/ui-ornaments/atlas-identity-seal.svg");
   background-size:contain;
 }
 .atlas-ornament-v3 .atlas-o-shell-signet > span {

@@ -1,0 +1,66 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-civ11-20261016:john-calvin-geneva-1536-1538:v2",
+  "person": {
+    "canonical_name_en": "John Calvin",
+    "display_name_ko": "장 칼뱅",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-16",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "8fb963f3-8941-4c35-857b-23c55b2b6cdd",
+    "canonical_name_en": "Republic of Geneva",
+    "display_name_ko": "제네바 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Early Geneva Protestant reformer and preacher",
+    "role_display_name_ko": "제네바 초기 종교개혁가·설교자",
+    "start_year": 1536,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "end_year": 1538,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "First Geneva period 1536–1538, Calvin preached and led early Protestant reforms with Guillaume Farel after 1536 arrival, until expulsion in April 1538. Distinct from his second 1541–1564 Geneva activity; his Strasbourg exile was 1538–1541, not part of either Geneva rail."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Internet Encyclopedia of Philosophy — John Calvin",
+      "canonical_url": "https://iep.utm.edu/john-calvin/",
+      "citation_text": "Calvin served in Geneva from 1536 until expulsion in April 1538, then resided Strasbourg until being recalled to Geneva 1541."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-09-08",
+      "document_title": "장 칼뱅",
+      "url": "https://namu.wiki/w/%EC%9E%A5%20%EC%B9%BC%EB%B1%85"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Current live exact polity UUID 8fb963f3-8941-4c35-857b-23c55b2b6cdd programmatically extracted. No new polity or place. Existing governance context boundaries preserved."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-civ11-20261016:john-calvin-geneva-1536-1538:v1",
+    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2512. Current live existing Person UUID e321ced7-1d39-485f-bce7-69db19816417; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim."
+  }
+}

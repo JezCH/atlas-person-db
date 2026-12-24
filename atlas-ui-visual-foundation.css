@@ -869,3 +869,20 @@ textarea:focus {
   .workspace-shell .sidebar .sidebar-foot { display:none; }
   .workspace-shell .main-area { padding:18px clamp(24px,3vw,56px) 40px; }
 }
+
+/* EDITORIAL-TYPE-II — exhibition titles and reading text use different
+ * existing font roles. No downloaded fonts, no change to the navigation grid. */
+.workspace-shell .topbar h1 {
+  font-family: var(--atlas-font-inscription, var(--atlas-font-display, Georgia, serif));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  font-kerning: normal;
+}
+.workspace-shell .topbar .eyebrow {
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1.4;
+}
