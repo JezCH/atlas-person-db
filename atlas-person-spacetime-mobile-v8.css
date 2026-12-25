@@ -562,3 +562,10 @@
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item strong { font-size: 13px; overflow-wrap: anywhere; }
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item small { font-size: 11px; }
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item:focus-visible { outline: 2px solid var(--atlas-focus-ring); outline-offset: -2px; }
+
+/* Caption width follows shared measured allocation, not the obsolete 150px cap. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-activity-glyph { max-width: none; }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-connector {
+  position: absolute; height: 1px; transform: translateY(-50%); pointer-events: none;
+  background: currentColor; opacity: .38; color: var(--atlas-text-secondary); z-index: 4;
+}
