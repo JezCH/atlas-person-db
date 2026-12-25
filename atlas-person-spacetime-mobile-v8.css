@@ -269,7 +269,9 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-axis span {
-    font-size: 9px;
+    font-size: 10px;
+    right: 4px;
+    letter-spacing: 0;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-axis span.is-major {
@@ -291,9 +293,9 @@
    * text shrink, separate name strip, or historical displacement. */
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-activity-glyph {
-    height: 19px;
-    padding: 2px 4px;
-    font-size: 8px;
+    height: 20px;
+    padding: 2px 5px;
+    font-size: 10px;
   }
 
   /* Sidecar hierarchy: minimap before inspector, selection expands inspector. */

@@ -199,6 +199,13 @@ try{
    const reading=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),labels=[...m.querySelectorAll(".spacetime-track-label")],over=m.querySelector("#spacetimeNameOverflow"),mini=m.querySelector("#spacetimeMinimapPanel");return {labels:labels.map(l=>({size:parseFloat(getComputedStyle(l).fontSize),height:l.getBoundingClientRect().height,width:l.clientWidth,scroll:l.scrollWidth})),overflowOrder:Number(getComputedStyle(over).order),miniOrder:Number(getComputedStyle(mini).order),overflowSummary:getComputedStyle(over.querySelector("summary")).minHeight}})()');
    assert.ok(reading.labels.length>0 && reading.labels.every(l=>l.size>=14&&l.height>=21&&l.scroll<=l.width+1),'Full readable label geometry '+width+' '+JSON.stringify(reading));
    if(width<=412)assert.ok(reading.overflowOrder<reading.miniOrder&&parseFloat(reading.overflowSummary)>=44,'Dense names must precede minimap');
+   const captions=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),names=[...m.querySelectorAll(".spacetime-track-label")],polities=[...m.querySelectorAll(".spacetime-activity-glyph")],overlap=(a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top};return {cross:polities.reduce((n,p)=>n+names.filter(a=>overlap(a,p)).length,0),within:polities.reduce((n,p,i)=>n+polities.slice(i+1).filter(q=>overlap(p,q)).length,0)}})()');
+   assert.equal(captions.cross,0,'Political captions must not cover names '+width);
+   assert.equal(captions.within,0,'Political captions must not cover each other '+width);
+   if(width<=412){
+    const ticks=await ev('(()=>{const axis=document.querySelector(".spacetime-year-axis"),a=axis.getBoundingClientRect();return [...axis.querySelectorAll("span")].every(s=>{const r=s.getBoundingClientRect();return r.left>=a.left-1&&r.right<=a.right+1&&!!s.title})})()');
+    assert.ok(ticks,'Mobile years must fit without losing era metadata');
+   }
    assert.ok(world.eraGradient.includes("187, 164, 122"),'Missing editorial era line');
    evidence.push({width,world});
    const worldImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});

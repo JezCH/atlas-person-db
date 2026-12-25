@@ -230,3 +230,24 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.match(mobile, /\.spacetime-overflow-person \{\s*min-height: 44px;/);
   assert.match(view, /현재 화면의 추가 인물/);
  });
+
+ test("Shared caption allocation never obscures a Person name or another political caption", () => {
+  const begin = view.indexOf("  function selectActivityCaptions(");
+  const end = view.indexOf("  function renderActivityGlyphs(",begin);
+  const select = new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const rect = (left,top,width=48,height=20) => ({left,top,right:left+width,bottom:top+height});
+  const row = (id,area,priority=2,personId=id,activityId=id) => ({personId,activityId,labelText:"polity",bandCode:"europe",selected:priority<2,priority,rect:area,html:id});
+  const rows = [
+    row("name collision",rect(20,10)),
+    row("selected",rect(90,50),0),
+    row("overlapping caption",rect(100,55)),
+    row("outside",rect(175,80)),
+    row("free",rect(20,90),2,"free"),
+    row("repeated ordinary person",rect(90,90),2,"free","different activity"),
+    row("selected duplicate slice",rect(20,130),0,"selected","selected")
+  ];
+  const selected = select(rows,[rect(10,10,70,22)],{visible_left:0,visible_top:0,visible_width:200,visible_height:160},engine);
+  assert.deepEqual(selected.map(x=>x.html),["selected","free"]);
+  assert.match(view,/renderActivityGlyphs\(segmentTracks, state\.projection, state\.contentWidth, state\.lodWeights\.activities, state\.presentation, state\.meanwhileOrdinal, labelPack, cullRect\)/);
+  assert.match(view,/renderRails\(segmentTracks, state\.projection, state\.contentWidth/);
+ });
