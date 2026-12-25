@@ -543,6 +543,138 @@
         "reviewed_notes": "Cesare Beccaria was a Milanese jurist, economist, and leading figure of the Milanese Enlightenment. ATLAS bounds his principal published intellectual activity from 1762, when his first economic essay on the monetary disorders of the State of Milan appeared, through 1770, when he published Ricerche intorno alla natura dello stile, identified by Treccani as his last publication. His influential Dei delitti e delle pene was written in 1763–1764 and published in 1764. From 1768 he also held the chair of political economy at Milan's Scuole Palatine, and from 1771 his career shifted into Habsburg public administration. The Duchy of Milan under Austrian Habsburg rule is the historically specific local context; the Habsburg Monarchy is the overarching representative polity for this intellectual activity. Preserve Milan's institutions and the local Enlightenment context; this does not abolish its distinct political offices or retroject the Austrian Empire founded in 1804. His later administrative career is retained as context rather than extending this intellectual_activity to his death in 1794.",
         "add_source_links": []
       }
+    },
+    {
+      "case_id": "berthelsen-danish-greenland-editor",
+      "type": "rewrite_activity",
+      "activity_id": "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+      "baseline_before": {
+        "person_id": "0ae0db3e-f655-4b76-a552-82a5bbcd3097",
+        "role_id": "27d26d2f-f4c0-4d8d-8fd9-0ec9d2e65baa",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1861,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1861,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+        "person_id": "0ae0db3e-f655-4b76-a552-82a5bbcd3097",
+        "role_id": "27d26d2f-f4c0-4d8d-8fd9-0ec9d2e65baa",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1861,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "c117fb82-4943-40d6-bc2d-740f0665665a",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1861,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Rasmus Berthelsen (1827–1901), Greenlandic educator, poet and first editor of Atuagagdliutit. Library of Congress specifies editor 1861–1874. West Greenland community context, not a sovereign polity or government role. During this interval Greenland was a colony under Danish administration (after the 1814 separation of Denmark and Norway, before incorporation into Denmark in 1953). Denmark is the overarching contemporary representative polity; retain West Greenland Kalaallit identity, Inuit-language journalism, the colonial setting, and the existing activity role. This is not a claim that Greenland was an integral Danish province in 1861 or that the editor was a Danish government officer.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "aron-danish-greenland-art",
+      "type": "rewrite_activity",
+      "activity_id": "bb90ad5d-958f-45b1-a98a-f05549ff91f9",
+      "baseline_before": {
+        "person_id": "82b977da-7843-471e-8768-82603a5b4ebb",
+        "role_id": "f5e9757d-ffe6-4017-9939-d0eddba8ac43",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1858,
+        "activity_end": 1869,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1858,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1869,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "bb90ad5d-958f-45b1-a98a-f05549ff91f9",
+        "person_id": "82b977da-7843-471e-8768-82603a5b4ebb",
+        "role_id": "f5e9757d-ffe6-4017-9939-d0eddba8ac43",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1858,
+        "activity_end": 1869,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "c117fb82-4943-40d6-bc2d-740f0665665a",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1858,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1869,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Aalut Kangermiu (1822–1869), Inuit artist and storyteller in Kangeq, West Greenland. Dated cultural activity follows the 1858 request for collecting stories and drawings through death in 1869; start approximate. Kalaallit here is an ethnocultural community under colonial administration, not independent state or an assertion of political office. Denmark is the overarching contemporary representative polity for the documented West Greenland cultural activity. Keep Kalaallit culture, local place and historical colonial context; the correction does not redefine the artist's ethnicity, cultural identity or Greenland's constitutional status.",
+        "add_source_links": []
+      }
     }
   ],
   "stage2_assertions": [],
@@ -716,9 +848,58 @@
         ],
         "chronology_claim_count": 0,
         "description_count": 0
+      },
+      {
+        "activity_id": "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+        "content_hash": "4196974ea7ca25e15b560886e2e79d5b22d640ff4989e2a000368df509e5ca56",
+        "source_links": [
+          {
+            "source_id": "78f2771f-b7b1-4c85-b327-b1cab044beb4",
+            "source_locator_key": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland"
+          },
+          {
+            "source_id": "a216321e-4ccb-40b0-bb5a-a1590899e90f",
+            "source_locator_key": "https://biografiskleksikon.lex.dk/Rasmus_Berthelsen"
+          },
+          {
+            "source_id": "c814abdc-20d7-447b-acf8-e76e6c01b0cd",
+            "source_locator_key": "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/"
+          }
+        ],
+        "review_sources": [
+          "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/",
+          "https://guides.loc.gov/danish-newspapers/newspapers-from-the-faroes-and-greenland"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "bb90ad5d-958f-45b1-a98a-f05549ff91f9",
+        "content_hash": "22525d137a0641b673a2f4cbd93e99e15d592d2bd722e701b183b5618470506f",
+        "source_links": [
+          {
+            "source_id": "78f2771f-b7b1-4c85-b327-b1cab044beb4",
+            "source_locator_key": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland"
+          },
+          {
+            "source_id": "9ad1fceb-4b67-4186-94c5-fc5605b0311d",
+            "source_locator_key": "https://www.nuukkunstmuseum.com/en/200-years-aalut-kangermiu-1822-1869/"
+          },
+          {
+            "source_id": "f0d8e71a-168f-47a7-9594-1541de8a625d",
+            "source_locator_key": "https://www.inuitartfoundation.org/profiles/artist/Aron-of-Kangeq"
+          }
+        ],
+        "review_sources": [
+          "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/",
+          "https://guides.loc.gov/danish-newspapers/newspapers-from-the-faroes-and-greenland",
+          "https://www.nuukkunstmuseum.com/en/200-years-aalut-kangermiu-1822-1869/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
       }
     ],
-    "scope": "Eight existing Activity UUIDs, 17 original normalized source links. All count deltas zero; only owner and notes change. No retirements, source additions/deletions or geometry changes. Check exact live content/links, target historical scope and relation/spatial compatibility before protected rollback-only preflight. #3165/#3167/#3168 are closed superseded; do not reopen.",
+    "scope": "Ten existing Activity UUIDs, 23 original normalized Activity-source links. All count deltas zero; only owner and notes change. No retirement, new IDs, source additions/deletions or geometry changes. Exact live owner scope, content, sources and spatial compatibility require protected rollback-only preflight. #3165/#3167/#3168 remain closed superseded. Do not apply without all governing release gates.",
     "parent_scope_adjudication": {
       "roman_empire": {
         "target_uuid": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
@@ -757,6 +938,24 @@
           "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/constitution-of-the-german-empire-april-16-1871",
           "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/"
         ]
+      },
+      "greenland": {
+        "old": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+        "target": "c117fb82-4943-40d6-bc2d-740f0665665a",
+        "reviewed_source_owner_activities": 3,
+        "proposed_rewrites": [
+          "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+          "bb90ad5d-958f-45b1-a98a-f05549ff91f9"
+        ],
+        "retained_pending_context": {
+          "activity_id": "788c23eb-b30f-42ed-bd21-3fc9d512dd15",
+          "content_hash": "e0c1f5c6bbde039c192009fdcf4147bf51b3c02f4cf59f0b6cdf97af8ff42ac9",
+          "reason": "Hans Hendrik's career involved expeditions of multiple countries and periods among the Inughuit; do not relabel the entire career as service for Denmark merely because Greenland was his origin. Compare individual expedition activities/context representation.",
+          "sources": [
+            "https://www.biographi.ca/en/bio/hans_hendrik_11E.html"
+          ]
+        },
+        "historical_scope": "Danish-Norwegian Greenland bec4c7f9-8253-493c-adbb-abf367d3fead is archived for Egede 1721–1736, not a target for 19th-century records. Actual Denmark existing target; no fabricated distinct colony identity or retirement. If current catalog has a more appropriate actual historical Danish colonial owner and role requires it, stop for review."
       }
     }
   }
