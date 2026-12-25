@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:al-mutanabbi:representative:v1",
+  "person": {
+    "canonical_name_en": "Al-Mutanabbi",
+    "display_name_ko": "알무타나비",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Hamdanid Dynasty",
+    "display_name_ko": "함단 왕조",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Court poet of Sayf al-Dawla in Aleppo",
+    "role_display_name_ko": "시인·사이프 알다울라의 알레포 궁정 시인",
+    "start_year": 948,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 957,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "915–965. Nine-year patronage under the Hamdanid emir of Aleppo, 948–957, documented by Cambridge and Brill scholarship. The Hamdanids were a distinct effective regional ruling power, not simply an Abbasid court department. No claim of sovereignty over the whole caliphate or poet's residence throughout life."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Andreas Hamori — The Composition of Mutanabbī's Panegyrics to Sayf al-Dawla",
+      "canonical_url": "https://www.degruyterbrill.com/document/isbn/9789004663077/html",
+      "citation_text": "Analyzes 22 principal panegyrics written for the Hamdanid court in Aleppo during 948–956."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge History of Arabic Literature — Abbasid Belles Lettres",
+      "canonical_url": "https://www.cambridge.org/core/publications/collections/cambridge-histories/listing?pageNum=862",
+      "citation_text": "Chapter extract dates his nine years at Sayf al-Dawlah's Aleppo court from 948 to 957."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Islam Museum — Al-Mutanabbi joins Sayf al-Dawla at Aleppo, 337/948",
+      "canonical_url": "https://islam.museum/en/event/mutanabbi-aleppo-sayf-337/",
+      "citation_text": "Cites Encyclopaedia of Islam, documenting appointment in 948 and nine-year stay."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Full current public polity catalogue screened for exact and alternative names. Historical political actor supported by sources. Resolve canonical duplicate/retirement gate; no invented coordinates. Spatial binding requires separate review."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SSS/SS/S approved registration cohort, not A waitlist",
+    "production_screen": "Fresh 2661 live identity records, English/Korean aliases no exact match.",
+    "source_review": "Scholarly and institutional web sources directly checked on 2026-12-25; no invented personal dates.",
+    "namuwiki_review": "Indexed name variants show an Al-Ma'arri/Arabic poetry navigation link [[알 무타나비]], but no independent exact-person article verified; related navigation only, do not assert a redlink as an article. https://d.namu.moe/w/%EC%95%8C%EB%A7%88%EC%95%84%EB%A6%AC"
+  }
+}
