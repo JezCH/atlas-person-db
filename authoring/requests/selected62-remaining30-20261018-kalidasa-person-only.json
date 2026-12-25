@@ -58,6 +58,7 @@
     "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%B9%BC%EB%A6%AC%EB%8B%A4%EC%82%AC",
     "production_screen": "NOT_PERFORMED_USER_PROHIBITED",
     "apply_gate": "No Apply/merge. Fresh current Person/alias and existing timeline disposition preflight after restoration; preserve existing identity and chronology HOLD.",
-    "reconciliation_20261225": "Original approved non-timeline Person-only request; exact canonical identity query absent; preserve chronology_unresolved, no Activity or polity inference. Central Sanskrit University source directly reconfirmed competing chronology."
+    "reconciliation_20261225": "Original approved non-timeline Person-only request; exact canonical identity query absent; preserve chronology_unresolved, no Activity or polity inference. Central Sanskrit University source directly reconfirmed competing chronology.",
+    "transport_recovery_20261225": "Original #2549 Apply 51796463625 failed before writer: deployed runtime advanced beyond authoring SHA; no writes. Retry only these four unchanged immutable request identities using current main and standard protected authoring. No semantic fields changed."
   }
 }
