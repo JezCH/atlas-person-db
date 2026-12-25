@@ -17,11 +17,12 @@
     "canonical_name_en": "Russian State",
     "display_name_ko": "러시아국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "fd26fad7-b0d3-4eae-895b-ca14d95ec744"
   },
   "activity": {
     "relation_type": "governs",
-    "period_basis": "de_facto_power",
+    "period_basis": "de_facto_rule",
     "role": "Supreme Ruler",
     "role_display_name_ko": "최고통치자",
     "start_year": 1918,
@@ -78,6 +79,7 @@
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%BD%9C%EC%B0%A8%ED%81%AC",
     "apply_gate": "Original 2026-10-20 user-selected cohort; 2026-12-25 user requests completion of unapplied PRs. Public identity screen excludes exact English-name matches, and the original Antonov request is already applied and deliberately not replayed. Apply only after current canonical protected preflight and CI; preserve all specific historical approval and safety gates.",
     "review_checkpoint": "https://github.com/JezCH/atlas-person-db/issues/1374#issuecomment-6270116498",
-    "authorization": "User 2026-10-20 KST approved all four, including Antonov; draft only under standing no-Production restriction."
+    "authorization": "User 2026-10-20 KST approved all four, including Antonov; draft only under standing no-Production restriction.",
+    "recovery_20261225": "Authoring Apply #51788198238 blocked only this request with HUMAN_AUTHORING_PERIOD_BASIS_UNRESOLVED; use existing de_facto_rule (72 governs Activities in public projection) and exact live Russian State UUID. Keep request ID and all historical content unchanged. Do not replay Denikin or Yudenich."
   }
 }
