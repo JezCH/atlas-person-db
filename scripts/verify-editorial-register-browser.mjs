@@ -88,9 +88,9 @@ try{
  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text)+"\nExpression: "+expression.slice(0,240));return r.result.value;};
  const wait=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timeout: '+expression);};
  await call('Page.enable');
- for(const width of [1600,1440,1240,1101,1100,768,390]){
-  const height=width===390?844:1000;
-  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
+ for(const width of [1600,1440,1240,1101,1100,768,412,390,360]){
+  const height=width===360?780:width===390?844:width===412?915:1000;
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=412});
   await call('Page.navigate',{url:'about:blank'});
   await call('Page.navigate',{url:origin+'/'});
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length === 12');
@@ -156,7 +156,7 @@ try{
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
   assert.ok(await ev('document.querySelector(".person-register-entry").textContent.includes("이순신")'));
   // Exercise the existing list -> selected Person route, not a recreated DOM.
-  if(width===1440||width===390){
+  if(width===1440||width<=412){
    await ev('document.querySelector(".person-register-entry[data-person-id]").click()');
    await wait('document.querySelector("#personMainDetail:not([hidden]) .person-chronicle-identity h2")?.textContent==="이순신" && document.querySelectorAll("#personMainDetail .person-chronicle-activity").length===2');
    await wait('!!document.querySelector("#personMainDetail > .person-detail-overlay-close")');
@@ -185,7 +185,7 @@ try{
    assert.equal(world.selected,uid(7));
    assert.ok(world.scrollWidth>=world.viewport&&world.bodyWidth<=width+2,'Spacetime page overflow '+width);
    assert.notEqual(world.legend,"none",'Precision disclosure unavailable');
-   if(width===390){
+   if(width<=412){
     assert.ok(world.zoomHeight>=44,'Mobile zoom control target');
     const responsive=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),p=m.querySelector(".spacetime-meanwhile"),n=m.querySelector(".spacetime-panel-links");return {canvasHeight:s.clientHeight,viewportHeight:innerHeight,canvasBeforePanel:!!(s.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING),canvasCount:m.querySelectorAll(".spacetime-scroll").length,inspectorCount:m.querySelectorAll(".spacetime-sticky-inspector").length,targets:[...n.querySelectorAll("button")].map(b=>b.getBoundingClientRect().height)}})()');
     assert.ok(responsive.canvasHeight>=responsive.viewportHeight*.65,'Canvas must use most of the mobile height');
@@ -196,6 +196,9 @@ try{
     await ev('document.querySelector("[data-spacetime-panel-target=canvas]").click()');
     assert.ok(await ev('document.activeElement.classList.contains("spacetime-scroll")'),'Return reaches same canvas');
    }
+   const reading=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),labels=[...m.querySelectorAll(".spacetime-track-label")],over=m.querySelector("#spacetimeNameOverflow"),mini=m.querySelector("#spacetimeMinimapPanel");return {labels:labels.map(l=>({size:parseFloat(getComputedStyle(l).fontSize),height:l.getBoundingClientRect().height,width:l.clientWidth,scroll:l.scrollWidth})),overflowOrder:Number(getComputedStyle(over).order),miniOrder:Number(getComputedStyle(mini).order),overflowSummary:getComputedStyle(over.querySelector("summary")).minHeight}})()');
+   assert.ok(reading.labels.length>0 && reading.labels.every(l=>l.size>=14&&l.height>=21&&l.scroll<=l.width+1),'Full readable label geometry '+width+' '+JSON.stringify(reading));
+   if(width<=412)assert.ok(reading.overflowOrder<reading.miniOrder&&parseFloat(reading.overflowSummary)>=44,'Dense names must precede minimap');
    assert.ok(world.eraGradient.includes("187, 164, 122"),'Missing editorial era line');
    evidence.push({width,world});
    const worldImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
@@ -208,7 +211,7 @@ try{
    fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
    const jump=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),r=m.querySelector("#spacetimeRegionJump"),top=s.scrollTop,zoom=m.querySelector(".spacetime-frame").dataset.spacetimeZoom;r.value="americas";r.dispatchEvent(new Event("change",{bubbles:true}));const band=m.querySelector(".is-macro [data-spacetime-band=americas]"),canvas=s.querySelector(".spacetime-canvas"),expected=Math.max(0,Math.min(s.scrollWidth-s.clientWidth,parseFloat(band.style.left)+parseFloat(band.style.width)/2-(s.clientWidth-canvas.offsetLeft)/2));return {topPreserved:s.scrollTop===top,zoomPreserved:m.querySelector(".spacetime-frame").dataset.spacetimeZoom===zoom,offsetError:Math.abs(expected-s.scrollLeft),optionCount:r.options.length}})()');
    assert.ok(jump.topPreserved&&jump.zoomPreserved&&jump.offsetError<=2&&jump.optionCount>40,'Geographic jump must pan existing camera '+JSON.stringify(jump));
-   if(width===390){
+   if(width<=412){
     await ev('document.querySelector("[data-spacetime-panel-target=minimap]").click()');
     await wait('document.querySelector("#spacetimeMinimapPanel").open && document.querySelector("#spacetimeMinimapCanvas").width>0');
     await ev('document.querySelector("#spacetimeMinimapPanel").open=false');

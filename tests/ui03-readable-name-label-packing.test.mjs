@@ -36,7 +36,7 @@ test("UI-03 P0 increases actual Person name glyphs on desktop/mobile and preserv
   assert.match(desktopLabel, /height: 22px/);
   assert.match(desktopLabel, /font-size: 14px/);
   assert.match(desktopLabel, /line-height: 22px/);
-  assert.match(mobile, /\.spacetime-track-label \{\s*height: 21px;[\s\S]*?font-size: 12px;\s*line-height: 21px/);
+  assert.doesNotMatch(mobile, /\.spacetime-track-label\s*\{/,"Shared 14px/22px canvas owner applies on mobile too");
   assert.match(desktopLabel, /border-left: 2px solid var\(--spacetime-person-domain-edge\)/);
   assert.doesNotMatch(desktopLabel.slice(0,550), /text-overflow: ellipsis/);
 });
@@ -223,3 +223,10 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.ok(result.every(x=>x.y>=111&&x.y<=209));
   assert.match(view,/overlap <= 0\.5/);
 });
+
+ test("Dense mobile names are reachable before auxiliary panels with full-size touch targets", () => {
+  assert.match(mobile, /\.spacetime-name-overflow \{ order: 0; grid-column: 1 \/ -1; \}/);
+  assert.match(mobile, /\.spacetime-minimap-panel \{ order: 3; \}/);
+  assert.match(mobile, /\.spacetime-overflow-person \{\s*min-height: 44px;/);
+  assert.match(view, /현재 화면의 추가 인물/);
+ });

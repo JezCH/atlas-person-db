@@ -1193,8 +1193,7 @@
       labels,
       { width:packingWidth, height:packingHeight },
       {
-        // Reserve the actual 14px inscription width; geometry must cover
-        // rendered text on both desktop and the smaller mobile label.
+        // Reserve the shared 14px inscription width on every viewport.
         // The label engine never adjusts historical Y or the world/camera.
         labelHeight:PERSON_NAME_LABEL_PACK_HEIGHT,
         charWidth:9.4,
@@ -2191,8 +2190,8 @@
       <nav class="spacetime-panel-links" aria-label="시공간 탐색 도구"><button type="button" data-spacetime-panel-target="canvas">표로</button><button type="button" data-spacetime-panel-target="minimap">전체 위치</button><button type="button" data-spacetime-panel-target="inspector">인물 정보</button><button type="button" data-spacetime-panel-target="meanwhile">동시대</button></nav>
       <details id="spacetimeMinimapPanel" class="spacetime-minimap-panel"${minimapOpen ? " open" : ""}><summary>전체 시공간 지도</summary>${renderMinimap()}</details>
       <details id="spacetimeNameOverflow" class="spacetime-name-overflow"${overflowDisclosureWasOpen ? " open" : ""} hidden>
-        <summary>표에 다 담지 못한 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 전체 이름 보기</summary>
-        <p>활동선은 지도에 있습니다. 이름을 선택하면 현재 화면의 해당 활동선과 인물 상세 정보가 강조됩니다.</p>
+        <summary>현재 화면의 추가 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 이름 보기</summary>
+        <p>겹침을 막기 위해 일부 이름만 목록에 표시합니다. 활동선과 역사적 위치는 그대로입니다. 이름을 누르면 해당 인물이 선택됩니다.</p>
         <ul id="spacetimeNameOverflowList" class="spacetime-name-overflow-list"></ul>
       </details>
       ${renderStickyInspector(selectedTrack, navigationItems.length)}
