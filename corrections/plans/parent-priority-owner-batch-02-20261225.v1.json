@@ -154,68 +154,134 @@
       }
     },
     {
-      "case_id": "van-eyck-burgundian-composite-court",
+      "case_id": "bradman-australian-national-team",
       "type": "rewrite_activity",
-      "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+      "activity_id": "82352208-3e50-4d81-9e47-f07268131b5c",
       "baseline_before": {
-        "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
-        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
-        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
-        "activity_start": 1432,
-        "activity_end": 1432,
+        "person_id": "5b92c18a-f67e-4909-a793-cb4a970409de",
+        "role_id": "98714fd6-6f95-4192-aee2-6f56820bcc42",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1948,
+        "activity_end": 1948,
         "confidence": "well_established",
         "chronology_status": "reviewed",
         "legacy_source_key": null,
-        "polity_id": "7cfc86c6-d386-4b5b-b099-b2647cd69b4a",
-        "source_count": 1,
+        "polity_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+        "source_count": 3,
         "observed_public_start": {
-          "year": 1432,
+          "year": 1948,
           "month": null,
           "day": null,
           "granularity": "year",
           "certainty": "exact",
-          "calendar": "unspecified_historical"
+          "calendar": "gregorian"
         },
         "observed_public_end": {
-          "year": 1432,
+          "year": 1948,
           "month": null,
           "day": null,
           "granularity": "year",
           "certainty": "exact",
-          "calendar": "unspecified_historical"
+          "calendar": "gregorian"
         }
       },
       "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
       "after": {
-        "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
-        "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
-        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
-        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
-        "activity_start": 1432,
-        "activity_end": 1432,
+        "activity_id": "82352208-3e50-4d81-9e47-f07268131b5c",
+        "person_id": "5b92c18a-f67e-4909-a793-cb4a970409de",
+        "role_id": "98714fd6-6f95-4192-aee2-6f56820bcc42",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1948,
+        "activity_end": 1948,
         "confidence": "well_established",
         "chronology_status": "reviewed",
         "legacy_source_key": null,
-        "polity_id": "03251aab-6b3b-4889-af00-7733e96926eb",
+        "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
         "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
         "activity_start_detail": {
-          "year": 1432,
+          "year": 1948,
           "month": null,
           "day": null,
           "granularity": "year",
           "certainty": "exact",
-          "calendar": "unspecified_historical"
+          "calendar": "gregorian"
         },
         "activity_end_detail": {
-          "year": 1432,
+          "year": 1948,
           "month": null,
           "day": null,
           "granularity": "year",
           "certainty": "exact",
-          "calendar": "unspecified_historical"
+          "calendar": "gregorian"
         },
         "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
-        "reviewed_notes": "ATLAS uses 1432 as van Eyck's representative Burgundian artistic milestone year. He was in the service of Philip the Good, Duke of Burgundy, and by May 1432 had completed the Ghent Altarpiece left unfinished by his brother Hubert. The artistic milestone occurred in Ghent and his court career spanned Bruges and Lille under the same Burgundian ruler. The wider Burgundian composite polity, rather than the Duchy of Burgundy proper, is the proposed representative owner. The territories retained distinct institutions; this is not a claim of a centralized unitary sovereign state or official contemporary name. Preserve the duke's title, Flemish artistic locality and date. Before release, verify that the existing Burgundian State identity covers Philip's composite possessions as well as Charles's reign; if its intended scope is restricted to a later distinct political entity, STOP and revise this candidate. Do not move Philip's existing ducal office automatically.",
+        "reviewed_notes": "Sir Donald George Bradman (1908–2001) captained the Australian touring side in England in 1948; his final Test was at The Oval, London. UK is the activity venue, not his nationality. For this national-team Activity the representative polity is Australia, the team he actually captained, rather than the country in which the matches were played. Retain England and the Oval as the venue context. This is not a nationality-only assignment of his entire career, and does not alter the representative-year chronology.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "owens-us-olympic-team",
+      "type": "rewrite_activity",
+      "activity_id": "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+      "baseline_before": {
+        "person_id": "ffa434ef-40a3-4869-8441-317ba15b76f3",
+        "role_id": "f2e5d71e-b493-4820-8342-1c5264040211",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1936,
+        "activity_end": 1936,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+        "person_id": "ffa434ef-40a3-4869-8441-317ba15b76f3",
+        "role_id": "f2e5d71e-b493-4820-8342-1c5264040211",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1936,
+        "activity_end": 1936,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "James Cleveland Owens (1913–1980) won four gold medals in the 1936 Berlin Olympics: 100 m, 200 m, long jump, and 4x100 m relay. The historical Germany polity denotes the host in the Nazi period, not Owens' nationality or endorsement of the regime. Year granularity records the Olympic achievement, not his full career. The representative polity for this specific national-team Activity is the United States, whose Olympic team Owens represented, rather than the host country. Retain Berlin and Nazi-era Germany as the event setting and the documented racial discrimination in the United States as historical context; do not infer endorsement of either government.",
         "add_source_links": []
       }
     }
@@ -265,25 +331,146 @@
         "description_count": 0
       },
       {
-        "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
-        "content_hash": "3993f32c583a92c7dca4eb23fd8f9b07c5e490080640b92809582af1713850a0",
+        "activity_id": "82352208-3e50-4d81-9e47-f07268131b5c",
+        "content_hash": "8d8341f2b4cfc76eedc8e931df3ba00c7c780f534f628b29b9fb3bebaff8e7cc",
         "source_links": [
           {
-            "source_id": "c94bc2f7-ab5e-4e37-b44b-159da80dffd0",
-            "source_locator_key": "https://www.nationalgallery.org.uk/paintings/catalogues/campbell-1998/jan-van-eyck"
+            "source_id": "b41229e0-7db5-42a1-b82d-9fc0fcf91539",
+            "source_locator_key": "https://www.slsa.sa.gov.au/bradmans-biography"
+          },
+          {
+            "source_id": "ea09372d-011f-4fc7-ab6c-df8fd5d64e8d",
+            "source_locator_key": "https://sahof.org.au/hall-of-fame-member/donald-bradman/"
+          },
+          {
+            "source_id": "f8a1ab24-ee7b-4a2d-a1ae-5d1700095d5b",
+            "source_locator_key": "https://adbonline.anu.edu.au/biography/bradman-sir-donald-george-don-32376"
           }
         ],
         "review_sources": [
-          "https://www.metmuseum.org/essays/jan-van-eyck-ca-1390-1441",
-          "https://www.metmuseum.org/fr/essays/burgundian-netherlands-court-life-and-patronage",
-          "https://www.cambridge.org/core/books/abs/charles-the-bold-in-italy-14671477/introduction/9C185AE648F4F2486CC9A47A404F6EAC",
-          "https://www.jstor.org/stable/j.ctt3fhv47"
+          "https://sahof.org.au/award-winner/1948-the-invincibles-cricket/",
+          "https://digital-classroom.nma.gov.au/learning-modules/australia-federation-defining-moments-1901-present/54-1929-don-bradman-australias-greatest-cricketer"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+        "content_hash": "3e2de2601b4e23b6753684aada972e402c195238942ee607b6a6f578e985c62a",
+        "source_links": [
+          {
+            "source_id": "6f8f6fbe-9da5-4500-a0bf-59a08acd0af5",
+            "source_locator_key": "https://postalmuseum.si.edu/exhibition/playing-to-win-the-olympics/jesse-owens-at-the-1936-summer-olympics"
+          },
+          {
+            "source_id": "7361d38e-2258-4241-959f-56510126d219",
+            "source_locator_key": "https://www.ushmm.org/exhibition/olympics/?content=aa_athletes&lang=en"
+          },
+          {
+            "source_id": "82f07bd9-cab1-480c-934d-b7d1104a965f",
+            "source_locator_key": "https://www.teamusa.com/hall-of-fame/hall-of-fame-members/jesse-owens"
+          }
+        ],
+        "review_sources": [
+          "https://encyclopedia.ushmm.org/content/en/article/the-nazi-olympics-berlin-1936-african-american-voices-and-jim-crow-america",
+          "https://www.teamusa.com/hall-of-fame/hall-of-fame-members/jesse-owens",
+          "https://library.osu.edu/1936-olympics"
         ],
         "chronology_claim_count": 0,
         "description_count": 0
       }
     ],
     "archived_semantic_tuple_collision_count": 0,
-    "scope": "Three proposed owner-only rewrites plus appended contextual notes. Five existing normalized Activity-source links. No new identity, retirement, geometry, source changes, or release authorization. Van Eyck additionally requires historical target scope confirmation; no automated apply based on parser pass. Preserve original exact notes as prefix."
+    "scope": "Four existing-owner candidate operations, ten original normalized Activity-source links, original notes retained as exact prefix with actual representative context appended. Van Eyck is separately held outside operations; do not accidentally apply. All dates, granularity, roles, relations, UUIDs preserved, no retirement, source or geometry change. No live DB execution or release authorization. Current exact before-state and target scope required.",
+    "held_candidates": [
+      {
+        "status": "HOLD_TARGET_SCOPE_UNCONFIRMED_NOT_AN_EXECUTION_OPERATION",
+        "reason": "Existing Burgundian State direct activity only Charles the Bold 1467–1477. Need historical catalog scope evidence for Philip the Good in 1432; preserve current owner until verified. Text stop condition in an executable candidate is not a machine-enforced guard, so remove it from operations.",
+        "prior_candidate": {
+          "case_id": "van-eyck-burgundian-composite-court",
+          "type": "rewrite_activity",
+          "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+          "baseline_before": {
+            "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
+            "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+            "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+            "activity_start": 1432,
+            "activity_end": 1432,
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "polity_id": "7cfc86c6-d386-4b5b-b099-b2647cd69b4a",
+            "source_count": 1,
+            "observed_public_start": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            },
+            "observed_public_end": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            }
+          },
+          "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+          "after": {
+            "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+            "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
+            "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+            "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+            "activity_start": 1432,
+            "activity_end": 1432,
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "polity_id": "03251aab-6b3b-4889-af00-7733e96926eb",
+            "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+            "activity_start_detail": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            },
+            "activity_end_detail": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            },
+            "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+            "reviewed_notes": "ATLAS uses 1432 as van Eyck's representative Burgundian artistic milestone year. He was in the service of Philip the Good, Duke of Burgundy, and by May 1432 had completed the Ghent Altarpiece left unfinished by his brother Hubert. The artistic milestone occurred in Ghent and his court career spanned Bruges and Lille under the same Burgundian ruler. The wider Burgundian composite polity, rather than the Duchy of Burgundy proper, is the proposed representative owner. The territories retained distinct institutions; this is not a claim of a centralized unitary sovereign state or official contemporary name. Preserve the duke's title, Flemish artistic locality and date. Before release, verify that the existing Burgundian State identity covers Philip's composite possessions as well as Charles's reign; if its intended scope is restricted to a later distinct political entity, STOP and revise this candidate. Do not move Philip's existing ducal office automatically.",
+            "add_source_links": []
+          }
+        },
+        "archived_evidence": {
+          "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+          "content_hash": "3993f32c583a92c7dca4eb23fd8f9b07c5e490080640b92809582af1713850a0",
+          "source_links": [
+            {
+              "source_id": "c94bc2f7-ab5e-4e37-b44b-159da80dffd0",
+              "source_locator_key": "https://www.nationalgallery.org.uk/paintings/catalogues/campbell-1998/jan-van-eyck"
+            }
+          ],
+          "review_sources": [
+            "https://www.metmuseum.org/essays/jan-van-eyck-ca-1390-1441",
+            "https://www.metmuseum.org/fr/essays/burgundian-netherlands-court-life-and-patronage",
+            "https://www.cambridge.org/core/books/abs/charles-the-bold-in-italy-14671477/introduction/9C185AE648F4F2486CC9A47A404F6EAC",
+            "https://www.jstor.org/stable/j.ctt3fhv47"
+          ],
+          "chronology_claim_count": 0,
+          "description_count": 0
+        }
+      }
+    ]
   }
 }
