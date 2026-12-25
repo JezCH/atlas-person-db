@@ -1,15 +1,19 @@
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+const { normalizeStage2AssertionOperation } = createRequire(import.meta.url)("../server/atlas-correction-v2-stage2-assertions.js");
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const digest=/^sha256:[0-9a-f]{64}$/;
 const keys=["activities","activity_sources","chronology_claims","relationship_descriptions","polity_relations","polity_relation_sources","sources","polity_sources","governance_contexts","governance_context_names","governance_periods","governance_sources","designations","designation_names","designation_sources","identity_relations","identity_relation_sources"];
-const allowed=new Set(["rewrite_activity","split_activity","assert_source","assert_polity_designation"]);
+const allowed=new Set(["rewrite_activity","split_activity","assert_source","assert_polity_designation","relink_polity_designation"]);
 const ensure=(ok,code)=>{if(!ok)throw Error("PREFLIGHT_V2_"+code);};
 const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 const arr=x=>Array.isArray(x)?x:[];
 const same=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
 const unique=a=>new Set(a).size===a.length;
+const canonical=x=>Array.isArray(x)?x.map(canonical):obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+const equal=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 const signature=o=>o.type+":"+(o.activity_id??o.decision_id);
 const zero=()=>Object.fromEntries(keys.map(k=>[k,0]));
 const links=b=>arr(b?.normalized_source_links);
@@ -43,7 +47,7 @@ export function validateCandidate(r,p){
     const referenced=new Set(designations.flatMap(o=>arr(o.exact_after?.source_links).map(l=>l.source_id)));
     ensure(p.stage2_assertions.filter(o=>o.type==="assert_source").every(o=>referenced.has(o.exact_after?.source?.id)),"UNRELATED_SOURCE");
   }
-  ensure(ops.every(o=>allowed.has(o.type))&&p.operations.every(o=>["rewrite_activity","split_activity"].includes(o.type))&&p.stage2_assertions.every(o=>["assert_source","assert_polity_designation"].includes(o.type))&&unique(ops.map(signature)),"OPERATION_SCOPE");
+  ensure(ops.every(o=>allowed.has(o.type))&&p.operations.every(o=>["rewrite_activity","split_activity"].includes(o.type))&&p.stage2_assertions.every(o=>["assert_source","assert_polity_designation","relink_polity_designation"].includes(o.type))&&unique(ops.map(signature)),"OPERATION_SCOPE");
   const delta=zero(), newIds=[];
   const add=t=>{ensure(!arr(t?.replace_source_links).length,"SOURCE_REPLACEMENT");const a=arr(t?.add_source_links);ensure(a.every(l=>uuid.test(l.source_id)&&typeof l.source_locator_key==="string"&&l.source_locator_key.length>0)&&unique(a.map(l=>l.source_id)),"ADDITIONS");return a.length;};
   for(const o of p.operations){
@@ -63,9 +67,19 @@ export function validateCandidate(r,p){
     }
   }
   ensure(unique(newIds),"FRAGMENT_DUPLICATE");
+  const designationIds=p.stage2_assertions.filter(a=>a.type==="assert_polity_designation"||a.type==="relink_polity_designation").map(a=>a.exact_after?.designation?.id);
+  ensure(unique(designationIds),"DESIGNATION_DUPLICATE");
   for(const a of p.stage2_assertions){
     ensure(typeof a.decision_id==="string"&&a.decision_id.length>0,"DECISION");
     if(a.type==="assert_source"){ensure(uuid.test(a.exact_after?.source?.id)&&a.exact_before?.source_absent_id===a.exact_after.source.id,"SOURCE_ID");delta.sources++;}
+    else if(a.type==="relink_polity_designation"){
+      // Restrict this new preflight profile to an owner-only designation move
+      // accompanying an explicitly targeted Activity owner move. The canonical
+      // writer validates exact dates, names and provenance, and all deltas are zero.
+      const n=normalizeStage2AssertionOperation(a,1);
+      const from=n.exact_before.designation.polity_id,to=n.exact_after.designation.polity_id;
+      ensure(r.activity_ids.length>0&&p.operations.some(o=>o.type==="rewrite_activity"&&o.baseline_before?.polity_id===from&&o.after?.polity_id===to),"DESIGNATION_RELINK_TARGETS");
+    }
     else{const d=a.exact_after;ensure(uuid.test(d?.designation?.id)&&a.exact_before?.designation_absent_id===d.designation.id&&Array.isArray(d.names)&&d.names.length>0&&Array.isArray(d.source_links)&&d.source_links.length>0,"DESIGNATION");delta.designations++;delta.designation_names+=d.names.length;delta.designation_sources+=d.source_links.length;}
   }
   ensure(keys.every(k=>delta[k]===r.expected_count_delta[k]),"PLAN_DELTA");
@@ -84,6 +98,9 @@ export function validateResponse(r,p,x){
     else if(o.type==="split_activity"){
       ensure(o.exact_before?.activity?.id===o.activity_id&&o.survivor_fragment?.activity?.id===o.activity_id&&same(arr(o.new_fragments).map(f=>f.activity?.id),candidate.fragments.filter(f=>!f.survivor).map(f=>f.activity_id)),"RESPONSE_FRAGMENTS");
       preserve(o.exact_before,o.survivor_fragment);for(const f of o.new_fragments)preserve(o.exact_before,f);
+    }else if(o.type==="relink_polity_designation"){
+      const expected=normalizeStage2AssertionOperation(candidate,1),actual=normalizeStage2AssertionOperation(o,1);
+      ensure(equal(expected,actual),"RESPONSE_DESIGNATION_RELINK_DRIFT");
     }else{const field=o.type==="assert_source"?"source":"designation";ensure(o.exact_after?.[field]?.id===candidate.exact_after[field].id,"RESPONSE_ASSERTION_ID");if(r.activity_ids.length===0&&field==="designation"){ensure(o.exact_after.designation.polity_id===candidate.exact_after.designation.polity_id,"RESPONSE_DESIGNATION_TARGET");}}
   }
   return {marker:x.marker,dry_run:true,committed:false,replay:false,deployment_sha:x.deployment_sha,exact_live_snapshot_digest:x.exact_live_snapshot_digest,manifest_sha256:x.manifest_sha256,candidate_head:r.head_sha,candidate_path:r.plan_path,before_counts:result.before_counts,after_counts:result.after_counts,expected_count_delta:r.expected_count_delta,targets:result.operations};

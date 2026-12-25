@@ -1,0 +1,52 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:afghanistan-republic-duplicate:2026-12-04:v2",
+  "release_order": 2989,
+  "evidence": {
+    "user_direction": "Country-first normalization, retire only resulting unreferenced duplicates.",
+    "production_pr": 2968,
+    "production_run": 47161942518,
+    "artifact": 15752798999,
+    "readback": "Fresh public q=Afghanistan confirms Republic duplicate 0 Activities; survivor 3 with 2 Kingdom and 1 Republic designation. Prior protected reference diagnosis found exactly one spatial registration disposition. Preserve exact original reviewed_hold state, evidence, authoring_request_id and SQL timestamp in retirement archive; no geometry. Any additional external reference or drift blocks entire transaction. Separate Islamic State identity untouched.",
+    "prior_failed_retirement": 2969,
+    "reference_diagnostics_pr": 2971,
+    "code_pr": 2988,
+    "latest_baseline_artifact": 15841687809,
+    "latest_baseline_digest": "sha256:a0b278698b3c8fef07973d04cc6070eecd62bc9b09f6d40ea08d9a1f6fcdbd2f",
+    "original_authoring": "authoring/requests/hoi4-critical-mohammad-daoud-khan-20261203.json"
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "afghanistan-republic-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "cf1bf991-0afd-4900-a37b-ea2c4a83f75b",
+        "canonical_key": "Republic of Afghanistan",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Republic of Afghanistan",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "아프가니스탄 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0,
+      "expected_spatial_registration_disposition": {
+        "state": "reviewed_hold",
+        "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched.",
+        "authoring_request_id": "authoring:hoi4-critical-mohammad-daoud-khan-20261203:v1"
+      }
+    }
+  ]
+}

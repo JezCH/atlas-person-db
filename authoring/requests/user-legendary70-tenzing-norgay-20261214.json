@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-tenzing-norgay-20261214:v1",
+  "person": {
+    "canonical_name_en": "Tenzing Norgay",
+    "display_name_ko": "텐징 노르가이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7518462f-9769-413f-a245-cc3825b45d17",
+    "canonical_name_en": "Kingdom of Nepal",
+    "display_name_ko": "네팔 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Mountaineer and joint first confirmed Everest summiteer",
+    "role_display_name_ko": "산악인·에베레스트 공동 초등",
+    "start_year": 1953,
+    "end_year": 1953,
+    "start_month": 5,
+    "end_month": 5,
+    "start_day": 29,
+    "end_day": 29,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Tenzing Norgay (1914–1986), born Namgyal Wangdi, was a Sherpa mountaineer who reached the summit of Everest with Edmund Hillary on 29 May 1953 on John Hunt's British expedition. The Kingdom of Nepal denotes the southern approach and activity location, not a definitive claim about his disputed birthplace, citizenship or exclusive sovereignty over the border summit. His later work at Darjeeling in India was distinct. Both climbers share credit for the first confirmed ascent."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NZ History — Hillary and Tenzing reach summit of Everest",
+      "canonical_url": "https://nzhistory.govt.nz/edmund-hillary-and-tensing-norgay-reach-summit-of-everest",
+      "citation_text": "Joint first confirmed summit on 29 May 1953; New Zealand and Sherpa climbers."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Scottish Geographical Society — The First Ascent of Everest",
+      "canonical_url": "https://www.rsgs.org/Blog/the-first-ascent-of-everest",
+      "citation_text": "Both climbers reached the summit on 29 May 1953 as members of John Hunt's British expedition."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oxford Dictionary of National Biography — Tenzing Norgay",
+      "canonical_url": "https://doi.org/10.1093/ref:odnb/50064",
+      "citation_text": "Life dates, original name, Sherpa identity and divergent accounts of birthplace."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "텐징 노르가이",
+      "url": "https://namu.wiki/w/%ED%85%90%EC%A7%95%20%EB%85%B8%EB%A5%B4%EA%B0%80%EC%9D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog. Activity location, not nationality; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 05; individually reviewed identity, activity and historical geography.",
+    "production_screen": "2026-12-14 canonical live identity projection (2503 persons) screened against English and Korean name variants; existing polity UUID verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%85%90%EC%A7%95%20%EB%85%B8%EB%A5%B4%EA%B0%80%EC%9D%B4",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

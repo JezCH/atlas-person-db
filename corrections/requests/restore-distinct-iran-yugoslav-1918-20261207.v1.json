@@ -1,0 +1,102 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:distinct-iran-yugoslav-1918-national-names:2026-12-07:v1",
+  "release_order": 3085,
+  "evidence": {
+    "user_direction": "2026-12-07 user correction #1895, distinct official historical national names, not international legal continuity, define separate ATLAS polity identities.",
+    "baseline_artifact": 15997402244,
+    "baseline_digest": "sha256:f5873d55768544c7471f4cd2afbab5f4373bc48eb03218f61887877af8cf852f",
+    "original_catalog_artifacts": [
+      15963523797,
+      15909821582
+    ],
+    "retirement_artifacts": [
+      15980105268,
+      15917272911
+    ],
+    "sources": [
+      "https://history.state.gov/countries/kingdom-of-yugoslavia",
+      "https://arhivyu.rs/en/izlozbe/stalna-izlozba",
+      "https://www.iranicaonline.org/articles/constitution-of-the-islamic-republic/",
+      "https://www.un.org/en/about-us/member-states/iran"
+    ],
+    "decision": "Exact downloaded original catalogs recover both original polity/name UUIDs. Both actual committed retirement receipts prove 2 owned names, zero external refs and no context/spatial archive. US State Department and Yugoslav archive distinguish the 1918 kingdom national name from 1929 Kingdom of Yugoslavia; Iranica and UN confirm monarchy-to-Islamic Republic official-name transition. Preserve state continuity as historical context, not identity merge. Use existing designation-linked sources as reviewed direct provenance required by restore writer. No new Sources, no unrelated writes. Restore original owner identities; separate exact protected plan will relink Peter I and Khomeini plus existing designation bundles; other Yugoslav historic national-name phases require separate restoration audit, not falsely closed by this batch."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-original-yugoslavia-1918-name-duplicate",
+      "expected_retirement": {
+        "retired_polity_id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+        "survivor_polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+        "canonical_key": "Kingdom of Serbs, Croats and Slovenes",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:yugoslavia-1918-name-duplicate:2026-12-06:v1",
+        "source_case_id": "yugoslavia-1918-name-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "22884c29-532d-42ca-8ad9-4fadb8ba4854",
+          "polity_id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+          "locale": "en",
+          "name": "Kingdom of Serbs, Croats and Slovenes",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "955b0fe2-f2ce-48a4-a651-9448baf39fe9",
+          "polity_id": "613edab4-4903-4f1e-966c-9584f7cd259b",
+          "locale": "ko",
+          "name": "세르비아인·크로아티아인·슬로베니아인 왕국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "f7094069-9bd2-4cab-8cf6-a29eb6bb37bc",
+        "830e91f4-ad43-4a34-988b-339106952ce5"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-original-iran-modern-constitutional-form-duplicate",
+      "expected_retirement": {
+        "retired_polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+        "survivor_polity_id": "31f1be4e-4e24-4728-9b1b-c62bf38bc19e",
+        "canonical_key": "Islamic Republic of Iran",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:iran-islamic-republic-duplicate:2026-12-05:v1",
+        "source_case_id": "iran-modern-constitutional-form-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "f9bf4737-87ab-4628-8ab8-ae7226e0efe2",
+          "polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+          "locale": "en",
+          "name": "Islamic Republic of Iran",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "cc72121c-5f06-4636-802c-55c659ca94b5",
+          "polity_id": "abcc7d46-63a2-4ebb-a561-0955a369000a",
+          "locale": "ko",
+          "name": "이란 이슬람 공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "151a80c0-254f-4e34-b17c-4e879d92f3a9",
+        "d75ae90a-6c05-4a56-9b76-98e66d725e13"
+      ]
+    }
+  ]
+}

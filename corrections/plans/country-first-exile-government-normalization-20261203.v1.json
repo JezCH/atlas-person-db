@@ -1,0 +1,341 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_exile_government_normalization_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_TWO_EXILE_GOVERNMENT_ACTIVITY_RELINKS_WITH_GOVERNANCE_CONTEXTS",
+  "release_order": 500,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "#1895 country-first user authorization 2026-12-03; live public exact Activity and Polity readbacks; government continuity historical sources",
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "polity_deletion_forbidden": true
+  },
+  "evidence": {
+    "public_production_deployment_sha": "d07ca100e3559c3e36fd53962c9afec406c52b15",
+    "public_polity_count": 1183,
+    "public_activity_count": 2835,
+    "public_readback": "2026-12-03 Polity and Person detail API; exact authoring snapshot still required via governed dry run. Null legacy_source_key is a preflight expectation, not independently observed from public API.",
+    "historical_sources": [
+      {
+        "url": "https://www.pilsudski.org/en/collections/archives-catalog/640-fonds-009",
+        "claim": "Formation of exile government preserved legal continuity of Polish state."
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/07075332.2019.1600156",
+        "claim": "Polish constitutional continuity during exile."
+      },
+      {
+        "url": "https://www.gov.pl/web/primeminister/prime-minister-mateusz-morawiecki-today-after-a-long-journey-our-presidents-in-exile-are-returning-to-polish-soil",
+        "claim": "1939–1990 constitutional continuity and handover."
+      },
+      {
+        "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CG%5CO%5CGovernment6in6exileoftheUkrainianNationalRepublic.htm",
+        "claim": "UNR government continued under UNR laws, with Petliura as head until May 1926."
+      },
+      {
+        "url": "https://www.rada.gov.ua/en/print/149416.html",
+        "claim": "1992 symbolic handover."
+      }
+    ],
+    "retirement": "Separate governed retire_polity_if_orphan request only after Runtime compile, all FK/reference paths and owned evidence verified; no bulk removal of unrelated zero-Activity states.",
+    "expected_counts": {
+      "poland_from": 1,
+      "poland_to": 7,
+      "ukraine_from": 1,
+      "ukraine_to": 3,
+      "post_poland_from": 0,
+      "post_poland_to": 8,
+      "post_ukraine_from": 0,
+      "post_ukraine_to": 4
+    }
+  },
+  "operations": [
+    {
+      "case_id": "country-first-poland-exile-government-relink",
+      "type": "rewrite_activity",
+      "activity_id": "24bbcd29-a6ce-4c7c-801e-dcf3010242df",
+      "baseline_before": {
+        "person_id": "cd1018dc-858e-4adb-8d53-0d0c757094f4",
+        "polity_id": "cbbf9cc8-1045-413c-98fc-ad95e28f9073",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1939,
+        "activity_end": 1943,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "24bbcd29-a6ce-4c7c-801e-dcf3010242df",
+        "person_id": "cd1018dc-858e-4adb-8d53-0d0c757094f4",
+        "polity_id": "d196f9f5-059c-411c-af45-af44a53838ff",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1939,
+        "activity_start_detail": {
+          "year": 1939,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end": 1943,
+        "activity_end_detail": {
+          "year": 1943,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "case_id": "country-first-ukraine-exile-government-relink",
+      "type": "rewrite_activity",
+      "activity_id": "a4dfba5f-845c-4f91-9e94-b54999ee5fb0",
+      "baseline_before": {
+        "person_id": "9680b82d-10d3-40ce-baa1-14dfa41be434",
+        "polity_id": "f307d9de-a73d-4dbd-966a-d31740c0dcec",
+        "role_id": "f0b332bf-219d-410c-ac43-4b824166b673",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1920,
+        "activity_end": 1926,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "a4dfba5f-845c-4f91-9e94-b54999ee5fb0",
+        "person_id": "9680b82d-10d3-40ce-baa1-14dfa41be434",
+        "polity_id": "f670686c-2f25-41b2-b085-20f0dc536acd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "f0b332bf-219d-410c-ac43-4b824166b673",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1920,
+        "activity_start_detail": {
+          "year": 1920,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end": 1926,
+        "activity_end_detail": {
+          "year": 1926,
+          "month": 5,
+          "day": 25,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "poland-exile-governance-continuity-source",
+      "exact_before": {
+        "source_absent_id": "bebd7208-c104-4e74-b176-7d049a2bf3aa"
+      },
+      "exact_after": {
+        "source": {
+          "id": "bebd7208-c104-4e74-b176-7d049a2bf3aa",
+          "source_key": "bibliographic:country-first:poland-exile-continuity",
+          "source_type": "official_government_reference",
+          "title": "Polish Prime Minister's Chancellery — Presidents of the Republic of Poland in exile",
+          "sha256": null,
+          "bytes": null,
+          "canonical_url": "https://www.gov.pl/web/primeminister/prime-minister-mateusz-morawiecki-today-after-a-long-journey-our-presidents-in-exile-are-returning-to-polish-soil",
+          "citation_text": "The Chancellery describes the preservation of constitutional continuity by the presidents in exile from September 1939 to the 1990 handover of presidential insignia to Lech Wałęsa."
+        }
+      }
+    },
+    {
+      "type": "assert_governance_context",
+      "decision_id": "poland-exile-government-context",
+      "exact_before": {
+        "governance_context_absent_id": "a8dc52cb-0197-45ba-a6f4-58a8f4efb1a1"
+      },
+      "exact_after": {
+        "context": {
+          "id": "a8dc52cb-0197-45ba-a6f4-58a8f4efb1a1",
+          "canonical_key": "stage2:poland-government-in-exile",
+          "governance_type": "government",
+          "historicity": "historical"
+        },
+        "names": [
+          {
+            "id": "25b0ae35-a8e5-46ab-9977-38a4990f1cf6",
+            "governance_context_id": "a8dc52cb-0197-45ba-a6f4-58a8f4efb1a1",
+            "locale": "en",
+            "name": "Polish Government-in-Exile",
+            "name_type": "canonical",
+            "is_preferred": true
+          },
+          {
+            "id": "dd77bc3d-5f01-4c87-bbd9-f632f393f68b",
+            "governance_context_id": "a8dc52cb-0197-45ba-a6f4-58a8f4efb1a1",
+            "locale": "ko",
+            "name": "폴란드 망명정부",
+            "name_type": "canonical",
+            "is_preferred": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_governance_period",
+      "decision_id": "poland-exile-government-period",
+      "exact_before": {
+        "period_absent_id": "5f1de46e-4915-4661-b6ec-b5366a4af672"
+      },
+      "exact_after": {
+        "period": {
+          "id": "5f1de46e-4915-4661-b6ec-b5366a4af672",
+          "polity_id": "d196f9f5-059c-411c-af45-af44a53838ff",
+          "governance_context_id": "a8dc52cb-0197-45ba-a6f4-58a8f4efb1a1",
+          "valid_from_year": 1939,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1990,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Exile governmental authority and constitutional continuity claim of the Second Republic, 1939–1990; the terminal year refers to the handover of presidential insignia, not administrative liquidation. Does not assert territorial control over Poland, exclusive recognition, or identity merger with other Polish republics. Preserve Sikorski's distinct exile premiership Activity and original sources."
+        },
+        "source_links": [
+          {
+            "polity_governance_period_id": "5f1de46e-4915-4661-b6ec-b5366a4af672",
+            "source_id": "bebd7208-c104-4e74-b176-7d049a2bf3aa",
+            "source_locator_key": "https://www.gov.pl/web/primeminister/prime-minister-mateusz-morawiecki-today-after-a-long-journey-our-presidents-in-exile-are-returning-to-polish-soil"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ukraine-exile-governance-continuity-source",
+      "exact_before": {
+        "source_absent_id": "e70c3b95-288a-4b25-88f7-316870d3e57b"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e70c3b95-288a-4b25-88f7-316870d3e57b",
+          "source_key": "bibliographic:country-first:ukraine-exile-continuity",
+          "source_type": "official_government_reference",
+          "title": "Verkhovna Rada of Ukraine — exhibition on the Ukrainian People's Republic and state-building continuity",
+          "sha256": null,
+          "bytes": null,
+          "canonical_url": "https://www.rada.gov.ua/en/print/149416.html",
+          "citation_text": "The parliamentary account documents the UNR state center in exile and the symbolic transfer of authority on 22 August 1992 to the president of independent Ukraine. The original Petliura Activity sources establish the 1920 exile phase."
+        }
+      }
+    },
+    {
+      "type": "assert_governance_context",
+      "decision_id": "ukraine-exile-government-context",
+      "exact_before": {
+        "governance_context_absent_id": "66b230c5-4de4-4ed9-9f89-bfcb43d96fa8"
+      },
+      "exact_after": {
+        "context": {
+          "id": "66b230c5-4de4-4ed9-9f89-bfcb43d96fa8",
+          "canonical_key": "stage2:ukraine-government-in-exile",
+          "governance_type": "government",
+          "historicity": "historical"
+        },
+        "names": [
+          {
+            "id": "a3c57849-3c05-4810-9f92-bb28fa079b3a",
+            "governance_context_id": "66b230c5-4de4-4ed9-9f89-bfcb43d96fa8",
+            "locale": "en",
+            "name": "Government-in-exile of the Ukrainian People's Republic",
+            "name_type": "canonical",
+            "is_preferred": true
+          },
+          {
+            "id": "2d2ad398-4d62-4a7c-a338-fb6990d8f635",
+            "governance_context_id": "66b230c5-4de4-4ed9-9f89-bfcb43d96fa8",
+            "locale": "ko",
+            "name": "우크라이나 인민공화국 망명정부",
+            "name_type": "canonical",
+            "is_preferred": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_governance_period",
+      "decision_id": "ukraine-exile-government-period",
+      "exact_before": {
+        "period_absent_id": "af57925a-3c55-49d6-a375-297208a6c853"
+      },
+      "exact_after": {
+        "period": {
+          "id": "af57925a-3c55-49d6-a375-297208a6c853",
+          "polity_id": "f670686c-2f25-41b2-b085-20f0dc536acd",
+          "governance_context_id": "66b230c5-4de4-4ed9-9f89-bfcb43d96fa8",
+          "valid_from_year": 1920,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1992,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "UNR institutional continuation in exile from 1920 through the symbolic handover in 1992. Not a claim of effective territorial rule or an automatic merger with modern Ukraine. Petliura's territorial and exile Activities remain separate records and retain their original precision and provenance."
+        },
+        "source_links": [
+          {
+            "polity_governance_period_id": "af57925a-3c55-49d6-a375-297208a6c853",
+            "source_id": "e70c3b95-288a-4b25-88f7-316870d3e57b",
+            "source_locator_key": "https://www.rada.gov.ua/en/print/149416.html"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "activity_deletions": 0,
+    "polity_deletions": 0,
+    "governance_context_additions": 2,
+    "governance_period_additions": 2,
+    "source_additions": 2,
+    "production_mutation_authorized": false
+  }
+}

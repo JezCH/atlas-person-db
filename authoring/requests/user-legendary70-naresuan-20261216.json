@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-naresuan-20261216:v1",
+  "registration_candidate_id": "gplist3-20260921-030",
+  "person": {
+    "canonical_name_en": "Naresuan",
+    "display_name_ko": "나레수안",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "cf949efe-93e8-53a1-a6d2-41d11ed21eb7",
+    "canonical_name_en": "Ayutthaya Kingdom",
+    "display_name_ko": "아유타야 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": 1590,
+    "end_year": 1605,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Naresuan succeeded Maha Thammaracha in 1590 and reigned until his death in 1605. Year-level reign; disputed elephant-duel details and exact accession day are not asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "WorldCat Entities — Naresuan",
+      "canonical_url": "https://entities.oclc.org/worldcat/entity/E39PBJfxdfG6WxjPFmTFTyd4v3.html",
+      "citation_text": "Identifies the king of Siam with reign 1590–1605."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "King Naresuan of Ayutthaya — biography",
+      "canonical_url": "https://www.naresuan.com/en/naresuan",
+      "citation_text": "Accession in 1590 and death during the 1605 campaign."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Journal of the Siam Society 94 (2006) — Whirligig of diplomacy",
+      "canonical_url": "https://thesiamsociety.org/wp-content/uploads/2006/03/JSS_094_0e_Breazeale_WhirligigOfDiplomacyThaiPortugueseRelat.pdf",
+      "citation_text": "Historical study explicitly dates Naresuan's reign to 1590–1605."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "나레수안",
+      "url": "https://namu.wiki/w/%EB%82%98%EB%A0%88%EC%88%98%EC%95%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified through live polity catalog; no invented geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual source-backed review.",
+    "production_screen": "Live 2527-person identity projection screened on 2026-12-16; no matching English or Korean variants.",
+    "domain_basis": "Sovereign of Ayutthaya; governance. Original approved candidate classification preserved.",
+    "namuwiki_evidence_method": "Indexed exact historical-person mirror document identified, not a film or fictional character; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/나레수안",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:avogadro:representative:v1",
+  "person": {
+    "canonical_name_en": "Amedeo Avogadro",
+    "display_name_ko": "아메데오 아보가드로",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "First French Empire",
+    "display_name_ko": "프랑스 제1제국",
+    "existing_id": "3ff63558-6761-5585-9dcf-f9a6da53606a",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist and chemist",
+    "role_display_name_ko": "물리학자·화학자",
+    "start_year": 1811,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1811,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1776–1856; 1811 molecular hypothesis while teaching at Vercelli in Piedmont, annexed to Napoleonic France at the time. Not modern Italian state or restored Sardinia in 1811."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Science History Institute — Amedeo Avogadro",
+      "canonical_url": "https://www.sciencehistory.org/education/scientific-biographies/amedeo-avogadro/",
+      "citation_text": "Records lifespan and 1811 hypothesis."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Physics Today — Amedeo Avogadro",
+      "canonical_url": "https://physicstoday.aip.org/news/amedeo-avogadro",
+      "citation_text": "Records Vercelli appointment in 1809 and 1811 hypothesis."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "아메데오 아보가드로",
+      "url": "https://namu.wiki/w/%EC%95%84%EB%A9%94%EB%8D%B0%EC%98%A4%20%EC%95%84%EB%B3%B4%EA%B0%80%EB%93%9C%EB%A1%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical Person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%84%EB%A9%94%EB%8D%B0%EC%98%A4%20%EC%95%84%EB%B3%B4%EA%B0%80%EB%93%9C%EB%A1%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

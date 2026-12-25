@@ -1,0 +1,370 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_ongoing_official_names_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_OFFICIAL_NAME_COVERAGE",
+  "release_order": 3067,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; retain existing country identities and preserve official-name phases omitted by earlier merge work",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47637740073/artifacts/15981808989",
+    "baseline_digest": "sha256:cf5fce15ec7f0f21ee5972227b4196a77d40f6384cae62e6d72cc39e89232220",
+    "decision": "Earlier actual reviewed continuity plans of 20261007 Argentina and Paraguay explicitly omitted ongoing formal-name designations due then-uncertain open-end semantics. Current server/atlas-polity-temporal-designation-read.js directly confirms null valid_to is unbounded for closed Activity matching; prior applied Nigeria/Myanmar/Thailand examples also use open ends. Preserve preferred country names, existing historical entities, dates and source links. Argentina official government geographic history directly read, current constitutional Article 35 retrieved; use Oct8 1860 administrative naming boundary as coverage floor, not earliest legal adoption or exclusion of other constitutional names. Paraguay Law 6576 Art1 and 1992 constitution Art1 full relevant texts retrieved from official parliamentary search index, direct page open failed; no invented dates or claim of continuous democratic/effective rule. South Africa existing 1961 Act source and directly read Presidency history and Justice Ministry founding provision; Union ends May30, Republic begins May31 1961; constitutional reform does not rename country. Burkina Faso prior historical designation ends 1984 Aug3; directly read Presidency dated 2024 Aug6 corroborates rename Aug4 1984. Existing cross-name tenures Verwoerd and Sankara remain unsplit and neutral fallback. Actual original 25 affected Activity rows preserve all existing UUIDs/dates/roles/sources. No geometry, new polity or deletions. Prior source catalog and normalized Activity source URLs checked for matching new sources; canonical dry-run exact absence and count contract required."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "ongoing-official-name-source-a82ef609-0ba1-43a6-926b-bd4bf3420001",
+      "exact_before": {
+        "source_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420001",
+          "source_key": "bibliographic:argentina:official-denomination",
+          "source_type": "government_archive",
+          "title": "Argentina — Denominación (Instituto Geográfico Nacional)",
+          "canonical_url": "https://www.argentina.gob.ar/pais/territorio/denominacion",
+          "citation_text": "1853 Constitution recognizes República Argentina among alternative official names; 8 October 1860 executive act standardized República Argentina for administrative acts.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ongoing-official-name-source-a82ef609-0ba1-43a6-926b-bd4bf3420002",
+      "exact_before": {
+        "source_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420002",
+          "source_key": "bibliographic:argentina:constitution-law-24430",
+          "source_type": "government_archive",
+          "title": "Argentina — Law 24430, official constitutional text",
+          "canonical_url": "https://www.argentina.gob.ar/normativa/nacional/804/texto",
+          "citation_text": "Article 35 retains República Argentina, Confederación Argentina and Provincias Unidas del Río de la Plata as constitutional alternative names, and Nación Argentina for legislation. The designation is not exclusive.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ongoing-official-name-source-a82ef609-0ba1-43a6-926b-bd4bf3420003",
+      "exact_before": {
+        "source_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420003"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420003",
+          "source_key": "bibliographic:paraguay:law-6576-2020",
+          "source_type": "government_archive",
+          "title": "Paraguay — Law 6576 (2020), Day of the Proclamation of Paraguay as a Republic",
+          "canonical_url": "https://www.bacn.gov.py/leyes-paraguayas/9292/ley-n-6576-declara-el-12-de-octubre-como-d-a-de-la-proclamaci-n-del-paraguay-como-rep-blica",
+          "citation_text": "Article 1 commemorates the government regulation approved by the Sovereign Congress on 12 October 1813 as the proclamation of Paraguay as a republic. Full two-article text recovered through the indexed parliamentary page; direct page open was unavailable.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ongoing-official-name-source-a82ef609-0ba1-43a6-926b-bd4bf3420004",
+      "exact_before": {
+        "source_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420004"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420004",
+          "source_key": "bibliographic:paraguay:constitution-1992-article1",
+          "source_type": "government_archive",
+          "title": "Paraguay — Constitution of the Republic, 20 June 1992",
+          "canonical_url": "https://www.bacn.gov.py/leyes-paraguayas/9580/constitucion-nacional-193",
+          "citation_text": "Article 1 declares the Republic of Paraguay free and independent and defines the form of the state and government. Official parliamentary indexed article text recovered; direct open of related parliamentary URLs unavailable.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ongoing-official-name-source-a82ef609-0ba1-43a6-926b-bd4bf3420005",
+      "exact_before": {
+        "source_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420005"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420005",
+          "source_key": "bibliographic:south-africa:constitution-chapter1",
+          "source_type": "government_archive",
+          "title": "South Africa — Constitution, Chapter 1, founding provisions",
+          "canonical_url": "https://justice.gov.za/legislation/constitution/chp01.html",
+          "citation_text": "Section 1 uses Republic of South Africa as the constitutional state name; confirms the ongoing official-name phase distinct from the 1961 legal transition and later democratic constitutional reform.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "ongoing-official-name-source-a82ef609-0ba1-43a6-926b-bd4bf3420006",
+      "exact_before": {
+        "source_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420006"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420006",
+          "source_key": "bibliographic:burkina-faso:presidency:rename-1984",
+          "source_type": "government_archive",
+          "title": "Presidency of Burkina Faso — historical name change, 6 August 2024",
+          "canonical_url": "https://www.presidencedufaso.bf/le-chef-de-letat-au-personnel-de-la-presidence-du-faso-lindependance-ne-se-donne-pas-ca-sarrache/",
+          "citation_text": "Official presidency account states the country's name was changed from Upper Volta to Burkina Faso on 4 August 1984; independence had been proclaimed 5 August 1960.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ongoing-official-name-10",
+      "exact_before": {
+        "designation_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420010",
+          "polity_id": "ac181549-e327-4982-93b5-2c411ad2bc9d",
+          "designation_type": "official_name",
+          "valid_from_year": 1860,
+          "valid_from_month": 10,
+          "valid_from_day": 8,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Administrative standardization from 8 October 1860 is the modeled coverage floor. The name was already constitutional in 1853; Article 35 retains alternative constitutional names, so this is not an exclusive renaming boundary or authority to merge earlier historical polities."
+        },
+        "names": [
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420011",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420010",
+            "locale": "en",
+            "name": "Argentine Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420012",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420010",
+            "locale": "ko",
+            "name": "아르헨티나 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420010",
+            "source_id": "a82ef609-0ba1-43a6-926b-bd4bf3420001",
+            "source_locator_key": "https://www.argentina.gob.ar/pais/territorio/denominacion"
+          },
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420010",
+            "source_id": "a82ef609-0ba1-43a6-926b-bd4bf3420002",
+            "source_locator_key": "https://www.argentina.gob.ar/normativa/nacional/804/texto"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ongoing-official-name-20",
+      "exact_before": {
+        "designation_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420020",
+          "polity_id": "fc7fd185-6801-4e16-a13e-6a5983318345",
+          "designation_type": "official_name",
+          "valid_from_year": 1813,
+          "valid_from_month": 10,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Republic proclamation on 12 October 1813 commemorated by Law 6576; current Constitution Article 1 retains the official name. Open-ended naming coverage does not assert continuous democratic rule or uninterrupted territorial control."
+        },
+        "names": [
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420021",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420020",
+            "locale": "en",
+            "name": "Republic of Paraguay",
+            "is_preferred": true
+          },
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420022",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420020",
+            "locale": "ko",
+            "name": "파라과이 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420020",
+            "source_id": "a82ef609-0ba1-43a6-926b-bd4bf3420003",
+            "source_locator_key": "https://www.bacn.gov.py/leyes-paraguayas/9292/ley-n-6576-declara-el-12-de-octubre-como-d-a-de-la-proclamaci-n-del-paraguay-como-rep-blica"
+          },
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420020",
+            "source_id": "a82ef609-0ba1-43a6-926b-bd4bf3420004",
+            "source_locator_key": "https://www.bacn.gov.py/leyes-paraguayas/9580/constitucion-nacional-193"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ongoing-official-name-30",
+      "exact_before": {
+        "designation_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420030"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420030",
+          "polity_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+          "designation_type": "official_name",
+          "valid_from_year": 1961,
+          "valid_from_month": 5,
+          "valid_from_day": 31,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "1961 Act 32 legal effective date; Republic name retained through the 1994 democratic transition and 1996 Constitution. No claim that political rights or constitutional arrangements were unchanged."
+        },
+        "names": [
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420031",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420030",
+            "locale": "en",
+            "name": "Republic of South Africa",
+            "is_preferred": true
+          },
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420032",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420030",
+            "locale": "ko",
+            "name": "남아프리카 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420030",
+            "source_id": "4e1d6cb0-6d44-4bdf-8e9f-4e2d81c3c92a",
+            "source_locator_key": "https://lawlibrary.org.za/akn/za/act/1961/32/eng@1961-04-25"
+          },
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420030",
+            "source_id": "a82ef609-0ba1-43a6-926b-bd4bf3420005",
+            "source_locator_key": "https://justice.gov.za/legislation/constitution/chp01.html"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "ongoing-official-name-40",
+      "exact_before": {
+        "designation_absent_id": "a82ef609-0ba1-43a6-926b-bd4bf3420040"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a82ef609-0ba1-43a6-926b-bd4bf3420040",
+          "polity_id": "e29ed7c4-fe05-405f-b85e-2ddeaee79902",
+          "designation_type": "official_name",
+          "valid_from_year": 1984,
+          "valid_from_month": 8,
+          "valid_from_day": 4,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Country renamed from Upper Volta on 4 August 1984. Preserve the earlier official designation and unsplit continuous Sankara tenure."
+        },
+        "names": [
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420041",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420040",
+            "locale": "en",
+            "name": "Burkina Faso",
+            "is_preferred": true
+          },
+          {
+            "id": "a82ef609-0ba1-43a6-926b-bd4bf3420042",
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420040",
+            "locale": "ko",
+            "name": "부르키나파소",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420040",
+            "source_id": "43bf3d40-6b67-474d-9612-abfa9d256201",
+            "source_locator_key": "https://history.state.gov/countries/burkina-faso"
+          },
+          {
+            "polity_designation_id": "a82ef609-0ba1-43a6-926b-bd4bf3420040",
+            "source_id": "a82ef609-0ba1-43a6-926b-bd4bf3420006",
+            "source_locator_key": "https://www.presidencedufaso.bf/le-chef-de-letat-au-personnel-de-la-presidence-du-faso-lindependance-ne-se-donne-pas-ca-sarrache/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 4,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

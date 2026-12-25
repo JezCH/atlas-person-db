@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-civ-leaders-20261202:ukki-vainamoinen:v1",
+  "person": {
+    "canonical_name_en": "Ukki Väinämöinen",
+    "display_name_ko": "우키 배이내뫼이넨",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "East Karelian insurgent authority",
+    "display_name_ko": "동카렐리야 봉기 세력",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "role": "Ideological leader of the East Karelian uprising",
+    "role_display_name_ko": "동카렐리야 봉기 이념적 지도자",
+    "period_basis": "general_activity",
+    "start_year": 1921,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1922,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Vaseli Levonen, also recorded as Vasili Sidorov/Sidoroff and known as Ukki Väinämöinen, died in January 1942. He was an ideological leader of the East Karelian uprising of 1921–1922 and a member of the Provisional Karelian Committee. The primary polity is the organized East Karelian insurgent authority, not a sovereign state or the whole of Karelia. This interval denotes documented uprising activity rather than exact office boundaries."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Karjalan Sivistysseura — Karjalan Heimo 1999, 9–10",
+      "canonical_url": "https://sampo.karjalansivistysseura.fi/sites/default/files/KH_1999_9-10.pdf",
+      "citation_text": "Printed pp. 140 and 142 identify Vasili Levonen/Sidoroff as a leading participant and spiritual leader of the East Karelian uprising and record his death in January 1942."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Finnish Heritage Agency — Conflicts in Karelia",
+      "canonical_url": "https://www.museovirasto.fi/en/collection-and-information-services/the_picture_collections/whats-on/articles-in-kamera-magazine-2019/conflicts-in-karelia",
+      "citation_text": "Documents the 1921–1922 armed Karelian Forest Guerrilla uprising alongside Finnish volunteers."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Taming Greater Finland: Pan-Finnism, the Soviet-Finnish Kalevala Controversy, and the Karelo-Finnish Soviet Republic, 1940–1956",
+      "canonical_url": "https://www.academia.edu/117146217/Taming_Greater_Finland_Pan_Finnism_the_Soviet_Finnish_Kalevala_Controversy_and_the_Karelo_Finnish_Soviet_Republic_1940_1956",
+      "citation_text": "Identifies Vasili Sidorov (Ukki Väinämöinen) as one of three members of the Provisional Karelian Committee involved in the 1921 uprisings."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "New insurgent authority in northeastern East Karelia; reviewed geographical context but no exact historical geometry or anchor asserted."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration after historical candidate review on 2026-12-02.",
+    "production_screen": "Bounded Production person searches and alias checks on 2026-12-02.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "namuwiki_evidence_method": "Indexed Korean and Latin alias searches found no independent exact person article; results for mythical Väinämöinen refer to a different entity.",
+    "source_recheck": "Replaced inaccessible source references with independently indexed institutional and scholarly sources before merge, 2026-12-03 KST."
+  }
+}

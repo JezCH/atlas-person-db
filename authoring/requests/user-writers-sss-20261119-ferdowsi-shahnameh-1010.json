@@ -15,7 +15,7 @@
   },
   "polity": {
     "canonical_name_en": "Ghaznavid Empire",
-    "display_name_ko": "가즈나 제국",
+    "display_name_ko": "가즈니 왕조",
     "polity_type": "historical_polity",
     "historicity": "historical",
     "existing_id": "93bebce8-a3cb-4a40-9b50-638d2d079212"
@@ -72,8 +72,10 @@
       "피르다우시"
     ],
     "preflight_required": true,
-    "auto_continue_after_preflight": true,
-    "existing_polity_identity_checked_at": "2026-11-19",
-    "source_identity_screen": "2026-11-19 current compact English-name screen negative; protected alias/semantic preflight is authoritative"
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02",
+    "source_identity_screen": "2026-11-19 current compact English-name screen negative; protected alias/semantic preflight is authoritative",
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120; existing request ID retained",
+    "repair": "Previous run 44470709122 blocked without mutation: HUMAN_AUTHORING_POLITY_IDENTITY_MISMATCH. Live catalog confirmed same UUID and canonical Korean display name 가즈니 왕조; only canonical identity assertion corrected."
   }
 }

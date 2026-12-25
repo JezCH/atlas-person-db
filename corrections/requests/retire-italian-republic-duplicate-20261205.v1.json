@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:italian-republic-duplicate:2026-12-05:v1",
+  "release_order": 3012,
+  "evidence": {
+    "user_direction": "Current country-first #1895, authorized redundant identity retirement only with exact dependency guards.",
+    "relink_pr": 3010,
+    "production_apply": 47483779790,
+    "artifact": 15916474789,
+    "baseline_digest": "sha256:9522bf81e2c410f6a35ef442fcc0b765fb2c213af1ebe9f8aadc4f06f1c7307c",
+    "readback": "Protected #3010 run 47483779790 committed=true/replay=false. Downloaded and compared Baseline A artifacts 15917272911 and 15916474789 (latest baseline sha256:9522bf81e2c410f6a35ef442fcc0b765fb2c213af1ebe9f8aadc4f06f1c7307c): all 2837 Activity UUIDs and 4517 normalized source links/locators unchanged; exactly three original Andreotti rows differ only in polity ID and polity display/catalog metadata. Old Italian Republic UUID live 200 with no activities, direct sources or governance; survivor live 200 with 13 original activities, eight Kingdom and five Republic historical labels. Old catalog exact two preferred names. Both static europe/italy, no temporal place functions or expected-polity activity overrides; same placement inputs for all relinks. Retirement must prove two owned refs and zero external refs in existing protected dry-run. No name change yet because separate Italy UUID retains Garibaldi's 1848–1867 activity across unification. No geometry, other state, or earlier dynasty mutation."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "italian-republic-constitutional-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "canonical_key": "Italian Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Italian Republic",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "이탈리아 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

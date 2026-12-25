@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-ngo-quyen-20261216:v1",
+  "registration_candidate_id": "gplist3-20260921-086",
+  "person": {
+    "canonical_name_en": "Ngô Quyền",
+    "display_name_ko": "응오꾸옌",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Ngô dynasty",
+    "display_name_ko": "응오 왕조",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King and founder of the Ngô dynasty",
+    "role_display_name_ko": "응오 왕조 창건 국왕",
+    "start_year": 939,
+    "end_year": 944,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ngô Quyền (898–944) established an independent royal government at Cổ Loa in 939 and died in 944. Ngô dynasty is a conventional historical label for this independent political entity, not a claim of a contemporary official state name. Later Đại Việt and modern Vietnam are distinct labels and are not substituted. Original approved candidate ID retained."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Thăng Long–Hanoi Heritage Conservation Center / Cổ Loa — Exhibition: Ngô Quyền, the Ancestor of the National Restoration",
+      "canonical_url": "https://thanhcoloa.vn/en/exhibition-ngo-quyen-the-ancestor-of-the-national-restoration",
+      "citation_text": "Cites Complete History of Đại Việt for the six-year reign and 898–944 lifespan; identifies 939 royal government at Cổ Loa and independent sovereignty."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Project MUSE — The Rise of Đại Việt and the Establishment of Thăng-long",
+      "canonical_url": "https://muse.jhu.edu/chapter/2701496",
+      "citation_text": "Documents the claim of kingship and establishment of the court at Cổ Loa in 939."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hải Phòng City — Chờ mong công trình thờ phụng Ngô Quyền ở Cổ Loa",
+      "canonical_url": "https://thanhphohaiphong.gov.vn/cho-mong-cong-trinh-tho-phung-ngo-quyen-o-co-loa.html",
+      "citation_text": "Places Ngô Quyền's royal capital and reign at Cổ Loa in 939–944."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "응오꾸옌",
+      "url": "https://namu.wiki/w/%EC%9D%91%EC%98%A4%EA%BE%B8%EC%98%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Independent royal polity attested by the Cổ Loa heritage authority and historical scholarship. Searches for Ngô, Ngo Dynasty, Ngô Dynasty, Tĩnh Hải quân, Cổ Loa, Co Loa, 오 왕조, Vietnam and Đại Việt did not identify an existing exact polity. No coordinates, territory, place functions or automatic identity relation asserted."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review; actual sovereign or local political authority requires distinct historically attested polity rather than false binding.",
+    "production_screen": "Live identity projection screened 2026-12-16, 2542 persons, English/Korean aliases including Ngô Quyền, Nezahualcoyotl, Çilapulapu; no matching identity. Exact polity searches recorded in spatial evidence.",
+    "domain_basis": "Political rule and leadership of a historical community: governance.",
+    "namuwiki_evidence_method": "Exact indexed independent person document found in mirror search; direct original not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9D%91%EC%98%A4%EA%BE%B8%EC%98%8C",
+    "polity_basis": "Existing Human Authoring declared-polity route with reviewed_hold for unverified spatial facts (precedent #2973); no P14 or geometry changes.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

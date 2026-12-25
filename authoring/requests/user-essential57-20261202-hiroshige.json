@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:hiroshige:representative:v1",
+  "person": {
+    "canonical_name_en": "Utagawa Hiroshige",
+    "display_name_ko": "우타가와 히로시게",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Tokugawa Shogunate",
+    "display_name_ko": "도쿠가와 막부",
+    "existing_id": "46534f7e-9247-5644-b5ad-9525c3d4f5d6",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Ukiyo-e print artist",
+    "role_display_name_ko": "우키요에 판화가",
+    "start_year": 1833,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1834,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1797–1858; representative original Fifty-Three Stations of the Tōkaidō series published 1833–34."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Metropolitan Museum of Art — Kyoto, The Great Bridge at Sanjō",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/36976",
+      "citation_text": "Dates work in Tōkaidō series to 1833–34 and records artist lifespan."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Metropolitan Museum of Art — Hara, Mount Fuji in the Morning",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/36935",
+      "citation_text": "Identifies the First Tōkaidō series, Edo period."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "우타가와 히로시게",
+      "url": "https://namu.wiki/w/%EC%9A%B0%ED%83%80%EA%B0%80%EC%99%80%20%ED%9E%88%EB%A1%9C%EC%8B%9C%EA%B2%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9A%B0%ED%83%80%EA%B0%80%EC%99%80%20%ED%9E%88%EB%A1%9C%EC%8B%9C%EA%B2%8C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
