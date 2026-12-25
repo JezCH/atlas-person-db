@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:federico-garcia-lorca:representative:v1",
+  "person": {
+    "canonical_name_en": "Federico García Lorca",
+    "display_name_ko": "페데리코 가르시아 로르카",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "f9f9d1fa-3bb6-4c57-b00e-5853b9a07a1a",
+    "canonical_name_en": "Second Spanish Republic",
+    "display_name_ko": "스페인 제2공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Playwright and co-director of the Blood Wedding premiere",
+    "role_display_name_ko": "극작가·피의 결혼 초연 공동 연출",
+    "start_year": 1933,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1933,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1898–1936. First performance at Teatro Beatriz, Madrid, 8 March 1933, directed by Lorca and Eduardo Marquina; distinct from 1932 composition, 1933 Buenos Aires performances and 1935 Barcelona staging. Existing Second Spanish Republic identity, not later Franco regime."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Universo Lorca — Blood Wedding",
+      "canonical_url": "https://www.universolorca.com/en/obra-literaria/blood-wedding/",
+      "citation_text": "Documents March 8, 1933 premiere and Lorca's co-direction."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "페데리코 가르시아 로르카",
+      "url": "https://namu.wiki/w/%ED%8E%98%EB%8D%B0%EB%A6%AC%EC%BD%94%20%EA%B0%80%EB%A5%B4%EC%8B%9C%EC%95%84%20%EB%A1%9C%EB%A5%B4%EC%B9%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID f9f9d1fa-3bb6-4c57-b00e-5853b9a07a1a extracted directly from current response; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicit registration approval, not A waitlist",
+    "production_screen": "Current 2616 canonical identities searched using English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%8E%98%EB%8D%B0%EB%A6%AC%EC%BD%94%20%EA%B0%80%EB%A5%B4%EC%8B%9C%EC%95%84%20%EB%A1%9C%EB%A5%B4%EC%B9%B4",
+    "source_review": "2026-12-25 institutional and academic pages plus exact-title indexed NamuWiki mirrors reviewed. No PHFC or visual acceptance claim."
+  }
+}
