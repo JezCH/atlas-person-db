@@ -1420,6 +1420,39 @@
     return [...groups.values()].sort((a,b)=>Number(a.shown)-Number(b.shown)||a.label.localeCompare(b.label,"ko")||a.key.localeCompare(b.key));
   }
 
+  // Caption annotations may move along their own visible Activity interval,
+  // never the rail, Person's historical anchor, or region boundary.
+  function fitPolityCaption(item, occupied, bounds, labelEngine) {
+    const original = item.rect;
+    if (!item.placement) return original;
+    const p = item.placement;
+    const width = original.right - original.left;
+    const half = (original.bottom-original.top)/2;
+    const left = Math.max(p.bandLeft + 2, bounds?.left ?? 0);
+    const right = Math.min(p.bandRight - 2, bounds?.right ?? p.bandRight);
+    const low = Math.max(p.visibleTop, (bounds?.top ?? p.visibleTop) + half);
+    const high = Math.min(p.visibleBottom, (bounds?.bottom ?? p.visibleBottom) - half);
+    if (low > high || width > right-left) return null;
+    const mid = (p.visibleTop+p.visibleBottom)/2;
+    const clamp = y => Math.max(low,Math.min(high,y));
+    // Search exact available gaps, not only a midpoint on one fixed side.
+    const ys = [...new Set([clamp(mid),low,high,...occupied.flatMap(r=>[clamp(r.top-half-3),clamp(r.bottom+half+3)])])].sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)||a-b);
+    for (const y of ys) {
+      const label = {anchor_y:y,height:half*2,width};
+      const zones = [{left:Math.max(left,p.railX+4),right},{left,right:Math.min(right,p.railX-4)}];
+      if (p.preferredSide === "left") zones.reverse();
+      for (const zone of zones) {
+        if (zone.right-zone.left<width) continue;
+        const intervals = labelEngine.freeIntervals(label,occupied.map(rect=>({rect})),zone,3);
+        if (!intervals.length) continue;
+        const x = intervals.map(i=>p.railX<zone.left?i.left:i.right-width).sort((a,b)=>Math.abs(a+width/2-p.railX)-Math.abs(b+width/2-p.railX))[0];
+        const rect = {left:x,right:x+width,top:y-half,bottom:y+half};
+        if (!occupied.some(r=>labelEngine.rectanglesOverlap(rect,r,3))) return rect;
+      }
+    }
+    return null;
+  }
+
   function selectActivityCaptions(candidates, personRects, viewportRect, labelEngine) {
     const occupied = [...personRects];
     const accepted = [];
@@ -1432,13 +1465,13 @@
     // context. One caption per canonical polity in the current viewport.
     const ordered = [...candidates].sort((a,b) => a.priority-b.priority || a.rect.top-b.rect.top || a.rect.left-b.rect.left || String(a.activityId).localeCompare(String(b.activityId)));
     for (const item of ordered) {
-      const rect = item.rect;
-      if (!Object.values(rect).every(Number.isFinite) || rect.right <= rect.left || rect.bottom <= rect.top) continue;
+      const rect = fitPolityCaption(item,occupied,bounds,labelEngine);
+      if (!rect || !Object.values(rect).every(Number.isFinite) || rect.right <= rect.left || rect.bottom <= rect.top) continue;
       if (bounds && (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom)) continue;
       const key = item.polityKey;
       if (!key || displayedPolities.has(key)) continue;
       if (occupied.some((other) => labelEngine.rectanglesOverlap(rect, other, 3))) continue;
-      accepted.push(item);
+      accepted.push({...item,rect});
       occupied.push(rect);
       displayedPolities.add(key);
     }
@@ -1460,20 +1493,19 @@
       const naturalWidth = labelEngine.naturalWidth(
         { text:labelText }, { minLabelWidth:28, charWidth:7.2, cjkCharWidth:10, labelChromeWidth:12, labelWidthSafety:4 }
       );
-      const box = presentationLayout.activityBox(presentation, segment, naturalWidth, { minWidth:28, maxWidth:150 });
-      // The caption is secondary. Never clip or float it outside its allotted
-      // band just to make it appear. Full text remains in the rail and Inspector.
-      if (!box || box.width + 0.1 < naturalWidth || !Number.isFinite(y)) return [];
-      const left = box.left;
-      const widthStyle = `width:${box.width}px;`;
-      const rect = { left, right:left + box.width, top:y - 10, bottom:y + 10 };
-      const bandCode = text(box?.band_code) || text(geometry?.band_code) || text(segment.subregion_code) || text(segment.macroregion_code);
+      // Use the full home band on either side of the true rail. Text must
+      // fit fully; no fabricated polity identity or arbitrary geography.
+      if (!geometry || !Number.isFinite(y) || naturalWidth > geometry.band_right - geometry.band_left - 4) return [];
+      const left = geometry.label_left;
+      const rect = { left, right:left + naturalWidth, top:y - 10, bottom:y + 10 };
+      const bandCode = text(geometry.band_code) || text(segment.subregion_code) || text(segment.macroregion_code);
+      const placement = {bandLeft:geometry.band_left,bandRight:geometry.band_right,railX:geometry.rail_x,preferredSide:geometry.label_side,visibleTop,visibleBottom};
       const meanwhileActive = meanwhileOrdinal != null && segment.start_ordinal <= meanwhileOrdinal && meanwhileOrdinal <= segment.end_ordinal;
-      const html = `<button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" data-spacetime-polity-key="${escapeHtml(key)}" style="left:${left}px;top:${y}px;${widthStyle}opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
-      return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, html }];
+      const render = (r) => `<button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" data-spacetime-polity-key="${escapeHtml(key)}" style="left:${r.left}px;top:${(r.top+r.bottom)/2}px;width:${r.right-r.left}px;opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
+      return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, placement, render }];
     });
     const captions = selectActivityCaptions(candidates, labelPack.placed.map((label) => label.rect), viewportRect, labelEngine);
-    return { html:captions.map((item) => item.html).join(""), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
+    return { html:captions.map((item) => item.render(item.rect)).join(""), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
   }
 
   function renderLabels(projectedTracks, labelPack, lodWeights, needle, meanwhilePersonIds = new Set()) {
@@ -1806,10 +1838,11 @@
           const rows = political.rows;
           updateCount("spacetimeViewportPolityCount",rows.length);
           updateCount("spacetimeViewportPolityUnlabelled",rows.filter((row)=>!row.shown).length);
-          polityPanel.hidden = rows.length === 0;
-          const markup = rows.map((row)=>{
+          const unplaced = rows.filter(row=>!row.shown);
+          polityPanel.hidden = unplaced.length === 0;
+          const markup = unplaced.map((row)=>{
             const {track,segment} = row.representative;
-            return `<li><button type="button" class="spacetime-polity-index-item" data-spacetime-index-polity="${escapeHtml(row.key)}" data-index-person="${escapeHtml(track.person_id)}" data-index-activity="${escapeHtml(segment.activity_id)}"><strong>${escapeHtml(row.label)}</strong><small>${row.persons.size}명 · ${row.activities.size}개 활동 · ${row.shown ? "표 안" : "목록에서 확인"}</small></button></li>`;
+            return `<li><button type="button" class="spacetime-polity-index-item" data-spacetime-index-polity="${escapeHtml(row.key)}" data-index-person="${escapeHtml(track.person_id)}" data-index-activity="${escapeHtml(segment.activity_id)}"><strong>${escapeHtml(row.label)}</strong><small>${row.persons.size}명 · ${row.activities.size}개 활동</small></button></li>`;
           }).join("");
           if (polityList.dataset.markup !== markup) {
             const activeKey = polityList.contains(document.activeElement) ? document.activeElement.dataset.spacetimeIndexPolity : null;
@@ -2176,7 +2209,7 @@
     mount.dataset.spacetimeTools = "instrument-v7";
     const renderFocus = captureRenderFocus(mount);
     const overflowDisclosureWasOpen = mount.querySelector("#spacetimeNameOverflow")?.open === true;
-    const polityDisclosureWasOpen = mount.querySelector("#spacetimeViewportPolities")?.open ?? true;
+    const polityDisclosureWasOpen = mount.querySelector("#spacetimeViewportPolities")?.open ?? false;
     const { timeProjection, spaceAxis, semanticAxis, spatialCompile, exploration, lod, presentationLayout } = runtime();
     const timeline = timelineRange();
     const viewportWidth = Number(mount.clientWidth) || window.innerWidth || 1280;
@@ -2282,13 +2315,12 @@
           <button type="button" id="spacetimeEmptySearch">인물 검색</button>
         </div>
       </div>
+      <details id="spacetimeViewportPolities" class="spacetime-viewport-polities"${polityDisclosureWasOpen ? " open" : ""} hidden>
+        <summary>표 안에 배치하지 못한 정치체 <b id="spacetimeViewportPolityUnlabelled">0</b>개 <small>· 전체 <b id="spacetimeViewportPolityCount">0</b>개 중</small></summary>
+        <ul id="spacetimeViewportPolityList" aria-label="표 안 미배치 정치체"></ul>
+      </details>
     </section>
     <aside class="spacetime-sidecar">
-      <details id="spacetimeViewportPolities" class="spacetime-viewport-polities"${polityDisclosureWasOpen ? " open" : ""} hidden>
-        <summary>현재 화면 정치체 <b id="spacetimeViewportPolityCount">0</b>개 <small>· 표 안 미표시 <b id="spacetimeViewportPolityUnlabelled">0</b>개</small></summary>
-        <p>현재 보이는 활동선 기준 · 정치체별 한 번만 표시. 선택하면 대표 관련 활동을 확인합니다.</p>
-        <ul id="spacetimeViewportPolityList" aria-label="현재 화면의 모든 정치체"></ul>
-      </details>
       <nav class="spacetime-panel-links" aria-label="시공간 탐색 도구"><button type="button" data-spacetime-panel-target="canvas">표로</button><button type="button" data-spacetime-panel-target="minimap">전체 위치</button><button type="button" data-spacetime-panel-target="inspector">인물 정보</button><button type="button" data-spacetime-panel-target="meanwhile">동시대</button></nav>
       <details id="spacetimeMinimapPanel" class="spacetime-minimap-panel"${minimapOpen ? " open" : ""}><summary>전체 시공간 지도</summary>${renderMinimap()}</details>
       <details id="spacetimeNameOverflow" class="spacetime-name-overflow"${overflowDisclosureWasOpen ? " open" : ""} hidden>

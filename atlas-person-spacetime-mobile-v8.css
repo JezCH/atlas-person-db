@@ -542,9 +542,9 @@
   }
 }
 
-/* Shared viewport polity index, independent of caption capacity. */
+/* Last-resort disclosure inside the shared chart, not a permanent sidecar index. */
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities {
-  order: 0; grid-column: 1 / -1; min-width: 0; border-block: 1px solid var(--atlas-material-hairline-soft);
+  min-width: 0; border-top: 1px solid var(--atlas-material-hairline-soft);
 }
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities[hidden] { display: none !important; }
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities > summary {

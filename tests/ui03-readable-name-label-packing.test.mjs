@@ -232,7 +232,7 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
  });
 
  test("Shared caption allocation never obscures a Person name or another political caption", () => {
-  const begin = view.indexOf("  function selectActivityCaptions(");
+  const begin = view.indexOf("  function fitPolityCaption(");
   const end = view.indexOf("  function renderActivityGlyphs(",begin);
   const select = new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
   const rect = (left,top,width=48,height=20) => ({left,top,right:left+width,bottom:top+height});
@@ -270,4 +270,16 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.equal(groups.filter(g=>!g.shown).length,1);
   const make=(key,left)=>({polityKey:key,activityId:key+left,personId:"a",priority:2,rect:{left,right:left+20,top:0,bottom:20}});
   assert.deepEqual(api.selectActivityCaptions([make("p1",0),make("p1",30),make("p2",60)],[],null,engine).map(x=>x.polityKey),["p1","p2"]);
+ });
+
+ test("Polity caption tries unused space on the actual Activity span before deferring", () => {
+  const begin=view.indexOf("  function fitPolityCaption(");
+  const end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const select=new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const item={polityKey:"p1",activityId:"a1",priority:2,rect:{left:70,right:110,top:40,bottom:60},placement:{bandLeft:0,bandRight:120,railX:60,preferredSide:"right",visibleTop:20,visibleBottom:80}};
+  const result=select([item],[{left:64,right:118,top:10,bottom:90}],{visible_left:0,visible_top:0,visible_width:120,visible_height:100},engine);
+  assert.equal(result.length,1);
+  assert.ok(result[0].rect.right<=56&&result[0].rect.top>=10&&result[0].rect.bottom<=90);
+  const blocked=select([item],[{left:0,right:120,top:0,bottom:100}],{visible_left:0,visible_top:0,visible_width:120,visible_height:100},engine);
+  assert.equal(blocked.length,0);
  });
