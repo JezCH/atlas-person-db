@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-ivan-pavlov-20261211:v1",
+  "person": {
+    "canonical_name_en": "Ivan Pavlov",
+    "display_name_ko": "이반 파블로프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physiologist",
+    "role_display_name_ko": "생리학자",
+    "start_year": 1904,
+    "end_year": 1904,
+    "notes": "1904 Nobel recognition for physiology of digestion; conditioned-reflex research distinct from Nobel citation.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ivan Pavlov — journals.physiology.org",
+      "canonical_url": "https://journals.physiology.org/doi/full/10.1152/physiol.00034.2004",
+      "citation_text": "1904 Nobel recognition for physiology of digestion; conditioned-reflex research distinct from Nobel citation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ivan Pavlov — history.rcp.ac.uk",
+      "canonical_url": "https://history.rcp.ac.uk/inspiring-physicians/ivan-petrovitch-pavlov",
+      "citation_text": "1904 Nobel recognition for physiology of digestion; conditioned-reflex research distinct from Nobel citation."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "이반 파블로프",
+      "url": "https://namu.wiki/w/%EC%9D%B4%EB%B0%98%20%ED%8C%8C%EB%B8%94%EB%A1%9C%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Russia (1547–1917); no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9D%B4%EB%B0%98%20%ED%8C%8C%EB%B8%94%EB%A1%9C%ED%94%84",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_tenochtitlan_composite_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_REDUNDANT_COMPOSITE_IDENTITY_RELINK",
+  "release_order": 2975,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly directed review and correction of Mexico-Tenochtitlan (Aztec Triple Alliance), under country-first #1895.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47313660639/artifacts/15829078689",
+    "baseline_digest": "sha256:21d591d77752bd00249faf478a002f3afd2522238fb5eabc9b10d6bcdba02142",
+    "historical_sources": [
+      "https://nahuatl.wired-humanities.org/content/tlacaelel",
+      "https://nahuatl.wired-humanities.org/content/cihuacoatl",
+      "https://www.cambridge.org/core/journals/latin-american-antiquity/article/aztec-and-tlaxcalan-economic-interaction-blockade-or-interregional-exchange/CBE14EE68216FC6CA5BC5C8F2A1BD3C3",
+      "https://mexicocity.cdmx.gob.mx/historical-timeline-of-mexico-city/triple-alliance/?lang=en"
+    ],
+    "decision": "The only Activity on the composite polity is Tlacaelel's cihuacoatl and principal statesman term, approximate 1427–1487. His actual office is in the Tenochcan Mexica political structure; existing exact notes specifically deny imperial monarch status and identify the Tenochtitlan office. The 1428 alliance formed among distinct city states, including Tenochtitlan. The Activity crosses alliance formation, so replacing it wholesale with imperial governance would change actual authority and predate the alliance. Reuse the existing Mexico-Tenochtitlan UUID (Tenoch and Itzcoatl), not a new city/empire hybrid. Preserve role, relation, uncertainty, notes, both exact source pairs. Keep Aztec Empire UUID distinct as alliance-level polity; review any additional imperial-level Activity separately if warranted by sources, no fabricated additional activity. Following actual apply/readback, retire hybrid only after zero external-reference proof; preserve old name redirect. Consider concise preferred display Tenochtitlan/테노치티틀란 only after checking naming collision and historic name preservation; do not confuse modern Mexico."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "tlacaelel-reuse-tenochtitlan",
+      "activity_id": "288f29e1-fc2d-41b5-8e86-ea43a43cbcf3",
+      "baseline_before": {
+        "person_id": "8d8b6bcc-110d-436c-887b-3471a1b1bd1e",
+        "role_id": "636beabb-4546-416b-ab44-e0308347cef2",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1427,
+        "activity_end": 1487,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "d220add8-7290-4ca9-8bf6-907919f59b4f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "288f29e1-fc2d-41b5-8e86-ea43a43cbcf3",
+        "person_id": "8d8b6bcc-110d-436c-887b-3471a1b1bd1e",
+        "role_id": "636beabb-4546-416b-ab44-e0308347cef2",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1427,
+        "activity_end": 1487,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fdd78dc6-d66b-4c33-ad2f-83cde25c6976",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1427,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1487,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

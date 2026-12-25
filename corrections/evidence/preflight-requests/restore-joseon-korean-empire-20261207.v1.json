@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3082,
+  "head_sha": "56b5d6d3591ae6fd8f820678d5e34377e058ab92",
+  "plan_path": "corrections/plans/restore-joseon-korean-empire-distinct-activities-20261207.v1.json",
+  "batch_id": "restore_distinct_joseon_korean_empire_activities_20261207_v1",
+  "activity_ids": [
+    "55668008-066e-441f-b55e-e86d3315cad2",
+    "f020cfaf-459f-491a-833a-a5dcded729b3",
+    "4b9acb54-f5f5-4410-a064-42b6bf974043"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

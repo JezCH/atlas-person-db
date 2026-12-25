@@ -74,10 +74,10 @@ test('Person Main owns visible Polity, Relation, and domain filter state and del
   assert.doesNotMatch(renderGroupsBody, /readPerson\(/);
 });
 
-test('Person search is rendered with visible Polity and Relation controls while status sits beside era status', () => {
+test('Person search and responsive Polity and Relation disclosure share the era navigation status', () => {
   assert.match(nav, /search\.id = "personMainSearch"/);
   assert.match(nav, /intro\.append\(title, status, summary\)/);
-  assert.match(nav, /controls\.append\(search, select, relation\)/);
+  assert.match(nav, /controls\.append\(search, filterToggle, select, relation\)/);
   assert.match(nav, /atlas-person-search-change/);
   assert.match(main, /function setSearchQuery/);
   assert.match(main, /window\.addEventListener\("atlas-person-search-change"/);
@@ -154,7 +154,7 @@ test('Person detail binds canonical portrait read and authoring controls without
 test('portrait depth composition stays presentation-only and reuses canonical domain background plus portrait asset', () => {
   assert.match(html, /atlas-person-main\.css\?v=20260924-portrait-depth-v9/);
   assert.match(main, /person-detail-portrait\$\{href \? " has-portrait" : ""\}/);
-  assert.match(main, /portraitPresentation\.presentationFor\(person, personDomainsById\?\.\[person\?\.id\]\)/);
+  assert.match(main, /portraitPresentation\.presentationFor\(person, personDomainsById\?\.\[person\?\.id\] \|\| person\?\.representative_domain\)/);
   assert.match(main, /portrait\.asset_url/);
   assert.match(css, /--portrait-bg-scale:1\.035/);
   assert.match(css, /filter:blur\(var\(--portrait-bg-blur\)\) brightness\(var\(--portrait-bg-brightness\)\) saturate\(var\(--portrait-bg-saturation\)\)/);

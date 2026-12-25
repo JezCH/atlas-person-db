@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-eddie-mabo-20261216:v1",
+  "person": {
+    "canonical_name_en": "Eddie Mabo",
+    "display_name_ko": "에디 마보",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+    "canonical_name_en": "Australia",
+    "display_name_ko": "호주",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Indigenous land rights advocate and plaintiff",
+    "role_display_name_ko": "원주민 토지권 운동가·소송 원고",
+    "start_year": 1982,
+    "end_year": 1982,
+    "start_month": 5,
+    "end_month": 5,
+    "start_day": 20,
+    "end_day": 20,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Edward Koiki Mabo (1936–1992) and four fellow Mer Islanders initiated High Court proceedings on 20 May 1982. He died on 21 January 1992 before the landmark judgment on 3 June 1992; the activity is his own documented legal initiative, not a posthumous event. No public governing office is claimed."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Australian Dictionary of Biography — Edward Koiki (Eddie) Mabo",
+      "canonical_url": "https://ia.anu.edu.au/biography/mabo-edward-koiki-eddie-16122",
+      "citation_text": "Exact 20 May 1982 initiation of proceedings and documented death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Australian Institute of Aboriginal and Torres Strait Islander Studies — Eddie Koiki Mabo",
+      "canonical_url": "https://aiatsis.gov.au/explore/eddie-koiki-mabo",
+      "citation_text": "Confirms 20 May 1982 legal claim and death before decision."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Museum of Australia — Mabo decision",
+      "canonical_url": "https://www.nma.gov.au/defining-moments/resources/mabo-decision",
+      "citation_text": "Documents plaintiffs' 1982 claim and its later impact."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-16",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified via live catalog; no fabricated geography."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70, individually reviewed.",
+    "production_screen": "Live 2531-person identity projection checked, no matching English/Korean variants or known birth name; Humabon unrelated.",
+    "domain_basis": "Civil-rights and social advocacy, culture; no governing office held.",
+    "namuwiki_evidence_method": "Targeted searches of Eddie Mabo, Edward Koiki Mabo, 에디 마보, 에드워드 마보 and 원주민 did not establish an exact independent person document; direct guessed URL inaccessible, not asserted absent with certainty.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

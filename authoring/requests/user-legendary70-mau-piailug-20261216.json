@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-mau-piailug-20261216:v1",
+  "person": {
+    "canonical_name_en": "Mau Piailug",
+    "display_name_ko": "마우 피아일룩",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Traditional ocean navigator of Hōkūleʻa",
+    "role_display_name_ko": "호쿨레아 전통 항해사",
+    "start_year": 1976,
+    "end_year": 1976,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Pius Mau Piailug (1932–2010), Micronesian navigator, led the Hawaii-based Polynesian Voyaging Society's 1976 outward voyage from Hawaii to Tahiti. United States denotes the expedition's Hawaiian institutional base and departure, not his nationality or political sovereignty over Tahiti. No claim that he navigated the return leg."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Polynesian Voyaging Society archive — 1976 Hawai‘i to Tahiti and Back",
+      "canonical_url": "https://archive.hokulea.com/holokai/1976/ben_finney.html",
+      "citation_text": "Names Mau Piailug as navigator of the outward 1976 voyage."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Australian National University — Pacific Islander Biography, Mau Piailug",
+      "canonical_url": "https://pib.anu.edu.au/biography/piailug-mau-15984",
+      "citation_text": "Biography by Ben Finney, life dates and navigation work."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Department of the Interior — Pacific Giant Mau Piailug Dies on Satawal",
+      "canonical_url": "https://www.doi.gov/node/12126",
+      "citation_text": "Confirms 1976 voyage and death in 2010."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-16",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via public polity catalog. No new geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2537-person live identity projection screened 2026-12-16 with English, Korean and alternate spellings; no matching identity.",
+    "domain_basis": "Traditional long-distance ocean navigation and exploration: exploration.",
+    "namuwiki_evidence_method": "Exact-name and variant Korean/English indexed searches did not establish accessible independent person page; reviewed absence, not proof of nonexistence.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

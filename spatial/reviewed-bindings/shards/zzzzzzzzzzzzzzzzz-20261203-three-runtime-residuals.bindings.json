@@ -1,0 +1,23 @@
+{
+  "schema": "atlas-reviewed-spatial-bindings/v1",
+  "shard_id": "zzzzzzzzzzzzzzzzz-20261203-three-runtime-residuals",
+  "baseline": "Exact main 6c427ba28efa5a59371754f3f65d08764988aa40 and bounded 2026-12-03 Production Person readback: Diterikhs 1995f626-d725-4099-ab85-53ec9d27b27b (1922), Russian State Archives office of Ruler of Priamur Zemsky Krai in Vladivostok; Ukki Väinämöinen 5e24b0b8-a3ee-4722-8d4e-e6b3a9204000 (1921–22), Finnish Heritage Agency Conflicts in Karelia, northeastern East Karelia within European Russia, not Finland; Zapata 9f7ea3fb-8cff-46b2-813e-96381dd91e0d (c.1914–16), Library of Congress and Journal of Latin American Studies on Morelos, central Mexico (same Mesoamerica leaf as Mexico). See exact three approved authoring manifests for sources. Broad historical display regions only, not capital claims, border geometry, personal birthplaces or sovereign status.",
+  "reviewed_at": "2026-12-03T01:24:22.219Z",
+  "bindings": [
+    {
+      "polity_id": "2204ec89-91c9-46ef-bfaa-9b6adc5c516c",
+      "region_code": "east-asia",
+      "subregion_code": "eastern-siberia-far-east"
+    },
+    {
+      "polity_id": "65c6da7b-c221-41c4-bb9e-3fab9fe60559",
+      "region_code": "europe",
+      "subregion_code": "russia-volga"
+    },
+    {
+      "polity_id": "d7c7b394-e0ad-4346-a70a-5be3ee6e51d4",
+      "region_code": "americas",
+      "subregion_code": "mesoamerica"
+    }
+  ]
+}

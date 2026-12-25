@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:selected62-remaining30-20261018:weber:representative:v1",
+  "person": {
+    "canonical_name_en": "Max Weber",
+    "display_name_ko": "막스 베버",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-18",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Sociologist",
+    "role_display_name_ko": "사회학자",
+    "start_year": 1904,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1905,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Publication of The Protestant Ethic and the Spirit of Capitalism in 1904–1905 as one representative social-thought work. Heidelberg scholarly context does not mean continuous residence; 1904 American travel is explicitly distinguished. Identity review: Maximilian Carl Emil Weber (1864–1920); not father Max Sr., brother Alfred, wife Marianne, painter Max Weber or composer Carl Maria von Weber."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanford Encyclopedia of Philosophy — Max Weber",
+      "canonical_url": "https://plato.stanford.edu/entries/weber/",
+      "citation_text": "Scholarly biography identifies the work in 1904–1905, US travel in 1904 and death in 1920; no continuous teaching appointment is asserted."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-18",
+      "document_title": "막스 베버",
+      "url": "https://namu.wiki/w/%EB%A7%89%EC%8A%A4%20%EB%B2%A0%EB%B2%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed through live catalog 2026-12-02 KST. No fabricated place or coordinates; spatial placement determined by canonical writer/runtime."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit user selection (#1375 comment 7316407120); source draft #2549",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Earlier public Runtime displayed-name screening, no tested English-name match; canonical duplicate preflight required.",
+    "identity_review": "Maximilian Carl Emil Weber (1864–1920); not father Max Sr., brother Alfred, wife Marianne, painter Max Weber or composer Carl Maria von Weber.",
+    "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A7%89%EC%8A%A4%20%EB%B2%A0%EB%B2%84",
+    "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
+    "apply_gate": "Explicit user approval supersedes former draft-only restriction. Normal main-push governed writer preflight; only eligible requests applied. Preserve immutable request ID. Require canonical readback and Runtime verification.",
+    "source_draft_pr": 2549,
+    "existing_polity_identity_checked_at": "2026-12-02",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
+  }
+}

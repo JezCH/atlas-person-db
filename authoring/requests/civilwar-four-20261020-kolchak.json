@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:civilwar-four-20261020:kolchak:representative:v1",
+  "person": {
+    "canonical_name_en": "Alexander Kolchak",
+    "display_name_ko": "알렉산드르 콜차크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Russian State",
+    "display_name_ko": "러시아국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "fd26fad7-b0d3-4eae-895b-ca14d95ec744"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Supreme Ruler",
+    "role_display_name_ko": "최고통치자",
+    "start_year": 1918,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1920,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Supreme Ruler based at Omsk. Source endpoints differ: resignation decree 4 January versus detention 15 January 1920; retain year-level 1918-1920 only. Not a Russian emperor or ruler of the Soviet government. The Omsk anti-Bolshevik government was a rival actual political authority during the civil war, not the Soviet government."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology: Russia Supreme Ruler 1918-1920",
+      "canonical_url": "https://www.archontology.org/nations/rus/rus_state1918_20/",
+      "citation_text": "Representative activity evidence: 1918-1920; see activity notes for scope and chronology limitations."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Alexander Kolchak: identity and documented death",
+      "canonical_url": "https://en.wikipedia.org/wiki/Alexander_Kolchak",
+      "citation_text": "Identity corroboration and deceased status; death year 1920."
+    },
+    {
+      "source_type": "government_reference",
+      "title": "U.S. Department of State — Foreign Relations of the United States, 1919, Russia, list of documents",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1919Russia/papers",
+      "citation_text": "The 1919 diplomatic document index distinguishes the Omsk government, Kolchak's claimed supreme authority, and the Volunteer Army administration in southern Russia, including Denikin's declaration of allegiance. These records do not establish international recognition or effective subordination throughout the selected period."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-20",
+      "document_title": "알렉산드르 콜차크",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%BD%9C%EC%B0%A8%ED%81%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reviewed historical political context and source-backed command location; current exact live query Russia did not return Russian State or South Russia. Canonical protected name/alias/tombstone resolver is required before any create or reuse. Spatial remains reviewed_hold; no inferred geometry or unverified Place binding."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_access": false,
+    "source_review_only": true,
+    "namuwiki_method": "Independent exact Person article verified by external index/mirror, with same-person full name and historical context. Origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%BD%9C%EC%B0%A8%ED%81%AC",
+    "apply_gate": "Original 2026-10-20 user-selected cohort; 2026-12-25 user requests completion of unapplied PRs. Public identity screen excludes exact English-name matches, and the original Antonov request is already applied and deliberately not replayed. Apply only after current canonical protected preflight and CI; preserve all specific historical approval and safety gates.",
+    "review_checkpoint": "https://github.com/JezCH/atlas-person-db/issues/1374#issuecomment-6270116498",
+    "authorization": "User 2026-10-20 KST approved all four, including Antonov; draft only under standing no-Production restriction.",
+    "recovery_20261225": "Authoring Apply #51788198238 blocked only this request with HUMAN_AUTHORING_PERIOD_BASIS_UNRESOLVED; use existing de_facto_rule (72 governs Activities in public projection) and exact live Russian State UUID. Keep request ID and all historical content unchanged. Do not replay Denikin or Yudenich."
+  }
+}

@@ -60,7 +60,6 @@ Every ordinary registration keeps these invariants:
 - reviewed historical identity, chronology, relation, Role, Polity, and at least one real Source for every new Activity;
 - representative-domain review for every newly created Person, using exactly one canonical Person Domain v2 value (`governance / military / science / technology / commerce / culture / religion / exploration`) when clear, or an explicit reviewed-null/HOLD only when genuinely unresolved; omission is never equivalent to HOLD;
 - **Sports and athletics are within representative `culture` (user-approved 2026-10-23):** A deceased historical Person whose main lifetime activity is competitive sport, coaching or a sport-specific cultural career is classified under the EXISTING `culture` Person Domain v2. Do not add a ninth `sports` domain or classify a champion as `governance` merely for holding a sporting title. Preserve truthful Role/Relation/Period Basis; a sporting career must never be labeled `intellectual_activity` solely because its representative domain is `culture`. If no existing period basis truthfully represents a proposed sport Activity, select an independently source-backed suitable Activity or hold only that Activity contract pending review, without excluding the Person from the user-selected registration set. This is a Person **representative-domain routing policy**, NOT an unreviewed rewrite of the separate ATLAS-PHFC-4.3 factual-coverage counting predicates.
-
 - representative-domain is reviewed and persisted inside the registration lifecycle; routine `register now → domain later` follow-up work is prohibited, and Role→Domain inference remains prohibited;
 - NamuWiki review for a new Person or a Person whose NamuWiki status has never been reviewed;
 - an already reviewed existing Person reuses its live `linked` or `not_found` NamuWiki state without re-searching it;
@@ -527,3 +526,33 @@ Use the ordinary path when the ongoing schema migration is deployed; retain
 convert an unknown historical endpoint into an ongoing term. Do not use the
 verification date as the Activity end. See `HUMAN_AUTHORING.md` for the payload
 and readback contract.
+
+
+## 13. Event-driven reviewed Authoring continuation (CI-to-Production)
+
+GitHub Actions, not the duration of an AI/ChatGPT session, owns the asynchronous continuation after PR validation. The narrowly scoped workflow `.github/workflows/atlas-approved-authoring-continuation.yml` listens for successful `ATLAS Integrity` PR runs. It does **not** auto-merge ordinary UI/Code/Polity/Source PRs or unapproved Person drafts.
+
+Only a previously approved, preflighted **single Person apply-selector PR** can opt in:
+
+1. The immutable `atlas-human-authoring/v1` manifest already exists on protected `main` with `review_status=approved`, a unique historical Person, a reviewed deceased status and domain, a real Source, an existing reviewed Polity UUID, a reviewed NamuWiki disposition and the original reviewed source Draft reference. The prior protected **main-push** Authoring preflight must have produced exact `READY=1/ALREADY_PRESENT=0/BLOCKED=0/committed=false`, not merely a green workflow badge.
+2. Create PR from the repository-owner account, within this repository, on a branch named `atlas/auto-authoring-<slug>`. Change **only** `.github/atlas-authoring-preflight.txt` from `preflight authoring/requests/<exact>.json` to `apply authoring/requests/<same>.json`. No manifest mutation, code changes, merge conflicts, or user HOLD.
+3. Include two standalone lines in the PR body:
+   ```
+   ATLAS-AUTO-CONTINUE: approved-person-apply/v1
+   https://github.com/JezCH/atlas-person-db/actions/runs/<exact-protected-preflight-run-ID>
+   ```
+   These are **explicit opt-in** controls, not a substitute for approval. Do not insert them for an unapproved/HOLD item. A PR lacking this exact opt-in stays manual/review-gated.
+4. GitHub's CI completion event launches a default-branch trusted worker that independently checks the current PR head and author, exact one-line patch, approved live manifest, protected OIDC run provenance and **immutable artifact READY result**. Only then it uses the current PR-head SHA to merge the exact PR and **explicitly dispatches** the existing `ATLAS Authoring Apply` workflow (GitHub Actions `GITHUB_TOKEN` merges do not emit ordinary push-triggered workflows). The Authoring writer independently re-preflights and applies READY-only with OIDC, SERIALIZABLE/idempotent transactions and post-commit canonical replay. The existing `ATLAS Runtime Projection Compile` then publishes and verifies projection and performs bounded exact Production Person/Activity/Polity/Source/domain/NamuWiki readback for newly committed dispatches.
+5. Failure or ambiguous state is **fail closed**: no automatic merge for stale CI, different head/manifest/selector, non-unique artifact, blocked/already-present preflight, changed repository resource, wrong author or missing opt-in. A failure **after a merge but before dispatch** is not silently retried: inspect the merge SHA and Authoring ledger before explicit recovery to avoid duplicated work.
+
+This event-driven lane consumes no Vercel Sandbox, adds no background polling schedule and does not alter the existing four daily ATLAS master runs. **Do not call the Person complete** from an opt-in PR, CI success, merge or dispatch alone. The terminal evidence is a new canonical Authoring transaction, successful Runtime publication and exact Production readback.
+
+## 14. Protected preflight-to-Apply handoff — preferred route
+
+To remove the redundant second PR entirely for previously user-approved historical Persons, the approved immutable human manifest may include **`review_context.auto_continue_after_preflight: true`** alongside the existing `source_draft_pr` and `preflight_required: true` reviewer record. This opt-in is **per reviewed Person**, not a blanket queue/apply approval. No Person, candidate, or Polity lacking an explicit user selection may use it.
+
+After a normal reviewed staging PR selects `preflight authoring/requests/<exact>.json` on main, GitHub's protected `ATLAS Authoring Apply` (push) runs zero-write OIDC preflight. Its **successful completed** workflow event wakes the existing `ATLAS Approved Authoring Continuation` worker. It checks: owner-authored main push, exact changed selector path, approved/deceased Person, reviewed domain, immutable original reviewed draft pointer, exact existing Polity UUID, real Source, reviewed NamuWiki, opt-in flag, immutable protected artifact **READY=1/ALREADY_PRESENT=0/BLOCKED=0/committed=false**, and unchanged exact selector+manifest blobs on latest main. If any gate fails, **no dispatch and no Production mutation**.
+
+Only then the worker calls the existing protected `ATLAS Authoring Apply` **workflow_dispatch** with that exact main manifest. This invocation is intentionally a fresh **APPLY**, not a read-only preflight. The canonical writer rechecks identity/aliases, duplicate request, Polity, Role, Source, NamuWiki, OIDC and SERIALIZABLE transaction preconditions, applies READY-only, and verifies post-commit canonical replay. Downstream Runtime publishes and verifies exact Person/Activity/Polity/Source/domain/NamuWiki in Production. Its result, not the original staging PR or preflight, is the closure evidence.
+
+This route has **no second Apply PR, AI-session polling, new schedule, Sandbox, or manual SQL**. The older §13 single-line `apply` PR lane is a separately gated compatibility option only; do not create it redundantly after an opted-in preflight has dispatched. If the protected event worker failed or state may already be committed, inspect the exact Authoring ledger and Runtime before any manual recovery. Never auto-replay a possibly committed request. Other UI, historical identity corrections and destructive operations retain their own approval and release gates.

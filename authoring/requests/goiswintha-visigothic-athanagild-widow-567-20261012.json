@@ -65,4 +65,8 @@
       "citation_text": "Biographical reference identifies the queen as Athanagild's wife, her later marriage to Leovigild, and her activity/death under Reccared; traditional dating of 554 for the first consort period is not a proved wedding date."
     }
   ]
+,
+  "review_context": {
+    "recovery_20261221": "Previously user-approved registration; original Apply stopped before write at Production runtime readiness. Re-screened current Production identities, no match. Re-submit original request ID and unchanged normalized historical payload through current protected preflight/apply/readback."
+  }
 }

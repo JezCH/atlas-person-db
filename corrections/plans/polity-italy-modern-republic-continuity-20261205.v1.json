@@ -1,0 +1,182 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_italy_modern_republic_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_ITALY_MONARCHY_REPUBLIC_CONTINUITY_RELINK",
+  "release_order": 3010,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Current user-approved country-first whole-population normalization #1895.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47481058318/artifacts/15916287143",
+    "baseline_digest": "sha256:b427e9b2230b8b7baf1aa2052263977833a868191f5e12c3264f5220b55d3a2a",
+    "sources": [
+      "https://comunicazione.camera.it/eventi/80-costituente/il-referendum-istituzionale",
+      "https://www.difesa.it/eng/primo-piano/towards-2-june/32062.html",
+      "https://www.senato.it/CESUS/2026/2giugno/"
+    ],
+    "decision": "The Italian Chamber of Deputies and Ministry of Defence describe the 1946 institutional referendum as the choice of republican rather than monarchical state form of Italy. Under current country-first #1895 this is state continuity, not an independent territorial founding. Retain established modern Kingdom UUID, which already has ten Activities and verified historical labels for both forms (eight Kingdom, two Republic: De Gasperi and Togliatti). Relink three exact Andreotti Activities, retaining six original source/locator pairs, all original roles, dates and notes. No additional designations needed if existing open-ended Republican designation covers all three; verify after apply and do not retire if missing. Both identities have identical static europe/italy placement and no PlaceFunctions or expected-polity Activity overrides, checked from current index; same years and placement inputs mean no spatial location change is expected. Full actual model/compile readback and 13 original activities with appropriate labels required before retirement. Generic Italy UUID has Garibaldi 1848–1867 across the 1861 unification boundary; separately adjudicate its historical scope before consolidation and neutral naming, do not silently relink or delete it in this unit. Preserve registry kingdom-of-italy-three-way-split: medieval and Napoleonic Italy, Italian Social Republic (wartime rival), pre-unification states and Risorgimento unchanged. No physical deletion, naming change, geometry or schema mutation."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "italy-andreotti-1972",
+      "activity_id": "11f6ca88-7473-4349-9074-f1dc16570abe",
+      "baseline_before": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1972,
+        "activity_end": 1973,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1972,
+        "activity_end": 1973,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "activity_id": "11f6ca88-7473-4349-9074-f1dc16570abe",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1972,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1973,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "italy-andreotti-1976",
+      "activity_id": "d606e7c9-10bc-451e-a509-4b84fcae6810",
+      "baseline_before": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1976,
+        "activity_end": 1979,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1976,
+        "activity_end": 1979,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "activity_id": "d606e7c9-10bc-451e-a509-4b84fcae6810",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1976,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1979,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "italy-andreotti-1989",
+      "activity_id": "ebb29421-13e5-4d28-99b4-156633591d24",
+      "baseline_before": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1989,
+        "activity_end": 1992,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1989,
+        "activity_end": 1992,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "activity_id": "ebb29421-13e5-4d28-99b4-156633591d24",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1989,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1992,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 3,
+    "existing_activity_source_pairs_preserved": 6,
+    "designation_additions": 0,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

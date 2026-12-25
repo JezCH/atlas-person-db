@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:milan-country-name:2026-12-06:v1",
+  "release_order": 3040,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "designation_pr": 3036,
+    "production_apply": 47540046872,
+    "artifact": 15940658150,
+    "baseline_digest": "sha256:1bf5b03d50bb71660bc8fad67c590e4ab6f6a3aeda8bc3e9af3e25db9285c3d1",
+    "readback": "Protected #3036 committed=true/replay=false, exact before/after artifacts 15940369405 and 15940658150. All 2837 Activity UUIDs and 4518 original source links preserved, +1 source and +1 Activity-source link. Exactly two rows changed, only 1395 office boundary precision, explanatory notes and one source link; all other rows identical, all other catalogs except sources unchanged. Public detail 200: Lord 1385–1395-05-10 = Lordship of Milan; Duke 1395-05-11–1402 and Beccaria 1762–1770 = Duchy of Milan. Whole current preferred-name catalog has no Milan/밀라노 collision. Neutral state identity name does not claim continuous ducal form through Ambrosian Republic or perpetual sovereignty under Habsburgs. Preserve all temporal designations, canonical key, UUID and geometry."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "milan-en",
+      "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+      "locale": "en",
+      "expected_name": "Duchy of Milan",
+      "replacement_name": "Milan"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "milan-ko",
+      "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+      "locale": "ko",
+      "expected_name": "밀라노 공국",
+      "replacement_name": "밀라노"
+    }
+  ]
+}

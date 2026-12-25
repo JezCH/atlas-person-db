@@ -13,6 +13,7 @@ const {
 const OPERATION_TYPE = "restore_retired_polity";
 const SNAPSHOT_SCHEMA = "atlas-correction-polity-restore/v1";
 const MAX_OPERATIONS = 20;
+const DISTINCT_NATIONAL_NAME_REVIEW = "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function requireNonEmpty(value, code) {
@@ -87,8 +88,15 @@ function requireOperation(raw, index) {
   if (String(raw.type || "").trim() !== OPERATION_TYPE) throw new Error("CORRECTION_POLITY_RESTORE_OPERATION_UNSUPPORTED");
   const caseId = requireNonEmpty(raw.case_id, "CORRECTION_POLITY_RESTORE_CASE_ID_REQUIRED");
   const retirement = requireRetirement(raw.expected_retirement, index);
+  const redirectReview = raw.redirect_restore_review ?? null;
   if (retirement.survivor_polity_id !== null) {
-    throw new Error(`CORRECTION_POLITY_RESTORE_OP${index}_SURVIVOR_REDIRECT_REVIEW_REQUIRED`);
+    if (redirectReview !== DISTINCT_NATIONAL_NAME_REVIEW ||
+        retirement.review_reason !== "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE" ||
+        retirement.retired_polity_id === retirement.survivor_polity_id) {
+      throw new Error(`CORRECTION_POLITY_RESTORE_OP${index}_SURVIVOR_REDIRECT_REVIEW_REQUIRED`);
+    }
+  } else if (redirectReview !== null) {
+    throw new Error("CORRECTION_POLITY_RESTORE_UNEXPECTED_REDIRECT_REVIEW");
   }
   const names = requireRestoreNames(raw.restore_preferred_names, index, retirement.retired_polity_id);
   const locales = names.map((row)=>row.locale);
@@ -105,7 +113,8 @@ function requireOperation(raw, index) {
     case_id: caseId,
     expected_retirement: retirement,
     restore_preferred_names: names,
-    restore_source_ids: Object.freeze(sourceIds)
+    restore_source_ids: Object.freeze(sourceIds),
+    ...(redirectReview === null ? {} : { redirect_restore_review: redirectReview })
   });
 }
 
@@ -226,12 +235,58 @@ async function assertAvailable(client, operation) {
   }
 }
 
+// Only recover a mistaken, explicitly reviewed same-identity retirement whose
+// immutable committed ledger proves that no owned content beyond the exact
+// preferred names was destroyed. More complex retirements require separate review.
+function assertRedirectRetirementEvidence(operation, ledger) {
+  const r = operation.expected_retirement;
+  if (r.survivor_polity_id === null) return;
+  const snapshot = ledger?.result_snapshot;
+  const matches = (snapshot?.operations || []).filter(row => row.case_id === r.source_case_id);
+  const prior = matches[0];
+  const expectedPolity = { id:r.retired_polity_id, canonical_key:r.canonical_key,
+    polity_type:r.polity_type, historicity:r.historicity };
+  const names = operation.restore_preferred_names.map(({locale,name,is_preferred}) => ({locale,name,is_preferred}));
+  const refs = prior?.reference_snapshot;
+  const nameRefs = refs?.references?.filter(row => row.reference_key === "atlas_v2.polity_names.polity_id") || [];
+  if (ledger?.request_id !== r.source_request_id ||
+      ledger?.manifest_schema !== MANIFEST_V2 ||
+      snapshot?.schema !== "atlas-correction-polity-retirement/v1" ||
+      snapshot?.operation_type !== "retire_polity_if_orphan" ||
+      matches.length !== 1 ||
+      prior.type !== "retire_polity_if_orphan" ||
+      prior.review_reason !== r.review_reason ||
+      prior.survivor_polity_id !== r.survivor_polity_id ||
+      !exactEqual(prior.expected_polity,expectedPolity) ||
+      !exactEqual(prior.removed_polity,expectedPolity) ||
+      !exactEqual(prior.preferred_names,names) ||
+      !exactEqual(prior.retired_names,names) ||
+      prior.context_relink != null ||
+      prior.archived_spatial_registration_disposition != null ||
+      refs?.external_reference_total !== 0 ||
+      refs?.owned_reference_total !== names.length ||
+      nameRefs.length !== 1 || nameRefs[0].classification !== "owned" ||
+      nameRefs[0].count !== names.length) {
+    throw new Error("CORRECTION_POLITY_RESTORE_REDIRECT_RETIREMENT_EVIDENCE_MISMATCH");
+  }
+}
+
 async function assertPreflight(client,operation) {
   const retirement=await loadRetirement(client,operation.expected_retirement.retired_polity_id,{forUpdate:true});
   if (!retirement || !exactEqual(retirement,operation.expected_retirement)) {
     throw new Error(`CORRECTION_POLITY_RESTORE_RETIREMENT_DRIFT:${operation.expected_retirement.retired_polity_id}`);
   }
   const retiredNames=await loadRetirementNames(client,retirement.retired_polity_id);
+  if (retirement.survivor_polity_id !== null) {
+    const prior = await readLedger(client,retirement.source_request_id);
+    assertRedirectRetirementEvidence(operation,prior);
+    if (!await loadPolity(client,retirement.survivor_polity_id,{forUpdate:true})) {
+      throw new Error("CORRECTION_POLITY_RESTORE_REDIRECT_SURVIVOR_MISSING");
+    }
+    if (!exactEqual(retiredNames, operation.restore_preferred_names.map(({locale,name,is_preferred})=>({locale,name,is_preferred})))) {
+      throw new Error("CORRECTION_POLITY_RESTORE_REDIRECT_NAMES_DRIFT");
+    }
+  }
   for (const expected of operation.restore_preferred_names) {
     if (!retiredNames.some((row)=>row.locale===expected.locale && row.name===expected.name && row.is_preferred===true)) {
       throw new Error(`CORRECTION_POLITY_RESTORE_RETIRED_NAME_DRIFT:${retirement.retired_polity_id}:${expected.locale}`);
@@ -376,6 +431,7 @@ module.exports=Object.freeze({
   loadPreferredNames,
   loadPolitySourceIds,
   assertPreflight,
+  assertRedirectRetirementEvidence,
   applyOperation,
   verifyRestored,
   createCorrectionPolityRestoreV2Service

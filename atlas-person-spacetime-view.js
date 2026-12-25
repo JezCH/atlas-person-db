@@ -7,6 +7,8 @@
   const AXIS_WIDTH = 140;
   const ERA_AXIS_WIDTH = 68;
   const DEFAULT_TIMELINE_HEIGHT = 4200;
+  // Shared actual name-rectangle height for clipping and packing (desktop 22px, mobile 21px).
+  const PERSON_NAME_LABEL_PACK_HEIGHT = 22;
   const CAMERA_HEADER_HEIGHT = 36;
   const CAMERA_MIN_ZOOM = 0.5;
   const CAMERA_DEFAULT_ZOOM = 5;
@@ -23,7 +25,7 @@
     ["./atlas-person-spacetime-time-projection.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_TIME_PROJECTION"],
     ["./atlas-person-spacetime-space-axis.js?v=20261001-east-asia-v4", "ATLAS_PERSON_SPACETIME_SPACE_AXIS"],
     ["./atlas-person-spacetime-presentation-layout.js?v=20260903-south-asia-r3", "ATLAS_PERSON_SPACETIME_PRESENTATION_LAYOUT"],
-    ["./atlas-person-spacetime-semantic-axis.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_SEMANTIC_AXIS"],
+    ["./atlas-person-spacetime-semantic-axis.js?v=20260920-exact-fit-floor&ui03p2=header-v1&ui03p3=place-groups-v1", "ATLAS_PERSON_SPACETIME_SEMANTIC_AXIS"],
     ["./atlas-person-spacetime-uncertainty.js?v=20260903-c6", "ATLAS_PERSON_SPACETIME_UNCERTAINTY"],
     ["./atlas-person-spacetime-temporal-certainty.js?v=20260906-boundary-certainty", "ATLAS_PERSON_SPACETIME_TEMPORAL_CERTAINTY"],
     ["./atlas-person-spacetime-control-state.js?v=20260923-spacetime-owner-v1", "ATLAS_PERSON_SPACETIME_CONTROL_STATE"],
@@ -33,7 +35,7 @@
     ["./atlas-person-spacetime-person-tracks.js?v=20260902-inspector-evidence", "ATLAS_PERSON_SPACETIME_PERSON_TRACKS"],
     ["./atlas-person-spacetime-political-placement.js?v=20260918-opposition-context", "ATLAS_PERSON_SPACETIME_POLITICAL_PLACEMENT"],
     ["./atlas-person-spacetime-lod.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_LOD"],
-    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
+    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
   ]);
   const RUNTIME_OPTIONAL_ASSETS = Object.freeze({
     inspector: Object.freeze(["./atlas-person-spacetime-inspector.js?v=20260903-c8", "ATLAS_PERSON_SPACETIME_INSPECTOR"]),
@@ -43,7 +45,7 @@
     ["./atlas-person-spacetime-spatial-compile.js?v=20260903-taxonomy-r2", "ATLAS_PERSON_SPACETIME_SPATIAL_COMPILE"]
   ]);
   const RUNTIME_MEANWHILE_ASSET = Object.freeze([
-    "./atlas-person-spacetime-meanwhile.js?v=20260902-active-activity",
+    "./atlas-person-spacetime-meanwhile.js?v=20260902-active-activity&guard=20261121-valid-ordinal-v1",
     "ATLAS_PERSON_SPACETIME_MEANWHILE"
   ]);
 
@@ -65,6 +67,9 @@
   let searchTextCache = new Map();
   let query = "";
   let selectedPersonId = null;
+  let externalFocusPersonId = null; // direct Person link stays visible while prior search remains intact
+  let explorationOrigin = null; // transient evidence-backed Activity exploration scene
+  let pendingActivityFocus = null; // focus the selected primary Activity, not the Person representative
   let selectedActivityId = null;
   let selectedTimeOrdinal = null;
   let pendingFocusPersonId = null;
@@ -81,6 +86,10 @@
   let pendingCameraAnchor = null;
   let meanwhileSelectedOrdinal = null;
   let meanwhileSelectionSource = null;
+  let meanwhileRegionCode = "";
+  let meanwhilePolityId = "";
+  let resumeExplorationAfterDetail = false;
+  let explorationHistorySnapshotTimer = null;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -359,19 +368,207 @@
     return headerHeight + usableHeight / 2;
   }
 
+  // History-scoped exploration snapshot: no database, account profile, or cross-tab persistence.
+  // The canonical route must match before a snapshot can affect a newly loaded view.
+  // Never infer a polity from a similar label. All choices are bound to
+  // primary Activities with reviewed historical time and world placement.
+  function isReviewedPolityAtMoment(polityId, ordinal, regionCode = "") {
+    if (!text(polityId) || !Number.isInteger(ordinal)) return false;
+    return compileAtlas().partitioned.tracks.some((track) =>
+      (track.primary_segments || []).some((segment) =>
+        text(segment.activity?.polity?.id) === polityId
+        && Number.isInteger(segment.start_ordinal) && Number.isInteger(segment.end_ordinal)
+        && segment.start_ordinal <= ordinal && ordinal <= segment.end_ordinal
+        && (!regionCode || segment.macroregion_code === regionCode)
+      )
+    );
+  }
+
+  function captureExplorationState() {
+    const route = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash);
+    if (route?.domain !== "spacetime") return null;
+    const scroll = document.getElementById("personSpacetimeMount")?.querySelector?.(".spacetime-scroll");
+    if (scroll && currentTimelineProjection) {
+      updateCameraPosition(scroll, currentTimelineProjection);
+      rememberHorizontalCameraGeometry(scroll);
+    }
+    return {
+      version: 1,
+      routeHash: route.canonical_hash,
+      selectedPersonId, selectedActivityId, selectedTimeOrdinal,
+      query: query.slice(0, 240),
+      zoom: cameraZoom,
+      scrollLeft: cameraScrollLeft,
+      scrollTop: cameraScrollTop,
+      centerOrdinal: Number.isFinite(cameraCenterOrdinal) ? cameraCenterOrdinal : null,
+      horizontalRatio: horizontalCameraRatioFromStoredGeometry(),
+      meanwhileOrdinal: Number.isInteger(meanwhileSelectedOrdinal) ? meanwhileSelectedOrdinal : null,
+      meanwhileSource: meanwhileSelectionSource,
+      regionCode: meanwhileRegionCode,
+      polityId: meanwhilePolityId,
+      activityOrigin: explorationOrigin ? { ...explorationOrigin } : null
+    };
+  }
+
+  function persistExplorationState() {
+    const snapshot = captureExplorationState();
+    if (!snapshot) return false;
+    const base = history.state && typeof history.state === "object" && !Array.isArray(history.state) ? history.state : {};
+    try {
+      history.replaceState({ ...base, atlasSpacetimeExplorationV1: snapshot }, "", window.location.href);
+      return true;
+    } catch (error) {
+      console.warn("ATLAS exploration history snapshot unavailable", error);
+      return false;
+    }
+  }
+
+  function scheduleExplorationSnapshot() {
+    if (explorationHistorySnapshotTimer != null) clearTimeout(explorationHistorySnapshotTimer);
+    explorationHistorySnapshotTimer = setTimeout(() => {
+      explorationHistorySnapshotTimer = null;
+      persistExplorationState();
+    }, 220);
+  }
+
+  function restoreExplorationState(snapshot, requestedPersonId, requestedActivityId) {
+    const route = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash);
+    if (!snapshot || snapshot.version !== 1 || route?.domain !== "spacetime"
+      || snapshot.routeHash !== route.canonical_hash) return false;
+    const id = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(snapshot.selectedPersonId) || null;
+    const activityId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(snapshot.selectedActivityId) || null;
+    if (id !== requestedPersonId || (requestedActivityId && activityId !== requestedActivityId)) return false;
+    const range = timelineRange();
+    const start = model.historicalYearToOrdinal(range.start_year);
+    const end = model.historicalYearToOrdinal(range.end_year);
+    if (!Number.isInteger(start) || !Number.isInteger(end)) return false;
+    const within = (number) => Number.isFinite(number) && number >= start && number <= end;
+    const track = id ? compileAtlas().partitioned.tracks.find((item) => item.person_id === id) : null;
+    if (id && !track) return false;
+    if (activityId && (!track || !inspectorRuntime().selectedActivity(track, activityId))) return false;
+
+    query = typeof snapshot.query === "string" ? snapshot.query.slice(0, 240) : "";
+    cameraZoom = Number.isFinite(snapshot.zoom)
+      ? Math.min(CAMERA_MAX_ZOOM, Math.max(CAMERA_MIN_ZOOM, snapshot.zoom))
+      : CAMERA_DEFAULT_ZOOM;
+    cameraScrollLeft = Number.isFinite(snapshot.scrollLeft) ? Math.max(0, snapshot.scrollLeft) : 0;
+    cameraScrollTop = Number.isFinite(snapshot.scrollTop) ? Math.max(0, snapshot.scrollTop) : 0;
+    pendingViewportHorizontalRatio = Number.isFinite(snapshot.horizontalRatio)
+      && snapshot.horizontalRatio >= 0 && snapshot.horizontalRatio <= 1 ? snapshot.horizontalRatio : null;
+    pendingViewportCameraOrdinal = within(snapshot.centerOrdinal) ? snapshot.centerOrdinal : null;
+    cameraCenterOrdinal = pendingViewportCameraOrdinal;
+    selectedPersonId = id;
+    externalFocusPersonId = id;
+    selectedActivityId = activityId;
+    selectedTimeOrdinal = Number.isInteger(snapshot.selectedTimeOrdinal) && within(snapshot.selectedTimeOrdinal)
+      ? snapshot.selectedTimeOrdinal : null;
+    meanwhileSelectedOrdinal = Number.isInteger(snapshot.meanwhileOrdinal)
+      && within(snapshot.meanwhileOrdinal) && window.ATLAS_PERSON_SPACETIME_MEANWHILE?.summarize
+      ? snapshot.meanwhileOrdinal : null;
+    meanwhileSelectionSource = meanwhileSelectedOrdinal != null
+      && ["manual", "activity", "exploration"].includes(snapshot.meanwhileSource) ? snapshot.meanwhileSource : null;
+    meanwhileRegionCode = meanwhileSelectedOrdinal != null
+      && model.REGION_DEFINITIONS.some((region) => region.code === snapshot.regionCode)
+      ? snapshot.regionCode : "";
+    meanwhilePolityId = isReviewedPolityAtMoment(snapshot.polityId, meanwhileSelectedOrdinal, meanwhileRegionCode)
+      ? snapshot.polityId : "";
+    pendingFocusPersonId = null;
+    const prior = snapshot.activityOrigin;
+    const priorPersonId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(prior?.personId) || null;
+    const priorActivityId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(prior?.activityId) || null;
+    const priorTrack = priorPersonId
+      ? compileAtlas().partitioned.tracks.find((item) => item.person_id === priorPersonId) : null;
+    const validOrigin = priorActivityId && priorTrack?.primary_segments?.some(
+      (segment) => segment.activity_id === priorActivityId
+    );
+    explorationOrigin = validOrigin ? Object.freeze({
+      personId: priorPersonId,
+      activityId: priorActivityId,
+      query: typeof prior.query === "string" ? prior.query.slice(0, 240) : "",
+      zoom: Number.isFinite(prior.zoom)
+        ? Math.min(CAMERA_MAX_ZOOM, Math.max(CAMERA_MIN_ZOOM, prior.zoom)) : CAMERA_DEFAULT_ZOOM,
+      scrollLeft: Number.isFinite(prior.scrollLeft) ? Math.max(0, prior.scrollLeft) : 0,
+      scrollTop: Number.isFinite(prior.scrollTop) ? Math.max(0, prior.scrollTop) : 0,
+      centerOrdinal: within(prior.centerOrdinal) ? prior.centerOrdinal : null,
+      horizontalRatio: Number.isFinite(prior.horizontalRatio)
+        && prior.horizontalRatio >= 0 && prior.horizontalRatio <= 1 ? prior.horizontalRatio : null,
+      meanwhileOrdinal: Number.isInteger(prior.meanwhileOrdinal) && within(prior.meanwhileOrdinal)
+        ? prior.meanwhileOrdinal : null,
+      meanwhileSource: ["manual", "activity", "exploration"].includes(prior.meanwhileSource)
+        ? prior.meanwhileSource : null,
+      regionCode: model.REGION_DEFINITIONS.some((region) => region.code === prior.regionCode) ? prior.regionCode : "",
+      polityId: isReviewedPolityAtMoment(prior.polityId, prior.meanwhileOrdinal, prior.regionCode)
+        ? prior.polityId : ""
+    }) : null;
+    pendingActivityFocus = null;
+    pendingCameraAnchor = null;
+    return true;
+  }
+
   function captureRenderFocus(mount) {
     const active = document.activeElement;
     if (!active || !mount?.contains?.(active)) return null;
     if (active.id) return Object.freeze({ id: active.id, viewport: false });
+    // Dense overflow buttons are replaced by renderInto(); track the
+    // canonical Person, not a recycled list position or DOM id.
+    const overflowPersonId = active.dataset?.spacetimeOverflowPerson;
+    if (overflowPersonId) return Object.freeze({ overflowPersonId });
+    const { spacetimeInspectorActivity, spacetimePerson } = active.dataset || {};
+    if (spacetimeInspectorActivity && spacetimePerson) {
+      return Object.freeze({ activityId: spacetimeInspectorActivity, personId: spacetimePerson });
+    }
+    const canvasKind = active.classList?.contains?.("spacetime-track-label") ? "label"
+      : active.classList?.contains?.("spacetime-track-rail") ? "rail"
+      : active.classList?.contains?.("spacetime-activity-glyph") ? "glyph"
+      : active.classList?.contains?.("spacetime-spatial-uncertainty") ? "uncertainty" : null;
+    const canvasActivityId = active.dataset?.spacetimeActivity;
+    if (canvasKind && spacetimePerson && (canvasKind === "label" || canvasActivityId)) {
+      // These buttons have no DOM id, and the canvas is rebuilt after a
+      // keyboard click. Preserve the actual Person+Activity identity, not a
+      // recycled list position or a spatial/geographic label.
+      return Object.freeze({
+        canvasKind, canvasPersonId: spacetimePerson,
+        canvasActivityId: canvasKind === "label" ? null : canvasActivityId
+      });
+    }
     if (active.classList?.contains?.("spacetime-scroll")) return Object.freeze({ id: null, viewport: true });
     return null;
   }
 
   function restoreRenderFocus(mount, snapshot) {
     if (!snapshot) return false;
-    const target = snapshot.id
-      ? document.getElementById(snapshot.id)
-      : snapshot.viewport ? mount?.querySelector?.(".spacetime-scroll") : null;
+    let target = snapshot.id ? document.getElementById(snapshot.id) : null;
+    if (snapshot.viewport) target = mount?.querySelector?.(".spacetime-scroll");
+    if (snapshot.overflowPersonId) {
+      const personId = snapshot.overflowPersonId;
+      const heading = mount?.querySelector?.("[data-spacetime-inspector-name]");
+      if (selectedPersonId === personId && heading?.dataset?.spacetimeInspectorName === personId) {
+        // A chosen Person usually leaves the deferred-name list. Move focus
+        // to that same Person's Inspector, never to a different Person.
+        target = heading;
+      } else {
+        target = Array.from(mount?.querySelectorAll?.("[data-spacetime-overflow-person]") || []).find(
+          (button) => button.dataset.spacetimeOverflowPerson === personId
+        );
+      }
+    }
+    if (snapshot.activityId) {
+      target = Array.from(mount?.querySelectorAll?.("[data-spacetime-inspector-activity]") || []).find(
+        (button) => button.dataset.spacetimeInspectorActivity === snapshot.activityId
+          && button.dataset.spacetimePerson === snapshot.personId
+      );
+    }
+    if (snapshot.canvasKind) {
+      const selector = snapshot.canvasKind === "label" ? ".spacetime-track-label"
+        : snapshot.canvasKind === "rail" ? ".spacetime-track-rail"
+        : snapshot.canvasKind === "glyph" ? ".spacetime-activity-glyph"
+        : snapshot.canvasKind === "uncertainty" ? ".spacetime-spatial-uncertainty" : null;
+      target = selector ? Array.from(mount?.querySelectorAll?.(selector) || []).find(
+        (button) => button.dataset.spacetimePerson === snapshot.canvasPersonId
+          && (snapshot.canvasKind === "label"
+            || button.dataset.spacetimeActivity === snapshot.canvasActivityId)
+      ) : null;
+    }
     if (!target || !mount?.contains?.(target) || typeof target.focus !== "function") return false;
     try { target.focus({ preventScroll: true }); }
     catch { target.focus(); }
@@ -486,6 +683,8 @@
     if (meanwhileSelectionSource === "activity") {
       meanwhileSelectedOrdinal = null;
       meanwhileSelectionSource = null;
+      meanwhileRegionCode = "";
+      meanwhilePolityId = "";
     }
   }
 
@@ -502,11 +701,14 @@
       if (interactionSerial !== meanwhileInteractionSerial || !mount?.isConnected) return false;
     }
     if (options.preserveActivity !== true || nextPersonId !== selectedPersonId) {
-      clearActivityLinkedMeanwhile();
+      if (explorationOrigin && meanwhileSelectionSource === "activity") meanwhileSelectionSource = "exploration";
+      else clearActivityLinkedMeanwhile();
       selectedActivityId = null;
       selectedTimeOrdinal = null;
     }
     selectedPersonId = nextPersonId;
+    externalFocusPersonId = nextPersonId; // explicit choice stays visible with existing search
+    if (selectedPersonId) window.dispatchEvent(new CustomEvent("atlas-spacetime-person-selected", { detail: { personId:selectedPersonId } }));
     pendingFocusPersonId = options.focus === false ? null : selectedPersonId;
     if (selectedPersonId && options.detail) {
       cameraZoom = Math.max(cameraZoom, FOCUS_DETAIL_ZOOM);
@@ -545,14 +747,81 @@
     selectedPersonId = track.person_id;
     selectedActivityId = activity.activity_id;
     selectedTimeOrdinal = nextTimeOrdinal;
+    meanwhileRegionCode = "";
+    meanwhilePolityId = "";
     if (Number.isInteger(selectedTimeOrdinal) && meanwhileReady) {
       meanwhileSelectedOrdinal = selectedTimeOrdinal;
       meanwhileSelectionSource = "activity";
     } else {
       clearActivityLinkedMeanwhile();
     }
-    pendingFocusPersonId = options.focus === true ? track.person_id : null;
+    pendingFocusPersonId = null;
+    pendingActivityFocus = options.focus === true && Number.isInteger(selectedTimeOrdinal)
+      ? { personId:track.person_id, activityId:activity.activity_id, ordinal:selectedTimeOrdinal } : null;
+    externalFocusPersonId = track.person_id;
     renderInto(mount);
+    window.dispatchEvent(new CustomEvent("atlas-spacetime-activity-selected", {
+      detail: { personId: track.person_id, activityId: activity.activity_id }
+    }));
+    return true;
+  }
+
+  function rememberActivityOrigin(mount, personId, activityId) {
+    const scroll = mount?.querySelector?.(".spacetime-scroll");
+    if (scroll && currentTimelineProjection) {
+      updateCameraPosition(scroll, currentTimelineProjection);
+      rememberHorizontalCameraGeometry(scroll);
+    }
+    explorationOrigin = Object.freeze({
+      personId, activityId, query, zoom: cameraZoom,
+      scrollLeft: scroll?.scrollLeft ?? cameraScrollLeft,
+      scrollTop: scroll?.scrollTop ?? cameraScrollTop,
+      centerOrdinal: cameraCenterOrdinal,
+      horizontalRatio: horizontalCameraRatioFromStoredGeometry(),
+      meanwhileOrdinal: meanwhileSelectedOrdinal,
+      meanwhileSource: meanwhileSelectionSource,
+      regionCode: meanwhileRegionCode,
+      polityId: meanwhilePolityId
+    });
+    // The first Activity selection rendered before the origin was recorded.
+    // Insert the live return control without redrawing the expensive world canvas.
+    const toolbar = mount?.querySelector?.(".spacetime-toolbar");
+    if (toolbar && !toolbar.querySelector("#spacetimeReturnToActivity")) {
+      const button = document.createElement("button");
+      button.id = "spacetimeReturnToActivity";
+      button.type = "button";
+      button.className = "spacetime-return-activity";
+      button.textContent = "↶ 시작 활동 시점으로";
+      button.title = "처음 선택한 활동과 동시대 시점·카메라·검색으로 복귀";
+      toolbar.insertBefore(button, toolbar.firstChild);
+      button.addEventListener("click", () => void returnToActivityOrigin(mount));
+    }
+  }
+
+  async function beginActivityExploration(mount, personId, activityId, options = {}) {
+    const selected = await selectActivity(mount, personId, activityId, options);
+    if (selected) rememberActivityOrigin(mount, personId, activityId);
+    return selected;
+  }
+
+  async function returnToActivityOrigin(mount) {
+    const origin = explorationOrigin;
+    if (!origin) return false;
+    query = origin.query;
+    cameraZoom = origin.zoom;
+    cameraScrollLeft = origin.scrollLeft;
+    cameraScrollTop = origin.scrollTop;
+    pendingViewportHorizontalRatio = origin.horizontalRatio;
+    pendingViewportCameraOrdinal = origin.centerOrdinal;
+    externalFocusPersonId = origin.personId;
+    const selected = await selectActivity(mount, origin.personId, origin.activityId, { focus:false });
+    if (!selected) return false;
+    meanwhileSelectedOrdinal = origin.meanwhileOrdinal;
+    meanwhileSelectionSource = origin.meanwhileSource;
+    meanwhileRegionCode = origin.regionCode;
+    meanwhilePolityId = origin.polityId || "";
+    if (origin.regionCode || origin.polityId) renderInto(mount);
+    mount.querySelector("#spacetimeReturnToActivity")?.focus({ preventScroll:true });
     return true;
   }
 
@@ -560,13 +829,37 @@
     invalidateMeanwhileInteraction();
     clearActivityLinkedMeanwhile();
     selectedPersonId = null;
+    externalFocusPersonId = null;
     selectedActivityId = null;
     selectedTimeOrdinal = null;
     pendingFocusPersonId = null;
+    window.dispatchEvent(new CustomEvent("atlas-spacetime-person-cleared"));
     renderInto(mount);
   }
 
-  async function setMeanwhileYear(mount, year) {
+
+  // Convert human historical years without inventing a year zero or changing
+  // the shared signed BCE/CE ordinal semantics.
+  function parseMeanwhileYearInput(value, range) {
+    const raw = String(value ?? "").trim();
+    const bce = raw.match(/^(?:기원전|BCE?)\s*(\d+)$/i);
+    const ce = raw.match(/^(?:서기|AD|CE)\s*(\d+)$/i);
+    const signed = raw.match(/^([+-]?)(\d+)$/);
+    const magnitude = bce ? Number(bce[1]) : ce ? Number(ce[1]) : signed ? Number(signed[2]) : NaN;
+    const year = bce || signed?.[1] === "-" ? -magnitude : magnitude;
+    if (!Number.isSafeInteger(year) || year === 0 || !Number.isInteger(model.historicalYearToOrdinal(year))) {
+      return { year: null, error: "연도는 0년 없이 정수로 입력하세요. 예: 기원전 500, -500, 1592." };
+    }
+    const start = model.historicalYearToOrdinal(range?.start_year);
+    const end = model.historicalYearToOrdinal(range?.end_year);
+    const ordinal = model.historicalYearToOrdinal(year);
+    if (!Number.isInteger(start) || !Number.isInteger(end) || ordinal < start || ordinal > end) {
+      return { year: null, error: "현재 시공간 범위(" + model.yearLabel(range?.start_year) + " ~ " + model.yearLabel(range?.end_year) + ") 안에서 입력하세요." };
+    }
+    return { year, error: "" };
+  }
+
+  async function setMeanwhileYear(mount, year, { focusCamera = false } = {}) {
     const ordinal = model.historicalYearToOrdinal(Number(year));
     if (ordinal == null) return false;
 
@@ -581,6 +874,10 @@
 
     meanwhileSelectedOrdinal = ordinal;
     meanwhileSelectionSource = "manual";
+    meanwhileRegionCode = "";
+    meanwhilePolityId = "";
+    // Explicit year entry moves the camera; selecting the axis does not.
+    if (focusCamera) pendingViewportCameraOrdinal = ordinal;
     renderInto(mount);
     return true;
   }
@@ -589,6 +886,8 @@
     invalidateMeanwhileInteraction();
     meanwhileSelectedOrdinal = null;
     meanwhileSelectionSource = null;
+    meanwhileRegionCode = "";
+    meanwhilePolityId = "";
     renderInto(mount);
   }
 
@@ -602,24 +901,64 @@
     return year == null ? "시점 미상" : model.yearLabel(year);
   }
 
-  function renderMeanwhile(summary) {
+  function renderMeanwhile(summary, regionCode = "", polityId = "") {
     if (!summary || meanwhileSelectedOrdinal == null) {
       return '<section class="spacetime-meanwhile is-empty" aria-label="동시대 탐색"><div><small>동시대 탐색</small><strong>동시대 보기</strong><span>활동·연도·빈 시공간을 선택해 동시대 인물을 봅니다.</span></div></section>';
     }
     const momentLabel = meanwhileMomentLabel();
-    const sourceLabel = meanwhileSelectionSource === "activity" ? "선택 Activity 중간 시점" : "직접 선택 시점";
-    const regionCounts = (summary.region_counts || []).map((item) =>
-      `<span><b>${escapeHtml(meanwhileRegionLabel(item.code))}</b> ${item.unique_person_count}명</span>`
+    const sourceLabel = meanwhileSelectionSource === "activity" ? "선택 Activity 중간 시점"
+      : meanwhileSelectionSource === "exploration" ? "활동에서 이어진 동시대 시점" : "직접 선택 시점";
+    const regionCounts = [
+      `<button type="button" class="spacetime-meanwhile-region-filter${regionCode ? "" : " is-active"}" data-spacetime-meanwhile-region="" aria-pressed="${regionCode ? "false" : "true"}">전체 <b>${summary.unique_person_count}</b>명</button>`,
+      ...(summary.region_counts || []).filter((item) => item.unique_person_count > 0).map((item) =>
+        `<button type="button" class="spacetime-meanwhile-region-filter${regionCode === item.code ? " is-active" : ""}" data-spacetime-meanwhile-region="${escapeHtml(item.code)}" aria-pressed="${regionCode === item.code ? "true" : "false"}"><b>${escapeHtml(meanwhileRegionLabel(item.code))}</b> ${item.unique_person_count}명</button>`)
+    ].join("");
+    const regionEntries = (summary.entries || []).filter((entry) => !regionCode || entry.macroregion_code === regionCode);
+    const polityChoices = new Map();
+    for (const entry of regionEntries) {
+      const polityIdForActivity = text(entry.activity?.polity?.id);
+      if (!polityIdForActivity) continue;
+      if (!polityChoices.has(polityIdForActivity)) {
+        polityChoices.set(polityIdForActivity, { label:polityLabel(entry.activity), persons:new Set() });
+      }
+      polityChoices.get(polityIdForActivity).persons.add(entry.person_id);
+    }
+    const sortedPolities = [...polityChoices.entries()].sort((a, b) =>
+      a[1].label.localeCompare(b[1].label, "ko") || a[0].localeCompare(b[0])
+    );
+    const selectedPolityId = polityChoices.has(polityId) ? polityId : "";
+    const entries = regionEntries.filter((entry) =>
+      !selectedPolityId || text(entry.activity?.polity?.id) === selectedPolityId
+    );
+    const filteredUniquePersonCount = new Set(entries.map((entry) => entry.person_id)).size;
+    const currentScopeLabel = [
+      regionCode ? meanwhileRegionLabel(regionCode) : "",
+      selectedPolityId ? polityChoices.get(selectedPolityId).label : ""
+    ].filter(Boolean).join(" · ");
+    const activeRegionSummary = currentScopeLabel
+      ? `${escapeHtml(currentScopeLabel)} ${filteredUniquePersonCount}명 · 활동 ${entries.length}건` : "";
+    const polityOptions = sortedPolities.map(([id, info]) =>
+      `<option value="${escapeHtml(id)}"${id === selectedPolityId ? " selected" : ""}>${escapeHtml(info.label)} · ${info.persons.size}명</option>`
     ).join("");
-    const visibleEntries = (summary.entries || []).slice(0, 24);
+    const visibleEntries = entries.slice(0, 24);
+    const remainingEntries = entries.slice(visibleEntries.length);
+    const selectedActiveAtMoment = (summary.entries || []).some((entry) => entry.person_id === selectedPersonId);
+    const renderRows = (rows) => `<div class="spacetime-meanwhile-activities">${rows.map((entry) => {
+      const canCompare = selectedActiveAtMoment && window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(selectedPersonId)
+        && window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(entry.person_id) && selectedPersonId !== entry.person_id;
+      const compareAction = canCompare
+        ? `<button type="button" class="spacetime-meanwhile-compare" data-spacetime-meanwhile-compare="${escapeHtml(entry.person_id)}" aria-label="${escapeHtml(entry.display_name)}과 선택한 인물 비교" title="두 인물의 활동·출처를 나란히 비교">비교</button>` : "";
+      return `<div class="spacetime-meanwhile-compare-row"><button type="button" data-spacetime-meanwhile-person="${escapeHtml(entry.person_id)}"><strong>${escapeHtml(entry.display_name)}</strong><span>${escapeHtml(polityLabel(entry.activity))}</span><small>${escapeHtml(periodLabel(entry.activity))}</small></button>${compareAction}</div>`;
+    }).join("")}</div>`;
     const activityRows = visibleEntries.length
-      ? `<div class="spacetime-meanwhile-activities">${visibleEntries.map((entry) => `<button type="button" data-spacetime-meanwhile-person="${escapeHtml(entry.person_id)}"><strong>${escapeHtml(entry.display_name)}</strong><span>${escapeHtml(polityLabel(entry.activity))}</span><small>${escapeHtml(periodLabel(entry.activity))}</small></button>`).join("")}</div>`
-      : '<p class="spacetime-empty-inline">이 시점에 주 위치가 확정된 활성 활동이 없습니다.</p>';
+      ? renderRows(visibleEntries)
+      : '<p class="spacetime-empty-inline">이 시점·권역에 주 위치가 확정된 활성 활동이 없습니다.</p>';
     return `<section class="spacetime-meanwhile card" aria-label="${escapeHtml(momentLabel)} 동시대 탐색">
-      <div class="spacetime-meanwhile-head"><div><small>동시대 탐색 · ${escapeHtml(sourceLabel)}</small><strong>${escapeHtml(momentLabel)}</strong><span>활동 중인 인물 ${summary.unique_person_count}명 · 활동 기록 ${summary.activity_count}건</span></div><button id="spacetimeMeanwhileClear" type="button">시점 해제</button></div>
-      <div class="spacetime-meanwhile-regions" aria-label="대권역별 동시대 인물 수">${regionCounts}</div>
+      <div class="spacetime-meanwhile-head"><div><small>동시대 탐색 · ${escapeHtml(sourceLabel)}</small><strong>${escapeHtml(momentLabel)}</strong><span>전체 인물 ${summary.unique_person_count}명 · 활동 ${summary.activity_count}건${activeRegionSummary ? ` / 현재 ${activeRegionSummary}` : ""}</span></div><button id="spacetimeMeanwhileClear" type="button">시점 해제</button></div>
+      <div class="spacetime-meanwhile-regions" role="group" aria-label="동시대 권역 필터, 인물 수">${regionCounts}</div>
+      <div class="spacetime-meanwhile-polity-filter"><label for="spacetimeMeanwhilePolity">정치체</label><select id="spacetimeMeanwhilePolity" aria-label="검토된 활동의 정치체 필터"><option value="">전체 정치체</option>${polityOptions}</select><small>검토된 주 위치 활동만 표시 · 정치체 미상은 전체에 포함</small></div>
       ${activityRows}
-      ${summary.entries.length > visibleEntries.length ? `<p class="spacetime-more">외 활동 기록 ${summary.entries.length - visibleEntries.length}건</p>` : ""}
+      ${remainingEntries.length ? `<details><summary class="spacetime-more">활동 기록 ${remainingEntries.length}건 더 보기</summary>${renderRows(remainingEntries)}</details>` : ""}
     </section>`;
   }
 
@@ -726,13 +1065,13 @@
   }
 
   function visibleRailLabelItems(projectedTracks, segmentTracks, projection, presentation, contentWidth, cullRect) {
-    const { exploration, presentationLayout, labelEngine } = runtime();
+    const { exploration, presentationLayout } = runtime();
     const projectedByPerson = new Map((Array.isArray(projectedTracks) ? projectedTracks : []).map((item) => [item.person_id, item]));
     const visibleLeft = Number(cullRect?.visible_left) || 0;
     const visibleTop = Number(cullRect?.visible_top) || 0;
     const visibleRight = visibleLeft + Math.max(1, Number(cullRect?.visible_width) || 1);
     const visibleBottom = visibleTop + Math.max(1, Number(cullRect?.visible_height) || 1);
-    const labelHalfHeight = labelEngine.DEFAULT_LABEL_HEIGHT / 2;
+    const labelHalfHeight = PERSON_NAME_LABEL_PACK_HEIGHT / 2;
     const result = [];
 
     for (const track of Array.isArray(segmentTracks) ? segmentTracks : []) {
@@ -742,7 +1081,13 @@
         const historicalX = Number(segment?.x_anchor) * Number(contentWidth);
         const railX = Number(geometry?.rail_x);
         const x = Number.isFinite(railX) ? railX : historicalX;
-        if (!Number.isFinite(x) || x < visibleLeft - 2 || x > visibleRight + 2) continue;
+        // A 4px rail is centered at x. Match the browser acceptance's
+        // >0.5px *visible rail rectangle* test, not the older +/-2px
+        // near-viewport tolerance that created a name for an invisible rail.
+        const railHalfWidth = 2;
+        if (!Number.isFinite(x)
+          || x <= visibleLeft - railHalfWidth + 0.5
+          || x >= visibleRight + railHalfWidth - 0.5) continue;
 
         const y1 = Number(projection?.yForOrdinal?.(segment.start_ordinal));
         const y2 = Number(projection?.yForOrdinal?.(segment.end_ordinal));
@@ -751,9 +1096,10 @@
         const bottom = top + Math.max(2, Math.abs(y2 - y1));
         const overlapTop = Math.max(top, visibleTop);
         const overlapBottom = Math.min(bottom, visibleBottom);
-        if (overlapBottom < overlapTop) continue;
-
         const overlap = Math.max(0, overlapBottom - overlapTop);
+        // A rail merely touching the top/bottom boundary has zero visible
+        // screen area. The name must not be rendered for an invisible rail.
+        if (overlap <= 0.5) continue;
         const viewportCenterY = visibleTop + (visibleBottom - visibleTop) / 2;
         const rawAnchorY = (overlapTop + overlapBottom) / 2;
         const anchorY = Math.min(
@@ -836,6 +1182,8 @@
         anchor_y:anchorY,
         min_left:zoneLeft,
         max_right:zoneRight,
+        home_left_world:zoneLeftWorld,
+        home_right_world:zoneRightWorld,
         region_code:bandCode,
         forced:forceAll || selectedPersonId === item.track.person_id
       });
@@ -845,6 +1193,14 @@
       labels,
       { width:packingWidth, height:packingHeight },
       {
+        // Reserve the actual 14px inscription width; geometry must cover
+        // rendered text on both desktop and the smaller mobile label.
+        // The label engine never adjusts historical Y or the world/camera.
+        labelHeight:PERSON_NAME_LABEL_PACK_HEIGHT,
+        charWidth:9.4,
+        cjkCharWidth:14,
+        labelChromeWidth:13,
+        labelWidthSafety:6,
         maxHorizontalShift:packingWidth,
         borrowHorizontalSpace:true,
         preserveFullTextWidth:true,
@@ -874,6 +1230,10 @@
           y2:label.connector.y2 + viewportTop
         }) : null,
         region_code:label.region_code || "world",
+        // Label text is never shortened. Borrowing width is presentational;
+        // the historical rail stays at the original X and receives a home tick.
+        borrowed_from_home_band:label.rect.left + viewportLeft < label.home_left_world - 0.5
+          || label.rect.right + viewportLeft > label.home_right_world + 0.5,
         region_left:0,
         region_right:worldWidth
       })),
@@ -958,12 +1318,12 @@
     return `<aside class="spacetime-sticky-inspector card" id="spacetimeInspector" aria-label="${escapeHtml(track.display_name)} 인물 활동 정보">
       <header class="spacetime-inspector-person">
         <small>인물 정보</small>
-        <strong>${escapeHtml(koName)}</strong>
+        <strong tabindex="-1" data-spacetime-inspector-name="${escapeHtml(track.person_id)}">${escapeHtml(koName)}</strong>
         ${secondaryName ? `<span>${escapeHtml(secondaryName)}</span>` : ""}
         <p>${escapeHtml(extent ? ordinalRangeLabel(extent.start_ordinal, extent.end_ordinal) : "활동 기간 미상")}</p>
         ${selectedActivity && Number.isInteger(selectedTimeOrdinal) ? `<output>선택 Activity 중간 시점 · ${escapeHtml(ordinalLabel(selectedTimeOrdinal))}</output>` : ""}
       </header>
-      <div class="spacetime-inspector-actions" role="group" aria-label="선택 인물 탐색"><button id="spacetimePrevPerson" type="button"${cycleDisabled}>이전</button><button id="spacetimeFocusPerson" type="button">위치로</button><button id="spacetimeDetailPerson" type="button">확대</button><button id="spacetimeNextPerson" type="button"${cycleDisabled}>다음</button><button id="spacetimeClearPerson" type="button">해제</button></div>
+      <div class="spacetime-inspector-actions" role="group" aria-label="선택 인물 탐색"><button id="spacetimePrevPerson" type="button"${cycleDisabled}>이전</button><button id="spacetimeFocusPerson" type="button">위치로</button><button id="spacetimeDetailPerson" type="button">확대</button><button id="spacetimeOpenPersonRecord" type="button">인물 상세</button><button id="spacetimeNextPerson" type="button"${cycleDisabled}>다음</button><button id="spacetimeClearPerson" type="button">해제</button></div>
       <section class="spacetime-inspector-activities"><div class="spacetime-inspector-section-title"><strong>활동 내역</strong><span>${activities.length}</span></div>${activities.map(renderInspectorActivity).join("") || '<p class="spacetime-empty-inline">활동 없음</p>'}</section>
       <footer class="spacetime-inspector-disclaimer">공간 정보는 인물의 실제 거주지·활동 영역이 아니라 ATLAS의 검토된 시공간 배치 기준입니다.</footer>
     </aside>`;
@@ -1045,11 +1405,18 @@
     return projectedTracks.map((item) => {
       const label = labelsByPerson.get(item.track.person_id);
       if (!label) return "";
-      const forced = Boolean(needle) || selectedPersonId === item.track.person_id;
+      const personSelected = selectedPersonId === item.track.person_id;
+      const forced = Boolean(needle) || personSelected;
       const opacity = forced ? 1 : lodWeights.labels;
-      const connector = label.connector ? `<i class="spacetime-label-connector" style="left:${label.region_left + Math.min(label.connector.x1, label.connector.x2)}px;top:${label.connector.y1}px;width:${label.connector.length}px"></i>` : "";
+      const connector = label.connector ? `<i class="spacetime-label-connector${personSelected ? " is-selected" : ""}" data-spacetime-person="${escapeHtml(item.track.person_id)}" aria-hidden="true" style="left:${label.region_left + Math.min(label.connector.x1, label.connector.x2)}px;top:${label.connector.y1}px;width:${label.connector.length}px"></i>` : "";
+      const homeAnchor = label.borrowed_from_home_band
+        ? `<i class="spacetime-label-home-anchor${personSelected ? " is-selected" : ""}" aria-hidden="true" style="left:${label.anchor_x}px;top:${label.label_y + 11}px" data-spacetime-person="${escapeHtml(item.track.person_id)}"></i>`
+        : "";
       const meanwhileActive = meanwhilePersonIds.has(item.track.person_id);
-      return `${connector}<button type="button" class="spacetime-track-label${selectedPersonId === item.track.person_id ? " is-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(item.track.person_id)}" data-spacetime-band="${escapeHtml(label.region_code)}" style="left:${label.label_x}px;top:${label.label_y}px;width:${label.width}px;opacity:${opacity}" title="${escapeHtml(item.track.display_name)}">${escapeHtml(item.track.display_name)}</button>`;
+      const tooltip = label.borrowed_from_home_band
+        ? `${item.track.display_name} · 이름표는 인접 지역 칸을 빌려 표시됩니다. 하단 표식이 원래 활동선의 위치입니다.`
+        : item.track.display_name;
+      return `${connector}${homeAnchor}<button type="button" class="spacetime-track-label${personSelected ? " is-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(item.track.person_id)}" data-spacetime-band="${escapeHtml(label.region_code)}" data-spacetime-label-borrowed="${label.borrowed_from_home_band ? "true" : "false"}" data-spacetime-anchor-x="${label.anchor_x}" data-spacetime-anchor-y="${label.label_y}" data-spacetime-home-left="${label.home_left_world}" data-spacetime-home-right="${label.home_right_world}" style="left:${label.label_x}px;top:${label.label_y}px;width:${label.width}px;opacity:${opacity}" title="${escapeHtml(tooltip)}">${escapeHtml(item.track.display_name)}</button>`;
     }).join("");
   }
 
@@ -1095,6 +1462,41 @@
     scroll.scrollTop = target.top;
     updateCameraPosition(scroll, projection);
     return true;
+  }
+
+  function focusActivityInViewport(scroll, projection, track, activityId, ordinal, contentWidth) {
+    if (!scroll || !Number.isInteger(ordinal) || !projection?.yForOrdinal) return false;
+    const y = Number(projection.yForOrdinal(ordinal));
+    if (!Number.isFinite(y)) return false;
+    const primary = (Array.isArray(track?.primary_segments) ? track.primary_segments : [])
+      .filter((segment) => segment?.activity_id === activityId
+        && Number.isFinite(segment.x_anchor)
+        && Number.isFinite(segment.start_ordinal)
+        && Number.isFinite(segment.end_ordinal));
+    // Never project the chosen moment horizontally onto a nearby but inactive
+    // primary segment. A gap between reviewed segments is not a valid location.
+    const segment = primary.find((item) => item.start_ordinal <= ordinal && ordinal <= item.end_ordinal) || null;
+    if (segment) {
+      const { exploration } = runtime();
+      const insets = cameraInsets(scroll);
+      const target = exploration.focusScrollTarget(
+        { x:segment.x_anchor * contentWidth, y },
+        { width:scroll.clientWidth, height:scroll.clientHeight },
+        { scrollWidth:scroll.scrollWidth, scrollHeight:scroll.scrollHeight },
+        { leftInset:insets.left, topInset:insets.top }
+      );
+      if (!target) return false;
+      scroll.scrollLeft = target.left;
+      scroll.scrollTop = target.top;
+    } else {
+      // Activity has a documented moment but no reviewed primary position:
+      // move vertically to its year while preserving the current world region.
+      const maxTop = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+      scroll.scrollTop = Math.max(0, Math.min(maxTop,
+        cameraHeaderHeight(scroll) + y - cameraViewportCenterY(scroll)));
+    }
+    updateCameraPosition(scroll, projection);
+    return Boolean(segment);
   }
 
   function updateMinimapViewport(mount, scroll, contentWidth, timelineHeight) {
@@ -1188,8 +1590,12 @@
     if (!surface || !scroll) return;
     const { exploration } = runtime();
     const minimap = minimapRuntime();
-    drawMinimap(mount, allProjectedTracks, activePersonIds, regions, eras, contentWidth, timelineHeight);
-    updateMinimapViewport(mount, scroll, contentWidth, timelineHeight);
+    const redraw = () => {
+      drawMinimap(mount, allProjectedTracks, activePersonIds, regions, eras, contentWidth, timelineHeight);
+      updateMinimapViewport(mount, scroll, contentWidth, timelineHeight);
+    };
+    redraw();
+    surface.closest("details")?.addEventListener("toggle", () => { if (surface.clientWidth > 0) redraw(); });
     scroll.addEventListener("scroll", () => updateMinimapViewport(mount, scroll, contentWidth, timelineHeight), { passive: true });
     let dragging = false;
     const moveCamera = (event) => {
@@ -1245,6 +1651,24 @@
     surface.addEventListener("pointercancel", stopDragging);
   }
 
+  // One complete-name entry per genuinely deferred Person. This is an
+  // honest overflow index, not a shorter/hidden canvas label or new history.
+  function renderOverflowNameList(personItems, deferred) {
+    const byPerson = new Map((Array.isArray(personItems) ? personItems : []).map((item) =>
+      [text(item?.track?.person_id || item?.person_id), item]));
+    const ids = [...new Set((Array.isArray(deferred) ? deferred : [])
+      .map((entry) => text(entry?.person_id)).filter(Boolean))];
+    const html = ids.map((personId) => {
+      const track = byPerson.get(personId)?.track;
+      const name = text(track?.display_name) || personId;
+      const segment = Array.isArray(track?.primary_segments) ? track.primary_segments[0] : null;
+      const period = segment && Number.isInteger(segment.start_ordinal) && Number.isInteger(segment.end_ordinal)
+        ? ordinalRangeLabel(segment.start_ordinal, segment.end_ordinal) : "활동 기간 미상";
+      return `<li><button type="button" class="spacetime-overflow-person" data-spacetime-overflow-person="${escapeHtml(personId)}" title="${escapeHtml(name)} · 현재 화면 활동선 선택" aria-label="${escapeHtml(name)} · 현재 화면 활동선 선택"><strong>${escapeHtml(name)}</strong><small>${escapeHtml(period)}</small></button></li>`;
+    }).join("");
+    return Object.freeze({ count:ids.length, person_ids:Object.freeze(ids), html });
+  }
+
   function bindVirtualizedLayers(mount, scroll, state) {
     if (!scroll) return;
     const { performance } = runtime();
@@ -1281,7 +1705,16 @@
       const signature = `${personIds.join(",")}|${segmentIds.join(",")}|${selectedPersonId || ""}|${selectedActivityId || ""}|${state.meanwhileOrdinal ?? ""}|${state.needle}|${state.lodWeights.labels}|${state.lodWeights.rails}|${state.lodWeights.activities}|${Math.round(cullRect.visible_left)}|${Math.round(cullRect.visible_top)}`;
 
       if (signature !== lastSignature) {
+        // Scroll/resize virtualizes these canvas buttons independently from
+        // renderInto(). Capture only canvas focus before replacing innerHTML,
+        // then restore by immutable Person+Activity identity; never move focus
+        // to a different Person or offscreen Activity to mask culling.
+        const snapshot = captureRenderFocus(mount);
+        const canvasFocus = snapshot?.canvasKind ? snapshot : null;
+        const emptyHint = mount.querySelector("#spacetimeViewportEmptyHint");
+        if (emptyHint) emptyHint.hidden = Boolean(state.needle) || personItems.length > 0;
         const labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect);
+        const overflowNames = renderOverflowNameList(personItems, labelPack.deferred);
         const railLayer = mount.querySelector("#spacetimeRailLayer");
         const uncertaintyLayer = mount.querySelector("#spacetimeUncertaintyLayer");
         const labelLayer = mount.querySelector("#spacetimeLabelLayer");
@@ -1294,6 +1727,28 @@
         updateCount("spacetimeDomSegmentCount", segmentIds.length);
         updateCount("spacetimeDomLabelCount", labelPack.placed.length);
         updateCount("spacetimeDeferredLabelCount", labelPack.deferred.length);
+        const overflowDetails = mount.querySelector("#spacetimeNameOverflow");
+        const overflowList = mount.querySelector("#spacetimeNameOverflowList");
+        if (overflowDetails) {
+          overflowDetails.hidden = overflowNames.count === 0;
+          mount.querySelector(".spacetime-sidecar")?.classList.toggle("has-name-overflow",overflowNames.count > 0);
+          updateCount("spacetimeNameOverflowCount",overflowNames.count);
+        }
+        if (overflowList) {
+          const fingerprint = overflowNames.person_ids.join("|");
+          if (overflowList.dataset.spacetimeOverflowSignature !== fingerprint) {
+            const activeId = overflowList.contains(document.activeElement)
+              ? text(document.activeElement?.dataset?.spacetimeOverflowPerson) : "";
+            overflowList.innerHTML = overflowNames.html;
+            overflowList.dataset.spacetimeOverflowSignature = fingerprint;
+            if (activeId) {
+              const originalPerson = [...overflowList.querySelectorAll("[data-spacetime-overflow-person]")]
+                .find(button => button.dataset.spacetimeOverflowPerson === activeId);
+              originalPerson?.focus({ preventScroll:true });
+            }
+          }
+        }
+        if (canvasFocus) restoreRenderFocus(mount, canvasFocus);
         lastSignature = signature;
       }
     };
@@ -1566,7 +2021,10 @@
       focusPersonInViewport(scroll, projection, navigationItems, pendingFocusPersonId);
       pendingFocusPersonId = null;
     }
-    scroll.addEventListener("scroll", () => updateCameraPosition(scroll, projection), { passive: true });
+    scroll.addEventListener("scroll", () => {
+      updateCameraPosition(scroll, projection);
+      scheduleExplorationSnapshot();
+    }, { passive: true });
     scroll.addEventListener("wheel", (event) => {
       if (!event.ctrlKey && !event.metaKey) return;
       const factor = event.deltaY < 0 ? CAMERA_ZOOM_STEP : 1 / CAMERA_ZOOM_STEP;
@@ -1622,10 +2080,14 @@
   function renderInto(mount) {
     mount.dataset.spacetimeTools = "instrument-v7";
     const renderFocus = captureRenderFocus(mount);
+    const overflowDisclosureWasOpen = mount.querySelector("#spacetimeNameOverflow")?.open === true;
     const { timeProjection, spaceAxis, semanticAxis, spatialCompile, exploration, lod, presentationLayout } = runtime();
     const timeline = timelineRange();
     const viewportWidth = Number(mount.clientWidth) || window.innerWidth || 1280;
     const responsive = responsivePresentationMetrics(viewportWidth);
+    const previousMinimap = mount.querySelector("#spacetimeMinimapPanel");
+    const previousPresentation = mount.querySelector(".spacetime-frame")?.dataset.spacetimePresentation;
+    const minimapOpen = previousMinimap && previousPresentation === (responsive.mobile ? "mobile" : "desktop") ? previousMinimap.open : !responsive.mobile;
     const projection = timeProjection.createUniformTimeProjection(timeline.start_year, timeline.end_year, DEFAULT_TIMELINE_HEIGHT * cameraZoom * GLOBAL_EXTENT_COMPRESSION * responsive.extentScale, cameraZoom);
     currentTimelineProjection = projection;
     const timelineHeight = projection.height;
@@ -1642,7 +2104,7 @@
       .filter(Boolean)
       .map((item) => presentationLayout.applyTrackPresentation(item, presentation))
       .filter(Boolean);
-    const projectedTracks = needle ? allProjectedTracks.filter((item) => trackSearchable(item.track).includes(needle)) : allProjectedTracks;
+    const projectedTracks = needle ? allProjectedTracks.filter((item) => trackSearchable(item.track).includes(needle) || item.person_id === externalFocusPersonId) : allProjectedTracks;
     const visibleTracks = projectedTracks.map((item) => item.track);
     const activePersonIds = new Set(projectedTracks.map((item) => item.person_id));
     if (selectedPersonId && !activePersonIds.has(selectedPersonId)) {
@@ -1676,16 +2138,66 @@
     const primarySegmentCount = compiled.partitioned.tracks.reduce((sum, track) => sum + (track.primary_segments?.length || 0), 0);
 
     mount.innerHTML = `<section class="spacetime-toolbar card">
+      ${explorationOrigin ? '<button type="button" id="spacetimeReturnToActivity" class="spacetime-return-activity" title="처음 선택한 활동과 동시대 시점·카메라·검색으로 복귀">↶ 시작 활동 시점으로</button>' : ""}
       <div class="spacetime-controls">
-        <label>검색<input id="spacetimeSearch" type="search" value="${escapeHtml(query)}" placeholder="인물·정치체·역할 검색" /></label>
+        <label class="spacetime-search-control"><span>검색</span><input id="spacetimeSearch" type="search" value="${escapeHtml(query)}" aria-label="인물·정치체·역할 검색" placeholder="인물·정치체·역할 검색" /></label>
+        <select id="spacetimeRegionJump" aria-label="권역 이동"><option value="">권역 이동</option>${spaceHeader.macroregions.map((macro) => `<optgroup label="${escapeHtml(macro.label)}"><option value="${escapeHtml(macro.code)}">${escapeHtml(macro.label)} 전체</option>${spaceHeader.subregions.filter((sub) => sub.parent_code === macro.code).map((sub) => `<option value="${escapeHtml(sub.code)}">${escapeHtml(sub.label)}</option>`).join("")}</optgroup>`).join("")}</select>
         <div class="spacetime-camera" role="group" aria-label="시공간 확대"><span>줌</span><button id="spacetimeCameraZoomOut" type="button" aria-label="시공간 축소">−</button><output id="spacetimeCameraZoomValue">${escapeHtml(cameraZoomLabel())}</output><button id="spacetimeCameraZoomIn" type="button" aria-label="시공간 확대">+</button><button id="spacetimeCameraZoomReset" type="button" aria-label="500% 기본 배율로 복귀">기본</button></div>
+        <form id="spacetimeMeanwhileYearForm" class="spacetime-year-jump" novalidate>
+          <label for="spacetimeMeanwhileYearInput">연도</label>
+          <input id="spacetimeMeanwhileYearInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="spacetimeMeanwhileYearHelp spacetimeMeanwhileYearError" placeholder="-500 / 1592" value="${escapeHtml(Number.isInteger(meanwhileSelectedOrdinal) ? model.ordinalToHistoricalYear(meanwhileSelectedOrdinal) : "")}" />
+          <button type="submit">동시대 보기</button>
+          <small id="spacetimeMeanwhileYearHelp" class="spacetime-year-jump-help">기원전은 -500 또는 기원전 500 · 0년 없음</small>
+          <span id="spacetimeMeanwhileYearError" class="spacetime-year-jump-error" role="alert"></span>
+        </form>
       </div>
-      <details class="spacetime-precision-legend">
-        <summary>표시 기준</summary>
-        <div class="spacetime-precision-content"><strong>공간 배치 정밀도</strong><span><i class="is-place"></i>장소</span><span><i class="is-subregion"></i>하위 권역 범위</span><span><i class="is-macroregion"></i>광역 권역 범위</span><small>점선은 배치 정밀도 범위이며 실제 이동 경로가 아닙니다.</small></div>
-      </details>
     </section>
     ${renderSearchResults(searchItems, needle)}
+    <div class="spacetime-workspace">
+    <section class="spacetime-frame card${responsive.mobile ? " is-mobile-presentation" : ""}" data-spacetime-visual="chronology-v6" data-spacetime-presentation="${responsive.mobile ? "mobile" : "desktop"}" data-spacetime-space-stage="${escapeHtml(spaceHeader.stage)}" data-spacetime-zoom="${Math.round(cameraZoom * 100)}" data-spacetime-overview="${cameraZoom <= CAMERA_DEFAULT_ZOOM ? "true" : "false"}" style="--spacetime-axis-width:${responsive.axisWidth}px;--spacetime-header-height:${responsive.headerHeight}px;--spacetime-era-axis-width:${responsive.eraAxisWidth}px;--spacetime-year-axis-width:${responsive.axisWidth - responsive.eraAxisWidth}px"><div class="spacetime-scroll" tabindex="0" aria-label="역사 시간과 검토된 정치체 권역에 따른 인물 활동 궤적 및 등록 인물 밀도 분포">
+      <div class="spacetime-sticky-corner"><span>시대</span><span>연도<small>${escapeHtml(timeAxis.stage_label)}</small></span></div>
+      <div class="spacetime-region-head" style="width:${contentWidth}px">
+        <div class="spacetime-region-head-layer is-macro" style="opacity:${spaceHeader.macro_opacity}">${spaceHeader.macroregions.map((region) => `<div class="spacetime-region-head-band" data-spacetime-band="${escapeHtml(region.code)}" style="left:${region.left}px;width:${region.width}px"><strong>${escapeHtml(region.label)}</strong><small>${escapeHtml(region.code)}</small></div>`).join("")}</div>
+        <div class="spacetime-region-head-layer is-subregion" style="opacity:${spaceHeader.subregion_opacity}">${spaceHeader.subregions.map((region) => `<div class="spacetime-region-head-band" data-spacetime-band="${escapeHtml(region.code)}" style="left:${region.left}px;width:${region.width}px"><strong>${escapeHtml(region.label)}</strong><small>${escapeHtml(region.parent_code)}</small></div>`).join("")}</div>
+        <div class="spacetime-region-head-layer is-place" style="opacity:${spaceHeader.place_opacity}">${spaceHeader.place_groups.map((group) => `<div class="spacetime-place-head-marker" data-spacetime-place-count="${group.place_count}" style="left:${group.x}px" title="${escapeHtml(`검토된 장소 · ${group.place_names.join(" · ")} · ${group.subregion_code}의 표시용 기준점 · 정확한 지리 좌표 아님`)}" aria-label="${escapeHtml(`검토된 장소 ${group.place_count}곳: ${group.place_names.join(", ")}. 정확한 지리 좌표 아님`)}"><i></i><strong>${escapeHtml(group.display_label)}</strong></div>`).join("")}</div>
+      </div>
+      <div class="spacetime-time-axis" style="height:${timelineHeight}px">
+        <div class="spacetime-era-axis" style="--spacetime-era-content-opacity:${timeAxis.era_opacity}">${eras.map((era) => `<div class="person-era-${escapeHtml(era.code)}" data-spacetime-era="${escapeHtml(era.code)}" style="top:${era.top}px;height:${era.height}px"><span>${escapeHtml(era.label)}</span></div>`).join("")}</div>
+        <div class="spacetime-year-axis" data-axis-stage="${escapeHtml(timeAxis.stage)}">${ticks.map((tick) => `<span class="${tick.major ? "is-major" : ""}" data-spacetime-year="${tick.year}" style="top:${tick.y}px">${escapeHtml(tick.label)}</span>`).join("")}</div>
+      </div>
+      <div class="spacetime-canvas${selectedPersonId ? " has-person-selection" : ""}" style="width:${contentWidth}px;height:${timelineHeight}px">
+        ${ticks.map((tick) => `<i class="spacetime-century-line${tick.major ? " is-major" : ""}" style="top:${tick.y}px"></i>`).join("")}
+        ${eras.filter((era) => era.top > 0).map((era) => `<i class="spacetime-era-boundary person-era-${escapeHtml(era.code)}" data-spacetime-era="${escapeHtml(era.code)}" style="top:${era.top}px"><span class="spacetime-era-boundary-emblem" aria-hidden="true"></span><b>${escapeHtml(era.label)}</b></i>`).join("")}
+        ${regions.map((region) => `<i class="spacetime-region-line" style="left:${region.left}px;height:${timelineHeight}px"></i>`).join("")}
+        ${spaceHeader.subregions.map((subregion) => `<i class="spacetime-subregion-line" style="left:${subregion.left}px;height:${timelineHeight}px;opacity:${spaceHeader.subregion_opacity}" title="${escapeHtml(subregion.label)}"></i>`).join("")}
+        ${spaceHeader.place_groups.map((group) => `<i class="spacetime-place-guide" style="left:${group.x}px;opacity:${spaceHeader.place_opacity}" title="${escapeHtml(`검토된 장소: ${group.place_names.join(" · ")} · 표시용 기준점 · 정확한 지리 좌표 아님`)}"></i>`).join("")}
+        ${meanwhileOrdinal == null ? "" : `<div class="spacetime-meanwhile-line${meanwhileSelectionSource === "activity" ? " is-activity-linked" : ""}" style="top:${projection.yForOrdinal(meanwhileOrdinal)}px;width:${contentWidth}px"><span>${escapeHtml(meanwhileMomentLabel())}</span></div>`}
+        <div id="spacetimeRailLayer" class="spacetime-runtime-layer"></div>
+        <div id="spacetimeUncertaintyLayer" class="spacetime-runtime-layer"></div>
+        <div id="spacetimeLabelLayer" class="spacetime-runtime-layer"></div>
+        <div id="spacetimeActivityLayer" class="spacetime-runtime-layer"></div>
+      </div>
+    </div>
+      <div id="spacetimeViewportEmptyHint" class="spacetime-viewport-empty" role="status" hidden>
+        <strong>현재 화면에 인물이 없습니다</strong>
+        <p>등록된 인물을 찾아 이동하거나 연도를 변경해 보세요.</p>
+        <div class="spacetime-viewport-empty-actions">
+          <button type="button" id="spacetimeFocusNearbyPerson">가까운 인물로 이동</button>
+          <button type="button" id="spacetimeEmptySearch">인물 검색</button>
+        </div>
+      </div>
+    </section>
+    <aside class="spacetime-sidecar">
+      <nav class="spacetime-panel-links" aria-label="시공간 탐색 도구"><button type="button" data-spacetime-panel-target="canvas">표로</button><button type="button" data-spacetime-panel-target="minimap">전체 위치</button><button type="button" data-spacetime-panel-target="inspector">인물 정보</button><button type="button" data-spacetime-panel-target="meanwhile">동시대</button></nav>
+      <details id="spacetimeMinimapPanel" class="spacetime-minimap-panel"${minimapOpen ? " open" : ""}><summary>전체 시공간 지도</summary>${renderMinimap()}</details>
+      <details id="spacetimeNameOverflow" class="spacetime-name-overflow"${overflowDisclosureWasOpen ? " open" : ""} hidden>
+        <summary>표에 다 담지 못한 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 전체 이름 보기</summary>
+        <p>활동선은 지도에 있습니다. 이름을 선택하면 현재 화면의 해당 활동선과 인물 상세 정보가 강조됩니다.</p>
+        <ul id="spacetimeNameOverflowList" class="spacetime-name-overflow-list"></ul>
+      </details>
+      ${renderStickyInspector(selectedTrack, navigationItems.length)}
+    </aside>
+    </div>
     <section class="spacetime-status-row">
       <span class="spacetime-status-primary"><b>${visibleTracks.length}</b> ${needle ? "검색" : "전체"} 인물</span>
       <span class="spacetime-status-primary"><b>${compiled.unresolvedPosition.length}</b> 위치 미확정</span>
@@ -1696,42 +2208,47 @@
           <span><b>${primarySegmentCount}</b> 전체 주 위치 구간</span><span><b>${counterpartyCount}</b> 전체 상대 정치체 제외</span><span><b>${compiled.unresolvedChronology.length}</b> 전체 연대 미확정</span><span><b id="spacetimeDomPersonCount">0</b> 화면 내 인물 요소</span><span><b id="spacetimeDomSegmentCount">0</b> 화면 내 활동 구간 요소</span><span><b id="spacetimeDomLabelCount">0</b> 이름 표시</span><span><b id="spacetimeDeferredLabelCount">0</b> 이름 표시 보류</span><span><b>${escapeHtml(timeAxis.stage_label)}</b> 시간축</span><span><b>${escapeHtml(spaceHeader.stage_label)}</b> 공간축</span><span><b>${escapeHtml(lod.representationStage(lodWeights))}</b> 세부 표현 수준</span>${(compiled.unresolvedPosition.length || compiled.partitioned.relation_review.length) ? '<span class="spacetime-integrity-status"><b>!</b> 근거 없는 위치는 자동 추정하지 않습니다.</span>' : ""}
         </div>
       </details>
+      <details class="spacetime-precision-legend">
+        <summary>표시 기준</summary>
+        <div class="spacetime-precision-content"><strong>공간 배치 정밀도</strong><span><i class="is-place"></i>장소</span><span><i class="is-subregion"></i>하위 권역 범위</span><span><i class="is-macroregion"></i>광역 권역 범위</span><small>점선은 배치 정밀도 범위이며 실제 이동 경로가 아닙니다.</small></div>
+      </details>
     </section>
-    ${renderMeanwhile(meanwhileSummary)}
-    <div class="spacetime-workspace">
-    <section class="spacetime-frame card${responsive.mobile ? " is-mobile-presentation" : ""}" data-spacetime-visual="chronology-v6" data-spacetime-presentation="${responsive.mobile ? "mobile" : "desktop"}" data-spacetime-zoom="${Math.round(cameraZoom * 100)}" data-spacetime-overview="${cameraZoom <= CAMERA_DEFAULT_ZOOM ? "true" : "false"}" style="--spacetime-axis-width:${responsive.axisWidth}px;--spacetime-header-height:${responsive.headerHeight}px;--spacetime-era-axis-width:${responsive.eraAxisWidth}px;--spacetime-year-axis-width:${responsive.axisWidth - responsive.eraAxisWidth}px"><div class="spacetime-scroll" tabindex="0" aria-label="역사 시간과 검토된 정치체 권역에 따른 인물 활동 궤적 및 등록 인물 밀도 분포">
-      <div class="spacetime-sticky-corner"><span>시대</span><span>연도<small>${escapeHtml(timeAxis.stage_label)}</small></span></div>
-      <div class="spacetime-region-head" style="width:${contentWidth}px">
-        <div class="spacetime-region-head-layer is-macro" style="opacity:${spaceHeader.macro_opacity}">${spaceHeader.macroregions.map((region) => `<div class="spacetime-region-head-band" data-spacetime-band="${escapeHtml(region.code)}" style="left:${region.left}px;width:${region.width}px"><strong>${escapeHtml(region.label)}</strong><small>${escapeHtml(region.code)}</small></div>`).join("")}</div>
-        <div class="spacetime-region-head-layer is-subregion" style="opacity:${spaceHeader.subregion_opacity}">${spaceHeader.subregions.map((region) => `<div class="spacetime-region-head-band" data-spacetime-band="${escapeHtml(region.code)}" style="left:${region.left}px;width:${region.width}px"><strong>${escapeHtml(region.label)}</strong><small>${escapeHtml(region.parent_code)}</small></div>`).join("")}</div>
-        <div class="spacetime-region-head-layer is-place" style="opacity:${spaceHeader.place_opacity}">${spaceHeader.places.map((place) => `<div class="spacetime-place-head-marker" style="left:${place.x}px" title="${escapeHtml(`검토된 장소 · ${place.place_name} · ${place.subregion_code}의 표시용 기준점 · 정확한 지리 좌표 아님`)}"><i></i><strong>${escapeHtml(place.place_name)}</strong></div>`).join("")}</div>
-      </div>
-      <div class="spacetime-time-axis" style="height:${timelineHeight}px">
-        <div class="spacetime-era-axis" style="--spacetime-era-content-opacity:${timeAxis.era_opacity}">${eras.map((era) => `<div class="person-era-${escapeHtml(era.code)}" data-spacetime-era="${escapeHtml(era.code)}" style="top:${era.top}px;height:${era.height}px"><span>${escapeHtml(era.label)}</span></div>`).join("")}</div>
-        <div class="spacetime-year-axis" data-axis-stage="${escapeHtml(timeAxis.stage)}">${ticks.map((tick) => `<span class="${tick.major ? "is-major" : ""}" style="top:${tick.y}px">${escapeHtml(tick.label)}</span>`).join("")}</div>
-      </div>
-      <div class="spacetime-canvas${selectedPersonId ? " has-person-selection" : ""}" style="width:${contentWidth}px;height:${timelineHeight}px">
-        ${ticks.map((tick) => `<i class="spacetime-century-line${tick.major ? " is-major" : ""}" style="top:${tick.y}px"></i>`).join("")}
-        ${eras.filter((era) => era.top > 0).map((era) => `<i class="spacetime-era-boundary person-era-${escapeHtml(era.code)}" data-spacetime-era="${escapeHtml(era.code)}" style="top:${era.top}px"><span class="spacetime-era-boundary-emblem" aria-hidden="true"></span><b>${escapeHtml(era.label)}</b></i>`).join("")}
-        ${regions.map((region) => `<i class="spacetime-region-line" style="left:${region.left}px;height:${timelineHeight}px"></i>`).join("")}
-        ${spaceHeader.subregions.map((subregion) => `<i class="spacetime-subregion-line" style="left:${subregion.left}px;height:${timelineHeight}px;opacity:${spaceHeader.subregion_opacity}" title="${escapeHtml(subregion.label)}"></i>`).join("")}
-        ${spaceHeader.places.map((place) => `<i class="spacetime-place-guide" style="left:${place.x}px;opacity:${spaceHeader.place_opacity}" title="${escapeHtml(`검토된 장소: ${place.place_name} · 표시용 기준점 · 정확한 지리 좌표 아님`)}"></i>`).join("")}
-        ${meanwhileOrdinal == null ? "" : `<div class="spacetime-meanwhile-line${meanwhileSelectionSource === "activity" ? " is-activity-linked" : ""}" style="top:${projection.yForOrdinal(meanwhileOrdinal)}px;width:${contentWidth}px"><span>${escapeHtml(meanwhileMomentLabel())}</span></div>`}
-        <div id="spacetimeRailLayer" class="spacetime-runtime-layer"></div>
-        <div id="spacetimeUncertaintyLayer" class="spacetime-runtime-layer"></div>
-        <div id="spacetimeLabelLayer" class="spacetime-runtime-layer"></div>
-        <div id="spacetimeActivityLayer" class="spacetime-runtime-layer"></div>
-      </div>
-    </div></section>
-    <aside class="spacetime-sidecar">
-      ${renderMinimap()}
-      ${renderStickyInspector(selectedTrack, navigationItems.length)}
-    </aside>
-    </div>
+    ${renderMeanwhile(meanwhileSummary, meanwhileRegionCode, meanwhilePolityId)}
     <section class="spacetime-unresolved-grid"><article class="card"><div class="spacetime-unresolved-head"><div><p class="eyebrow">공간 배치 검토</p><h3>위치 미확정</h3></div><strong>${compiled.unresolvedPosition.length}</strong></div><p>검토된 정치체 권역·장소 기능으로 가로 위치를 확정할 수 없어 좌표를 만들지 않은 활동입니다.</p>${unresolvedRows(compiled.unresolvedPosition)}</article><article class="card"><div class="spacetime-unresolved-head"><div><p class="eyebrow">연대 검토</p><h3>연대 미확정</h3></div><strong>${compiled.unresolvedChronology.length}</strong></div><p>활동 시작·종료 연도를 둘 다 확정할 수 없는 경우 세로축에 임의 기간을 만들지 않습니다.</p>${unresolvedRows(compiled.unresolvedChronology)}</article></section>`;
 
     bindCameraViewport(mount, projection, navigationItems);
     const scroll = mount.querySelector(".spacetime-scroll");
+    // These shortcuts navigate the same mounted panels on every viewport.
+    const panelTargets = { canvas: ".spacetime-scroll", minimap: "#spacetimeMinimapSurface", inspector: ".spacetime-sticky-inspector", meanwhile: ".spacetime-meanwhile" };
+    mount.querySelectorAll("[data-spacetime-panel-target]").forEach((button) => button.addEventListener("click", () => {
+      const target = mount.querySelector(panelTargets[button.dataset.spacetimePanelTarget]);
+      if (!target) return;
+      if (button.dataset.spacetimePanelTarget === "minimap") {
+        const disclosure = target.closest("details");
+        if (disclosure) disclosure.open = true;
+      }
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+      target.focus({ preventScroll: true });
+    }));
+    // Use existing world bands and camera geometry, without filtering or moving history.
+    mount.querySelector("#spacetimeRegionJump")?.addEventListener("change", (event) => {
+      const select = event.currentTarget;
+      const band = [...spaceHeader.macroregions, ...spaceHeader.subregions].find((item) => item.code === select.value);
+      if (!band || !scroll) return;
+      const left = scrollLeftForHorizontalCameraRatio(scroll, band.center_x / contentWidth);
+      if (left == null) return;
+      scroll.scrollLeft = left;
+      updateCameraPosition(scroll, projection);
+      scheduleExplorationSnapshot();
+      select.value = "";
+    });
+    if (pendingActivityFocus) {
+      const requested = pendingActivityFocus;
+      pendingActivityFocus = null;
+      const focusedTrack = compiled.partitioned.tracks.find((track) => track.person_id === requested.personId) || null;
+      focusActivityInViewport(scroll, projection, focusedTrack, requested.activityId, requested.ordinal, contentWidth);
+    }
     bindVirtualizedLayers(mount, scroll, {
       projectedTracks,
       visibleTracks,
@@ -1752,8 +2269,42 @@
     });
     if (!selectedTrack) scheduleOptionalRuntimePrefetch("inspector");
 
+    mount.querySelector("#spacetimeNameOverflow")?.addEventListener("click", (event) => {
+      const button = event.target.closest?.("[data-spacetime-overflow-person]");
+      if (!button || !event.currentTarget.contains(button)) return;
+      const personId = text(button.dataset.spacetimeOverflowPerson);
+      if (!personId) return;
+      // Touch and synthetic clicks do not always focus the source button;
+      // capture its Person identity before the async Inspector module loads.
+      button.focus({ preventScroll:true });
+      selectPerson(mount, personId, { focus:false }).catch((error) =>
+        console.error("ATLAS dense Person navigation failed", error));
+    });
+
+    mount.querySelector("#spacetimeEmptySearch")?.addEventListener("click", () => {
+      mount.querySelector("#spacetimeSearch")?.focus();
+    });
+    // Empty-screen navigation is explicit; the default historical camera is preserved.
+    mount.querySelector("#spacetimeFocusNearbyPerson")?.addEventListener("click", () => {
+      const activeScroll = mount.querySelector(".spacetime-scroll");
+      if (!activeScroll) return;
+      const insets = cameraInsets(activeScroll);
+      const width = Math.max(1, activeScroll.clientWidth - insets.left);
+      const height = Math.max(1, activeScroll.clientHeight - insets.top);
+      const x = activeScroll.scrollLeft + insets.left + width / 2;
+      const y = activeScroll.scrollTop + insets.top + height / 2;
+      let nearest = null, best = Number.POSITIVE_INFINITY;
+      for (const candidate of projectedTracks) {
+        if (!Number.isFinite(candidate?.x) || !Number.isFinite(candidate?.y)) continue;
+        const distance = Math.hypot((candidate.x - x) / width, (candidate.y - y) / height);
+        if (distance < best) { best = distance; nearest = candidate; }
+      }
+      if (nearest?.person_id) selectPerson(mount, nearest.person_id, { focus: true });
+    });
+
     const searchInput = mount.querySelector("#spacetimeSearch");
     searchInput?.addEventListener("input", (event) => {
+      externalFocusPersonId = null;
       query = event.target.value || "";
       if (event.isComposing) return;
       invalidateMeanwhileInteraction();
@@ -1775,19 +2326,95 @@
         requestAnimationFrame(() => mount.querySelector("#spacetimeSearch")?.focus());
       }
     });
+
+    // A keyboard-accessible time jump uses the same reviewed Activity-based
+    // Meanwhile projection as the existing year-axis selection.
+    mount.querySelector("#spacetimeMeanwhileYearForm")?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const input = mount.querySelector("#spacetimeMeanwhileYearInput");
+      const error = mount.querySelector("#spacetimeMeanwhileYearError");
+      if (!input || !error) return;
+      const parsed = parseMeanwhileYearInput(input.value, timelineRange());
+      if (parsed.error) {
+        error.textContent = parsed.error;
+        input.setAttribute("aria-invalid", "true");
+        input.focus({ preventScroll: true });
+        return;
+      }
+      error.textContent = "";
+      input.removeAttribute("aria-invalid");
+      const applied = await setMeanwhileYear(mount, parsed.year, { focusCamera: true });
+      if (applied) {
+        requestAnimationFrame(() => mount.querySelector("#spacetimeMeanwhileYearInput")?.focus({ preventScroll: true }));
+      } else if (input.isConnected) {
+        error.textContent = "연도를 변경하지 못했습니다. 다시 시도하세요.";
+      }
+    });
     const yearAxis = mount.querySelector(".spacetime-year-axis");
     yearAxis?.addEventListener("click", (event) => {
       const rect = yearAxis.getBoundingClientRect();
       const year = projection.historicalYearForScreenY(event.clientY - rect.top);
       if (year != null) setMeanwhileYear(mount, year);
     });
-    mount.querySelector("#spacetimeMeanwhileClear")?.addEventListener("click", () => clearMeanwhile(mount));
-    mount.querySelectorAll("[data-spacetime-meanwhile-person]").forEach((button) => button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeMeanwhilePerson, { focus: true })));
+    // A region choice changes the Meanwhile results only, not the historical
+    // world. Keep the expensive 500% canvas, camera and scroll positions intact.
+    const bindMeanwhileControls = () => {
+      mount.querySelector("#spacetimeMeanwhileClear")?.addEventListener("click", () => clearMeanwhile(mount));
+      mount.querySelectorAll("[data-spacetime-meanwhile-region]").forEach((button) => button.addEventListener("click", () => {
+        const regionCode = button.dataset.spacetimeMeanwhileRegion || "";
+        if (regionCode === meanwhileRegionCode || !meanwhileSummary) return;
+        const panel = mount.querySelector(".spacetime-meanwhile");
+        if (!panel) return;
+        meanwhileRegionCode = regionCode;
+        meanwhilePolityId = "";
+        scheduleExplorationSnapshot();
+        panel.outerHTML = renderMeanwhile(meanwhileSummary, regionCode, meanwhilePolityId);
+        bindMeanwhileControls();
+        const nextButton = [...mount.querySelectorAll("[data-spacetime-meanwhile-region]")]
+          .find((item) => (item.dataset.spacetimeMeanwhileRegion || "") === regionCode);
+        nextButton?.focus({ preventScroll: true });
+      }));
+      mount.querySelector("#spacetimeMeanwhilePolity")?.addEventListener("change", (event) => {
+        const requestedId = text(event.target?.value);
+        if (!meanwhileSummary) return;
+        const allowed = requestedId && (meanwhileSummary.entries || []).some((entry) =>
+          text(entry.activity?.polity?.id) === requestedId
+          && (!meanwhileRegionCode || entry.macroregion_code === meanwhileRegionCode)
+        );
+        const nextId = allowed ? requestedId : "";
+        if (nextId === meanwhilePolityId) return;
+        const panel = mount.querySelector(".spacetime-meanwhile");
+        if (!panel) return;
+        meanwhilePolityId = nextId;
+        scheduleExplorationSnapshot();
+        panel.outerHTML = renderMeanwhile(meanwhileSummary, meanwhileRegionCode, meanwhilePolityId);
+        bindMeanwhileControls();
+        mount.querySelector("#spacetimeMeanwhilePolity")?.focus({ preventScroll:true });
+      });
+      mount.querySelectorAll("[data-spacetime-meanwhile-person]").forEach((button) =>
+        button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeMeanwhilePerson, { focus: true }))
+      );
+      mount.querySelectorAll("[data-spacetime-meanwhile-compare]").forEach((button) =>
+        button.addEventListener("click", () => {
+          const firstPersonId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(selectedPersonId);
+          const secondPersonId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(button.dataset.spacetimeMeanwhileCompare);
+          if (!firstPersonId || !secondPersonId || firstPersonId === secondPersonId) return;
+          if (!(meanwhileSummary?.entries || []).some((entry) => entry.person_id === firstPersonId)) return;
+          if (!(meanwhileSummary?.entries || []).some((entry) => entry.person_id === secondPersonId
+            && (!meanwhileRegionCode || entry.macroregion_code === meanwhileRegionCode)
+            && (!meanwhilePolityId || text(entry.activity?.polity?.id) === meanwhilePolityId))) return;
+          resumeExplorationAfterDetail = true;
+          window.dispatchEvent(new CustomEvent("atlas-spacetime-compare-persons",
+            { detail: { personIds: [firstPersonId, secondPersonId] } }));
+        })
+      );
+    };
+    bindMeanwhileControls();
     mount.querySelector("#spacetimeCameraZoomOut")?.addEventListener("click", () => requestCameraZoom(mount, cameraZoom / CAMERA_ZOOM_STEP));
     mount.querySelector("#spacetimeCameraZoomIn")?.addEventListener("click", () => requestCameraZoom(mount, cameraZoom * CAMERA_ZOOM_STEP));
     mount.querySelector("#spacetimeCameraZoomReset")?.addEventListener("click", () => requestCameraZoom(mount, CAMERA_DEFAULT_ZOOM));
     mount.querySelectorAll("[data-spacetime-search-result]").forEach((button) => button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeSearchResult, { focus: true })));
-    mount.querySelectorAll("[data-spacetime-inspector-activity]").forEach((button) => button.addEventListener("click", () => selectActivity(mount, selectedPersonId, button.dataset.spacetimeInspectorActivity, { focus: false })));
+    mount.querySelectorAll("[data-spacetime-inspector-activity]").forEach((button) => button.addEventListener("click", () => void beginActivityExploration(mount, selectedPersonId, button.dataset.spacetimeInspectorActivity, { focus: false })));
     mount.querySelector("#spacetimePrevPerson")?.addEventListener("click", () => {
       const personId = exploration.adjacentPersonId(navigationItems, selectedPersonId, -1);
       if (personId) selectPerson(mount, personId, { focus: true });
@@ -1802,8 +2429,16 @@
       activeScroll?.focus();
     });
     mount.querySelector("#spacetimeDetailPerson")?.addEventListener("click", () => selectPerson(mount, selectedPersonId, { focus: true, detail: true, preserveActivity: true }));
+    mount.querySelector("#spacetimeOpenPersonRecord")?.addEventListener("click", () => {
+      const personId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(selectedPersonId);
+      if (!personId) return;
+      resumeExplorationAfterDetail = true;
+      window.dispatchEvent(new CustomEvent("atlas-spacetime-open-person-record", { detail: { personId } }));
+    });
     mount.querySelector("#spacetimeClearPerson")?.addEventListener("click", () => clearSelection(mount));
+    mount.querySelector("#spacetimeReturnToActivity")?.addEventListener("click", () => void returnToActivityOrigin(mount));
     restoreRenderFocus(mount, renderFocus);
+    scheduleExplorationSnapshot();
   }
 
   function bindResize() {
@@ -1824,7 +2459,19 @@
     });
   }
 
-  async function activate() {
+  async function activate({ focusPersonId = null, focusActivityId = null, explorationState = null } = {}) {
+    const requestedPersonId = window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(focusPersonId) || null;
+    const requestedActivityId = requestedPersonId ? (window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(focusActivityId) || null) : null;
+    const resumingFromDossier = (resumeExplorationAfterDetail && requestedPersonId === selectedPersonId) || Boolean(explorationState);
+    if (!resumingFromDossier) {
+      explorationOrigin = null;
+      if (requestedActivityId) {
+        meanwhileSelectedOrdinal = null;
+        meanwhileSelectionSource = null;
+        meanwhileRegionCode = "";
+        meanwhilePolityId = "";
+      }
+    }
     const mount = document.getElementById("personSpacetimeMount");
     if (!mount) return;
     invalidateMeanwhileInteraction();
@@ -1837,10 +2484,59 @@
     try {
       const prerequisites = [ensureRuntimeModules(), ensureData()];
       if (selectedPersonId) prerequisites.push(ensureInspectorModule());
+      else if (requestedPersonId) prerequisites.push(ensureInspectorModule());
+      if (explorationState && Number.isInteger(explorationState.meanwhileOrdinal)) {
+        prerequisites.push(ensureMeanwhileModule().catch((error) => {
+          console.warn("ATLAS saved historical moment could not be prepared", error);
+          return null;
+        }));
+      }
       const results = await Promise.all(prerequisites);
       const loaded = results[1];
       if (!loaded || document.getElementById("personSpacetimeMount") !== mount) return;
+      let requestedPlacementMissing = false;
+      const restoredFromHistory = restoreExplorationState(explorationState, requestedPersonId, requestedActivityId);
+      if (!restoredFromHistory && !resumeExplorationAfterDetail) explorationOrigin = null;
+      const canResumeExploration = (resumeExplorationAfterDetail && requestedPersonId === selectedPersonId) || restoredFromHistory;
+      resumeExplorationAfterDetail = false;
+      if (requestedPersonId && !canResumeExploration) {
+        const placedTrack = compileAtlas().partitioned.tracks.some((track) => track.person_id === requestedPersonId);
+        if (placedTrack) {
+          clearActivityLinkedMeanwhile();
+          selectedPersonId = requestedPersonId;
+          selectedActivityId = null;
+          selectedTimeOrdinal = null;
+          externalFocusPersonId = requestedPersonId;
+          pendingFocusPersonId = requestedActivityId ? null : requestedPersonId;
+        } else {
+          requestedPlacementMissing = true;
+          externalFocusPersonId = null;
+          selectedPersonId = null;
+          selectedActivityId = null;
+          selectedTimeOrdinal = null;
+          pendingFocusPersonId = null;
+        }
+      }
       renderInto(mount);
+      if (!canResumeExploration && !requestedPlacementMissing && requestedActivityId) {
+        const opened = await beginActivityExploration(mount, requestedPersonId, requestedActivityId, { focus:true });
+        if (!opened && mount.isConnected) {
+          mount.insertAdjacentHTML("afterbegin", '<p class="spacetime-cross-link-status" role="status">해당 활동을 시공간표에 연결할 검토된 기록이 없습니다. 인물의 다른 활동을 선택해 주세요.</p>');
+        } else if (opened && !Number.isInteger(selectedTimeOrdinal) && mount.isConnected) {
+          mount.insertAdjacentHTML("afterbegin", '<p class="spacetime-cross-link-status" role="status">이 활동은 기준 연대가 미확정되어 동시대 시점을 임의로 선택하지 않았습니다.</p>');
+        } else if (opened && mount.isConnected) {
+          const reviewedActivity = compileAtlas().partitioned.tracks
+            .find((track) => track.person_id === requestedPersonId)?.primary_segments
+            ?.some((segment) => segment.activity_id === requestedActivityId && Number.isFinite(segment.x_anchor)
+              && segment.start_ordinal <= selectedTimeOrdinal && selectedTimeOrdinal <= segment.end_ordinal);
+          if (!reviewedActivity) mount.insertAdjacentHTML("afterbegin",
+            '<p class="spacetime-cross-link-status" role="status">선택한 활동은 검토된 주 위치가 없어 연도만 표시하고 세계 권역 위치는 추정하지 않았습니다.</p>');
+        }
+      }
+      if (requestedPlacementMissing) {
+        const detailRoute = window.ATLAS_ENTITY_ROUTE.entityHash("persons", "person", requestedPersonId);
+        mount.insertAdjacentHTML("afterbegin", '<p class="spacetime-cross-link-status" role="status">이 인물은 현재 검토된 주 위치가 없어 시공간표에서 위치를 표시할 수 없습니다. <a href="' + escapeHtml(detailRoute) + '">인물 상세로 돌아가기</a></p>');
+      }
     } catch (error) {
       console.error(error);
       mount.innerHTML = `<section class="card spacetime-error"><strong>시공간 인물도를 불러오지 못했습니다.</strong><p>${escapeHtml(error?.code || error?.message || "UNKNOWN_ERROR")}</p><button id="spacetimeRetry" type="button" class="btn">다시 시도</button></section>`;
@@ -1848,5 +2544,11 @@
     }
   }
 
-  window.ATLAS_PERSON_SPACETIME_VIEW = Object.freeze({ activate });
+  window.addEventListener("pagehide", () => {
+    if (explorationHistorySnapshotTimer != null) clearTimeout(explorationHistorySnapshotTimer);
+    explorationHistorySnapshotTimer = null;
+    persistExplorationState();
+  });
+
+  window.ATLAS_PERSON_SPACETIME_VIEW = Object.freeze({ activate, captureExplorationState, persistExplorationState });
 })();

@@ -1,20 +1,20 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-youtube39-20261023:jane-goodall:gombe-field-research-1960:v1",
+  "request_id": "authoring:user-youtube39-20261023:jane-goodall:gombe-field-research-1960:v2",
   "person": {
     "canonical_name_en": "Jane Goodall",
     "display_name_ko": "제인 구달",
     "person_type": "historical",
     "historicity": "historical",
     "life_status": "deceased",
-    "life_status_checked_at": "2026-10-23",
+    "life_status_checked_at": "2026-12-24",
     "life_status_basis": "documented_death",
     "representative_domain": "science",
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "Tanganyika Territory",
+    "canonical_name_en": "Trust Territory of Tanganyika",
     "display_name_ko": "탕가니카 신탁통치령",
     "polity_type": "historical_polity",
     "historicity": "historical"
@@ -50,6 +50,18 @@
       "title": "Jane Goodall Institute Global — Our founder",
       "canonical_url": "https://janegoodall.global/our-founder/",
       "citation_text": "Institutional biography records her primatological work, JGI/Roots & Shoots formation, and death on 1 October 2025."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "United Nations — The future of Tanganyika, resolution 1642 (XVI)",
+      "canonical_url": "https://mandates.un.org/mandate/A/RES/1642%28XVI%29",
+      "citation_text": "United Nations resolution terminates the trusteeship agreement on Tanganyika's accession to independence on 9 December 1961; in 1960 Tanganyika was a distinct UN trust territory administered by the United Kingdom."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Jane Goodall Institute — Jane Goodall, renowned ethologist, conservationist and animal behavior expert passes away at age 91",
+      "canonical_url": "https://janegoodall.org/press-room-item/jane-goodall-renowned-ethologist-conservationist-and-animal-behavior-expert-passes-away-at-age-91/",
+      "citation_text": "Official institute announcement confirms death in October 2025 and the landmark Gombe chimpanzee research begun in 1960."
     }
   ],
   "external_references": {
@@ -62,6 +74,10 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Reviewed historical affiliation only; exact current Person and alternate names, semantic Activity, Polity identity and Place/Source links must pass canonical Production preflight. No coordinates invented, no preflight DB writes, no destructive or automatic merge."
+    "evidence": "Current public polity search Tanganyika, British Tanganyika and Korean variants yielded no matching polity. UN Trusteeship Council and General Assembly resolution 1642 establish a legally distinct trust territory, not sovereign United Kingdom or modern Tanzania; allow only canonical atomic identity resolver after protected duplicate/tombstone check. No invented geometry or Place UUID."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-youtube39-20261023:jane-goodall:gombe-field-research-1960:v1",
+    "recovery_20261224": "User-approved #2589 historical registration remains unapplied. Fresh 2604-person identity scan Goodall/구달 no matches. JGI confirms deceased and 1960 field research; UN confirms territory's distinct legal status before independence in 1961. Preserve original representative year, source and linked NamuWiki. No PHFC or spatial completion claim."
   }
 }

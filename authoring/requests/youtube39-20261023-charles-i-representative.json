@@ -17,7 +17,8 @@
     "canonical_name_en": "Kingdom of England",
     "display_name_ko": "잉글랜드 왕국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d"
   },
   "activity": {
     "relation_type": "rules",
@@ -57,5 +58,18 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Identity/alias, specific historical Polity/Place, source and NamuWiki-title canonical readback required before final apply. This is an offline pre-Production reviewed authoring draft; no auto-write or invented coordinates."
+  },
+  "review_context": {
+    "identity_aliases": [
+      "Charles I",
+      "Charles Stuart"
+    ],
+    "source_draft_pr": 2589,
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-11-19",
+    "source_draft_head": "07d1571f90e2884764f1046cfa3d2fa455dce8dd",
+    "existing_polity_name_before_exact_id": "Kingdom of England",
+    "review_note": "England crown 1625-1649 only; Scotland and Ireland separately reviewed activity files"
   }
 }

@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-alexander-kerensky-20261203:v1",
+  "person": {
+    "canonical_name_en": "Alexander Kerensky",
+    "display_name_ko": "알렉산드르 케렌스키",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Russian Provisional Government",
+    "display_name_ko": "러시아 임시정부",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Minister-President",
+    "role_display_name_ko": "임시정부 수반",
+    "start_year": 1917,
+    "start_month": 7,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1917,
+    "end_month": 11,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Kerensky (1881–1970) led the post-imperial Russian Provisional Government July–November 1917 Gregorian. Month precision avoids conflicting exact appointment dates and Old Style/New Style conversions. The transitional authority displaced by the Bolsheviks is distinct from imperial and Soviet government; no duplicate Russian Republic identity is proposed. The gap between registered Nicholas II and Lenin is substantive."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopedia.com — Kerensky, Alexander (1881–1970)",
+      "canonical_url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/kerensky-alexander-1881-1970",
+      "citation_text": "Historical biography, identity and rise to the Provisional Government leadership."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "International Institute of Social History — Alexander Kerensky",
+      "canonical_url": "https://dha.iisr.nl/persons/254?language=en",
+      "citation_text": "July 1917 accession as minister-president and November revolutionary crisis."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1918 Russia, The Provisional Government: Premiership of Kerensky",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1918Russiav01/ch4",
+      "citation_text": "Primary diplomatic chronology of Kerensky's July 1917 ministry."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "알렉산드르 케렌스키",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%BC%80%EB%A0%8C%EC%8A%A4%ED%82%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historically evidenced distinct political identity; boundaries and geometry not asserted. Reviewed hold; parked P14 geometry untouched."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03 bounded Production Person search absent; polity catalog alternative stems checked.",
+    "namuwiki_evidence_method": "Exact indexed mirror Person title/identity verified",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%BC%80%EB%A0%8C%EC%8A%A4%ED%82%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}

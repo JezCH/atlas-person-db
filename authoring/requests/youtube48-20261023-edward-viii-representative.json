@@ -17,7 +17,8 @@
     "canonical_name_en": "United Kingdom",
     "display_name_ko": "영국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6"
   },
   "activity": {
     "relation_type": "rules",
@@ -65,6 +66,13 @@
     ],
     "cohort": "YOUTUBE48-20261023",
     "sources_first": true,
-    "production_readback_verified": false
+    "production_readback_verified": false,
+    "source_draft_pr": 2589,
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-11-19",
+    "source_draft_head": "07d1571f90e2884764f1046cfa3d2fa455dce8dd",
+    "existing_polity_name_before_exact_id": "United Kingdom",
+    "review_note": "Jan-Dec 1936 kingship only; Indian Emperor and Bahamas governorship separate"
   }
 }

@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-ma-buqing-hexi-20261220:v1",
+  "person": {
+    "canonical_name_en": "Ma Buqing",
+    "display_name_ko": "마부칭",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Gansu Ma Clique",
+    "display_name_ko": "간쑤 마가군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Hexi Corridor military ruler",
+    "role_display_name_ko": "허시 회랑 군벌 통치자",
+    "start_year": 1932,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1942,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Regional military authority based on Gansu cavalry command and Hexi Corridor; not governorship of the entire province. Boundaries reflect military command and approximate effective control. Identity variants: 馬步青; 马步青; 마부청; Ma Pu-ching."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biographical Dictionary of Republican China — Ma Buqing (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/ma-buqing/",
+      "citation_text": "Biographical dictionary documents Ma's return in 1932 to command the Gansu 1st Cavalry Division and subsequent military career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Energy, Labor, and Soviet Aid: China's Northwest Highway, 1937–1941",
+      "canonical_url": "https://journals.sagepub.com/doi/abs/10.1177/00977004231203897",
+      "citation_text": "Modern China article documents Ma Buqing's effective local power in Hexi and taxation, including a 1939 report proposing provincial takeover."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Generals of World War II — Ma Buqing",
+      "canonical_url": "https://generals.dk/general/Ma_Buqing/_/China.html",
+      "citation_text": "Records Ma Buqing's life dates and 5th Cavalry Army command in 1937–1942."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-20",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Searches of Korean variants, Chinese characters and indexed NamuWiki mirrors found related Ma clique material but no exact independent Person document.",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-petain-20261017:1934-war-minister:v2",
+  "person": {
+    "canonical_name_en": "Philippe Pétain",
+    "display_name_ko": "필리프 페탱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Minister of War of France",
+    "role_display_name_ko": "프랑스 전쟁장관",
+    "start_year": 1934,
+    "start_month": 2,
+    "start_day": 9,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1934,
+    "end_month": 11,
+    "end_day": 8,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "War minister in Gaston Doumergue cabinet, 9 Feb to 8 Nov 1934. French Defence Ministry general biography has an inconsistent '8 December 1934' statement; cabinet changes and Archontology support 8 November, retained here with source-conflict disclosure. Activity domain emphasis: governance."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology — Biography of Pétain, Philippe",
+      "canonical_url": "https://archontology.org/nations/france/france_vichy1/petain.php",
+      "citation_text": "Assumption of Chef de l’État functions 11 July 1940 and forced departure from Vichy 20 August 1944; death established.",
+      "locator": "Individual office chronology: minister of war 9 Feb–8 Nov 1934, 1–4 June 1935 minister of state, deputy PM 18 May–16 June, PM from 16 June 1940 until 18 April 1942, de facto state head 11 Jul 1940–20 Aug 1944."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Larousse — Philippe Pétain, Encyclopédie",
+      "canonical_url": "https://www.larousse.fr/encyclopedie/personnage/Philippe_P%C3%A9tain/137768",
+      "citation_text": "Larousse documents his war ministry Feb 1934, Bouisson state ministry June 1935, Franco embassy and Reynaud vice premiership on 18 May 1940."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "필리프 페탱",
+      "url": "https://namu.wiki/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Current live exact polity UUID b138f5e4-ff83-40f6-bdb1-83b08c0256cb programmatically extracted. No new polity or place. Existing governance context boundaries preserved."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-petain-20261017:1934-war-minister:v1",
+    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2526. Current live existing Person UUID 46826175-e985-4e8a-ad85-2b01e2fdc088; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim."
+  }
+}

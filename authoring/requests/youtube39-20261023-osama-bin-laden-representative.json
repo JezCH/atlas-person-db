@@ -14,16 +14,16 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "Afghanistan",
-    "display_name_ko": "아프가니스탄",
+    "canonical_name_en": "Islamic Republic of Pakistan",
+    "display_name_ko": "파키스탄 이슬람 공화국",
     "polity_type": "historical_polity",
     "historicity": "historical"
   },
   "activity": {
     "relation_type": "active_in",
-    "period_basis": "term",
-    "role": "Founder of the al-Qaeda extremist organization",
-    "role_display_name_ko": "알카에다 조직 설립자",
+    "period_basis": "general_activity",
+    "role": "Co-founder of the al-Qaeda terrorist organization",
+    "role_display_name_ko": "테러 조직 알카에다 공동설립자",
     "start_year": 1988,
     "start_month": null,
     "start_day": null,
@@ -36,14 +36,26 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "FBI confirms al-Qaeda founded in 1988. The specific founding locality/Polity affiliation and whether term is valid for this one-year founder point are unresolved. This is NOT an office in an Afghan state or an exact one-year tenure; block until canonical period/Polity preflight."
+    "notes": "A historical 1988 founding point, not an exact tenure, government office or affiliation with the Pakistani state. Research places the organization's establishment in Pakistan; the activity owner expresses territorial context only. The group is a terrorist organization. No attack-specific detail or inferred coordinates."
   },
   "sources": [
     {
-      "source_type": "web_bibliographic_reference",
-      "title": "Historical reference — Osama bin Laden",
+      "source_type": "government_reference",
+      "title": "FBI — Osama bin Laden",
       "canonical_url": "https://www.fbi.gov/history/cases-and-criminals/osama-bin-laden",
-      "citation_text": "FBI confirms al-Qaeda founded in 1988. The specific founding locality/Polity affiliation and whether term is valid for this one-year founder point are unresolved. This is NOT an office in an Afghan state or an exact one-year tenure; block until canonical period/Polity preflight."
+      "citation_text": "Historical biography documents bin Laden's role in the establishment of al-Qaeda in 1988 and his death."
+    },
+    {
+      "source_type": "academic_reference",
+      "title": "The Evolution of Al-Qaeda: Between Regional Conflicts and a Globalist Perspective",
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036157/",
+      "citation_text": "Historical study identifies the establishment of al-Qaeda in Pakistan in 1988; this supports the territorial context of the selected activity."
+    },
+    {
+      "source_type": "government_reference",
+      "title": "Library of Congress — Constitutional Provisions on National and Religious Identity in Selected Countries",
+      "canonical_url": "https://wwws.loc.gov/law/help/national-religious-identity/constitutional-provisions.php",
+      "citation_text": "Article 1 of Pakistan's 1973 Constitution specifies the name Islamic Republic of Pakistan, which applies in 1988; it is not the earlier Dominion of Pakistan."
     }
   ],
   "external_references": {
@@ -56,6 +68,11 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Identity/alias, specific historical Polity/Place, source and NamuWiki-title canonical readback required before final apply. This is an offline pre-Production reviewed authoring draft; no auto-write or invented coordinates."
+    "evidence": "Historical location and official polity name supported by the cited academic and Library of Congress sources. Current public exact catalog returns only Dominion of Pakistan, not the 1988 Islamic Republic. Protected canonical preflight must reject a retired/alias collision or reuse an existing exact identity. No new Place, geometry or unverified spatial binding."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "original_user_scope": "#2589 user-approved 48 persons, unchanged request ID",
+    "reconciliation_20261225": "44 other request paths are already on main with public activities; Peter I is already registered and three older requests are held outside executable authoring for distinct joint/sole period and historical polity review. This candidate alone is not in current public identity list. Correct source-backed 1988 polity context and period basis before protected preflight. No duplicate replay."
   }
 }

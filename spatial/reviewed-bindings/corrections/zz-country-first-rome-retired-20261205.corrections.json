@@ -1,0 +1,28 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-rome-retired-20261205",
+  "baseline": "27c07e844f8ae669e2d48f35cbae8f204bbfe17c",
+  "reviewed_at": "2026-12-05T00:52:00.000Z",
+  "changes": [
+    {
+      "polity_id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3002 committed physical retirement and independent public 404. All 16 exact original Activity placements transferred to surviving Rome through the paired reviewed Activity override shard; no historical place-function or source deletion.",
+      "expected": {
+        "kind": "static",
+        "region_code": "europe",
+        "subregion_code": "italy"
+      }
+    }
+  ],
+  "activity_override_rebinds": [
+    {
+      "activity_id": "747c2472-b051-4412-8f7b-51f551a1ec17",
+      "expected_polity_id": "68c83ef6-0023-5af9-a6e8-26ccf5b8e116",
+      "next_polity_id": "ac7279b2-da5c-42df-a217-ac60f16106ff",
+      "expected_start_year": 1692,
+      "expected_end_year": 1711,
+      "reason": "Verified live Saif bin Sultan activity relink to Oman; preserve exact Rustaq anchor and evidence."
+    }
+  ]
+}

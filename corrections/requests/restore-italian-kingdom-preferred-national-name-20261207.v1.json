@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:restore-italian-kingdom-name:2026-12-07:v1",
+  "release_order": 3092,
+  "evidence": {
+    "baseline_artifact": 15999663158,
+    "baseline_digest": "sha256:0d671a553315187913053bde3640d43004992ee077f1d0393c58e4cc1deda577",
+    "original_catalog_artifact": 15696568287,
+    "user_direction": "2026-12-07 user confirmed distinct historical national-name policy #1895",
+    "decision": "After #3090 committed, restore Kingdom of Italy preferred names from #3020 inverse (original Kingdom identity only). Restore original two exact spatial entries from previous compiled indices, removing only their obsolete retirement corrections. Retain current generated_at because newer independent correction remains. Libya survivor neutral name is temporary because Arab Republic and Jamahiriya need further separate national-name adjudication, do not mislabel all three Gaddafi activities as Jamahiriya."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "restore-kingdom-italy-en",
+      "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+      "locale": "en",
+      "expected_name": "Italy",
+      "replacement_name": "Kingdom of Italy"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "restore-kingdom-italy-ko",
+      "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+      "locale": "ko",
+      "expected_name": "이탈리아",
+      "replacement_name": "이탈리아 왕국"
+    }
+  ]
+}

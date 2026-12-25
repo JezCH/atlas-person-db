@@ -14,10 +14,11 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "Bahamas Colony",
-    "display_name_ko": "바하마 영국령 식민지",
+    "canonical_name_en": "Colony of the Bahamas",
+    "display_name_ko": "바하마 식민지",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "ba453e0c-a8d3-4cde-aead-0efd52291697"
   },
   "activity": {
     "relation_type": "governs",
@@ -57,5 +58,16 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "HISTORICAL_POLITY_IDENTITY_AND_EXISTING_PERSON_ACTIVITY_PREFLIGHT_REQUIRED; no automatic duplicate/create. Exact Crown relation semantics and year-granularity chronology must pass canonical Authoring resolver."
+  },
+  "review_context": {
+    "source_draft_pr": 2589,
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-11-19",
+    "original_polity_label": "Bahamas Colony",
+    "distinct_activity_review": "1940-45 colonial governor after 1936 abdication, distinct from UK kingship",
+    "prior_parent_person_registration_pr": 2702,
+    "prior_parent_person_must_be_runtime_verified": true,
+    "source_draft_head": "07d1571f90e2884764f1046cfa3d2fa455dce8dd"
   }
 }

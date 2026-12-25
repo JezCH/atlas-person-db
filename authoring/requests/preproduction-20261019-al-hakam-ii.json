@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:preproduction-20261019:al-hakam-ii:representative:v2",
+  "person": {
+    "canonical_name_en": "Al-Hakam II",
+    "display_name_ko": "알하캄 2세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-19",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd89dd8d-f816-4a07-b5a3-a2556da90296",
+    "canonical_name_en": "Umayyad state of Cordoba",
+    "display_name_ko": "코르도바 우마이야국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Caliph",
+    "role_display_name_ko": "칼리프",
+    "start_year": 961,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 976,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "961–976 Cordoban caliphate reign, not Al-Hakam I or his successor Hisham II; contemporary Andalusi political entity rather than modern Spain or the Damascus Umayyad state. Library patronage and mosque expansion remain context, not extra invented reigns."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Mosque-Cathedral of Córdoba — Alhakén II historical chronology",
+      "canonical_url": "https://www.mezquita-catedraldecordoba.es/en/descubre-el-monumento/la-historia/",
+      "citation_text": "961–976 Cordoban caliphate reign, not Al-Hakam I or his successor Hisham II; contemporary Andalusi political entity rather than modern Spain or the Damascus Umayyad state."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-19",
+      "document_title": "알 하캄 2세",
+      "url": "https://namu.wiki/w/%EC%95%8C%20%ED%95%98%EC%BA%84%202%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Umayyad state of Cordoba UUID dd89dd8d-f816-4a07-b5a3-a2556da90296; historical context of prior Caliphate of Cordoba is preserved, no new polity or coordinate."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PREFLIGHT",
+    "production_access": true,
+    "source_review_only": false,
+    "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%20%ED%95%98%EC%BA%84%202%EC%84%B8",
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:al-hakam-ii:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
+  }
+}

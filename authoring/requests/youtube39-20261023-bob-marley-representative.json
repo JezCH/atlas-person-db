@@ -17,7 +17,8 @@
     "canonical_name_en": "United Kingdom",
     "display_name_ko": "영국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6"
   },
   "activity": {
     "relation_type": "active_in",
@@ -44,6 +45,12 @@
       "title": "Historical reference — Bob Marley",
       "canonical_url": "https://www.bobmarley.com/release/exodus-1977/",
       "citation_text": "Exodus was recorded in London and released June 1977. UK is the recording context, not British nationality or the total duration of Marley's work."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "American National Biography — Bob Marley",
+      "canonical_url": "https://doi.org/10.1093/anb/9780198606697.article.1802044",
+      "citation_text": "Identifies Robert Nesta Marley, musician and political activist, born 6 February 1945 and died 11 May 1981."
     }
   ],
   "external_references": {
@@ -57,5 +64,19 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Identity/alias, specific historical Polity/Place, source and NamuWiki-title canonical readback required before final apply. This is an offline pre-Production reviewed authoring draft; no auto-write or invented coordinates."
+  },
+  "review_context": {
+    "identity_aliases": [
+      "Robert Nesta Marley",
+      "Nesta Robert Marley",
+      "Nesta Marley",
+      "Berhane Selassie"
+    ],
+    "source_draft_pr": 2589,
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-11-18",
+    "identity_projection_screen": "2026-11-18: no exact canonical or reviewed alias match; protected preflight remains authoritative",
+    "source_draft_head": "07d1571f90e2884764f1046cfa3d2fa455dce8dd"
   }
 }

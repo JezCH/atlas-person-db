@@ -105,6 +105,49 @@ async function screenshot(client,name){
   fs.writeFileSync(path.join(OUT_DIR,name),Buffer.from(result.data,"base64"));
 }
 
+async function verifyDirectPersonDeepLink(client){
+  // The direct-detail route must not eagerly download the entire register.
+  // Use one stable registered Person and observe only browser resource names.
+  const personId="da0303c2-1faf-40b8-9dc2-1325b77488d7";
+  await client.call("Emulation.setDeviceMetricsOverride",DESKTOP);
+  await client.call("Page.navigate",{url:"about:blank"});
+  await waitFor(client,"document.readyState === 'complete'",10000);
+  const target=(PRODUCTION_ORIGIN.endsWith("/")?PRODUCTION_ORIGIN.slice(0,-1):PRODUCTION_ORIGIN)+"/#atlas-persons/person/"+personId;
+  await client.call("Page.navigate",{url:target});
+  await waitFor(client,"document.readyState === 'complete'",45000);
+  await waitFor(client,`window.ATLAS_PERSON_MAIN?.getSelectedPersonId?.() === "${personId}" && Boolean(document.querySelector("#personMainDetail .person-chronicle-hero"))`,45000);
+  await sleep(600);
+  const details=await evaluate(client,`(() => {
+    const names=performance.getEntriesByType("resource")
+      .filter((entry)=>entry?.name)
+      .map((entry)=>{try{return new URL(entry.name,location.href);}catch{return null;}})
+      .filter(Boolean)
+      .filter((url)=>url.pathname==="/api/atlas-person-read");
+    const roster=names.filter((url)=>!url.searchParams.has("person_id"));
+    const single=names.filter((url)=>url.searchParams.get("person_id")==="${personId}");
+    return {
+      tested_person_id:"${personId}",
+      route:location.hash,
+      selected_person_id:window.ATLAS_PERSON_MAIN?.getSelectedPersonId?.()||null,
+      detail_heading_visible:Boolean(document.querySelector("#personMainDetail .person-chronicle-hero")),
+      detail_request_count:single.length,
+      full_register_request_count:roster.length,
+      relevant_request_count:names.length
+    };
+  })()`);
+  fs.writeFileSync(path.join(OUT_DIR,"person-direct-deeplink-network.json"),
+    JSON.stringify({schema:"atlas-person-direct-deeplink-network/v1",...details},null,2)+String.fromCharCode(10));
+  assert(details.selected_person_id===personId && details.detail_heading_visible,
+    "Direct Person detail did not resolve its registered Person",details);
+  assert(details.detail_request_count>=1,
+    "Direct Person detail bypassed its expected bounded detail request",details);
+  assert(details.full_register_request_count===0,
+    "Direct Person detail unexpectedly fetched the entire Person register",details);
+  await screenshot(client,"person-direct-deeplink-1600x1000.png");
+  console.log("ATLAS_UI05_DIRECT_PERSON_NO_FULL_REGISTER_PASS");
+  return details;
+}
+
 async function navigatePerson(client,viewport){
   await client.call("Emulation.setDeviceMetricsOverride",viewport);
   await client.call("Page.navigate",{url:"about:blank"});
@@ -131,6 +174,45 @@ async function collectMain(client){
       return Boolean(el&&s&&s.display!=="none"&&s.visibility!=="hidden"&&Number(s.opacity||1)>0);
     };
     const bodyWidth=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth);
+    // Diagnose actual horizontal layout offenders before failing a live 390px
+    // acceptance. A CSS clip may mask a child but not explain scrollWidth.
+    const overflowProbe=bodyWidth > innerWidth+1 ? (() => {
+      const selectors=[
+        "html","body",".workspace-shell",".main-area","#personMainView",
+        ".person-main-layout",".person-main-groups",".person-era-navigator",
+        "#personEraNavigator",".person-monumental-register",".mobile-appbar"
+      ];
+      const keyBoxes=selectors.map((selector)=>{
+        const el=q(selector);
+        const rect=el?.getBoundingClientRect?.();
+        const st=style(el);
+        return el&&rect ? {
+          selector,left:Number(rect.left.toFixed(2)),right:Number(rect.right.toFixed(2)),
+          width:Number(rect.width.toFixed(2)),scrollWidth:el.scrollWidth,
+          overflowX:st?.overflowX,position:st?.position,boxSizing:st?.boxSizing
+        } : null;
+      }).filter(Boolean);
+      const offenders=qa("body *").map((el)=>{
+        const rect=el.getBoundingClientRect();
+        if (!(rect.right > innerWidth+0.75 && rect.left < bodyWidth+32)) return null;
+        const st=style(el);
+        if(st?.display==="none"||st?.visibility==="hidden")return null;
+        const classes=typeof el.className==="string"?el.className.slice(0,130):"";
+        return {tag:el.tagName.toLowerCase(),id:el.id||"",classes,
+          parentClass:typeof el.parentElement?.className==="string"?el.parentElement.className.slice(0,100):"",
+          left:Number(rect.left.toFixed(2)),right:Number(rect.right.toFixed(2)),
+          width:Number(rect.width.toFixed(2)),scrollWidth:el.scrollWidth,
+          overflowX:st?.overflowX,position:st?.position,boxSizing:st?.boxSizing
+        };
+      }).filter(Boolean).sort((a,b)=>b.right-a.right||a.width-b.width);
+      const seen=new Set();
+      return {keyBoxes,offenders:offenders.filter((x)=>{
+        const key=[x.tag,x.id,x.classes,x.right].join("|");
+        if(seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }).slice(0,25)};
+    })() : null;
     const rows=qa('.person-register-entry');
     const ordinaryRows=rows.filter((row)=>!row.classList.contains('has-multiple-activities'));
     const entry=rows[0]||null;
@@ -169,6 +251,21 @@ async function collectMain(client){
     const medianActivityWidthRatio=median(centerSamples.map((sample)=>sample.widthRatio));
     const medianIdentityWidthRatio=median(centerSamples.map((sample)=>sample.identityWidthRatio));
     const medianActivityToIdentityRatio=median(centerSamples.map((sample)=>sample.activityToIdentityRatio));
+    const mobileTypographySamples=ordinaryRows.slice(0,15).map((row)=>{
+      const font=(selector)=>{const el=row.querySelector(selector);return el?Number.parseFloat(style(el)?.fontSize||"0")||0:null;};
+      const identity=row.querySelector(".person-register-identity")?.getBoundingClientRect?.();
+      const activities=row.querySelector(".person-register-activities")?.getBoundingClientRect?.();
+      const rowRect=row.getBoundingClientRect();
+      return {
+        namePx:font(".person-table-identity > strong"),
+        polityPx:font(".person-card-activity-head b"),
+        rolePx:font(".person-card-activity-role"),
+        rangePx:font(".person-register-range"),
+        periodPx:font(".person-card-activity-period"),
+        stacked:Boolean(identity&&activities&&activities.top>=identity.bottom-2),
+        activityRightDelta:activities?Math.abs(rowRect.right-activities.right):null
+      };
+    });
     const personRowSurfaceSamples=rows.slice(0,5).map((row)=>{
       const computed=style(row);
       return {classes:String(row.className),border_radius:computed?.borderRadius,box_shadow:computed?.boxShadow,background:computed?.backgroundColor,selector_matches:{monumental:!!row.closest(".person-monumental-register"),era_rows:!!row.closest(".person-era-rows")}};
@@ -206,12 +303,15 @@ async function collectMain(client){
     return {
       viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
       bodyScrollWidth:bodyWidth,
+      overflowProbe,
       mainVisible:Boolean(main && !main.hidden),
       registerCount:rows.length,
       ordinaryRegisterCount:ordinaryRows.length,
       multiActivityCount:multiRows.length,
       ordinaryMedianHeight:median(ordinaryHeights),
       ordinarySampleHeights:ordinaryHeights,
+      mobileTypographySamples,
+      desktopTypographySamples:mobileTypographySamples,
       centerCoverageRate,
       medianActivityWidthRatio,
       medianIdentityWidthRatio,
@@ -404,12 +504,160 @@ async function openFirstDetail(client){
       heroRect:rect(hero),
       portraitRect:rect(portrait),
       portraitCount:qa('#personMainDetail .person-detail-portrait').length,
+      hasPortrait:Boolean(portrait?.classList.contains('has-portrait')),
+      portraitStatusText:(portrait?.querySelector('.person-detail-portrait-state')?.textContent||'').trim(),
+      portraitStatusVisible:portrait ? getComputedStyle(portrait.querySelector('.person-detail-portrait-state')).display!=='none' : false,
+      identityRect:rect(q('#personMainDetail .person-chronicle-identity')),
+      statusFontPx:Number.parseFloat(getComputedStyle(q('#personMainDetail .person-detail-status')).fontSize),
+      descriptionFontPx:q('#personMainDetail .person-description p')
+        ? Number.parseFloat(getComputedStyle(q('#personMainDetail .person-description p')).fontSize) : null,
       activityCount:qa('#personMainDetail .person-chronicle-activity').length,
       sectionCount:qa('#personMainDetail .person-chronicle-section').length,
       authoringPresent:Boolean(q('#personMainDetail .person-detail-authoring')),
       name:(q('#personMainDetail .person-chronicle-identity h2')?.textContent||'').trim()
     };
   })()`);
+}
+
+
+async function evaluateUi07(client, fn, ...args) {
+  return evaluate(client,"("+fn.toString()+")("+args.map((x)=>JSON.stringify(x)).join(",")+")");
+}
+
+async function verifyMobileTwoPersonComparison(client) {
+  const selected=[];
+  for (const term of ["James Baldwin","Ernest Hemingway"]) {
+    const row=await evaluateUi07(client,(needle)=>{
+      const api=window.ATLAS_PERSON_MAIN;
+      if(!api)return null;
+      api.setSearchQuery(needle);
+      const rows=[...document.querySelectorAll(".person-register-entry[data-person-id]")];
+      const matched=rows.find((r)=>String(r.querySelector(".person-main-name-link")?.textContent||"")
+        .toLowerCase().includes(needle.toLowerCase()))||rows[0];
+      if(!matched)return null;
+      matched.click();
+      return matched.dataset.personId;
+    },term);
+    assert(row,"No actual registered Person for comparison: "+term);
+    await waitFor(client,
+      "document.querySelector('#personMainDetail [data-person-compare-add]')?.dataset.personCompareAdd === window.ATLAS_PERSON_MAIN?.getSelectedPersonId()",45000);
+    const picked=await evaluateUi07(client,()=>{
+      const button=document.querySelector("#personMainDetail [data-person-compare-add]");
+      const name=document.querySelector("#personMainDetail .person-chronicle-identity h2")?.textContent?.trim();
+      const id=button?.dataset.personCompareAdd||null;
+      button?.click();
+      return {id,name,pressed:button?.getAttribute("aria-pressed")};
+    });
+    assert(picked.id===row&&picked.pressed==="true","Real Person comparison control failed",picked);
+    selected.push(picked);
+  }
+  assert(selected[0].id !== selected[1].id,"Two distinct Persons required");
+  await waitFor(client,
+    "document.querySelectorAll('#personComparePanel .atlas-compare-person').length === 2 && Boolean(document.querySelector('#personComparePanel .atlas-compare-period-analysis'))",
+    65000);
+  // Before the legacy inspector helper dismisses the detail and scrolls
+  // manually, prove that the actual second Person click focused its result.
+  const completedFocus=await evaluateUi07(client,()=>{
+    const panel=document.querySelector("#personComparePanel");
+    return {
+      activeId:document.activeElement?.id||null,
+      panelVisible:Boolean(panel?.isConnected&&!panel.hidden),
+      panelTabindex:panel?.getAttribute("tabindex")||null,
+      personCount:panel?.querySelectorAll(".atlas-compare-person").length||0
+    };
+  });
+  assert(completedFocus.panelVisible&&completedFocus.activeId==="personComparePanel"
+    &&completedFocus.panelTabindex==="-1"&&completedFocus.personCount===2,
+    "UI-07 completed mobile comparison must focus its real result before any test-initiated scroll",completedFocus);
+  await evaluateUi07(client,()=>{
+    const close=document.querySelector(".person-detail-overlay-close");
+    if(close && getComputedStyle(close).display!=="none")close.click();
+    else window.ATLAS_PERSON_MAIN?.clearSelection?.();
+    document.querySelector("#personComparePanel")?.scrollIntoView({block:"start",inline:"nearest"});
+    return true;
+  });
+  const view=await evaluateUi07(client,()=>{
+    const panel=document.querySelector("#personComparePanel");
+    const columns=[...panel.querySelectorAll(".atlas-compare-person")];
+    const bounds=columns.map((el)=>el.getBoundingClientRect());
+    const rect=panel.getBoundingClientRect();
+    return {
+      viewport:innerWidth,documentWidth:document.body.scrollWidth,panelWidth:rect.width,
+      panelScrollWidth:panel.scrollWidth,
+      activityCounts:columns.map((el)=>el.querySelectorAll(".atlas-compare-activity").length),
+      personNames:columns.map((el)=>el.querySelector("h4")?.textContent?.trim()),
+      sourceLinks:panel.querySelectorAll(".atlas-compare-sources a[href^='http']").length,
+      totals:[...panel.querySelectorAll(".atlas-compare-overlap-counts span")].map((el)=>
+        Number.parseInt(el.querySelector("strong")?.textContent||"",10)),
+      stacked:bounds.length===2&&bounds[1].top>=bounds[0].bottom-1,
+      actions:[...panel.querySelectorAll(".atlas-compare-head button,.atlas-compare-person-head button")]
+        .map((el)=>({label:el.textContent.trim(),height:el.getBoundingClientRect().height})),
+      error:panel.querySelector("[role=alert]")?.textContent||null
+    };
+  });
+  assert(!view.error && view.stacked,"390px source-backed comparison did not stack",view);
+  assert(view.activityCounts.length===2 && view.activityCounts[0]===1 && view.activityCounts[1]===1,
+    "Live Person Activity records were lost",view);
+  assert(view.totals.length===4&&view.totals.reduce((a,b)=>a+b,0)===1,
+    "Historical Activity pairing count is not conserved",view);
+  assert(view.sourceLinks>0,"Two-Person comparison lost source access",view);
+  assert(view.documentWidth<=391&&view.panelScrollWidth<=view.panelWidth+2,
+    "UI-07 introduces real horizontal document overflow",view);
+  assert(view.actions.length>=3&&view.actions.every((a)=>a.height>=43.5),
+    "Mobile compare action touch target smaller than 44px",view);
+  await screenshot(client,"ui07-person-comparison-mobile-390x844.png");
+  const closed=await evaluateUi07(client,()=>{
+    document.querySelector("#personComparePanel [data-compare-close]")?.click();
+    return document.querySelector("#personComparePanel")?.hidden===true;
+  });
+  assert(closed,"Comparison close did not restore the reader");
+  return {selected,completedFocus,view,closePassed:closed};
+}
+
+
+async function verifyDirectPersonDetailRoute(client, personId) {
+  assert(/^[0-9a-f-]{36}$/i.test(String(personId || "")),
+    "Deep-link acceptance requires a real Person UUID from the existing comparison journey", {personId});
+  const directHash=await evaluate(client,
+    "window.ATLAS_ENTITY_ROUTE?.entityHash('persons','person',"+JSON.stringify(personId)+")");
+  assert(/^#/.test(String(directHash||"")),"Person routing did not return a canonical hash",{personId,directHash});
+
+  // This must be a fresh entry, not a roster-row click or SPA-only transition.
+  // Verify the dossier is visible without requesting a full roster.
+  await client.call("Page.navigate",{url:"about:blank"});
+  await waitFor(client,"document.readyState === 'complete'",10000);
+  await client.call("Page.navigate",{url:PRODUCTION_ORIGIN+"/"+directHash});
+  await waitFor(client,"document.readyState === 'complete'",45000);
+  await waitFor(client,
+    "window.ATLAS_PERSON_MAIN?.getSelectedPersonId?.()==="+JSON.stringify(personId)
+    +" && Boolean(document.querySelector('#personMainDetail:not([hidden]) .person-chronicle-hero'))",45000);
+  const opened=await evaluate(client,"(() => ({"
+    +"personId:window.ATLAS_PERSON_MAIN?.getSelectedPersonId?.()||null,"
+    +"urlHash:location.hash,"
+    +"detailVisible:document.querySelector('#personMainDetail')?.hidden===false,"
+    +"backdropVisible:document.querySelector('#personMainDetailBackdrop')?.hidden===false,"
+    +"bodyOpen:document.body.classList.contains('person-detail-overlay-open'),"
+    +"portraitCount:document.querySelectorAll('#personMainDetail .person-detail-portrait').length,"
+    +"registerEntries:document.querySelectorAll('.person-register-entry').length"
+    +"}))()");
+  assert(opened.personId===personId&&opened.detailVisible&&opened.backdropVisible
+    &&opened.bodyOpen&&opened.portraitCount===1,
+    "Direct Person URL did not display an actual visible dossier overlay",opened);
+  await screenshot(client,"person-direct-link-overlay-390x844.png");
+  await evaluate(client,"window.location.hash=window.ATLAS_ENTITY_ROUTE.domainHash('persons')");
+  await waitFor(client,"(() => {"
+    +"const panel=document.querySelector('#personMainDetail');"
+    +"const backdrop=document.querySelector('#personMainDetailBackdrop');"
+    +"return !location.hash.includes('/person/')"
+    +" && panel?.hidden===true && backdrop?.hidden===true"
+    +" && !document.body.classList.contains('person-detail-overlay-open');"
+    +"})()",30000);
+  const listRoute=await evaluate(client,"(() => ({"
+    +"route:location.hash,"
+    +"detailHidden:document.querySelector('#personMainDetail')?.hidden===true,"
+    +"backdropHidden:document.querySelector('#personMainDetailBackdrop')?.hidden===true"
+    +"}))()");
+  return {opened,listRoute};
 }
 
 async function main(){
@@ -425,6 +673,7 @@ async function main(){
   await client.call("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
 
   try{
+    const directDeepLink=await verifyDirectPersonDeepLink(client);
     await navigatePerson(client,DESKTOP);
     const desktopMain=await collectMain(client);
     await screenshot(client,"person-main-pre-assert-1600x1000.png");
@@ -442,6 +691,19 @@ async function main(){
     assert(desktopMain.headerCells.length===5,"Desktop Person factual header column count changed",desktopMain);
     assert(desktopMain.ordinaryMedianHeight!=null&&desktopMain.ordinaryMedianHeight<=56,
       "Desktop Person Register lost compact scan density",desktopMain);
+    // These are real computed browser values for current registered Persons.
+    // A large canvas is not readable if actual Polity, Role or chronology
+    // remains 9–10px despite passing older density-only tests.
+    assert(desktopMain.desktopTypographySamples?.length>=5
+      && desktopMain.desktopTypographySamples.every((item)=>
+        item.namePx>=17
+        &&(item.polityPx==null||item.polityPx>=12.5)
+        &&(item.rolePx==null||item.rolePx>=12)
+        &&(item.rangePx==null||item.rangePx>=12)
+        &&(item.periodPx==null||item.periodPx>=12))
+      && desktopMain.desktopTypographySamples.some((item)=>item.polityPx!=null)
+      && desktopMain.desktopTypographySamples.some((item)=>item.rolePx!=null),
+      "Desktop Person factual typography is too small or missing in real DOM",desktopMain.desktopTypographySamples);
 
     const desktopInteraction=await verifyRegisterInteraction(client);
     const desktopNameContrast=contrastRatio(desktopInteraction.normalNameColor,desktopMain.bodyBackground);
@@ -491,6 +753,7 @@ async function main(){
     await navigatePerson(client,MOBILE);
     const mobileMain=await collectMain(client);
     assert(mobileMain.viewport.width===390&&mobileMain.viewport.height===844,"Unexpected mobile viewport",mobileMain);
+    if (mobileMain.bodyScrollWidth>391) await screenshot(client,"person-main-overflow-diagnostic-390x844.png");
     assert(mobileMain.bodyScrollWidth<=391,"Person mobile page has horizontal document overflow",mobileMain);
     assert(mobileMain.mainVisible&&mobileMain.registerCount>0,"Person Register did not render on mobile",mobileMain);
     assert(mobileMain.mainPortraitCount===0,"Person Main must not render portraits on mobile",mobileMain);
@@ -498,20 +761,29 @@ async function main(){
     assert(mobileMain.cardLikeCount===0,"Mobile Person rows regressed toward card geometry",mobileMain);
     assert(mobileMain.quietCountVisible===0,"Mobile ordinary rows expose Activity-count noise",mobileMain);
     assert(mobileMain.activityDomIntegrity,"Mobile multi-Activity DOM lost Activity information",mobileMain);
-    assert(mobileMain.ordinaryMedianHeight!=null&&mobileMain.ordinaryMedianHeight>=30&&mobileMain.ordinaryMedianHeight<=56,
-      "Mobile Person Register left the intended breathing-density band",mobileMain);
+    assert(mobileMain.ordinaryMedianHeight!=null&&mobileMain.ordinaryMedianHeight>=52&&mobileMain.ordinaryMedianHeight<=128,
+      "Mobile Person Register no longer reserves enough room to read its actual facts",mobileMain);
+    assert(mobileMain.mobileTypographySamples?.length>=5
+      && mobileMain.mobileTypographySamples.every((item)=>
+        item.namePx>=16
+        &&(item.polityPx==null||item.polityPx>=12)
+        &&(item.rolePx==null||item.rolePx>=11.5)
+        &&(item.rangePx==null||item.rangePx>=11.5)
+        &&(item.periodPx==null||item.periodPx>=11.5)
+        &&item.stacked&&item.activityRightDelta<=1.5),
+      "Mobile Person name/Polity/Role/chronology must be readable, stacked and aligned",mobileMain.mobileTypographySamples);
     assert(/linear-gradient/i.test(mobileMain.firstDomainBackgroundImage||""),
       "Mobile Person domain wash is not rendered",mobileMain);
     assert(mobileMain.centerCoverageRate!=null&&mobileMain.centerCoverageRate>=0.8,
       "Mobile Person factual Activity column no longer occupies the visual center",mobileMain);
-    assert(mobileMain.medianActivityWidthRatio!=null&&mobileMain.medianActivityWidthRatio>=0.24,
-      "Mobile Person factual Activity column became too narrow and reopened center whitespace",mobileMain);
-    assert(mobileMain.medianIdentityWidthRatio!=null&&mobileMain.medianIdentityWidthRatio>=0.32,
-      "Mobile Person identity column is still too narrow",mobileMain);
+    assert(mobileMain.medianActivityWidthRatio!=null&&mobileMain.medianActivityWidthRatio>=0.88,
+      "Mobile Person Activity data must occupy its own legible full-width second row",mobileMain);
+    assert(mobileMain.medianIdentityWidthRatio!=null&&mobileMain.medianIdentityWidthRatio>=0.58,
+      "Mobile Person identity must retain the majority of its first factual line",mobileMain);
     assert(mobileMain.medianActivityToIdentityRatio!=null
-      &&mobileMain.medianActivityToIdentityRatio>=0.75
-      &&mobileMain.medianActivityToIdentityRatio<=1.15,
-      "Mobile Person identity and Activity columns are no longer balanced",mobileMain);
+      &&mobileMain.medianActivityToIdentityRatio>=1.30
+      &&mobileMain.medianActivityToIdentityRatio<=1.85,
+      "Mobile Person identity first line and Activity full-width second line are misaligned",mobileMain);
 
     const mobileMultiActivity=await verifyMultiActivityVisibility(client);
     assert(mobileMultiActivity&&mobileMultiActivity.declared===mobileMultiActivity.total&&mobileMultiActivity.total>1,
@@ -528,9 +800,9 @@ async function main(){
       &&mobileMultiActivity.periodRightDeltas.every((delta)=>delta<=1.5),
       "Mobile multi-Activity periods are not aligned to the ordinary chronology edge",mobileMultiActivity);
     assert(mobileMultiActivity.activityHeights.length===mobileMultiActivity.total
-      &&mobileMultiActivity.activityHeights.every((height)=>height>=34),
+      &&mobileMultiActivity.activityHeights.every((height)=>height>=44),
       "Mobile multi-Activity rows compress individual polity Activities below the standard row rhythm",mobileMultiActivity);
-    assert(mobileMultiActivity.rowHeight!=null&&mobileMultiActivity.rowHeight>=mobileMultiActivity.total*34,
+    assert(mobileMultiActivity.rowHeight!=null&&mobileMultiActivity.rowHeight>=mobileMultiActivity.total*44,
       "Mobile multi-Activity Person height is no longer driven by visible polity Activity count",mobileMultiActivity);
 
     await screenshot(client,"person-main-390x844.png");
@@ -582,8 +854,29 @@ async function main(){
     const mobileDetail=await openFirstDetail(client);
     assert(!mobileDetail.panelHidden&&mobileDetail.portraitCount===1,"Person Detail portrait contract failed on mobile",mobileDetail);
     assert(mobileDetail.panelRect?.left>=-1&&mobileDetail.panelRect?.right<=391,"Person Detail escapes mobile viewport",mobileDetail);
-    assert(mobileDetail.portraitRect?.width>=220&&mobileDetail.portraitRect?.width<=260,"Mobile Detail portrait left reviewed range",mobileDetail);
+    // Registered historical portraits remain 4:5; no-portrait dossiers were
+    // deliberately changed in #2762 to present Person identity before a short
+    // visible "not registered" status, rather than a 230px empty image.
+    if(mobileDetail.hasPortrait){
+      assert(mobileDetail.portraitRect?.width>=220&&mobileDetail.portraitRect?.width<=260,
+        "Real registered portrait must retain its reviewed mobile 4:5 width",mobileDetail);
+    } else {
+      assert(mobileDetail.portraitRect?.height>0&&mobileDetail.portraitRect?.height<=45
+        &&mobileDetail.portraitRect?.width<200,
+        "Empty portrait must not consume an image-sized first mobile screen",mobileDetail);
+      assert(mobileDetail.identityRect?.top<mobileDetail.portraitRect.top,
+        "Person identity must appear before empty-portrait status on mobile",mobileDetail);
+      assert(mobileDetail.portraitStatusVisible&&/초상화 (미등록|조회 실패)/.test(mobileDetail.portraitStatusText),
+        "Missing-portrait factual status must remain visible",mobileDetail);
+    }
+    assert(mobileDetail.statusFontPx>=11.5
+      &&(mobileDetail.descriptionFontPx===null||mobileDetail.descriptionFontPx>=13),
+      "Actual mobile Person factual text is still microscopic",mobileDetail);
     await screenshot(client,"person-detail-390x844.png");
+    const mobileComparison=await verifyMobileTwoPersonComparison(client);
+    console.log("ATLAS_UI07_PRODUCTION_MOBILE_COMPARISON_PASS");
+    const directPersonRoute=await verifyDirectPersonDetailRoute(client,mobileComparison.selected[0].id);
+    console.log("ATLAS_PERSON_DIRECT_LINK_OVERLAY_PASS");
 
     const report={
       schema:"atlas-ui-v10-production-visual-acceptance/v1",
@@ -591,6 +884,7 @@ async function main(){
       expected_runtime_sha:EXPECTED_RUNTIME_SHA,
       checked_at:new Date().toISOString(),
       p6_register_regression:"PASS",
+      direct_person_detail:directDeepLink,
       desktop:{
         main:desktopMain,
         interaction:{...desktopInteraction,nameContrast:Number(desktopNameContrast.toFixed(2))},
@@ -598,14 +892,17 @@ async function main(){
         multiActivity:desktopMultiActivity,
         detail:desktopDetail
       },
-      mobile:{main:mobileMain,multiActivity:mobileMultiActivity,detail:mobileDetail},
+      mobile:{main:mobileMain,multiActivity:mobileMultiActivity,detail:mobileDetail,comparison:mobileComparison,directLink:directPersonRoute},
       screenshots:[
+        "person-direct-deeplink-1600x1000.png",
         "person-main-1600x1000.png",
         "person-detail-1600x1000.png",
         "person-main-390x844.png",
         "mobile-drawer-open-390x844.png",
         "mobile-drawer-closed-390x844.png",
-        "person-detail-390x844.png"
+        "person-detail-390x844.png",
+        "ui07-person-comparison-mobile-390x844.png",
+        "person-direct-link-overlay-390x844.png"
       ],
       status:"PASS"
     };

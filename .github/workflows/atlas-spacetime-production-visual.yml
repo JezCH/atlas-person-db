@@ -107,6 +107,12 @@ jobs:
             if node scripts/verify-spacetime-production-exact-sha.mjs; then
               matched=true
               break
+            else
+              status=$?
+              if [[ "$status" == "42" ]]; then
+                echo "DEPLOYMENT_DISABLED_OR_PAYMENT_REQUIRED: Stop Production asset retries." >&2
+                exit 1
+              fi
             fi
             echo "Production exact-SHA parity pending: expected=$ATLAS_EXPECTED_RUNTIME_SHA attempt=$attempt/12"
             sleep 10
@@ -131,19 +137,42 @@ jobs:
             about:blank >/tmp/atlas-spacetime-chrome.log 2>&1 &
           CHROME_PID=$!
           trap 'kill "$CHROME_PID" 2>/dev/null || true' EXIT
-          for _ in $(seq 1 40); do
-            if curl -fsS http://127.0.0.1:9222/json/version >/dev/null; then break; fi
+          chrome_ready=false
+          for _ in $(seq 1 80); do
+            if ! kill -0 "$CHROME_PID" 2>/dev/null; then break; fi
+            if curl -fsS --max-time 1 http://127.0.0.1:9222/json/version >/dev/null 2>&1; then
+              chrome_ready=true
+              break
+            fi
             sleep 0.25
           done
-          curl -fsS http://127.0.0.1:9222/json/version >/dev/null
+          if [[ "$chrome_ready" != true ]]; then
+            echo "Chrome DevTools endpoint did not become ready." >&2
+            tail -n 80 /tmp/atlas-spacetime-chrome.log >&2
+            exit 1
+          fi
           # Automatic main-deployment smoke only: keep user-visible Production
           # acceptance, but never replay the 19-script complete UI suite on
           # every small commit. Full run is an explicit manual release review.
+          # Keep independent ATLAS visual tracks observable in the same
+          # existing Chrome session. One failure must not hide the other two
+          # results; however, the final acceptance gate remains fail-closed.
+          set +e
           node scripts/verify-spacetime-production-visual.mjs
+          spacetime_result=$?
           node scripts/verify-ui-v10-production-visual.mjs
+          person_result=$?
           node scripts/verify-polity-production-visual.mjs
+          polity_result=$?
+          set -e
+          echo "ATLAS_VISUAL_TRACK_RESULTS spacetime=$spacetime_result person=$person_result polity=$polity_result"
+          if (( spacetime_result != 0 || person_result != 0 || polity_result != 0 )); then
+            echo "ATLAS_VISUAL_ACCEPTANCE_FAILED: independent track(s) failed; review each JSON artifact." >&2
+            exit 1
+          fi
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
             echo "Running explicit complete Production visual release acceptance"
+            node scripts/verify-ui07-production-journeys.mjs
             node --check scripts/verify-vis2-11-production-polity-dashboard.mjs
             node --check scripts/verify-vis2-12-production-interaction-motion.mjs
             node --check scripts/verify-vis2-13-production-keyboard-density.mjs
@@ -189,4 +218,5 @@ jobs:
           path: artifacts/spacetime-visual-acceptance
           if-no-files-found: error
           retention-days: 30
+
 

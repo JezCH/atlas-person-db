@@ -5,21 +5,21 @@
  */
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] {
-  --spacetime-ink: #121518;
-  --spacetime-ink-raised: #15191c;
-  --spacetime-ink-deep: #0f1214;
-  --spacetime-line: #2c3338;
-  --spacetime-line-soft: #22282d;
-  --spacetime-line-major: #3c444a;
+  --spacetime-ink: #14232c;
+  --spacetime-ink-raised: #172a35;
+  --spacetime-ink-deep: #0b1922;
+  --spacetime-line: #293f4b;
+  --spacetime-line-soft: #243743;
+  --spacetime-line-major: #3c535f;
   --spacetime-chronograph: #bdb5a6;
   --spacetime-chronograph-strong: #d8d1c4;
   --spacetime-neutral-rail: #626c73;
-  --spacetime-label-text: #d8d5ce;
-  --spacetime-label-muted: #8a9296;
+  --spacetime-label-text: var(--atlas-text);
+  --spacetime-label-muted: var(--atlas-text-secondary);
   --spacetime-selection-metal: var(--atlas-honor-metal, #c0ae88);
   --spacetime-selection-metal-strong: var(--atlas-honor-metal-strong, #d0bc91);
 
-  border: 1px solid #30373c;
+  border: 1px solid #354b56;
   border-radius: 4px;
   background: var(--spacetime-ink);
   box-shadow: none;
@@ -29,7 +29,7 @@
   background:
     linear-gradient(180deg, rgba(255,255,255,.007), transparent 180px),
     var(--spacetime-ink);
-  scrollbar-color: #41484d #171b1e;
+  scrollbar-color: #71858b var(--atlas-canvas-deep);
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-scroll:focus-visible {
@@ -40,55 +40,56 @@
 /* Header belongs to the chronology field; it is not a detached SaaS table header. */
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-sticky-corner,
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head {
-  background: rgba(18,21,24,.975);
-  border-color: #353c41;
+  background: rgba(20,35,44,.975);
+  border-color: #354b56;
   box-shadow: 0 1px 0 rgba(255,255,255,.012);
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-sticky-corner {
-  color: #747c80;
-  font-size: 8px;
+  color: #aeb8bc;
+  font-size: 9.5px;
   font-weight: 760;
   letter-spacing: .08em;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-sticky-corner span + span {
-  border-left-color: #30373c;
+  border-left-color: #354b56;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-sticky-corner small {
-  color: #555d62;
-  font-size: 7px;
+  color: #95a0a5;
+  font-size: 8.5px;
   letter-spacing: .02em;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-band {
-  border-right-color: #30373c;
+  border-right-color: #354b56;
   background: transparent;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band strong {
   color: #d1cdc5;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 760;
-  letter-spacing: .09em;
+  letter-spacing: .02em;
   text-transform: uppercase;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band small {
-  color: #5e666b;
-  font-size: 7px;
-  letter-spacing: .08em;
+  color: #a4adb1;
+  font-size: 10px;
+  letter-spacing: .025em;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-subregion .spacetime-region-head-band strong {
-  color: #91989b;
-  font-size: 8px;
+  color: #b9c2c6;
+  font-size: 12px;
   font-weight: 680;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-subregion .spacetime-region-head-band small {
-  color: #555d62;
+  color: #929da2;
+  font-size: 9.5px;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-head-marker {
@@ -98,8 +99,14 @@
   padding: 0 3px 0 0;
   border: 0;
   border-radius: 0;
-  background: rgba(18,21,24,.82);
+  background: rgba(20,35,44,.82);
   box-shadow: none;
+  pointer-events: auto;
+  cursor: help;
+}
+
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-head-marker[data-spacetime-place-count]:not([data-spacetime-place-count="1"]) {
+  border-bottom: 1px dotted var(--spacetime-selection-metal);
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-head-marker i {
@@ -110,8 +117,8 @@
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-head-marker strong {
-  color: #747c80;
-  font-size: 7.5px;
+  color: #aeb8bd;
+  font-size: 10.5px;
   font-weight: 650;
 }
 
@@ -119,11 +126,11 @@
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-axis,
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-year-axis {
   background: var(--spacetime-ink-deep);
-  border-color: #353c41;
+  border-color: #354b56;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-axis > div {
-  border-bottom-color: #30373c;
+  border-bottom-color: #354b56;
   background: transparent !important;
   color: #898f91 !important;
 }
@@ -131,23 +138,23 @@
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-axis > div span {
   color: #8f9698;
   font-family: var(--atlas-font-display, "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: .09em;
-  opacity: .92;
+  letter-spacing: .04em;
+  opacity: 1;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-year-axis span {
   right: 8px;
-  color: #666e73;
-  font-size: 9px;
+  color: #929da3;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .025em;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-year-axis span.is-major {
-  color: var(--spacetime-chronograph);
-  font-size: 10px;
+  color: var(--spacetime-chronograph-strong);
+  font-size: 13px;
   font-weight: 780;
 }
 
@@ -181,12 +188,12 @@
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-line {
-  background: #30373c;
+  background: #354b56;
   opacity: .9;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-subregion-line {
-  background: #252b30;
+  background: #293f4b;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-guide {
@@ -217,10 +224,10 @@
   top: -10px;
   left: 24px;
   padding: 1px 5px 1px 4px;
-  background: rgba(18,21,24,.94);
+  background: rgba(20,35,44,.94);
   color: #8f9698;
   font-family: var(--atlas-font-display, "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 600;
   line-height: 16px;
   letter-spacing: .055em;
@@ -245,18 +252,18 @@
   --spacetime-person-domain-edge: var(--spacetime-neutral-rail);
   --spacetime-person-domain-tint: rgba(98,108,115,.10);
 
-  height: 18px;
-  padding: 0 4px 0 5px;
+  height: 22px;
+  padding: 0 5px 0 6px;
   border: 0;
   border-left: 2px solid var(--spacetime-person-domain-edge);
   border-radius: 0;
   background:
-    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(18,21,24,.84) 36%, rgba(18,21,24,.54) 78%, rgba(18,21,24,0));
+    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(20,35,44,.84) 36%, rgba(20,35,44,.54) 78%, rgba(20,35,44,0));
   box-shadow: none;
   color: var(--spacetime-label-text);
-  font-size: 10px;
-  font-weight: 720;
-  line-height: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
   text-shadow: 0 1px 0 rgba(0,0,0,.45);
 }
 
@@ -264,7 +271,7 @@
   z-index: 42;
   border-left-color: var(--spacetime-person-domain-edge);
   background:
-    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(27,31,34,.96) 42%, rgba(18,21,24,.72));
+    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(27,31,34,.96) 42%, rgba(20,35,44,.72));
   color: #f0ede6;
   box-shadow: inset 0 -1px 0 rgba(192,174,136,.28);
 }
@@ -273,7 +280,7 @@
   z-index: 44;
   border-left-color: var(--spacetime-person-domain-edge);
   background:
-    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(27,31,34,.98) 42%, rgba(18,21,24,.78));
+    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(27,31,34,.98) 42%, rgba(20,35,44,.78));
   color: #fffaf0;
   box-shadow:
     inset 0 -1px 0 var(--spacetime-selection-metal-strong),
@@ -283,7 +290,7 @@
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-track-label.is-meanwhile-active:not(.is-selected) {
   border-left-color: var(--spacetime-person-domain-edge);
   background:
-    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(35,30,21,.88) 52%, rgba(18,21,24,.64));
+    linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(35,30,21,.88) 52%, rgba(20,35,44,.64));
   color: #ded4bf;
   box-shadow: inset 0 -1px 0 rgba(192,174,136,.36);
 }
@@ -292,6 +299,35 @@
   height: 1px;
   background: #667077;
   opacity: .82;
+}
+
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-label-connector.is-selected {
+  background: var(--spacetime-selection-metal-strong);
+  opacity: 1;
+}
+
+/* When a full Person name borrows an adjacent leaf's horizontal space,
+ * show its own rail anchor just below the label: typography is not geography.
+ * No marker is added for names fitting entirely inside their home subregion. */
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-label-home-anchor {
+  position: absolute;
+  z-index: 35;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border: 1px solid var(--spacetime-selection-metal);
+  border-radius: 50%;
+  background: var(--spacetime-ink);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.58);
+  opacity: .86;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-label-home-anchor.is-selected {
+  border-color: var(--spacetime-selection-metal-strong);
+  background: var(--spacetime-selection-metal-strong);
+  opacity: 1;
 }
 
 /* Domain color is strongest on the temporal rail. Selection adds neutral metal
@@ -384,8 +420,8 @@
   border-radius: 2px;
   background: rgba(19,23,26,.88);
   box-shadow: none;
-  color: #8e969a;
-  font-size: 8.5px;
+  color: #a9b0b2;
+  font-size: 10px;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-activity-glyph:hover {
@@ -409,12 +445,19 @@
   color: #c7b997;
 }
 
-/* A selected Person is isolated by luminance, not by changing semantic hue. */
+/* Selection is a readable hierarchy, not the disappearance of contemporaries.
+ * Preserve the renderer's spatial and chronological coordinates and all domain
+ * hues. Keep supporting names more visible than auxiliary geometry. */
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-track-rail:not(.is-selected),
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-activity-glyph:not(.is-selected),
-.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-spatial-uncertainty:not(.is-selected),
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-spatial-uncertainty:not(.is-selected) {
+  opacity: .42 !important;
+}
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-track-label:not(.is-selected) {
-  opacity: .22 !important;
+  opacity: .68 !important;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-track-label:not(.is-selected):is(:hover,:focus-visible) {
+  opacity: 1 !important;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-meanwhile-line {
@@ -424,7 +467,7 @@
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-meanwhile-line > span {
   border-color: rgba(192,174,136,.45);
   border-radius: 2px;
-  background: rgba(18,21,24,.94);
+  background: rgba(20,35,44,.94);
   color: #cabb9b;
   box-shadow: none;
 }
@@ -458,7 +501,7 @@
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-sticky-corner,
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head {
   border-color: var(--atlas-material-hairline);
-  background-color: rgba(18,21,24,.975);
+  background-color: rgba(20,35,44,.975);
   background-image: linear-gradient(180deg,var(--atlas-material-sheen),transparent 72%);
   box-shadow:
     inset 0 1px 0 var(--atlas-material-sheen),
@@ -492,7 +535,7 @@
       90deg,
       var(--spacetime-person-domain-tint),
       var(--atlas-material-wash-hover) 44%,
-      rgba(18,21,24,.72)
+      rgba(20,35,44,.72)
     );
   box-shadow: inset 0 -1px 0 var(--atlas-material-hairline-strong);
 }
@@ -503,7 +546,7 @@
       90deg,
       var(--spacetime-person-domain-tint),
       var(--atlas-material-wash-selected) 44%,
-      rgba(18,21,24,.78)
+      rgba(20,35,44,.78)
     );
   box-shadow:
     inset 0 -1px 0 var(--spacetime-selection-metal-strong),
@@ -648,10 +691,82 @@
   }
 }
 
+/* UI-03 P2: macro and subregion inscriptions occupy two separate rows
+ * inside the canonical 36px desktop / 34px mobile head. */
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band {
+  top: 0;
+  height: calc(var(--spacetime-header-height,36px) / 2);
+  padding: 0 4px;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-subregion .spacetime-region-head-band {
+  top: calc(var(--spacetime-header-height,36px) / 2);
+  height: calc(var(--spacetime-header-height,36px) / 2);
+  padding: 0 4px;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer .spacetime-region-head-band small {
+  display: none;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band strong {
+  max-width: 100%;
+  line-height: 1.1;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-subregion .spacetime-region-head-band strong {
+  max-width: 100%;
+  line-height: 1.1;
+  font-size: 11px;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"][data-spacetime-space-stage="macroregion"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band {
+  height: var(--spacetime-header-height,36px);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--spacetime-header-height,36px) / 2);
+  left: 0;
+  right: 0;
+  border-top: 1px solid #343c41;
+  pointer-events: none;
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"][data-spacetime-space-stage="macroregion"] .spacetime-region-head::before {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer,
   .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-subregion-line,
   .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-place-guide {
     transition: none;
   }
+}
+
+/* EDITORIAL-WORLD — distinguish geographic partitions, historical chapters,
+ * and selected activity without adding marks or changing their coordinates. */
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-line {
+  background: var(--atlas-divider);
+  box-shadow: 1px 0 0 rgba(0,0,0,.22);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-subregion-line {
+  background: var(--atlas-divider-soft);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-boundary {
+  background-image: linear-gradient(90deg,
+    var(--atlas-honor-metal) 0%,
+    var(--atlas-material-rail) 14%,
+    var(--atlas-material-hairline-strong) 100%);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-era-boundary b {
+  color: var(--atlas-honor-metal-strong);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band strong {
+  color: var(--atlas-text-strong);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-region-head-layer.is-subregion .spacetime-region-head-band strong {
+  color: var(--atlas-text-secondary);
+}
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-activity-glyph.is-activity-selected {
+  border-color: var(--atlas-honor-metal-strong);
+  color: var(--atlas-text-strong);
+  box-shadow: inset 0 -1px 0 var(--atlas-honor-metal-strong),
+    0 0 0 1px var(--atlas-material-hairline-strong);
 }

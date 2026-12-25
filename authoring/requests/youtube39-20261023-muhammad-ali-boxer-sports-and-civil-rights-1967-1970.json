@@ -17,7 +17,8 @@
     "canonical_name_en": "United States",
     "display_name_ko": "미국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
   },
   "activity": {
     "relation_type": "active_in",
@@ -63,5 +64,18 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Reviewed historical affiliation only; exact current Person and alternate names, semantic Activity, Polity identity and Place/Source links must pass canonical Production preflight. No coordinates invented, no preflight DB writes, no destructive or automatic merge."
+  },
+  "review_context": {
+    "source_draft_pr": 2589,
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-11-19",
+    "polity_identity_review": "1967-70 antiwar/civil-rights advocacy intellectual_activity, not boxing competition. Keep different historical Muhammad Ali identities separate.",
+    "identity_aliases": [
+      "Cassius Marcellus Clay Jr.",
+      "Cassius Clay"
+    ],
+    "historical_request_source_head": "07d1571f90e2884764f1046cfa3d2fa455dce8dd",
+    "production_person_identity_screen": "2026-11-19 compact production identity projection 2192 Persons; no direct normalized canonical/KO name match, protected preflight authoritative"
   }
 }

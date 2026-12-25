@@ -17,7 +17,8 @@
     "canonical_name_en": "United States",
     "display_name_ko": "미국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
   },
   "activity": {
     "relation_type": "active_in",
@@ -57,5 +58,11 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Identity/alias, specific historical Polity/Place, source and NamuWiki-title canonical readback required before final apply. This is an offline pre-Production reviewed authoring draft; no auto-write or invented coordinates."
+  },
+  "review_context": {
+    "source_draft_pr": 2589,
+    "existing_polity_identity_checked_at": "2026-11-17",
+    "preflight_required": true,
+    "source_1862_museum_verified": "https://www.emilydickinsonmuseum.org/publishedinlifetime/"
   }
 }

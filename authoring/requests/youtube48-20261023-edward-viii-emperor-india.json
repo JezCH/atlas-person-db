@@ -17,7 +17,8 @@
     "canonical_name_en": "British Raj",
     "display_name_ko": "영국령 인도",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "82203ec1-60b7-5f5c-bab2-9b8df1fd8040"
   },
   "activity": {
     "relation_type": "rules",
@@ -57,5 +58,16 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "HISTORICAL_POLITY_IDENTITY_AND_EXISTING_PERSON_ACTIVITY_PREFLIGHT_REQUIRED; no automatic duplicate/create. Exact Crown relation semantics and year-granularity chronology must pass canonical Authoring resolver."
+  },
+  "review_context": {
+    "source_draft_pr": 2589,
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-11-19",
+    "original_polity_label": "British Raj",
+    "distinct_activity_review": "1936 formal Emperor of India juridical imperial title only, not day-to-day direct Indian governance",
+    "prior_parent_person_registration_pr": 2702,
+    "prior_parent_person_must_be_runtime_verified": true,
+    "source_draft_head": "07d1571f90e2884764f1046cfa3d2fa455dce8dd"
   }
 }

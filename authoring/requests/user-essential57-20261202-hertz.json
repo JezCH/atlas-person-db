@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:hertz:representative:v1",
+  "person": {
+    "canonical_name_en": "Heinrich Rudolf Hertz",
+    "display_name_ko": "하인리히 루돌프 헤르츠",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Experimental physicist",
+    "role_display_name_ko": "실험물리학자",
+    "start_year": 1887,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1888,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1857–1894; experiments at Karlsruhe in 1887–1888 demonstrated artificially generated electromagnetic waves, supporting Maxwell's theory."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Heinrich Hertz",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Hertz_Heinrich/",
+      "citation_text": "Identifies lifespan and Karlsruhe electromagnetic wave discovery in 1888."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "IEEE — Reinterpreting Hertz’s Discovery of Electric Waves",
+      "canonical_url": "https://xplorestaging.ieee.org/document/10433097/",
+      "citation_text": "Dates Karlsruhe experiments demonstrating artificial electromagnetic radiation to 1887–1888."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "하인리히 루돌프 헤르츠",
+      "url": "https://namu.wiki/w/%ED%95%98%EC%9D%B8%EB%A6%AC%ED%9E%88%20%EB%A3%A8%EB%8F%8C%ED%94%84%20%ED%97%A4%EB%A5%B4%EC%B8%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID confirmed in live catalog; no fabricated Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened; no matching target. Protected canonical duplicate preflight still required.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%98%EC%9D%B8%EB%A6%AC%ED%9E%88%20%EB%A3%A8%EB%8F%8C%ED%94%84%20%ED%97%A4%EB%A5%B4%EC%B8%A0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

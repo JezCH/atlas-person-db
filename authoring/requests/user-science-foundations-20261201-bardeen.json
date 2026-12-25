@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:bardeen:representative:v1",
+  "person": {
+    "canonical_name_en": "John Bardeen",
+    "display_name_ko": "존 바딘",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1947,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1947,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1908–1991; Bell Labs, 1947 transistor co-invention (point-contact prototype by Bardeen and Brattain; shared credit with Shockley), later shared BCS theory."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Illinois — Professor John Bardeen",
+      "canonical_url": "https://ece.illinois.edu/about/history/hall-of-fame/bardeen",
+      "citation_text": "1908–1991; Bell Labs, 1947 transistor co-invention (point-contact prototype by Bardeen and Brattain; shared credit with Shockley), later shared BCS theory."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Illinois — John Bardeen memorial",
+      "canonical_url": "https://physics.illinois.edu/people/memorials/bardeen",
+      "citation_text": "1908–1991; Bell Labs, 1947 transistor co-invention (point-contact prototype by Bardeen and Brattain; shared credit with Shockley), later shared BCS theory."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "존 바딘",
+      "url": "https://namu.wiki/w/%EC%A1%B4%20%EB%B0%94%EB%94%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%A1%B4%20%EB%B0%94%EB%94%98",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

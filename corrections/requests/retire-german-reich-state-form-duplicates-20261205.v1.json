@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:german-reich-state-form-duplicates:2026-12-05:v1",
+  "release_order": 3031,
+  "evidence": {
+    "user_direction": "Current country-first #1895; redundant state-form identities rendered unreferenced only",
+    "relink_pr": 3027,
+    "production_apply": 47494850266,
+    "artifact": 15922420763,
+    "baseline_digest": "sha256:d2e8735cf5aff52dde058b73e59b99427052f7ad2bb32fa16c8f0179ce8d49ac",
+    "readback": "User's current country-first #1895 supersedes the earlier pre-1945 regime separation, retains pre/post-1945 and separate Prussia/FRG/GDR historical distinctions. #3027 protected 47494850266, artifact 15922420763, exact baseline sha256:d2e8735cf5aff52dde058b73e59b99427052f7ad2bb32fa16c8f0179ce8d49ac: both independently bounded plans committed=true/replay=false. Direct Python comparison against 15920693246: all 2837 Activity UUIDs and 4517 normalized source arrays unchanged, only 14 owners and corresponding catalog name fields changed. Public survivor 200 with original 40 Activities, 39 historical state-form labels (25 Empire, 6 Weimar, 8 1933–1945), one pre-1871 Cantor boundary tracked separately in #3030. Old two UUIDs both 200, no Activities, direct sources or governance, exactly two preferred names. Actual whole-population deployed index equals main a0d0016, all 2837 placed and 14 relinks full compiled segments identical except polity IDs. Earlier #3027 state-form boundary evidence retained. Protected exact two owned refs and zero external refs required for each; if any actual dependency exists abort without physical deletion. No legitimate continuity link discarded and no postwar state or geometry change."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "german-reich-state-form-duplicate-0",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "7594c57e-0b32-49d6-84d0-f65cd46f759e",
+        "canonical_key": "Weimar Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Weimar Republic",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "바이마르 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "german-reich-state-form-duplicate-1",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "5dee6535-9839-4c8b-8de5-b7519d41801d",
+        "canonical_key": "Germany",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "German Reich (1933–1945)",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "독일국(1933–1945)",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-toghrul-khan-restored-reign-20261221:v2",
+  "person": {
+    "canonical_name_en": "Toghrul Khan",
+    "display_name_ko": "토오릴 칸",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-21",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kereit Khanate",
+    "display_name_ko": "케레이트 칸국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Khan",
+    "role_display_name_ko": "칸",
+    "start_year": 1196,
+    "end_year": 1203,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Toghrul Khan returned to power around 1195–1196 according to Timothy May; some reconstructions date consolidation later (1198). The Jin title Wang is dated to 1196. This approximate restored phase ends with the defeat of the Kereit regime and Toghrul's death in 1203. His relationship with Temujin evolved from alliance and patronage to rivalry. Alternate names Toghril, To'oril, Wang Khan, Ong Khan; Korean 토그릴, 옹 칸."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Timothy May — The Mechanics of Conquest and Governance: The Rise and Expansion of the Mongol Empire, 1185–1265",
+      "canonical_url": "https://www.researchgate.net/publication/289537364_The_Mechanics_of_Conquest_and_Governance_The_Rise_and_Expansion_of_the_Mongol_Empire_1185-1265",
+      "citation_text": "Dissertation pp. 178–180: exile in the 1190s, restoration by 1195/1196, defeat and death in 1203."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ch. Ch. Valikhanov Institute of History and Ethnology — Toghrul Khan",
+      "canonical_url": "https://iie.kz/?p=26051",
+      "citation_text": "Discusses accession in the 1160s, uncertain first removal and restoration between 1160 and 1171, prominence in the 1180s, and the Jin title Wang in 1196."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Rise of the Chinggisid Dynasty — International Journal of Asian Studies",
+      "canonical_url": "https://www.cambridge.org/core/journals/international-journal-of-asian-studies/article/rise-of-the-chinggisid-dynasty-premodern-eurasian-political-order-and-culture-at-a-glance/352DF0C8B1D1ACE0767EC0E27029A8AC",
+      "citation_text": "The Cambridge article notes that in 1201 an assembly of major steppe rulers enthroned Jamuqha as Gür Khan and that his campaign against Ong Khan and Temüjin immediately failed.",
+      "locator": "Peer-reviewed article identifies Toghril as the last ruler of the Zubu-Kereyid Kingdom, regional hegemony, and Jin recognition of his Wang title."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Paul Ratchnevsky — Genghis Khan: His Life and Legacy",
+      "citation_text": "Blackwell historical biography, pp. 32–34, 49–52: early restoration with Yesugei before 1171, later exile, conflicting chronologies and return around the 1196 Tatar campaign."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-21",
+      "document_title": "토오릴 칸",
+      "url": "https://namu.wiki/w/%ED%86%A0%EC%98%A4%EB%A6%B4%20%EC%B9%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical Kereyid political authority in central Mongolia attested by the peer-reviewed study. No exact canonical placement or geometry established; explicit reviewed spatial hold rather than invented borders."
+  },
+  "review_context": {
+    "task": "User selected Toghrul Khan for registration on 2026-12-21; Matuqa remains excluded from this registration pending named-individual evidence.",
+    "production_screen": "Bounded live Person searches for Toghrul/Toghril/Tooril/Toyoril/Ong Khan/Ong Qan/Wang Khan and Korean spellings returned no matches; Kereit/Kerait/Kereyid/Zubu polity searches returned no matches. Non-timeline static registry path returned 404; authoritative writer duplicate gates required.",
+    "namuwiki_evidence_method": "Exact indexed mirror article inspected; direct canonical NamuWiki article identity verified through mirror.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%86%A0%EC%98%A4%EB%A6%B4%20%EC%B9%B8",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred count asserted.",
+    "recovery_20261221": "Original v1 blocked before commit: canonical URL assertion collision. Same Cambridge article already linked to Jamukha (262f1219-391d-40cc-8df1-559d923b721a). Reuse exact live bibliographic assertion with Toghrul-specific locator, retain all four sources and original activity fields; no existing source rewrite."
+  }
+}

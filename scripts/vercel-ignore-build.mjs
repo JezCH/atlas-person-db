@@ -12,10 +12,40 @@ const SAFE_SKIP_PREFIXES = Object.freeze([
   "authoring/requests/"
 ]);
 
+// GitHub-only agent tooling must not produce a Vercel build when an agent
+// integration is merged, even if an older deployed runtime SHA still differs.
+// Strictly match known non-runtime files; never skip a mixed app/API change.
+const AGENT_NON_RUNTIME = new Set([
+  "agent-memory/lessons.v1.json",
+  "scripts/atlas-agent-context.mjs",
+  // Protected GitHub-only continuation; not a deployed endpoint.
+  "scripts/atlas-approved-preflight-dispatch.mjs",
+  "scripts/atlas-agent-experience.mjs",
+  "scripts/atlas-agent-lesson-harvest.mjs",
+  "scripts/atlas-agent-dependency-map.mjs",
+  // Offline Source-census CLI: not imported by deployed server, API, UI or release build.
+  "scripts/atlas-source-url-semantic-audit.mjs",
+  "scripts/atlas-agent-lesson-suggest.mjs",
+  "scripts/atlas-autonomous-loop-bridge.mjs",
+  "scripts/atlas-autonomous-outcome-journal.mjs",
+  "scripts/atlas-autonomous-outcome.mjs",
+  "config/atlas-autonomous-loop.v1.json",
+  "scripts/atlas-codex-task-runner.mjs",
+  // GitHub-only Production browser verifier; not imported by any deployed endpoint.
+  "scripts/verify-dashboard-production-acceptance.mjs",
+  "scripts/verify-spacetime-production-exact-sha.mjs",
+  // Offline manifest admission in GitHub Integrity.
+  "scripts/validate-authoring-request-files.mjs"
+]);
+const AGENT_SKIP_GATE = "scripts/vercel-ignore-build.mjs";
+
 const SAFE_SKIP_EXACT = new Set([
   ".github/workflows/atlas-integrity.yml",
   ".github/workflows/atlas-spacetime-production-visual.yml",
-  "scripts/verify-vercel-resource-budget.mjs"
+  "scripts/verify-vercel-resource-budget.mjs",
+  // The trusted preflight/apply request selector is consumed by GitHub
+  // Actions, never by the deployed app or runtime. Do not build for it alone.
+  ".github/atlas-authoring-preflight.txt"
 ]);
 
 // The deployed Human Authoring and reviewed Person merge endpoints can consume
@@ -65,6 +95,14 @@ export function isSafeToSkipPath(value) {
   return false;
 }
 
+export function isAgentCapabilityOnly(paths) {
+  const normalized = normalizePaths(paths);
+  // The skip-gate file alone must never bypass the normal deployment check.
+  return normalized.some((file) => AGENT_NON_RUNTIME.has(file)) &&
+    normalized.every((file) => AGENT_NON_RUNTIME.has(file) ||
+      file === AGENT_SKIP_GATE || isSafeToSkipPath(file));
+}
+
 export function isAuthoringDataOnly(paths) {
   const normalized = normalizePaths(paths);
   return normalized.length > 0 && normalized.every((file) => file.startsWith("authoring/requests/") && file.endsWith(".json"));
@@ -107,6 +145,11 @@ export function shouldBuildForChangedPaths(paths) {
   if (String(process.env.GITHUB_WORKFLOW || "").trim() === "ATLAS Authoring Apply") {
     return requiresAuthoringRuntimeDeployment(normalized);
   }
+
+  // The scanner, agent and outcome tools are GitHub-only development helpers.
+  // Preserve the deployed-SHA diff guard in main(): a prior undeployed app
+  // change must still trigger BUILD even when the newest commit is agent-only.
+  if (isAgentCapabilityOnly(normalized)) return false;
 
   return normalized.some((file) => !isSafeToSkipPath(file));
 }
@@ -159,23 +202,11 @@ export function main(env = process.env) {
     return;
   }
 
-  // Reviewed request/merge manifests are data, not deployable runtime code.
-  // Prove the current commit itself is data-only before relying on the older
-  // successful-deployment SHA. This prevents harmless reviewed-data commits from
-  // consuming a Vercel build merely because an older SHA is absent from a shallow
-  // clone. Any inability to prove the current commit delta falls back to the
-  // conservative build path below.
-  try {
-    const currentOutput = git(["diff-tree", "--no-commit-id", "--name-only", "-z", "-r", "-m", "--first-parent", currentSha, "--"]);
-    const currentPaths = parsePaths(currentOutput);
-    if (isRuntimeDataOnly(currentPaths)) {
-      exitSkip(`current commit contains only reviewed runtime-safe data (${currentPaths.length} path${currentPaths.length === 1 ? "" : "s"})`);
-      for (const file of currentPaths) console.log(`[atlas-vercel-ignore]   ${file}`);
-      return;
-    }
-  } catch {
-    logDecision("INFO", "could not prove current commit as runtime-safe data-only; falling back to deployment-diff gate");
-  }
+  // A safe last commit is NOT proof the release is safe to skip: an older
+  // Production deployment may be dozens of commits behind. Compare the entire
+  // range since the last successfully deployed SHA before skipping any build.
+  // If that SHA is missing or inaccessible in a shallow clone, BUILD rather
+  // than silently leave pending runtime/API/UI changes undeployed.
 
   // Fail open to a real build whenever the last successfully deployed SHA cannot
   // be proven. Skipping is an optimization; deployment correctness has priority.
@@ -198,7 +229,8 @@ export function main(env = process.env) {
 
   let changedPaths;
   try {
-    changedPaths = parsePaths(git(["diff", "--name-only", "-z", "--diff-filter=ACDMRTUXB", previousSha, currentSha, "--"]));
+    // Treat a move as removal plus addition so both paths are classified.
+    changedPaths = parsePaths(git(["diff", "--no-renames", "--name-only", "-z", "--diff-filter=ACDMRTUXB", previousSha, currentSha, "--"]));
   } catch {
     exitBuild("git diff failed");
     return;
@@ -217,3 +249,4 @@ export function main(env = process.env) {
 
 const invokedPath = process.argv[1] ? pathToFileURL(process.argv[1]).href : null;
 if (invokedPath && import.meta.url === invokedPath) main();
+

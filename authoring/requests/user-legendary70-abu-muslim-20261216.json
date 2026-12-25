@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-abu-muslim-20261216:v1",
+  "person": {
+    "canonical_name_en": "Abu Muslim al-Khurasani",
+    "display_name_ko": "아부 무슬림",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "3f39d4f6-eda9-544a-9cbb-32fc30213eab",
+    "canonical_name_en": "Abbasid Caliphate",
+    "display_name_ko": "아바스 칼리파국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Governor of Khurasan",
+    "role_display_name_ko": "호라산 총독",
+    "start_year": 750,
+    "end_year": 755,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Abu Muslim retained control of Khurasan after the Abbasid establishment in 750 and was killed in 755. This interval covers his governorship under the established Abbasid caliphate, not the pre-750 revolutionary period or uncertain birth name/date."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — ABŪ MOSLEM ḴORĀSĀNĪ",
+      "canonical_url": "https://www.iranicaonline.org/articles/abu-moslem-abd-al-rahman-b/",
+      "citation_text": "Historical identity, Abbasid revolution, continuing governorship and death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — KHORASAN v. History in the ʿAbbasid Period",
+      "canonical_url": "https://www.iranicaonline.org/articles/khorasan-v-history-in-the-%CA%BFabbasid-period/",
+      "citation_text": "Provincial authority and 755 death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Islam Museum — Abu Muslim al-Khurasani",
+      "canonical_url": "https://www.islam.museum/en/person/abu-muslim-al-khurasani/",
+      "citation_text": "Governor following establishment of Abbasid authority."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-16",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via public polity catalog. No new geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2537-person live identity projection screened 2026-12-16 with English, Korean and alternate spellings; no matching identity.",
+    "domain_basis": "Provincial governor with political authority: governance.",
+    "namuwiki_evidence_method": "Exact-name and variant Korean/English indexed searches did not establish accessible independent person page; reviewed absence, not proof of nonexistence.",
+    "namuwiki_related_evidence_url": "https://namu.moe/w/%EC%95%84%EB%B0%94%EC%8A%A4%20%EC%99%95%EC%A1%B0/%EC%97%AD%EC%82%AC",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}
