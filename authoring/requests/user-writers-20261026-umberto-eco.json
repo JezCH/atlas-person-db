@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:umberto-eco:representative:v1",
+  "person": {
+    "canonical_name_en": "Umberto Eco",
+    "display_name_ko": "움베르토 에코",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+    "canonical_name_en": "Italian Republic",
+    "display_name_ko": "이탈리아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing The Name of the Rose",
+    "role_display_name_ko": "소설가·장미의 이름 출간",
+    "start_year": 1980,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1980,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1932–2016. The 1980 Italian novel is a representative literary milestone; not medieval setting or 1983 English translation. Eco was professor in Bologna."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Bologna — Umberto Eco",
+      "canonical_url": "https://www.unibo.it/en/university/who-we-are/our-history/famous-people-and-students/umberto-eco-1",
+      "citation_text": "University biography establishes life dates, Italian academic affiliation and original novel's international breakthrough in 1980."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "움베르토 에코",
+      "url": "https://namu.wiki/w/%EC%9B%80%EB%B2%A0%EB%A5%B4%ED%86%A0%20%EC%97%90%EC%BD%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity ba424ce6-8f01-4dca-9f78-61b76aecbc4d extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2633 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9B%80%EB%B2%A0%EB%A5%B4%ED%86%A0%20%EC%97%90%EC%BD%94",
+    "source_review": "Institutional/academic and exact indexed NamuWiki person article checked on 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}

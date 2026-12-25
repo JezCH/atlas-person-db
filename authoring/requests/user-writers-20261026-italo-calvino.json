@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:italo-calvino:representative:v1",
+  "person": {
+    "canonical_name_en": "Italo Calvino",
+    "display_name_ko": "이탈로 칼비노",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+    "canonical_name_en": "Italian Republic",
+    "display_name_ko": "이탈리아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing The Baron in the Trees",
+    "role_display_name_ko": "소설가·나무 위의 남작 출간",
+    "start_year": 1957,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1957,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1923–1985. Published Il barone rampante in Turin in 1957 during his Einaudi literary career. Not fictional 18th-century setting."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Treccani — Calvino, Italo",
+      "canonical_url": "https://www.treccani.it/enciclopedia/italo-calvino_res-7bdda2ef-87e7-11dc-8e9d-0016357eee51_%28Enciclopedia-Italiana%29/",
+      "citation_text": "Documents Turin literary work and the 1957 publication in Turin."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Treccani — Calvino, Italo, biographical entry",
+      "canonical_url": "https://www.treccani.it/enciclopedia/italo-calvino/",
+      "citation_text": "Identifies 1923–1985 and major novels, including Il barone rampante (1957)."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "이탈로 칼비노",
+      "url": "https://namu.wiki/w/%EC%9D%B4%ED%83%88%EB%A1%9C%20%EC%B9%BC%EB%B9%84%EB%85%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity ba424ce6-8f01-4dca-9f78-61b76aecbc4d extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2633 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9D%B4%ED%83%88%EB%A1%9C%20%EC%B9%BC%EB%B9%84%EB%85%B8",
+    "source_review": "Institutional/academic and exact indexed NamuWiki person article checked on 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}
