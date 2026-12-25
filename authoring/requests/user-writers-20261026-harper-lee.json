@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:harper-lee:representative:v1",
+  "person": {
+    "canonical_name_en": "Harper Lee",
+    "display_name_ko": "하퍼 리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing To Kill a Mockingbird",
+    "role_display_name_ko": "소설가·앵무새 죽이기 출간",
+    "start_year": 1960,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1960,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Nelle Harper Lee (1926–2016). First publication 1960; Pulitzer Prize in 1961, not 1960. US writing and publication context, not the fictional novel chronology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "HarperCollins — To Kill a Mockingbird",
+      "canonical_url": "https://200.hc.com/stories/to-kill-a-mockingbird-2/",
+      "citation_text": "Publisher documents July 1960 publication and Lee's New York writing career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Endowment for the Arts — Statement on death of Harper Lee",
+      "canonical_url": "https://www.arts.gov/news/press-releases/2016/national-endowment-arts-statement-death-2010-national-medal-arts-recipient-harper-lee",
+      "citation_text": "Institutional 2016 death statement confirms authorship and contribution to American literature."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "하퍼 리",
+      "url": "https://namu.wiki/w/%ED%95%98%ED%8D%BC%20%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity 7d09bc56-1ea0-515e-a3e7-9863361b6f15 directly extracted from current live response; no new polity or geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SS/S registration, not waitlist",
+    "production_screen": "Current 2632 identity projection checked English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%95%98%ED%8D%BC%20%EB%A6%AC",
+    "namuwiki_review": "Exact indexed person document title, not fictional or homonymous article.",
+    "source_review": "Institutional, archival or academic sources returned in web search on 2026-12-25; protected preflight and exact public readback required. No full PHFC or visual acceptance claim."
+  }
+}
