@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-ne-win-20261202:v1",
+  "person": {
+    "canonical_name_en": "Ne Win",
+    "display_name_ko": "네 윈",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Union of Burma",
+    "display_name_ko": "버마 연방",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "8c257788-322f-4c32-ab9d-f628e090ea96"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Chairman of the Revolutionary Council",
+    "role_display_name_ko": "혁명평의회 의장",
+    "start_year": 1962,
+    "start_month": 3,
+    "start_day": 2,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1974,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ne Win, also U Ne Win, overthrew U Nu's government on 2 March 1962 and headed the Union Revolutionary Council. He institutionalized military rule and the Burmese Way to Socialism. The selected activity covers the first phase of military rule, ending in 1974 with the constitutional transition; year precision avoids conflating the several institutional steps. Later presidency and party chairmanship are not collapsed into this office. Independent obituary establishes death in 2002."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1961–63, document 49",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1961-63v23/d49",
+      "citation_text": "Contemporary diplomatic record establishes the 2 March 1962 overthrow of U Nu."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Office of the Historian — FRUS 1961–63, document 54",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1961-63v23/d54",
+      "citation_text": "Contemporary record identifies Ne Win as head of the Union Revolutionary Council."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge University Press — A History of Modern Burma: The Revolutionary Council",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/history-of-modern-burma/revolutionary-council/F72541CE87EF8A2F55D9E6B9182DCA4D",
+      "citation_text": "Historical scholarship distinguishes the 1962–1974 council phase and subsequent party government."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Guardian — General Ne Win, 6 December 2002",
+      "canonical_url": "https://www.theguardian.com/news/2002/dec/06/guardianobituaries",
+      "citation_text": "Independent obituary documents death and political role."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "네 윈",
+      "url": "https://namu.wiki/w/%EB%84%A4%20%EC%9C%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territorial claims."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. U Nu is registered under Union of Burma; the end of parliamentary rule and creation of a durable military-party regime cannot be represented by U Nu's identity.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity catalog and targeted English-name/alias search reviewed; no matching canonical Person found; protected preflight required.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%84%A4%20%EC%9C%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

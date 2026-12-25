@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-dufour-quartermaster-20261212:v2",
+  "person": {
+    "canonical_name_en": "Guillaume Henri Dufour",
+    "display_name_ko": "기욤 앙리 뒤푸르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+    "canonical_name_en": "Switzerland",
+    "display_name_ko": "스위스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Quartermaster General of the Swiss Confederation",
+    "role_display_name_ko": "스위스 연방군 참모총장",
+    "start_year": 1832,
+    "start_month": 9,
+    "start_day": 20,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1847,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Appointed Quartermaster General on 20 September 1832; swisstopo documents the term ending in 1847. Distinct from his later temporary supreme commands."
+  },
+  "sources": [
+    {
+      "source_id": "5b5a9b0a-6a21-4e38-89b1-2a37ad83a677",
+      "locator": "Pioneering work, section 1832: Dufour appointed quartermaster general (until 1847)."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "swisstopo — Carouge - Bureau topographique fédéral 1838",
+      "canonical_url": "https://www.swisstopo.admin.ch/fr/bureau-carouge-20160808",
+      "citation_text": "The Federal Diet appointed Guillaume-Henri Dufour quartermaster general on 20 September 1832, with responsibility for continuing the national triangulation work."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-09-24",
+      "document_title": "기욤 앙리 뒤푸르",
+      "url": "https://namu.wiki/w/%EA%B8%B0%EC%9A%A4%20%EC%95%99%EB%A6%AC%20%EB%92%A4%ED%91%B8%EB%A5%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing live Switzerland polity UUID; preserve canonical spatial binding; no new geography or coordinates."
+  },
+  "review_context": {
+    "task": "User approved enrichment of this existing Dufour Person on 2026-12-12; preserve four existing generalship Activities.",
+    "production_screen": "Exact existing Person a3dad1b6-d7c3-4351-abc7-8d9bbc1ed0e5; ten live Activities (original four plus six committed by run 48932179245). Only three BLOCKED items are repaired; no replay of committed six.",
+    "preflight_required": true,
+    "phfc_status": "No new PHFC count asserted.",
+    "source_repair": "Run 48932179245 preflight BLOCKED with HUMAN_AUTHORING_SOURCE_CANONICAL_URL_AMBIGUOUS:2. Live catalog confirmed four distinct UUIDs for the Swiss Armed Forces biography, each with different generalship-specific citation. Do not merge or arbitrarily reuse those UUIDs; replace ambiguous reference with verified independent evidence and explicit unique existing Source IDs where applicable."
+  }
+}

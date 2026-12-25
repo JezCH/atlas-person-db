@@ -1,0 +1,66 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "request_id": "authoring:user-selected:paul-gerhardt:brandenburg:hymn-poet:1648-1667:20261027:v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Paul Gerhardt",
+    "display_name_ko": "파울 게르하르트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Electorate of Brandenburg",
+    "display_name_ko": "브란덴부르크 선제후국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "b9cc845c-4149-4a02-b3ae-efa190b2fcc4"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "role": "Lutheran hymn writer",
+    "role_display_name_ko": "루터교 찬송시인",
+    "period_basis": "general_activity",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "start_year": 1648,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1667,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "notes": "The selected interval is bounded by documented Berlin publications of Gerhardt’s hymn texts in 1648 and 1667."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Gerhardt, Paul",
+      "canonical_url": "https://www.deutsche-biographie.de/gnd118538659.html",
+      "citation_text": "The works list identifies 18 Gerhardt hymns in the 1648 Berlin edition of Crüger’s collection and Ebeling’s 1667 book edition.",
+      "locator": "Werke"
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Schaff-Herzog Encyclopedia — Gerhardt, Paulus",
+      "canonical_url": "https://ccel.org/s/schaff/encyc04/htm/iii.xviii.xxxvi.htm",
+      "citation_text": "The entry identifies the 1648 Berlin edition of Crüger’s collection and Ebeling’s 1666–1667 published collection of Gerhardt’s hymns.",
+      "locator": "Gerhardt, Paulus"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "review_context": {
+    "production_screen": "Public surname search returned no matches on 2026-11-29; protected identity preflight must check Paul and Paulus Gerhardt before any apply.",
+    "namuwiki_search_evidence": "Five bounded site-index searches for Korean name, English and Latin names, and hymn-related qualifiers yielded no indexed document.",
+    "spatial_readiness": "Reuse the Brandenburg polity UUID verified in the public catalog."
+  }
+}

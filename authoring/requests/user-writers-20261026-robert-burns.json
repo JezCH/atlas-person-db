@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:robert-burns:representative:v1",
+  "person": {
+    "canonical_name_en": "Robert Burns",
+    "display_name_ko": "로버트 번스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "fde52da0-f39b-43f0-a75a-96ba69243e20",
+    "canonical_name_en": "Kingdom of Great Britain",
+    "display_name_ko": "그레이트브리튼 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet publishing the Kilmarnock edition",
+    "role_display_name_ko": "시인·킬마녹 시집 출간",
+    "start_year": 1786,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1786,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1759–1796. First edition of Poems, Chiefly in the Scottish Dialect printed in Kilmarnock in July 1786; representative publication year, not a one-year literary career. Scotland within Kingdom of Great Britain, not the pre-1707 Kingdom of Scotland."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Library of Scotland — Robert Burns and his history of myself",
+      "canonical_url": "https://www.nls.uk/collections/stories/literature-and-poetry/robert-burns-and-his-history-of-myself/",
+      "citation_text": "First edition published in Kilmarnock in 1786; establishes his rise as national poet."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Trust for Scotland — Subscribers' list for the Kilmarnock Edition",
+      "canonical_url": "https://www.nts.org.uk/collections/object/object-110005662",
+      "citation_text": "The July 1786 Kilmarnock edition was a turning point in Burns's literary career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Library of Scotland — Kilmarnock Burns manuscript catalogue",
+      "canonical_url": "https://manuscripts.nls.uk/repositories/2/resources/1707",
+      "citation_text": "Authority identifies Robert Burns (1759–1796) and the Kilmarnock edition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-24",
+      "document_title": "로버트 번스",
+      "url": "https://namu.wiki/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20%EB%B2%88%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity fde52da0-f39b-43f0-a75a-96ba69243e20 extracted from live public JSON; source-supported activity, no new coordinates."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly selected for registration, not A-grade waitlist",
+    "production_screen": "Current 2607-person canonical identity projection checked exact normalized English/Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20%EB%B2%88%EC%8A%A4",
+    "apply_gate": "Protected canonical duplicate/source preflight, item-isolated apply and runtime readback; no PHFC or spatial completion claim."
+  }
+}

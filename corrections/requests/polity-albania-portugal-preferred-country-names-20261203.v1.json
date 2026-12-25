@@ -1,0 +1,48 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:albania-portugal-countrynames:2026-12-03:v1",
+  "release_order": 2968,
+  "evidence": {
+    "user_direction": "Country-first normalization and removal of redundant unreferenced polity identities, preserving historical distinctions and evidence.",
+    "applied_pr": 2966,
+    "production_run": 47073631428,
+    "artifact": 15702903257,
+    "readback": "Modern activities relinked; redundant generic identities have no activities, direct sources or governance. Historical survivors retain 17 and 3 activities respectively, prior temporal labels and redirects; Portugal retains four direct source links. New bounded monarchy designations committed. Preserve survivor UUIDs and canonical keys.",
+    "dependency": "Apply only after generic duplicates retired in release 2967. Bounded historical designations retained; preferred name denotes country, not state form."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "portugal-country-name-en",
+      "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+      "locale": "en",
+      "expected_name": "Kingdom of Portugal",
+      "replacement_name": "Portugal"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "portugal-country-name-ko",
+      "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+      "locale": "ko",
+      "expected_name": "포르투갈 왕국",
+      "replacement_name": "포르투갈"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "albania-country-name-en",
+      "polity_id": "d8ff4c80-e0a5-4257-aa94-ce27f3e6a9ab",
+      "locale": "en",
+      "expected_name": "Kingdom of Albania",
+      "replacement_name": "Albania"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "albania-country-name-ko",
+      "polity_id": "d8ff4c80-e0a5-4257-aa94-ce27f3e6a9ab",
+      "locale": "ko",
+      "expected_name": "알바니아 왕국",
+      "replacement_name": "알바니아"
+    }
+  ]
+}

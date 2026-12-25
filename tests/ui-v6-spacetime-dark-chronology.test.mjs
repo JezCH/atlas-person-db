@@ -16,7 +16,7 @@ test("UI V6 loads a dedicated chronology canvas after the base Spacetime stylesh
   const v7 = 'atlas-person-spacetime-instrument-tools.css?v=20261008-spacetime-l2-instrument-finish-v1';
   assert.ok(nav.indexOf(base) < nav.indexOf(v6));
   assert.ok(nav.indexOf(v6) < nav.indexOf(v7));
-  assert.match(nav, /atlas-person-spacetime-view\.js\?v=20261003-ui-v7-tools-v1/);
+  assert.match(nav, /atlas-person-spacetime-view\.js\?v=20261119-meanwhile-all-activities-v1/);
 });
 
 test("UI V6 marks the canonical Spacetime frame without changing geometry constants", () => {
@@ -46,7 +46,7 @@ test("UI V6 adds full-width era boundary presentation without altering the era m
 
 test("UI V6 uses deep graphite chronology field and chronographic hierarchy", () => {
   const css = read("atlas-person-spacetime-monumental-canvas.css");
-  assert.match(css, /--spacetime-ink: #121518/);
+  assert.match(css, /--spacetime-ink: #14232c/);
   assert.match(css, /\.spacetime-canvas \{/);
   assert.match(css, /\.spacetime-century-line\.is-major/);
   assert.match(css, /--spacetime-chronograph/);

@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-edmund-hillary-20261214:v1",
+  "person": {
+    "canonical_name_en": "Edmund Hillary",
+    "display_name_ko": "에드먼드 힐러리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7518462f-9769-413f-a245-cc3825b45d17",
+    "canonical_name_en": "Kingdom of Nepal",
+    "display_name_ko": "네팔 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Mountaineer and joint first confirmed Everest summiteer",
+    "role_display_name_ko": "산악인·에베레스트 공동 초등",
+    "start_year": 1953,
+    "end_year": 1953,
+    "start_month": 5,
+    "end_month": 5,
+    "start_day": 29,
+    "end_day": 29,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Edmund Percival Hillary (1919–2008), a New Zealand mountaineer, reached the summit of Everest with Tenzing Norgay on 29 May 1953 as part of the British expedition led by John Hunt. The Kingdom of Nepal denotes the expedition's southern approach and activity location, not his nationality or exclusive sovereignty over the border summit. Neither climber is treated as the sole first ascender."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NZ History — Hillary and Tenzing reach summit of Everest",
+      "canonical_url": "https://nzhistory.govt.nz/edmund-hillary-and-tensing-norgay-reach-summit-of-everest",
+      "citation_text": "Joint first confirmed summit on 29 May 1953; New Zealand and Sherpa climbers."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Scottish Geographical Society — The First Ascent of Everest",
+      "canonical_url": "https://www.rsgs.org/Blog/the-first-ascent-of-everest",
+      "citation_text": "Both climbers reached the summit on 29 May 1953 as members of John Hunt's British expedition."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of New Zealand Biography — Hillary, Edmund Percival",
+      "canonical_url": "https://teara.govt.nz/en/biographies/6h1/hillary-edmund-percival",
+      "citation_text": "Biographical identity, life dates and 1953 summit expedition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "에드먼드 힐러리",
+      "url": "https://namu.wiki/w/%EC%97%90%EB%93%9C%EB%A8%BC%EB%93%9C%20%ED%9E%90%EB%9F%AC%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog. Activity location, not nationality; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 05; individually reviewed identity, activity and historical geography.",
+    "production_screen": "2026-12-14 canonical live identity projection (2503 persons) screened against English and Korean name variants; existing polity UUID verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%97%90%EB%93%9C%EB%A8%BC%EB%93%9C%20%ED%9E%90%EB%9F%AC%EB%A6%AC",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

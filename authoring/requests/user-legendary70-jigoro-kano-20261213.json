@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-jigoro-kano-20261213:v1",
+  "person": {
+    "canonical_name_en": "Jigoro Kano",
+    "display_name_ko": "가노 지고로",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6",
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Founder of Kodokan judo and educator",
+    "role_display_name_ko": "강도관 유도 창시자·교육자",
+    "start_year": 1882,
+    "end_year": 1882,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Kanō Jigorō (嘉納治五郎, 1860–1938) founded Kodokan judo in 1882 as an educational and martial discipline derived from jujutsu. This is a representative founding year, not his full career or the later inclusion of judo in the Olympics. His institutional roles and death are documented by the Japanese Olympic Committee. The Empire of Japan polity follows the existing canonical Meiji reign precedent (1868–1912); culture is the representative domain for judo and sport education, not military service."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Tsukuba — Dr. KANO Jigoro, The Pioneer of Judo",
+      "canonical_url": "https://www.tsukuba.ac.jp/en/about/history/kano/index.html",
+      "citation_text": "Institutional biography documents founding Kodokan judo in 1882 and educational role."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "International Judo Federation — KANO and the Beginning of the Judo Movement",
+      "canonical_url": "https://ijf.org/page/history-and-culture/3/kano-and-the-begining-of-the-judo-movement",
+      "citation_text": "International governing-body historical account independently establishes the 1882 founding."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Japanese Olympic Committee — The Olympic Movement and Kano Jigoro",
+      "canonical_url": "https://www.joc.or.jp/english/historyjapan/kano_jigoro06.html",
+      "citation_text": "Official chronology documents institutional activities and death in 1938."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "가노 지고로",
+      "url": "https://namu.wiki/w/%EA%B0%80%EB%85%B8%20%EC%A7%80%EA%B3%A0%EB%A1%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry or territorial assertion."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 02; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 canonical identity projection 2490 checked against English, Korean, and common name variants; exact existing polity UUIDs checked against catalog and activity precedents.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%B0%80%EB%85%B8%20%EC%A7%80%EA%B3%A0%EB%A1%9C",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

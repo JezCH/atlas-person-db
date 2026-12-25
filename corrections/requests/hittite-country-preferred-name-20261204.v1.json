@@ -1,0 +1,34 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:hittite-country-name:2026-12-04:v1",
+  "release_order": 2987,
+  "evidence": {
+    "user_direction": "Country-first whole-polity normalization #1895; preserve exact historical state-form labels.",
+    "applied_pr": 2985,
+    "retirement_pr": 2986,
+    "production_run": 47333025571,
+    "artifact": 15840200500,
+    "baseline_digest": "sha256:dfc3f89af0e980c8ac0bd084b41f9ea7fa5464dc2c7cfb81fee55c94a38caba5",
+    "readback": "Protected retirement committed=true, zero external refs, duplicate fc8fc733… public detail 404; old-name query Hittite Empire finds only survivor e796a0f9… with 6 activities, two Kingdom/four Empire labels and original direct repository source. Exact existing names Hittite Kingdom/히타이트 왕국. Retain canonical key and UUID. Hittite (히타이트) is the neutral country display label, not an assertion about all ethnic Hittites or successor states.",
+    "dependency": "Retirement #2986 verified; no geometry, sources, activities or designation modifications."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "hittite-country-name-en",
+      "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+      "locale": "en",
+      "expected_name": "Hittite Kingdom",
+      "replacement_name": "Hittite"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "hittite-country-name-ko",
+      "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+      "locale": "ko",
+      "expected_name": "히타이트 왕국",
+      "replacement_name": "히타이트"
+    }
+  ]
+}

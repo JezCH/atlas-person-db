@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:mondrian:representative:v1",
+  "person": {
+    "canonical_name_en": "Piet Mondrian",
+    "display_name_ko": "피트 몬드리안",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Abstract painter",
+    "role_display_name_ko": "추상화가",
+    "start_year": 1942,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1943,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1872–1944; Broadway Boogie Woogie made in New York, 1942–43. Representative late development of his geometric abstract painting, not date of founding De Stijl."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MoMA — Broadway Boogie Woogie",
+      "canonical_url": "https://www.moma.org/collection/works/78682",
+      "citation_text": "Museum catalogue dates the work to 1942–43 and New York."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MoMA — Mondrian Boogie Woogie",
+      "canonical_url": "https://www.moma.org/calendar/exhibitions/5916",
+      "citation_text": "Documents his final New York years 1940–44."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "피트 몬드리안",
+      "url": "https://namu.wiki/w/%ED%94%BC%ED%8A%B8%20%EB%AA%AC%EB%93%9C%EB%A6%AC%EC%95%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%94%BC%ED%8A%B8%20%EB%AA%AC%EB%93%9C%EB%A6%AC%EC%95%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_nigeria_designations_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_SAME_COUNTRY_OFFICIAL_NAME_PRESERVATION",
+  "release_order": 3039,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895, user-approved retirement of genuinely redundant identities only after exact dependency check",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47539725675/artifacts/15940369405",
+    "baseline_digest": "sha256:7d508db88b91dbf088fc85685071170e878521ba3204a7f3f58b1023fd63114a",
+    "decision": "Full catalog review shows Nigeria survivor with Achebe 1960 year-only literary milestone, separate Federal Republic of Nigeria 45ea6210-7f4b-4270-96a3-bec278d65ff9 with zero Activities, two names; both public detail reads 200 and no direct sources/governance. Hansard and Nigerian embassy independently establish continuity across 1960 independence and 1963 republic. Preserve both formal names on survivor before considering duplicate retirement. The 1960 Achebe year-only cultural Activity crosses the independence boundary in precision and must remain unchanged; expected display fallback Nigeria rather than fabricating a publication date. Check existing designation bundles for collisions and exact source existence before merge; no retirement in this plan. Retire old republic UUID only after protected writer confirms zero external refs and exact own name count, preservation of authoring/spatial bindings and sources. No geometry change."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "nigeria-source-e94bdc60-7588-4a87-a69d-4b8d5f7ac101",
+      "exact_before": {
+        "source_absent_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac101"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac101",
+          "source_key": "bibliographic:uk-parliament:nigeria-republic-bill:19631217",
+          "source_type": "government_archive",
+          "title": "Nigeria (Republic) Bill — House of Lords, 17 December 1963",
+          "canonical_url": "https://api.parliament.uk/historic-hansard/lords/1963/dec/17/nigeria-republic-bill",
+          "citation_text": "The parliamentary record distinguishes the Federation's independence as a Commonwealth monarchy on 1 October 1960 from its transition to a Commonwealth republic on 1 October 1963.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "nigeria-source-e94bdc60-7588-4a87-a69d-4b8d5f7ac102",
+      "exact_before": {
+        "source_absent_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac102"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac102",
+          "source_key": "bibliographic:nigeria-embassy-manila:history",
+          "source_type": "government_archive",
+          "title": "Our History — Embassy of the Federal Republic of Nigeria, Manila",
+          "canonical_url": "https://www.nigeria-manila.org/history/",
+          "citation_text": "The embassy describes independence on 1 October 1960 and the transition to a republic on 1 October 1963 as events in the history of the same country.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "nigeria-state-form-110",
+      "exact_before": {
+        "designation_absent_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac110"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac110",
+          "polity_id": "9e89d0fa-a64e-4d9b-b702-70692bcc0cd4",
+          "designation_type": "official_name",
+          "valid_from_year": 1960,
+          "valid_from_month": 10,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1963,
+          "valid_to_month": 9,
+          "valid_to_day": 30,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Independent Federation under Commonwealth monarchy; 1960 independence, not earlier colonial status."
+        },
+        "names": [
+          {
+            "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac111",
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac110",
+            "locale": "en",
+            "name": "Federation of Nigeria",
+            "is_preferred": true
+          },
+          {
+            "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac112",
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac110",
+            "locale": "ko",
+            "name": "나이지리아 연방",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac110",
+            "source_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac101",
+            "source_locator_key": "https://api.parliament.uk/historic-hansard/lords/1963/dec/17/nigeria-republic-bill"
+          },
+          {
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac110",
+            "source_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac102",
+            "source_locator_key": "https://www.nigeria-manila.org/history/"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "nigeria-state-form-120",
+      "exact_before": {
+        "designation_absent_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac120"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac120",
+          "polity_id": "9e89d0fa-a64e-4d9b-b702-70692bcc0cd4",
+          "designation_type": "official_name",
+          "valid_from_year": 1963,
+          "valid_from_month": 10,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Republican constitutional form of the same country, not a new separately existing sovereign state. Open end, no invented termination."
+        },
+        "names": [
+          {
+            "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac121",
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac120",
+            "locale": "en",
+            "name": "Federal Republic of Nigeria",
+            "is_preferred": true
+          },
+          {
+            "id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac122",
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac120",
+            "locale": "ko",
+            "name": "나이지리아 연방공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac120",
+            "source_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac101",
+            "source_locator_key": "https://api.parliament.uk/historic-hansard/lords/1963/dec/17/nigeria-republic-bill"
+          },
+          {
+            "polity_designation_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac120",
+            "source_id": "e94bdc60-7588-4a87-a69d-4b8d5f7ac102",
+            "source_locator_key": "https://www.nigeria-manila.org/history/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

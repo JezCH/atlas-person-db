@@ -1,0 +1,52 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:korean-empire-distinct-national-name:2026-12-07:v1",
+  "release_order": 3081,
+  "evidence": {
+    "user_direction": "2026-12-07 user correction #1895 issuecomment-7460562179: Joseon and Korean Empire are distinct historical national names; restore original identity, not create a new UUID.",
+    "prior_retirement_run": 47656747748,
+    "prior_retirement_artifact": 15990712327,
+    "pre_merge_artifact": 15990447445,
+    "prior_merge_run": 47656379650,
+    "decision": "Original exact pre-merge catalog includes the Korean Empire UUID and original two preferred name row UUIDs. Actual prior retirement ledger records zero external references, two owned name rows, no direct sources or other owned rows. Existing restore writer requires at least one verified direct Source; use the already registered Korean Empire AKS Source f0ac28da-c18c-4d49-8eb6-3e6b65c20002 (no new Source creation), as direct provenance for restored distinct state. Prior retirement snapshot preserved in immutable correction ledger; remove only obsolete redirect as part of restoration. Reassign original Gojong and An Activities in subsequent reviewed exact preflight; current Joseon activities remain untouched until relink plan. #3080 guarded writer merged; no unrelated tombstone restore."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-korean-empire-original-identity",
+      "expected_retirement": {
+        "retired_polity_id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+        "survivor_polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+        "canonical_key": "Korean Empire",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:korean-empire-state-form-duplicate:2026-12-06:v1",
+        "source_case_id": "korean-empire-state-form-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "53cc0f42-38aa-4dbf-815f-476352387bed",
+          "polity_id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+          "locale": "en",
+          "name": "Korean Empire",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "e21120d2-0186-4295-a3d7-45452e22a550",
+          "polity_id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+          "locale": "ko",
+          "name": "대한제국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "f0ac28da-c18c-4d49-8eb6-3e6b65c20002"
+      ]
+    }
+  ]
+}

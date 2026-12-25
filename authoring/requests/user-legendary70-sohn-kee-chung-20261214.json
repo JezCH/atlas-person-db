@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-sohn-kee-chung-20261214:v1",
+  "person": {
+    "canonical_name_en": "Sohn Kee-chung",
+    "display_name_ko": "손기정",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "canonical_name_en": "Germany (1871–1945)",
+    "display_name_ko": "독일(1871–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Olympic marathon gold medallist",
+    "role_display_name_ko": "마라톤 선수·베를린 올림픽 금메달",
+    "start_year": 1936,
+    "end_year": 1936,
+    "start_month": 8,
+    "end_month": 8,
+    "start_day": 9,
+    "end_day": 9,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Sohn Kee-chung (1912–2002) won the marathon on 9 August 1936 in Berlin. A Korean athlete under Japanese colonial rule, he competed under the Japanese delegation; the polity is the event venue and does not imply German or Japanese ethnic identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "손기정기념관 — 1936 베를린올림픽 마라톤 우승 금메달",
+      "canonical_url": "https://www.sonkeechung.com/sonkeechung/bbs/BMSR00008/view.do?boardId=482&menuNo=1000030",
+      "citation_text": "Exact date and gold medal."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "독립기념관 — 오늘의 사건과 자료",
+      "canonical_url": "https://learn.i815.or.kr/0301/today/history/view/?idx=9h5ttf3wWvfp2dTRvze",
+      "citation_text": "Life dates, colonial context and race result."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "손기정",
+      "url": "https://namu.wiki/w/%EC%86%90%EA%B8%B0%EC%A0%95"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%86%90%EA%B8%B0%EC%A0%95",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

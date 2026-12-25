@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:country-first-exile-government-duplicates:2026-12-03:v1",
+  "release_order": 2950,
+  "evidence": {
+    "user_direction": "이 원칙에 따라 변경해야할것들을 전부 변경하는 작업을 하자 구조적으로 제대로 수정하고 이로 인해 아무 연결이 없어진 정치체들은 제대로 삭제하고",
+    "normalization_pr": "https://github.com/JezCH/atlas-person-db/pull/2950",
+    "production_apply": "https://github.com/JezCH/atlas-person-db/actions/runs/47059487161",
+    "artifact": "15696568287",
+    "readback": "2026-12-03: both obsolete entities have zero public Activities, direct sources and governance periods; survivor Activities and separately typed exile governance periods verified. Protected retirement dry-run must verify all references and exact expected owned names before deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-exile-20261203-1",
+      "review_reason": "GOVERNANCE_CONTEXT_DUPLICATE_POLITY",
+      "expected_polity": {
+        "id": "cbbf9cc8-1045-413c-98fc-ad95e28f9073",
+        "canonical_key": "Polish Government-in-Exile",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "d196f9f5-059c-411c-af45-af44a53838ff",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Polish Government-in-Exile",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "폴란드 망명정부",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-exile-20261203-2",
+      "review_reason": "GOVERNANCE_CONTEXT_DUPLICATE_POLITY",
+      "expected_polity": {
+        "id": "f307d9de-a73d-4dbd-966a-d31740c0dcec",
+        "canonical_key": "Government-in-exile of the Ukrainian People's Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "f670686c-2f25-41b2-b085-20f0dc536acd",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Government-in-exile of the Ukrainian People's Republic",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "우크라이나 인민공화국 망명정부",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

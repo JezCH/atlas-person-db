@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:lemaitre:representative:v1",
+  "person": {
+    "canonical_name_en": "Georges Lemaître",
+    "display_name_ko": "조르주 르메트르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Belgium",
+    "display_name_ko": "벨기에",
+    "existing_id": "ff5f5bfa-2f12-442c-9621-d2d71c94382f",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Cosmologist",
+    "role_display_name_ko": "우주론 연구자",
+    "start_year": 1927,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1927,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1894–1966; 1927 expanding-universe paper published in Belgium, combining relativity with astronomical evidence. Primitive atom proposal followed in 1931."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UCLouvain — Georges Lemaître",
+      "canonical_url": "https://uclouvain.be/en/research-institutes/irmp/georges-lemaitre",
+      "citation_text": "Records lifespan, Louvain affiliation and 1927 expanding-universe paper."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "American Museum of Natural History — Georges Lemaitre: Father of the Big Bang",
+      "canonical_url": "https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/georges-lemaitre-big-bang",
+      "citation_text": "Discusses 1927 expanding universe solution and later origin theory."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "조르주 르메트르",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EB%A5%B4%EC%A3%BC%20%EB%A5%B4%EB%A9%94%ED%8A%B8%EB%A5%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity UUID confirmed in live catalog; no fabricated Place or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical Person identities and names screened; no matching target. Protected canonical duplicate preflight still required.",
+    "namuwiki_evidence_method": "Exact indexed independent mirror article/title matched; direct origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%A1%B0%EB%A5%B4%EC%A3%BC%20%EB%A5%B4%EB%A9%94%ED%8A%B8%EB%A5%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

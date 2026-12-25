@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-montenegro-prince-bishopric-retired-20261205",
+  "baseline": "d5382b8820559f3784db512fd5d704bbbead3289",
+  "reviewed_at": "2026-12-05T06:23:00.000Z",
+  "changes": [
+    {
+      "polity_id": "9e475189-82e1-48f1-b4b9-01fe47ac3343",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3019 physical retirement succeeded; old UUID public 404 and survivor all three original Activities. Identical static Europe/Balkans placement, remove only obsolete mapping.",
+      "expected": {
+        "kind": "static",
+        "region_code": "europe",
+        "subregion_code": "balkans"
+      }
+    }
+  ]
+}

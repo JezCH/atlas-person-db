@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:korean-empire-state-form-duplicate:2026-12-06:v1",
+  "release_order": 3078,
+  "evidence": {
+    "user_direction": "Country-first #1895; physically remove only duplicates made orphan by verified identity normalization",
+    "designation_pr": 3075,
+    "production_apply": 47656379650,
+    "artifact": 15991010871,
+    "baseline_digest": "sha256:73ed3071906f30831d671c7f777a111edd634e98c7c3bd2f63bc6e62f423bbc4",
+    "readback": "Protected preflight 47656267375 artifact 15990815474 exact candidate 64196ef8: rollback-only 2 owner relinks, 3 sources, 2 added Activity links, 2 historical designations/4 names/5 source links, all prior source links preserved. Actual apply 47656379650 committed=true. Direct Python comparison of 15990447445 and 15991010871: no lost Activity IDs, only 3 reviewed Activity rows changed; An Jung-geun owner-only, Gojong title transition dates/notes and source links updated as reviewed; all 2840 activities, 4529 prior source links preserved, total 4531 links. Public survivor 200 19 Activities (17 Joseon/2 Korean Empire), distinct King and Emperor roles, An's active_in unchanged; old 200 zero Activity, direct source and governance periods. Exact old catalog 2 preferred name rows. Both old and survivor static east-asia/korean-peninsula, no targeted overrides/place functions; same spatial basis. Same-country title/state-form continuity supported by AKS and NIKH/Annals; no merger across 1910 rupture or modern states. Existing guarded writer must prove exactly 2 owned references and 0 external references across all supported classes before physically retiring; abort on any drift, preserve redirect. Static binding cleanup after verified retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "korean-empire-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+        "canonical_key": "Korean Empire",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Korean Empire",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "대한제국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

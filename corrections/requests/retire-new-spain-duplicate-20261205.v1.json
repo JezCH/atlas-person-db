@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:new-spain-duplicate:2026-12-05:v1",
+  "release_order": 3006,
+  "evidence": {
+    "user_direction": "Country-first normalization #1895; retire only redundant IDs created by the current normalization, after exact guarded dependency validation.",
+    "relink_pr": 3005,
+    "production_apply": 47461625631,
+    "artifact": 15907300753,
+    "baseline_digest": "sha256:e19281bfdbdcfb94d58136f3dafd5091fcad620628931587e9ad63c5b74e9b9c",
+    "readback": "Protected apply committed=true; independently downloaded Baseline A: identical 2,837 Activity UUIDs, all 4,517 normalized Activity-source links and source locators unchanged, only Cortés Activity 3f6c64f3-6541-4319-8a8b-c82500413237 changed owner. Public old polity HTTP 200, zero Activities/direct sources/governance; survivor HTTP 200 with three original Activities and exact historical New Spain (1522–1528) and Viceroyalty (1535–1550,1669–1695) designations. Exact old catalog has two preferred names and no other name rows. Both spatial mappings identical americas/mesoamerica; no Activity override or PlaceFunction on old. All 2,837 Activities were placed in full before/after relink simulation; verify again after retirement. Require zero external dependencies in live protected dry-run; do not infer absent internal references from public counts. Preserve original authoring history, historical alias and survivor redirect. No independent Mexico, Spain, Aztec polity or territorial geometry change. Obsolete retired spatial binding and neutral preferred names only after verified physical retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "new-spain-colonial-administration-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "bebeab93-987a-4897-adcd-fdfb7d7142c3",
+        "canonical_key": "New Spain",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "New Spain",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "누에바 에스파냐",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

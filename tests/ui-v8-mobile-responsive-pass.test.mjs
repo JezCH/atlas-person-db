@@ -7,7 +7,7 @@ const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "
 test("UI V8 loads the static mobile hierarchy layer after Person Chronicle Detail", () => {
   const html = read("index.html");
   const detail = html.indexOf("atlas-person-chronicle-detail.css?v=20261008-detail-lux2-chronicle-v1");
-  const mobile = html.indexOf("atlas-ui-mobile-v8.css?v=20261010-vis3-05t-d-appbar-microtype-v1");
+  const mobile = html.indexOf("atlas-ui-mobile-v8.css?v=20261117-vis3-05t-mobile-caption-v1");
   assert.ok(detail >= 0);
   assert.ok(mobile > detail);
   assert.match(html, /atlas-main-authority-nav\.js\?v=[a-z0-9-]+/);
@@ -28,7 +28,7 @@ test("UI V8 gives Person mobile controls sequential hierarchy instead of three c
   const css = read("atlas-ui-mobile-v8.css");
 
   assert.match(css, /\.person-era-navigator \{[\s\S]*?top: 58px/);
-  assert.match(css, /background: rgba\(17,20,23,\.975\)/);
+  assert.match(css, /background: rgba\(20,35,44,\.975\)/);
   assert.match(css, /\.person-era-search,[\s\S]*?border-bottom: 1px solid #40484d/);
   assert.match(css, /@media \(max-width: 520px\)[\s\S]*?\.person-era-nav-controls \{[\s\S]*?grid-template-columns: minmax\(0,1fr\) minmax\(0,1fr\)/);
   assert.match(css, /\.person-era-search \{\n    grid-column: 1 \/ -1;/);
@@ -54,10 +54,13 @@ test("UI P4 leaves compact Person Register geometry to one canonical mobile owne
   assert.match(view, /person-register-count/);
 });
 
-test("UI V8 keeps Detail rich on mobile while centering the portrait-first hero", () => {
+test("UI V8 keeps real portraits ahead of identity, but absent portraits yield to historical facts", () => {
   const css = read("atlas-ui-mobile-v8.css");
+  const chronicle = read("atlas-person-chronicle-detail.css");
 
-  assert.match(css, /Detail: portrait first, identity second, then editorial chronology/);
+  assert.ok(css.includes("A real portrait leads; the existing Chronicle no-portrait rule"));
+  assert.ok(chronicle.includes(".person-detail-portrait:not(.has-portrait)"));
+  assert.match(chronicle, /\.person-detail-portrait:not\(\.has-portrait\)\s*\{[\s\S]*?order: 2;/);
   assert.match(css, /#personMainDetail\.person-main-detail \{[\s\S]*?width: calc\(100vw - 8px\)/);
   assert.match(css, /\.person-chronicle-hero \.person-detail-portrait \{\n    width: min\(248px, 70vw\)/);
   assert.match(css, /\.person-chronicle-identity \{\n    text-align: center;/);
@@ -74,10 +77,11 @@ test("UI V8 loads Spacetime mobile CSS after V7 and keeps the toolbar two-tier",
   assert.ok(nav.includes(v7));
   assert.ok(nav.includes(v8));
   assert.ok(nav.indexOf(v7) < nav.indexOf(v8));
-  assert.match(css, /Two-tier toolbar: search first, camera second/);
-  assert.match(css, /\.spacetime-controls \{[\s\S]*?grid-template-columns: minmax\(0,1fr\)/);
-  assert.match(css, /\.spacetime-camera \{[\s\S]*?grid-template-columns: 34px 38px minmax\(58px,auto\) 38px minmax\(48px,auto\)/);
-  assert.match(css, /\.spacetime-precision-legend \{\n    display: none;/);
+  assert.match(css, /Two-tier toolbar: search \+ region, then camera \+ year/);
+  assert.match(css, /\.spacetime-controls \{[\s\S]*?grid-template-columns: minmax\(174px,1\.1fr\) minmax\(0,1fr\)/);
+  assert.match(css, /\.spacetime-camera \{[\s\S]*?grid-template-columns: 44px minmax\(38px,1fr\) 44px 44px/);
+  assert.match(css, /\.spacetime-precision-legend \{\n    display: block;/);
+  assert.match(css, /\.spacetime-precision-legend\[open\] \.spacetime-precision-content \{\s*position: static;/);
 });
 
 test("UI V8 prioritizes macroregions on mobile and lets existing semantic LOD restore subregions above overview", () => {
@@ -108,7 +112,7 @@ test("UI V8 syncs mobile appbar title with the active authority domain", () => {
   assert.match(nav, /const mobileTitle = document\.querySelector\("\.mobile-appbar-title strong"\)/);
   assert.match(nav, /const mobileSubtitle = document\.querySelector\("\.mobile-appbar-title small"\)/);
   assert.match(nav, /mobileTitle\.textContent = meta\?\.label \|\| personHeading\.title/);
-  assert.match(nav, /mobileSubtitle\.textContent = "ATLAS 편집"/);
+  assert.match(nav, /mobileSubtitle\.textContent = "문명 역사 아틀라스"/);
 });
 
 test("UI V8 leaves Spacetime geometry constants and data paths unchanged", () => {

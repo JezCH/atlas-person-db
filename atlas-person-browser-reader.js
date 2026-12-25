@@ -95,16 +95,23 @@
     ].map(text).filter(Boolean);
   }
 
+  const searchTextByPerson = new WeakMap();
+
   function searchableText(person) {
+    // Person list rows are immutable read snapshots. Reuse their search union
+    // during repeated queries; fresh API snapshots receive new object keys.
+    if (person && typeof person === "object" && searchTextByPerson.has(person)) return searchTextByPerson.get(person);
     const names = Array.isArray(person?.names) ? person.names.map((row) => row?.name) : [];
     const descriptions = Array.isArray(person?.descriptions) ? person.descriptions.map((row) => row?.content) : [];
     const facets = ["polities", "relations", "roles", "period_bases"]
       .flatMap((key) => facetRows(person, key).flatMap(facetText));
     const activities = activityRows(person).flatMap(activitySearchText);
-    return [person?.display_name, person?.canonical_name_en, person?.preferred_name_ko, ...names, ...descriptions, ...facets, ...activities]
+    const combined = [person?.display_name, person?.canonical_name_en, person?.preferred_name_ko, ...names, ...descriptions, ...facets, ...activities]
       .map(text)
       .join("\n")
       .toLocaleLowerCase("ko");
+    if (person && typeof person === "object") searchTextByPerson.set(person, combined);
+    return combined;
   }
 
   function personMatchesQuery(person, query) {
@@ -169,22 +176,27 @@
     query = "",
     sortOrder = "start-asc",
     facetFilters = {},
-    secondaryPredicate = null
+    secondaryPredicate = null,
+    includeFacetCatalog = true,
+    sortGroups = true
   } = {}) {
     const visiblePersons = publicPersons(persons);
     const partitioned = partitionByHistoricity(visiblePersons);
-    const filterAndSort = (rows) => rows
-      .filter((person) => personMatchesQuery(person, query))
-      .filter((person) => personMatchesFacets(person, facetFilters))
-      .filter((person) => typeof secondaryPredicate === "function" ? secondaryPredicate(person) : true)
-      .slice()
-      .sort((left, right) => comparePersons(left, right, sortOrder));
+    const filterAndSort = (rows) => {
+      // filter() already creates a fresh array. Sorting is optional because
+      // the Person Main merges both groups into one final chronological sort.
+      const filtered = rows
+        .filter((person) => personMatchesQuery(person, query))
+        .filter((person) => personMatchesFacets(person, facetFilters))
+        .filter((person) => typeof secondaryPredicate === "function" ? secondaryPredicate(person) : true);
+      return sortGroups ? filtered.sort((left, right) => comparePersons(left, right, sortOrder)) : filtered;
+    };
 
     return Object.freeze({
       historical: Object.freeze(filterAndSort(partitioned.historical)),
       other_or_uncertain: Object.freeze(filterAndSort(partitioned.other_or_uncertain)),
       observed_historicity_values: partitioned.observed_historicity_values,
-      facet_catalog: facetCatalog(visiblePersons)
+      facet_catalog: includeFacetCatalog ? facetCatalog(visiblePersons) : null
     });
   }
 
@@ -207,10 +219,32 @@
     return payload;
   }
 
+  function restoreActivityFacets(person) {
+    const facets = { polities:[], relations:[], roles:[], period_bases:[] };
+    const seen = { polities:new Set(), relations:new Set(), roles:new Set(), period_bases:new Set() };
+    function add(key, item) {
+      if (!item?.id || seen[key].has(item.id)) return;
+      seen[key].add(item.id);
+      facets[key].push(item);
+    }
+    for (const activity of Array.isArray(person?.activity_summaries) ? person.activity_summaries : []) {
+      if (activity?.relation?.code !== "opposes") add("polities", activity?.polity);
+      add("relations", activity?.relation);
+      add("roles", activity?.role);
+      add("period_bases", activity?.period_basis);
+    }
+    return Object.freeze(Object.fromEntries(
+      Object.entries(facets).map(([key, values]) => [key, Object.freeze(values)])
+    ));
+  }
+
   async function listPersons({ fetchImpl = globalThis.fetch } = {}) {
-    const payload = await getJson(ENDPOINT, fetchImpl);
+    const payload = await getJson(`${ENDPOINT}?projection=compact`, fetchImpl);
     if (payload.mode !== "list" || !Array.isArray(payload.persons)) throw new Error("INVALID_PERSON_LIST_RESPONSE");
-    const persons = publicPersons(payload.persons);
+    if (payload.projection && payload.projection !== "compact-facets-v1") throw new Error("INVALID_PERSON_LIST_PROJECTION");
+    const persons = publicPersons(payload.projection === "compact-facets-v1"
+      ? payload.persons.map((person) => Object.freeze({ ...person, facets:restoreActivityFacets(person) }))
+      : payload.persons);
     return Object.freeze({
       schema: payload.schema,
       source: payload.source,

@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:hungary-country-name:2026-12-04:v1",
+  "release_order": 2998,
+  "evidence": {
+    "user_direction": "Current country-first normalization #1895",
+    "relink_pr": 2995,
+    "retirement_pr": 2996,
+    "retirement_production_run": 47368196710,
+    "designation_pr": 2997,
+    "designation_production_run": 47370335674,
+    "artifact": 15857264341,
+    "baseline_digest": "sha256:9a3a7f987dedf872d0f74797d20bb770f042385dd6c133d09b78cb1d5ef29588",
+    "readback": "Protected designation apply committed=true; survivor b07ef629… seven original Activities with 2 Principality and 5 Kingdom explicit historical labels, direct repository source preserved. Recreated duplicate d6a72e99… already physically retired and public 404. Only preferred names change; preserve pre-1918 identity, separately adjudicated 1920 restoration, Croatia and Austria-Hungary.",
+    "dependency": "Retain existing canonical key, UUID, temporal designations, source links and retirement redirects. Verify both historical names and old-name search after protected apply."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "hungary-country-name-en",
+      "polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+      "locale": "en",
+      "expected_name": "Kingdom of Hungary",
+      "replacement_name": "Hungary"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "hungary-country-name-ko",
+      "polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+      "locale": "ko",
+      "expected_name": "헝가리 왕국",
+      "replacement_name": "헝가리"
+    }
+  ]
+}

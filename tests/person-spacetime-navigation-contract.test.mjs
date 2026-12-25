@@ -10,7 +10,7 @@ const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8'
 
 test('spacetime owns a bounded map-like viewport once the incremental time camera is active', () => {
   assert.match(spacetimeCss, /\.spacetime-scroll\{[^}]*overflow:auto/);
-  assert.match(spacetimeCss, /\.spacetime-scroll\{[^}]*height:clamp\(480px,62vh,720px\)/);
+  assert.match(spacetimeCss, /\.spacetime-scroll\{[^}]*height:clamp\(540px,72vh,840px\)/);
   assert.match(spacetimeCss, /\.spacetime-scroll\{[^}]*overscroll-behavior:contain/);
   assert.match(spacetimeView, /function bindCameraViewport\(/);
   assert.match(spacetimeView, /!event\.ctrlKey && !event\.metaKey/);
@@ -21,7 +21,7 @@ test('authority navigation lazy-loads the canonical spacetime model and current 
   assert.doesNotMatch(indexHtml, /atlas-person-spacetime-model\.js/);
   assert.match(navScript, /function ensureSpacetimeModel\(\)/);
   assert.match(navScript, /atlas-person-spacetime-model\.js\?v=20260903-south-asia-r3/);
-  assert.match(navScript, /atlas-person-spacetime-view\.js\?v=20261003-ui-v7-tools-v1/);
+  assert.match(navScript, /atlas-person-spacetime-view\.js\?v=20261119-meanwhile-all-activities-v1/);
   assert.match(navScript, /atlas-person-spacetime-view\.css\?v=20260923-runtime-ownership-v1/);
   assert.match(navScript, /atlas-person-spacetime-monumental-canvas\.css\?v=20261008-spacetime-l1-chronograph-v1/);
   assert.match(navScript, /atlas-person-spacetime-instrument-tools\.css\?v=20261008-spacetime-l2-instrument-finish-v1/);
@@ -44,7 +44,7 @@ test('spacetime topbar suppresses desktop-only explanatory subtitle and syncs th
   assert.match(navScript, /subtitle\.hidden = false/);
   assert.match(navScript, /document\.querySelector\("\.mobile-appbar-title strong"\)/);
   assert.match(navScript, /mobileTitle\.textContent = meta\?\.label \|\| personHeading\.title/);
-  assert.match(navScript, /mobileSubtitle\.textContent = "ATLAS 편집"/);
+  assert.match(navScript, /mobileSubtitle\.textContent = "문명 역사 아틀라스"/);
 });
 
 test('authority navigation resets the viewport only when the domain changes', () => {

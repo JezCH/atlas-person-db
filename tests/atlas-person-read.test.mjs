@@ -14,7 +14,10 @@ const {
   readPersonDetail
 } = require('../server/atlas-person-read-service.js');
 const runtimeRead = require('../server/atlas-runtime-person-read-service.js');
-const { createPersonReadHandler } = require('../server/atlas-person-read-handler.js');
+const {
+  createPersonReadHandler, compactListPayload, personIdFromRequest, personQueryFromRequest, listProjectionFromRequest,
+  listLimitFromRequest, namuwikiStatusFromRequest, PERSON_LIST_SNAPSHOT_BEGIN_SQL
+} = require('../server/atlas-person-read-handler.js');
 
 const PERSON_ID = '00000000-0000-4000-8000-000000000001';
 const ACTIVITY_ID = '00000000-0000-4000-8000-000000000101';
@@ -91,7 +94,13 @@ function personSourceRow() {
     source_type: 'bibliographic_reference',
     title: 'A History of the Scythians',
     canonical_url: null,
-    citation_text: 'Example Scholar, A History of the Scythians, 2024.'
+    citation_text: 'Example Scholar, A History of the Scythians, 2024.',
+    author_creator: 'Example Scholar',
+    institution: 'Historical Institute',
+    publisher: 'Example Press',
+    publication_date: '2024-01-15',
+    publication_year: 2024,
+    external_identifier: 'ISBN-TEST-2024'
   };
 }
 
@@ -102,7 +111,13 @@ function activitySourceRow() {
     source_type: 'web_bibliographic_reference',
     title: 'Ateas chronology study',
     canonical_url: 'https://example.org/ateas',
-    citation_text: 'Example Journal 12 (2025), pp. 40-42.'
+    citation_text: 'Example Journal 12 (2025), pp. 40-42.',
+    author_creator: 'Activity Chronologist',
+    institution: 'Chronology Institute',
+    publisher: 'Historical Studies Press',
+    publication_date: null,
+    publication_year: 2025,
+    external_identifier: 'DOI:10.1234/ateas'
   };
 }
 
@@ -223,7 +238,13 @@ test('Person detail exposes authoritative Activity semantics and readable proven
     canonical_url: null,
     citation_text: 'Example Scholar, A History of the Scythians, 2024.',
     locator: null,
-    display_reference: 'Example Scholar, A History of the Scythians, 2024.'
+    display_reference: 'Example Scholar, A History of the Scythians, 2024.',
+    author_creator: 'Example Scholar',
+    institution: 'Historical Institute',
+    publisher: 'Example Press',
+    publication_date: '2024-01-15',
+    external_identifier: 'ISBN-TEST-2024',
+    publication_year: 2024
   });
 
   const activity = person.activities[0];
@@ -265,13 +286,26 @@ test('Person detail exposes authoritative Activity semantics and readable proven
     canonical_url: 'https://example.org/ateas',
     citation_text: 'Example Journal 12 (2025), pp. 40-42.',
     locator: 'pp. 40-42',
-    display_reference: 'Example Journal 12 (2025), pp. 40-42.'
+    display_reference: 'Example Journal 12 (2025), pp. 40-42.',
+    author_creator: 'Activity Chronologist',
+    institution: 'Chronology Institute',
+    publisher: 'Historical Studies Press',
+    external_identifier: 'DOI:10.1234/ateas',
+    publication_year: 2025
   });
+  assert.equal('publication_date' in activity.sources[0], false);
+  assert.equal(activity.sources[0].publication_year, 2025);
+  assert.equal(activity.sources[0].locator, 'pp. 40-42');
   for (const source of [...person.sources, ...activity.sources]) {
     assert.equal('id' in source, false);
     assert.equal('source_key' in source, false);
     assert.equal('sha256' in source, false);
     assert.equal('bytes' in source, false);
+  }
+  for (const field of ['author_creator','institution','publisher','publication_date','publication_year','external_identifier']) {
+    assert.match(PERSON_SOURCE_SQL, new RegExp('s\\.' + field));
+    assert.match(ACTIVITY_SOURCE_SQL, new RegExp('s\\.' + field));
+    assert.match(runtimeRead.ACTIVITY_SOURCE_SQL, new RegExp('s\\.' + field));
   }
   const personSourceProjection = PERSON_SOURCE_SQL.split(/\nfrom\s+/i)[0];
   const activitySourceProjection = ACTIVITY_SOURCE_SQL.split(/\nfrom\s+/i)[0];
@@ -307,6 +341,9 @@ test('Person detail exposes authoritative Activity semantics and readable proven
     assert.match(ACTIVITY_SOURCE_SQL, new RegExp(field));
   }
   assert.match(ACTIVITY_SOURCE_SQL, /source_locator_key/);
+  assert.match(runtimeRead.ACTIVITY_SOURCE_SQL, /src->>'source_locator_key'/);
+  assert.match(runtimeRead.ACTIVITY_SOURCE_SQL, /left join atlas_v2\.sources s/);
+  assert.match(runtimeRead.ACTIVITY_SOURCE_SQL, /s\.id::text = src->>'source_id'/);
 });
 
 test('Person read handler supports list and UUID detail modes and rejects malformed IDs before DB access', async () => {
@@ -315,6 +352,7 @@ test('Person read handler supports list and UUID detail modes and rejects malfor
     env: { SUPABASE_DB_URL: 'postgresql://example.invalid/atlas' },
     clientFactory: async () => ({
       async query(sql) {
+        if ([PERSON_LIST_SNAPSHOT_BEGIN_SQL, "COMMIT", "ROLLBACK"].includes(sql)) return { rows: [] };
         if (sql === runtimeRead.PERSON_READ_SQL) return { rows: [] };
         if (sql === runtimeRead.PERSON_DETAIL_SQL) return { rowCount: 1, rows: [detailPersonRow()] };
         if (sql === runtimeRead.ACTIVITY_DETAIL_SQL) return { rowCount: 1, rows: [detailActivityRow()] };
@@ -380,4 +418,81 @@ test('Person detail returns 404 for a valid UUID that is not present', async () 
   await handler({ method: 'GET', url: `/api/atlas-person-read?person_id=${PERSON_ID}` }, res);
   assert.equal(res.statusCode, 404);
   assert.equal(JSON.parse(res.body).code, 'PERSON_NOT_FOUND');
+});
+
+
+test('Person read rejects URL/framework parameter conflicts and repeated URL values before DB work', async () => {
+  const otherId = '00000000-0000-4000-8000-000000000002';
+  let dbCalls = 0;
+  const handler = createPersonReadHandler({
+    // Using no DB URL proves invalid inputs fail before configuration too.
+    env: {},
+    clientFactory: async () => { dbCalls++; throw new Error('must not connect'); }
+  });
+  for (const [request, code] of [
+    [{ url: `/api/atlas-person-read?person_id=${PERSON_ID}`, query: { person_id: otherId } }, 'INVALID_PERSON_ID'],
+    [{ url: `/?person_id=${PERSON_ID}`, query: { person_id: [otherId] } }, 'INVALID_PERSON_ID'],
+    [{ url: '/?person_id=not-a-uuid', query: { person_id: PERSON_ID } }, 'INVALID_PERSON_ID'],
+    [{ url: `/?person_id=${PERSON_ID}`, query: { person_id: '' } }, 'INVALID_PERSON_ID'],
+    [{ url: `/?person_id=${PERSON_ID}&person_id=${PERSON_ID}` }, 'INVALID_PERSON_ID'],
+    [{ url: '/?q=Napoleon', query: { q: 'Caesar' } }, 'INVALID_PERSON_QUERY'],
+    [{ url: '/?q=A&q=B', query: { q: 'A' } }, 'INVALID_PERSON_QUERY'],
+    [{ url: '/?view=identity', query: { view: 'detail' } }, 'INVALID_PERSON_VIEW'],
+    [{ url: '/?namuwiki_status=missing', query: { namuwiki_status: 'linked' } }, 'INVALID_NAMUWIKI_STATUS'],
+    [{ url: '/?limit=10', query: { limit: '20' } }, 'INVALID_LIST_LIMIT']
+  ]) {
+    const res = mockResponse();
+    await handler({ method: 'GET', ...request }, res);
+    assert.equal(res.statusCode, 400, JSON.stringify(request));
+    assert.equal(JSON.parse(res.body).code, code, JSON.stringify(request));
+  }
+  assert.equal(dbCalls, 0);
+});
+
+test('Person read preserves equivalent UUID spellings and rewritten framework-only queries', () => {
+  assert.equal(
+    personIdFromRequest({ url: `/?person%5Fid=${PERSON_ID.toUpperCase()}`, query: { person_id: ` ${PERSON_ID} ` } }),
+    PERSON_ID
+  );
+  assert.equal(
+    personIdFromRequest({ url: '/rewritten-route?other=x&other=y', query: { person_id: [PERSON_ID] } }),
+    PERSON_ID
+  );
+  assert.equal(personQueryFromRequest({ url: '/?q=Caesar', query: { q: ' Caesar ' } }), 'Caesar');
+  assert.equal(listLimitFromRequest({ url: '/?limit=10', query: { limit: '10' } }), '10');
+  assert.equal(namuwikiStatusFromRequest({ query: { namuwiki_status: 'linked' } }), 'linked');
+});
+
+
+test('compact-facets list projection drops only duplicated Activity facets, preserving default payload', () => {
+  const activity={id:ACTIVITY_ID, polity:{id:POLITY_ID,display_name:'스키타이'}, relation:{id:RELATION_ID,code:'rules'},role:{id:ROLE_ID,display_name:'왕'},period_basis:{id:PERIOD_BASIS_ID,code:'reign'}, notes:'의미 검색 유지'};
+  const person={id:PERSON_ID,display_name:'아테아스',activity_count:1,activity_summaries:[activity],
+    names:[{name:'아테아스'}],descriptions:[{content:'기원전 기록'}],
+    facets:{polities:[activity.polity],relations:[activity.relation],roles:[activity.role],period_bases:[activity.period_basis]}};
+  const source={ok:true,mode:'list',persons:[person],summary:{total:1}};
+  const compact=compactListPayload(source);
+  assert.equal(compact.projection,'compact-facets-v1');
+  assert.equal('facets' in compact.persons[0],false);
+  assert.equal(compact.persons[0].activity_summaries,person.activity_summaries);
+  assert.deepEqual(source.persons,[person],'unfiltered canonical list must not be mutated');
+  assert.ok(Buffer.byteLength(JSON.stringify(compact))<Buffer.byteLength(JSON.stringify(source)));
+  assert.equal(listProjectionFromRequest({url:'/?projection=compact'}),'compact');
+});
+
+test('compact projection rejects unsupported, duplicated and mixed lookup parameters before DB access', async () => {
+  let clientCalls=0;
+  const handler=createPersonReadHandler({env:{SUPABASE_DB_URL:'postgresql://example.invalid/atlas'},clientFactory:async()=>{clientCalls++;throw Error('must not connect');}});
+  for (const [url,code] of [
+    ['/?projection=unknown','INVALID_PERSON_PROJECTION'],
+    ['/?projection=compact&projection=compact','INVALID_PERSON_PROJECTION'],
+    ['/?projection=compact&person_id='+PERSON_ID,'PERSON_READ_MODE_CONFLICT'],
+    ['/?projection=compact&q=test','PERSON_READ_MODE_CONFLICT'],
+    ['/?view=identity&projection=compact','PERSON_READ_MODE_CONFLICT']
+  ]) {
+    const res=mockResponse();
+    await handler({method:'GET',url},res);
+    assert.equal(res.statusCode,400,url);
+    assert.equal(JSON.parse(res.body).code,code,url);
+  }
+  assert.equal(clientCalls,0);
 });

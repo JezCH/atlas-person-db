@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-bajirao-i-20261216:v1",
+  "person": {
+    "canonical_name_en": "Bajirao I",
+    "display_name_ko": "바지라오 1세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "f0dba3c9-23d0-43d2-81cd-e1bb4c077b96",
+    "canonical_name_en": "Maratha Empire",
+    "display_name_ko": "마라타 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Peshwa (chief minister)",
+    "role_display_name_ko": "페슈와(재상)",
+    "start_year": 1720,
+    "end_year": 1740,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Baji Rao Ballal Bhat (1700–1740) was appointed peshwa by Shahu in 1720 and remained in office until his death in 1740. He was a minister and military leader, not the sovereign. Year-level office chronology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stewart Gordon, The Marathas 1600–1818 — Baji Rao I's northern expansion (1720–1740)",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/marathas-16001818/baji-rao-is-northern-expansion-17201740/C2A4A54E2452E9451526FC1BDD684FB2",
+      "citation_text": "Appointment by Shahu in 1720 and two decades of military and administrative leadership."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Britannica — Bajirao I",
+      "canonical_url": "https://www.britannica.com/biography/Bajirao-I",
+      "citation_text": "Peshwa or chief minister of the Maratha confederacy, 1720–1740."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "바지라오 1세",
+      "url": "https://namu.wiki/w/%EB%B0%94%EC%A7%80%EB%9D%BC%EC%98%A4%201%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Live polity API exact canonical UUID verified, historical polity association, no invented geography."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual source-backed review.",
+    "production_screen": "Live 2530-person identity projection screened 2026-12-16; no matching canonical identities.",
+    "domain_basis": "Representative role is chief minister with government authority under Shahu; governance, not sovereign rule.",
+    "namuwiki_evidence_method": "Exact indexed mirror historical-person document verified; original direct access not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EB%B0%94%EC%A7%80%EB%9D%BC%EC%98%A4%201%EC%84%B8",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-tan-malaka-20261203:v1",
+  "person": {
+    "canonical_name_en": "Tan Malaka",
+    "display_name_ko": "탄 말라카",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Indonesia",
+    "display_name_ko": "인도네시아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "2682c74a-3404-42be-93ae-9bcc5875a3b0"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Revolutionary leader",
+    "role_display_name_ko": "혁명 지도자",
+    "start_year": 1945,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1949,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative political revolutionary activity during Indonesian independence, including Persatuan Perjuangan and his conflicts with the republican leadership; this is not an Indonesian government office. Annual boundaries cover the independence revolution phase through his death in 1949, not his entire revolutionary career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Towards the Indonesian Republic — Trials of the Persatuan Perjuangan",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/towards-the-indonesian-republic/trials-of-the-persatuan-perjuangan/EE4E17E6F95F62BE471F30C488A6748A",
+      "citation_text": "Political organization and conflicts during the independence revolution."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Journal of Contemporary Asia — historical study",
+      "canonical_url": "https://www.tandfonline.com/doi/abs/10.1080/14672715.1987.10409868",
+      "citation_text": "Tan Malaka's revolutionary role and death in 1949."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Journal of Contemporary Asia — 2024 study",
+      "canonical_url": "https://www.tandfonline.com/doi/full/10.1080/00472336.2024.2430191",
+      "citation_text": "Anti-colonial political messaging in 1945."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "탄 말라카",
+      "url": "https://namu.wiki/w/%ED%83%84%20%EB%A7%90%EB%9D%BC%EC%B9%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity identity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized HOI4 candidate gap review; historically independent role supported by cited evidence; full PHFC cell audit not asserted.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03: 2,403 current canonical identity records screened by normalized English and Korean name variants, no matching identity found.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%83%84%20%EB%A7%90%EB%9D%BC%EC%B9%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}

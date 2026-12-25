@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-david-livingstone-20261213:v1",
+  "person": {
+    "canonical_name_en": "David Livingstone",
+    "display_name_ko": "데이비드 리빙스턴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Explorer and author of Missionary Travels and Researches in South Africa",
+    "role_display_name_ko": "아프리카 탐험가·탐험기 저술",
+    "start_year": 1857,
+    "end_year": 1857,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "David Livingstone (1813–1873), a Scottish missionary and explorer, published his account of African travels in London in 1857 and presented it to Queen Victoria on 2 November 1857. The representative year refers to the publication in the United Kingdom, not to British rule over the African communities or places visited. His account includes his 1855 visit to Mosi-oa-Tunya, already known to local people."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Collection Trust — Missionary travels and researches in South Africa",
+      "canonical_url": "https://www.rct.uk/collection/1142876/missionary-travels-and-researches-in-south-africa-including-a-sketch-of-sixteen-years-residence-in-the-interior-of-africa-by-david-livingston",
+      "citation_text": "Biographical dates, expedition account and presentation to Queen Victoria in 1857."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biodiversity Heritage Library — Missionary travels and researches in South Africa",
+      "canonical_url": "https://www.biodiversitylibrary.org/item/122388",
+      "citation_text": "Digitised original publication; London, J. Murray, 1857."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "데이비드 리빙스턴",
+      "url": "https://namu.wiki/w/%EB%8D%B0%EC%9D%B4%EB%B9%84%EB%93%9C%20%EB%A6%AC%EB%B9%99%EC%8A%A4%ED%84%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 04; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 live canonical Person identity projection (2499 persons) checked against English/Korean names; polity catalog exact UUID confirmed.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%8D%B0%EC%9D%B4%EB%B9%84%EB%93%9C%20%EB%A6%AC%EB%B9%99%EC%8A%A4%ED%84%B4",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

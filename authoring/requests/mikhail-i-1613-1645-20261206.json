@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Mikhail I",
+    "display_name_ko": "미하일 1세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-06",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Russian Empire",
+    "display_name_ko": "러시아 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Tsar",
+    "role_display_name_ko": "차르",
+    "start_year": 1613,
+    "start_month": 3,
+    "start_day": 3,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1645,
+    "end_month": 7,
+    "end_day": 23,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Mikhail I (Michael I, Mikhail Fyodorovich Romanov, Михаил Фёдорович Романов; 1596–1645), first Romanov tsar. The Zemsky Sobor elected him on 21 February 1613 Julian (3 March Gregorian); his coronation on 11 July Julian (21 July Gregorian) is a separate event. He died 13 July 1645 Julian (23 July Gregorian). The interval uses election-to-death reign dates. The existing unified Russian polity UUID is reused; the historical designation during this activity is Tsardom of Russia (not the imperial title introduced in 1721). His father Patriarch Filaret exercised substantial authority after returning from captivity in 1619 until his death in 1633. No personal military command or sole authorship of the government's policies is inferred."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Library — Founder of the Romanov dynasty Mikhail Fyodorovich Romanov",
+      "canonical_url": "https://www.prlib.ru/news/2025652",
+      "citation_text": "Identifies Mikhail Fyodorovich Romanov as the founder of the dynasty and records his election on 3 March 1613."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Library — Birth of the first Russian tsar of the Romanov dynasty",
+      "canonical_url": "https://www.prlib.ru/history/619404",
+      "citation_text": "Documents Mikhail's identity and death in Moscow on 13 (23) July 1645."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Library — Coronation of Mikhail Fyodorovich",
+      "canonical_url": "https://www.prlib.ru/node/619402",
+      "citation_text": "Records the coronation on 21 July 1613, distinct from election."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Europe 1450 to 1789: Encyclopedia of the Early Modern World — Michael Romanov (Russia)",
+      "canonical_url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/michael-romanov-russia-1596-1645-ruled-1613-1645",
+      "citation_text": "Identifies Michael Romanov as tsar of Russia, born 1596, died 1645, elected by the Assembly of the Land on 21 February 1613; reign 1613–1645."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-06",
+      "document_title": "미하일 1세",
+      "url": "https://namu.wiki/w/%EB%AF%B8%ED%95%98%EC%9D%BC%201%EC%84%B8"
+    }
+  }
+}

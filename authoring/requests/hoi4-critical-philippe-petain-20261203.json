@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-philippe-petain-20261203:v1",
+  "person": {
+    "canonical_name_en": "Philippe Pétain",
+    "display_name_ko": "필리프 페탱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Head of the French State",
+    "role_display_name_ko": "프랑스국 국가원수",
+    "start_year": 1940,
+    "start_month": 7,
+    "start_day": 11,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1944,
+    "end_month": 8,
+    "end_day": 20,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Pétain (1856–1951) assumed head-of-state functions on 11 July 1940. Vichy collaborated with Nazi Germany and implemented antisemitic persecution. Effective authority ended in August 1944; 20 August is the existing ATLAS P2-01F governance-period end. The de facto Vichy regime is recorded on the reviewed France umbrella, NOT the legal French Republic. No duplicate Vichy polity. Distinct from registered de Gaulle."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology — Biography of Pétain, Philippe",
+      "canonical_url": "https://archontology.org/nations/france/france_vichy1/petain.php",
+      "citation_text": "Assumption of Chef de l’État functions 11 July 1940 and forced departure from Vichy 20 August 1944; death established."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "United States Holocaust Memorial Museum — France",
+      "canonical_url": "https://encyclopedia.ushmm.org/content/en/article/france",
+      "citation_text": "Institutional history of Vichy, collaboration and antisemitic persecution."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "필리프 페탱",
+      "url": "https://namu.wiki/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing polity; no new spatial facts."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03 bounded Production Person search absent; polity catalog alternative stems checked.",
+    "namuwiki_evidence_method": "Exact indexed mirror Person title/identity verified",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}

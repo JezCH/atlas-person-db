@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-hatta-federal-20261202:v1",
+  "person": {
+    "canonical_name_en": "Mohammad Hatta",
+    "display_name_ko": "모하마드 하타",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States of Indonesia",
+    "display_name_ko": "인도네시아 합중국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "a0e85099-3cb0-4b9d-94bb-234ae8fcb232"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1949,
+    "start_month": 12,
+    "start_day": 27,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1950,
+    "end_month": 8,
+    "end_day": 17,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Hatta led the federal cabinet appointed on 20 December 1949. The activity interval is specifically his federal government leadership during the effective federal polity's 27 December 1949–17 August 1950 lifespan, matching the existing Sukarno federal polity chronology. The cabinet secretariat records the cabinet's administrative tenure until 6 September 1950; that date is not used to extend the dissolved federal polity. No federal vice-presidential office is inferred."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Library of Indonesia — Wakil Presiden (Mohammad Hatta)",
+      "canonical_url": "https://dev-kepustakaanpresiden.perpusnas.go.id/presiden/soekarno/wakil-presiden",
+      "citation_text": "Records Hatta's 1902–1980 life, joint declaration of independence on 17 August 1945, first vice-presidency 18 August 1945–1 December 1956, cabinet leadership during the federal transition, and his role in the 1949 sovereignty negotiations."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Archives of Indonesia — Pusat Studi Arsip Statis Kepresidenan",
+      "canonical_url": "https://pusdipres.anri.go.id/presidenpedia",
+      "citation_text": "Records Hatta's first vice-presidency and federal cabinet service."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Columbia Encyclopedia — Hatta, Mohammad",
+      "canonical_url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/hatta-mohammad",
+      "citation_text": "Independent biography gives life dates, joint proclamation, 1949–50 premiership and 1950–56 vice presidency."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cabinet Secretariat of Indonesia — Kabinet Republik Indonesia Serikat",
+      "canonical_url": "https://setkab.go.id/kabinet-republik-indonesia-serikat/",
+      "citation_text": "Official cabinet record identifies Mohammad Hatta as prime minister and records the cabinet's 20 December 1949–6 September 1950 tenure."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "모하맛 하타",
+      "url": "https://namu.wiki/w/%EB%AA%A8%ED%95%98%EB%A7%9B%20%ED%95%98%ED%83%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse current Production polity ID and existing spatial disposition. No new coordinates or geometry inferred."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical coverage gap review, second batch; individual consistency rationale: Sukarno already has the three polity phases; Hatta was a co-proclaimer and independent diplomatic and constitutional actor, not merely a subordinate.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2,324 live canonical Person identities and registered names; no match for candidate identity after spelling/alias review.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding identity; not used as a historical authority",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%AA%A8%ED%95%98%EB%A7%9B%20%ED%95%98%ED%83%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
