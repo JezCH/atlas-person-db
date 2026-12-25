@@ -128,7 +128,7 @@
         '<div class="polity-browser-card-stats">' +
           '<span><b>' + activityCount + '</b> 활동</span>' +
           '<span><b>' + personCount + '</b> 인물</span>' +
-          '<span><b>' + escapeHtml(observedSpan(polity)) + '</b></span>' +
+          '<span class="polity-browser-observed"><small>관측 활동 범위</small><b>' + escapeHtml(observedSpan(polity)) + '</b></span>' +
           (polity.has_ongoing_activity ? '<span>현재 활동 포함</span>' : "") +
           (unresolved ? '<span><b>' + unresolved + '</b> 연대 미해결</span>' : "") +
         '</div>' +

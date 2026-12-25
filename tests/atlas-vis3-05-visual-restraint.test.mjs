@@ -14,7 +14,7 @@ test('screenshot feedback blocks reappearance of overlays on words and KPI title
 });
 test('only two individual decorative asset references active across shell and Dashboard',()=>{
  const refs=[...active.matchAll(/url\(["']?\.\/assets\/ui-ornaments\/(atlas-[a-z-]+\.svg)/g)].map(m=>m[1]).sort();
- assert.deepEqual(refs,['atlas-compass-rosette.svg','atlas-corner-filigree.svg']);
+ assert.deepEqual(refs,['atlas-corner-filigree.svg','atlas-identity-seal.svg']);
  assert.doesNotMatch(active,/\.dashboard-kpi\s*[:.{,]|\.dashboard-kpi-action|\.person-card|\.spacetime-camera/);
  assert.match(active,/opacity:calc\(var\(--atlas-o-ornament-presence\) \* \.44\)/);
  assert.match(active,/\.dashboard-ledger-heading h3/);

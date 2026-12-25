@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-limbu-sirijanga-singthebe-20261219:v1",
+  "person": {
+    "canonical_name_en": "Sirijanga Singthebe",
+    "display_name_ko": "시리중가 싱테베",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-19",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Sikkim",
+    "display_name_ko": "시킴 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Limbu literary scholar and script revivalist",
+    "role_display_name_ko": "림부 문헌 학자·문자 부흥가",
+    "start_year": 1730,
+    "end_year": 1741,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Sirijanga Singthebe (Rupihang Raya, c.1704–1741) traveled from Tellok to Sikkim around 1730 to promote Limbu literature and writing, according to the Cambridge Hodgson papers inventory. His death is conventionally placed around 1741; both boundaries are approximate, not a claim of exact continuous residence. He is distinct from the legendary ninth-century Sirijanga Hang; no historical kingship or invention in that century is asserted. Culture is selected for literary and linguistic revival."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Cambridge — Hodgson Papers, vol. 88",
+      "canonical_url": "https://hodgson.socanth.cam.ac.uk/chunkhtml/vol088.html",
+      "citation_text": "Identifies the second Sirijanga, his dates, family, native place and journey to Sikkim around 1730."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "SOAS Research Online — Sirijanga Hang and the Question of Cultural and Religious Hegemonies in the Movement of Limbu Ethnic Revival of the 18th Century",
+      "canonical_url": "https://soas-repository.worktribe.com/output/420755",
+      "citation_text": "Identifies Rupihang Raya from his own writings in the Hodgson collection and establishes the literary revival."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Loyalty, resistance, subalterneity: a history of Limbu participation in Sikkim",
+      "canonical_url": "https://www.tandfonline.com/doi/full/10.1080/14631369.2020.1763777",
+      "citation_text": "Historical research on Sikkim and the Limbu scholar's identity and context."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-19",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical Kingdom of Sikkim is independently attested in the cited historical study. Live polity search Sikkim returned zero. Eastern Himalayan Sikkim is historically appropriate; exact canonical spatial binding and historical geometry not established, so explicit reviewed hold rather than invented placement."
+  },
+  "review_context": {
+    "task": "User explicitly approved continuation of the two reviewed Limbu historical-person registrations on 2026-12-19. Do not conflate eighteenth-century Sirijanga with the legendary ninth-century ruler.",
+    "production_screen": "2026-12-19 live person search for Sirijanga, Sirijunga, Rupihang, Phalgunanda and Phalgunand returned no matches; live polity search for Sikkim returned zero; Kingdom of Nepal exact canonical UUID verified.",
+    "namuwiki_evidence_method": "2026-12-19 indexed searches for Sirijanga/Sirijunga and Korean variants on namu.wiki and namu.moe returned no independent exact document.",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

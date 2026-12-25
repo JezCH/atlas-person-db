@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:fernando-pessoa:representative:v1",
+  "person": {
+    "canonical_name_en": "Fernando Pessoa",
+    "display_name_ko": "페르난두 페소아",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+    "canonical_name_en": "Portugal",
+    "display_name_ko": "포르투갈",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet and leading contributor to Orpheu",
+    "role_display_name_ko": "시인·문예지 오르페우 주도",
+    "start_year": 1915,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1915,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1888–1935. Pessoa and Mário de Sá-Carneiro led the literary group behind the 1915 Lisbon magazine Orpheu, although neither was its formal editor. First Álvaro de Campos poems appeared there. Portuguese Republic context using current Portugal canonical polity; representative event, not entire oeuvre or posthumous publications."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Casa Fernando Pessoa — Biography",
+      "canonical_url": "https://www.casafernandopessoa.pt/en/fernando-pessoa/biography/",
+      "citation_text": "Municipal literary institution documents the 1915 Orpheu launch, Pessoa's leadership in its literary group and distinction from the editors; confirms death in 1935."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "페르난두 페소아",
+      "url": "https://namu.wiki/w/%ED%8E%98%EB%A5%B4%EB%82%9C%EB%91%90%20%ED%8E%98%EC%86%8C%EC%95%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Programmatically extracted existing polity UUID 356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc; no new geometry. Historical activity association, not personal location throughout period."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly approved registration; no A waitlist",
+    "production_screen": "Current 2616 canonical identities, EN/KO/common alias no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%8E%98%EB%A5%B4%EB%82%9C%EB%91%90%20%ED%8E%98%EC%86%8C%EC%95%84",
+    "source_review": "2026-12-25 indexed institutional/academic pages and exact-title indexed NamuWiki mirrors reviewed; no PHFC or UI acceptance claim."
+  }
+}

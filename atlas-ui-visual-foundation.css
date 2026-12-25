@@ -1,20 +1,20 @@
 :root {
-  /* ATLAS V3 — Graphite / Champagne global visual foundation.
+  /* ATLAS editorial redesign candidate — Midnight / Ivory global visual foundation.
    * Semantic Person-domain colors remain owned by atlas-person-domain-palette.css.
    */
-  --atlas-canvas: #121518;
-  --atlas-canvas-deep: #0e1114;
-  --atlas-surface-1: #191d21;
-  --atlas-surface-2: #20252a;
-  --atlas-surface-3: #262c31;
-  --atlas-text-strong: #f0ece4;
-  --atlas-text: #d8d5ce;
-  --atlas-text-secondary: #a7adb1;
-  --atlas-text-muted: #6e767c;
-  --atlas-divider: #30363b;
-  --atlas-divider-soft: #272d32;
-  --atlas-honor-metal: #9c927d;
-  --atlas-honor-metal-strong: #c0ae88;
+  --atlas-canvas: #14232c;
+  --atlas-canvas-deep: #0b1922;
+  --atlas-surface-1: #1a2d38;
+  --atlas-surface-2: #223944;
+  --atlas-surface-3: #2b414d;
+  --atlas-text-strong: #fff4df;
+  --atlas-text: #e3e0d5;
+  --atlas-text-secondary: #b9c7cb;
+  --atlas-text-muted: #9aaeb7;
+  --atlas-divider: #354b56;
+  --atlas-divider-soft: #293f4b;
+  --atlas-honor-metal: #bba47a;
+  --atlas-honor-metal-strong: #e2ca91;
   --atlas-danger: #d77272;
   --atlas-success: #79b995;
   --atlas-warning: #c9a85b;
@@ -69,6 +69,9 @@
 
 html {
   background: var(--atlas-canvas-deep);
+  /* Native scroll tracks belong to the same material system. Inherited by
+   * the era/domain rails; keep native scrollbar size and operation. */
+  scrollbar-color: #71858b var(--atlas-canvas-deep);
 }
 
 body {
@@ -505,9 +508,9 @@ textarea:focus {
 .person-historicity,
 .person-type-badge,
 .person-relation-badge {
-  border: 1px solid #343b40;
+  border: 1px solid #3a515d;
   border-radius: 3px;
-  background: #20252a;
+  background: #223944;
   color: #9ba2a7;
 }
 
@@ -644,7 +647,7 @@ textarea:focus {
   }
 
   .mobile-appbar {
-    background: rgba(14, 17, 20, .94);
+    background: rgba(11,25,34,.94);
     color: var(--atlas-text-strong);
     border-bottom: 1px solid var(--atlas-material-hairline-soft);
     box-shadow: none;
@@ -843,3 +846,70 @@ textarea:focus {
 }
 /* Small screens use their independent .mobile-nav button layout. The
  * desktop 68px rail keeps the pre-existing icon-only collapsed rules. */
+
+/* Editorial masthead: the existing authority navigation becomes the product's
+ * horizontal index on wide viewports, not a second router or duplicated DOM.
+ * It is non-sticky, so the existing Person sticky stack keeps its offsets.
+ * Compact desktop and mobile retain the original collapsible/drawer behavior. */
+@media (min-width:1240px) {
+  .workspace-shell, .workspace-shell.sidebar-collapsed { display:block; min-width:0; }
+  .workspace-shell .sidebar { position:relative; inset:auto; width:100%; height:auto; min-height:76px; display:flex; flex-direction:row; align-items:center; gap:clamp(12px,1.5vw,24px); padding:10px clamp(20px,2.2vw,36px); border-right:0; border-bottom:1px solid var(--atlas-honor-metal); background:var(--atlas-canvas-deep); box-shadow:none; }
+  .workspace-shell .sidebar .brand { flex:0 0 auto; gap:12px; padding:0; border:0; }
+  .workspace-shell .sidebar .brand strong { font:600 29px/1 Georgia,serif; letter-spacing:.18em; color:var(--atlas-text-strong); }
+  .workspace-shell .sidebar .brand span:not(.brand-mark span) { font-size:10px; color:var(--atlas-text-secondary); letter-spacing:.10em; }
+  .workspace-shell .sidebar .sidebar-collapse-toggle { display:none; }
+  .workspace-shell .sidebar .nav-list { display:flex; flex:1 1 auto; min-width:0; align-items:stretch; justify-content:safe flex-end; flex-wrap:nowrap; gap:0 2px; margin:0; overflow-x:auto; scrollbar-width:thin; }
+  .workspace-shell .sidebar .nav-list .nav-item { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; align-content:center; align-items:center; flex:0 0 auto; min-width:0; min-height:48px; padding:6px 5px; white-space:nowrap; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; font-size:12px; color:var(--atlas-text); column-gap:3px; row-gap:2px; }
+  .workspace-shell .sidebar .nav-list .nav-item small { grid-column:2; grid-row:2; width:auto; min-width:0; margin:0; text-align:left; font-size:9px; color:var(--atlas-text-muted); max-width:76px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .workspace-shell .sidebar .nav-list .nav-item > span:first-child { color:var(--atlas-honor-metal); }
+  .workspace-shell .sidebar .nav-list .nav-item:hover:not(:disabled) { color:var(--atlas-text-strong); background:var(--atlas-material-wash-hover); }
+  .workspace-shell .sidebar .nav-list .nav-item.active { color:var(--atlas-text-strong); border-bottom-color:var(--atlas-honor-metal-strong); background:var(--atlas-material-wash-selected); }
+  .workspace-shell .sidebar .nav-list .nav-item::after { display:none; }
+  .workspace-shell .sidebar .nav-list > .sidebar-compact-action:not(.nav-item) { flex:0 0 auto; white-space:nowrap; align-self:center; font-size:11px; padding:5px 6px; margin:0; }
+  .workspace-shell .sidebar .sidebar-foot { display:none; }
+  .workspace-shell .main-area { padding:18px clamp(24px,3vw,56px) 40px; }
+}
+
+/* EDITORIAL-TYPE-II — exhibition titles and reading text use different
+ * existing font roles. No downloaded fonts, no change to the navigation grid. */
+.workspace-shell .topbar h1 {
+  font-family: var(--atlas-font-inscription, var(--atlas-font-display, Georgia, serif));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+  font-kerning: normal;
+}
+.workspace-shell .topbar .eyebrow {
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1.4;
+}
+
+/* EDITORIAL-COLOR-II — gallery surfaces use the established Midnight/Ivory
+ * material roles; gold marks selection, not the ordinary navigation ink.
+ * Canonical Person domain tokens and the M0–M3 palette remain unchanged. */
+.workspace-shell .sidebar .nav-list .nav-item:not(.active),
+.mobile-drawer .mobile-nav button:not(.active) {
+  color: var(--atlas-text-secondary);
+}
+.workspace-shell .sidebar .nav-list .nav-item:not(.active) > span:first-child,
+.mobile-drawer .mobile-nav button:not(.active) > span:first-child {
+  color: var(--atlas-text-muted);
+}
+.workspace-shell .sidebar .nav-list .nav-item small,
+.mobile-drawer .mobile-nav button small,
+.mobile-drawer .mobile-drawer-version {
+  color: var(--atlas-text-muted);
+}
+@media (min-width:1240px) {
+  .workspace-shell .sidebar {
+    background: linear-gradient(100deg, var(--atlas-surface-1), var(--atlas-canvas-deep) 42%);
+    border-bottom-color: var(--atlas-divider);
+  }
+  .workspace-shell .sidebar .nav-list .nav-item.active {
+    border-bottom-color: var(--atlas-honor-metal-strong);
+    background: var(--atlas-material-wash-selected);
+  }
+}

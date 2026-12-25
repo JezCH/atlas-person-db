@@ -19,16 +19,16 @@ test('title, appbar, version and status remain unobstructed DOM with working nav
  assert.match(html,/id="mobileMenuButton"[^>]*aria-controls="mobileDrawer"/);
  assert.match(html,/id="mobileMenuClose"[^>]*aria-label="닫기"/);
  assert.match(html,/class="topbar"><div><p class="eyebrow">인물 데이터셋/);
- assert.match(html,/class="mobile-appbar-title"><strong>인물<\/strong><small>ATLAS 편집<\/small>/);
+ assert.match(html,/class="mobile-appbar-title"><strong>인물<\/strong><small>문명 역사 아틀라스<\/small>/);
  assert.match(html,/id="connectionStatus"/);
  assert.match(html,/class="brand"><div class="brand-mark atlas-o-shell-signet" data-atlas-o-decor/);
  assert.match(html,/class="mobile-brand"><span class="mobile-brand-mark atlas-o-shell-signet" data-atlas-o-decor/);
  assert.doesNotMatch(html,/atlas-o-shell-cartouche|atlas-o-shell-folio|atlas-o-shell-mobile-mast|atlas-o-shell-brand/);
- assert.equal(count(/ATLAS 편집 v0\.5/g),2);
+ assert.equal(count(/ATLAS · v0\.5/g),2);
 });
 test('only brand signet and dashboard corner reuse original safe SVG; accessibility and toggle preserved',()=>{
  assert.ok(scope.length>1000);
- for(const file of ['atlas-compass-rosette.svg','atlas-corner-filigree.svg'])
+ for(const file of ['atlas-identity-seal.svg','atlas-corner-filigree.svg'])
   assert.ok(scope.includes('assets/ui-ornaments/'+file));
  assert.doesNotMatch(scope,/atlas-cartouche\.svg|atlas-folio-plaque\.svg|atlas-chapter-divider\.svg/);
  assert.match(scope,/opacity:calc\(var\(--atlas-o-ornament-presence\) \* \.44\)/);

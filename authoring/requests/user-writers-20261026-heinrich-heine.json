@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:heinrich-heine:representative:v1",
+  "person": {
+    "canonical_name_en": "Heinrich Heine",
+    "display_name_ko": "하인리히 하이네",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet and Paris correspondent",
+    "role_display_name_ko": "시인·파리 통신원",
+    "start_year": 1831,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1832,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Died 1856; conventional birth year 1797 uncertain. Settled in Paris in 1831 under the July Monarchy; wrote dispatches for the Augsburg Allgemeine Zeitung from late 1831 until early 1832. This specific literary-journalistic phase is geographically grounded and does not assert the entire Paris career or French nationality."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Heine, Heinrich",
+      "canonical_url": "https://www.deutsche-biographie.de/gnd118548018.html?language=en",
+      "citation_text": "Documents the move to Paris in May 1831 and reports for the Augsburg newspaper from late 1831 until early 1832."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Heinrich-Heine-Institut Düsseldorf — Heinrich Heine",
+      "canonical_url": "https://www.duesseldorf.de/heineinstitut/archiv-bibliothek-dokumentation/archiv/gesamtbestand/heine-heinrich",
+      "citation_text": "Archival biography establishes Paris relocation and newspaper correspondence in 1831."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Heinrich Heine biography and dates",
+      "canonical_url": "https://www.deutschebiographie.de/personen/heinrich-heine/",
+      "citation_text": "Confirms Paris as principal residence from 1831 until death in 1856 and uncertainty over birth date."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "하인리히 하이네",
+      "url": "https://namu.wiki/w/%ED%95%98%EC%9D%B8%EB%A6%AC%ED%9E%88%20%ED%95%98%EC%9D%B4%EB%84%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Programmatically extracted existing polity UUID 1eaa48b6-dc60-49d6-91c4-49db556f4ddf; no new geometry. Historical activity association, not personal location throughout period."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly approved registration; no A waitlist",
+    "production_screen": "Current 2616 canonical identities, EN/KO/common alias no match.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%ED%95%98%EC%9D%B8%EB%A6%AC%ED%9E%88%20%ED%95%98%EC%9D%B4%EB%84%A4",
+    "source_review": "2026-12-25 indexed institutional/academic pages and exact-title indexed NamuWiki mirrors reviewed; no PHFC or UI acceptance claim."
+  }
+}

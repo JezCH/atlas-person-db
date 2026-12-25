@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:wb-yeats:representative:v1",
+  "person": {
+    "canonical_name_en": "W. B. Yeats",
+    "display_name_ko": "윌리엄 버틀러 예이츠",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet and co-founder of the Abbey Theatre",
+    "role_display_name_ko": "시인·애비 극장 공동 창립자",
+    "start_year": 1904,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1904,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1865–1939. Co-founded the Abbey Theatre with Lady Gregory, Dublin, opened 27 December 1904. Ireland was then within the United Kingdom; this territorial context does not deny Irish cultural identity or later independence. Representative opening year, not the whole literary career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Abbey Theatre — History",
+      "canonical_url": "https://www.abbeytheatre.ie/about/history/",
+      "citation_text": "The theatre identifies Yeats and Lady Gregory as co-founders in 1904."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Abbey Theatre — Abbey Theatre opens its doors",
+      "canonical_url": "https://110moments.abbeytheatre.ie/abbey-theatre-opens-doors/",
+      "citation_text": "Documents the opening on 27 December 1904 and Yeats's play on the opening programme."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Boston College Burns Library — Abbey Theatre archival collections",
+      "canonical_url": "https://findingaids.bc.edu/agents/corporate_entities/346",
+      "citation_text": "Documents the Dublin theatre and Yeats's earlier role establishing the Irish National Theatre Society."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "윌리엄 버틀러 예이츠",
+      "url": "https://namu.wiki/w/%EC%9C%8C%EB%A6%AC%EC%97%84%20%EB%B2%84%ED%8B%80%EB%9F%AC%20%EC%98%88%EC%9D%B4%EC%B8%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Programmatically extracted existing polity UUID 08c06b79-58de-508a-9ace-2948baa9e9e6; no new geometry. Historical activity association, not personal location throughout period."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly approved registration; no A waitlist",
+    "production_screen": "Current 2616 canonical identities, EN/KO/common alias no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9C%8C%EB%A6%AC%EC%97%84%20%EB%B2%84%ED%8B%80%EB%9F%AC%20%EC%98%88%EC%9D%B4%EC%B8%A0",
+    "source_review": "2026-12-25 indexed institutional/academic pages and exact-title indexed NamuWiki mirrors reviewed; no PHFC or UI acceptance claim."
+  }
+}

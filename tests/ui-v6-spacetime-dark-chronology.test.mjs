@@ -46,7 +46,7 @@ test("UI V6 adds full-width era boundary presentation without altering the era m
 
 test("UI V6 uses deep graphite chronology field and chronographic hierarchy", () => {
   const css = read("atlas-person-spacetime-monumental-canvas.css");
-  assert.match(css, /--spacetime-ink: #121518/);
+  assert.match(css, /--spacetime-ink: #14232c/);
   assert.match(css, /\.spacetime-canvas \{/);
   assert.match(css, /\.spacetime-century-line\.is-major/);
   assert.match(css, /--spacetime-chronograph/);

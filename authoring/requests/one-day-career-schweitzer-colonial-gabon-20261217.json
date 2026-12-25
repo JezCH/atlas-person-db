@@ -1,0 +1,93 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:one-day-career:schweitzer-colonial-gabon:20261217:v1",
+  "person": {
+    "canonical_name_en": "Albert Schweitzer",
+    "display_name_ko": "알베르트 슈바이처",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Gabon under French rule",
+    "display_name_ko": "프랑스령 가봉",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Physician and medical missionary",
+    "role_code": "physician_and_medical_missionary",
+    "role_display_name_ko": "의사·의료 선교사",
+    "start_year": 1924,
+    "end_year": 1958,
+    "start_month": null,
+    "start_day": null,
+    "end_month": 11,
+    "end_day": 27,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Returned to Lambaréné in 1924 after European internment and expanded the hospital, with intermittent trips to Europe. Record representative medical phase under colonial administration through the transition to autonomous Gabon on 28 November 1958, not uninterrupted physical presence. The first 1913–1917 hospital phase is distinct and should be bound to the same exact polity UUID after it exists. No sovereign status claimed for French Gabon."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of African Christian Biography — Schweitzer, Albert (B)",
+      "canonical_url": "https://dacb.org/stories/gabon/schweitzer1-albert/",
+      "citation_text": "Medical mission in Gabon began 1913; interned in Europe from 1917, returned to Lambaréné in 1924 and worked there until death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Schweitzer, Albert",
+      "canonical_url": "https://www.deutsche-biographie.de/pnd11861214X.html",
+      "citation_text": "Documents the hospital work and interim European visits to fundraise, distinct from Nobel lecture."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oermann, Albert Schweitzer: A Biography — The Last Years",
+      "canonical_url": "https://doi.org/10.1093/acprof:oso/9780198784227.003.0009",
+      "citation_text": "Gabon became a republic in 1960, Schweitzer maintained hospital independence and died at Lambaréné on 4 September 1965."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Perpignan — Independence of the Gabonese Republic, 17 August 1960",
+      "canonical_url": "https://mjp.univ-perp.fr/constit/ga1960ind.htm",
+      "citation_text": "Documents autonomous French Community status and transfer of sovereignty in August 1960."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge History of Africa — French black Africa",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-africa/french-black-africa/390AEB37204901DBA97E058F891F819B",
+      "citation_text": "Gabon was a constituent territory of French Equatorial Africa, established 1908–1910."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "알베르트 슈바이처",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%8A%88%EB%B0%94%EC%9D%B4%EC%B2%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Gabon, Gabun, 가봉, Equatorial Africa, 적도 아프리카, French Congo exact catalog searches all returned zero. Gabon was a historically attested constituent colonial territory, distinct from metropolitan France and autonomous/independent Gabon. No geometry, coordinates, sovereignty or boundary data asserted."
+  },
+  "review_context": {
+    "task": "User-authorized one-day Activity correction; add distinct source-supported sustained career without deleting an accurate event",
+    "person_reuse_id": "1d4d0276-7a28-49ff-aecf-0149d4004fb0",
+    "relationship_to_original": "Preserve existing exact event Activity and UUID, reuse existing Person UUID. New career activity, not a duplicate Person or replacement of event.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
+  }
+}
