@@ -199,7 +199,8 @@ try{
    const reading=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),labels=[...m.querySelectorAll(".spacetime-track-label")],over=m.querySelector("#spacetimeNameOverflow"),mini=m.querySelector("#spacetimeMinimapPanel");return {labels:labels.map(l=>({size:parseFloat(getComputedStyle(l).fontSize),height:l.getBoundingClientRect().height,width:l.clientWidth,scroll:l.scrollWidth})),overflowOrder:Number(getComputedStyle(over).order),miniOrder:Number(getComputedStyle(mini).order),overflowSummary:getComputedStyle(over.querySelector("summary")).minHeight}})()');
    assert.ok(reading.labels.length>0 && reading.labels.every(l=>l.size>=14&&l.height>=21&&l.scroll<=l.width+1),'Full readable label geometry '+width+' '+JSON.stringify(reading));
    if(width<=412)assert.ok(reading.overflowOrder<reading.miniOrder&&parseFloat(reading.overflowSummary)>=44,'Dense names must precede minimap');
-   const captions=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),names=[...m.querySelectorAll(".spacetime-track-label")],polities=[...m.querySelectorAll(".spacetime-activity-glyph")],overlap=(a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top};return {cross:polities.reduce((n,p)=>n+names.filter(a=>overlap(a,p)).length,0),within:polities.reduce((n,p,i)=>n+polities.slice(i+1).filter(q=>overlap(p,q)).length,0)}})()');
+   const captionProbe='(()=>{const m=document.querySelector("#personSpacetimeMount"),names=[...m.querySelectorAll(".spacetime-track-label")],polities=[...m.querySelectorAll(".spacetime-activity-glyph")],overlap=(a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top};return {cross:polities.reduce((n,p)=>n+names.filter(a=>overlap(a,p)).length,0),within:polities.reduce((n,p,i)=>n+polities.slice(i+1).filter(q=>overlap(p,q)).length,0)}})()';
+   const captions=await ev(captionProbe);
    assert.equal(captions.cross,0,'Political captions must not cover names '+width);
    assert.equal(captions.within,0,'Political captions must not cover each other '+width);
    if(width<=412){
@@ -216,6 +217,22 @@ try{
    assert.ok(await ev('document.querySelector(".spacetime-precision-legend").open && document.querySelector(".spacetime-precision-content").textContent.includes("실제 이동 경로가 아닙니다")'));
    const legendImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
+   // The user-reported collision occurs even at the maximum 1500% zoom.
+   if(width<=412){
+    for(let step=0;step<12;step++){
+     const before=await ev('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)');
+     if(before===1500)break;
+     await ev('document.querySelector("#spacetimeCameraZoomIn").click()');
+     await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+before);
+    }
+    assert.equal(await ev('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)'),1500);
+    await ev('document.querySelector("#spacetimeFocusPerson").click()');
+    await wait('!!document.querySelector(".spacetime-track-label.is-selected")');
+    const dense=await ev(captionProbe);
+    assert.equal(dense.cross+dense.within,0,'No caption collision at 1500% on '+width);
+    const maxImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(out,'spacetime-max-'+width+'.png'),Buffer.from(maxImage.data,'base64'));
+   }
    const jump=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),r=m.querySelector("#spacetimeRegionJump"),top=s.scrollTop,zoom=m.querySelector(".spacetime-frame").dataset.spacetimeZoom;r.value="americas";r.dispatchEvent(new Event("change",{bubbles:true}));const band=m.querySelector(".is-macro [data-spacetime-band=americas]"),canvas=s.querySelector(".spacetime-canvas"),expected=Math.max(0,Math.min(s.scrollWidth-s.clientWidth,parseFloat(band.style.left)+parseFloat(band.style.width)/2-(s.clientWidth-canvas.offsetLeft)/2));return {topPreserved:s.scrollTop===top,zoomPreserved:m.querySelector(".spacetime-frame").dataset.spacetimeZoom===zoom,offsetError:Math.abs(expected-s.scrollLeft),optionCount:r.options.length}})()');
    assert.ok(jump.topPreserved&&jump.zoomPreserved&&jump.offsetError<=2&&jump.optionCount>40,'Geographic jump must pan existing camera '+JSON.stringify(jump));
    if(width<=412){
