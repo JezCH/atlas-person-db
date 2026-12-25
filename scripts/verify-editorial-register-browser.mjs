@@ -185,7 +185,17 @@ try{
    assert.equal(world.selected,uid(7));
    assert.ok(world.scrollWidth>=world.viewport&&world.bodyWidth<=width+2,'Spacetime page overflow '+width);
    assert.notEqual(world.legend,"none",'Precision disclosure unavailable');
-   if(width===390)assert.ok(world.zoomHeight>=44,'Mobile zoom control target');
+   if(width===390){
+    assert.ok(world.zoomHeight>=44,'Mobile zoom control target');
+    const responsive=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),p=m.querySelector(".spacetime-meanwhile"),n=m.querySelector(".spacetime-panel-links");return {canvasHeight:s.clientHeight,viewportHeight:innerHeight,canvasBeforePanel:!!(s.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING),canvasCount:m.querySelectorAll(".spacetime-scroll").length,inspectorCount:m.querySelectorAll(".spacetime-sticky-inspector").length,targets:[...n.querySelectorAll("button")].map(b=>b.getBoundingClientRect().height)}})()');
+    assert.ok(responsive.canvasHeight>=responsive.viewportHeight*.65,'Canvas must use most of the mobile height');
+    assert.ok(responsive.canvasBeforePanel && responsive.canvasCount===1 && responsive.inspectorCount===1,'One shared canvas before secondary panels');
+    assert.ok(responsive.targets.length===4 && responsive.targets.every(h=>h>=44),'Panel shortcuts have touch targets');
+    await ev('document.querySelector("[data-spacetime-panel-target=inspector]").click()');
+    assert.ok(await ev('document.activeElement.classList.contains("spacetime-sticky-inspector")'),'Inspector shortcut reaches existing panel');
+    await ev('document.querySelector("[data-spacetime-panel-target=canvas]").click()');
+    assert.ok(await ev('document.activeElement.classList.contains("spacetime-scroll")'),'Return reaches same canvas');
+   }
    assert.ok(world.eraGradient.includes("187, 164, 122"),'Missing editorial era line');
    evidence.push({width,world});
    const worldImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});

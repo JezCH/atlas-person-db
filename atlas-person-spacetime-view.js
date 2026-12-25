@@ -2141,24 +2141,8 @@
           <span id="spacetimeMeanwhileYearError" class="spacetime-year-jump-error" role="alert"></span>
         </form>
       </div>
-      <details class="spacetime-precision-legend">
-        <summary>표시 기준</summary>
-        <div class="spacetime-precision-content"><strong>공간 배치 정밀도</strong><span><i class="is-place"></i>장소</span><span><i class="is-subregion"></i>하위 권역 범위</span><span><i class="is-macroregion"></i>광역 권역 범위</span><small>점선은 배치 정밀도 범위이며 실제 이동 경로가 아닙니다.</small></div>
-      </details>
     </section>
     ${renderSearchResults(searchItems, needle)}
-    <section class="spacetime-status-row">
-      <span class="spacetime-status-primary"><b>${visibleTracks.length}</b> ${needle ? "검색" : "전체"} 인물</span>
-      <span class="spacetime-status-primary"><b>${compiled.unresolvedPosition.length}</b> 위치 미확정</span>
-      <span class="spacetime-status-primary"><b>${escapeHtml(cameraZoomLabel())}</b> 줌</span>
-      <details class="spacetime-status-more">
-        <summary>상태 더보기</summary>
-        <div class="spacetime-status-more-content">
-          <span><b>${primarySegmentCount}</b> 전체 주 위치 구간</span><span><b>${counterpartyCount}</b> 전체 상대 정치체 제외</span><span><b>${compiled.unresolvedChronology.length}</b> 전체 연대 미확정</span><span><b id="spacetimeDomPersonCount">0</b> 화면 내 인물 요소</span><span><b id="spacetimeDomSegmentCount">0</b> 화면 내 활동 구간 요소</span><span><b id="spacetimeDomLabelCount">0</b> 이름 표시</span><span><b id="spacetimeDeferredLabelCount">0</b> 이름 표시 보류</span><span><b>${escapeHtml(timeAxis.stage_label)}</b> 시간축</span><span><b>${escapeHtml(spaceHeader.stage_label)}</b> 공간축</span><span><b>${escapeHtml(lod.representationStage(lodWeights))}</b> 세부 표현 수준</span>${(compiled.unresolvedPosition.length || compiled.partitioned.relation_review.length) ? '<span class="spacetime-integrity-status"><b>!</b> 근거 없는 위치는 자동 추정하지 않습니다.</span>' : ""}
-        </div>
-      </details>
-    </section>
-    ${renderMeanwhile(meanwhileSummary, meanwhileRegionCode, meanwhilePolityId)}
     <div class="spacetime-workspace">
     <section class="spacetime-frame card${responsive.mobile ? " is-mobile-presentation" : ""}" data-spacetime-visual="chronology-v6" data-spacetime-presentation="${responsive.mobile ? "mobile" : "desktop"}" data-spacetime-space-stage="${escapeHtml(spaceHeader.stage)}" data-spacetime-zoom="${Math.round(cameraZoom * 100)}" data-spacetime-overview="${cameraZoom <= CAMERA_DEFAULT_ZOOM ? "true" : "false"}" style="--spacetime-axis-width:${responsive.axisWidth}px;--spacetime-header-height:${responsive.headerHeight}px;--spacetime-era-axis-width:${responsive.eraAxisWidth}px;--spacetime-year-axis-width:${responsive.axisWidth - responsive.eraAxisWidth}px"><div class="spacetime-scroll" tabindex="0" aria-label="역사 시간과 검토된 정치체 권역에 따른 인물 활동 궤적 및 등록 인물 밀도 분포">
       <div class="spacetime-sticky-corner"><span>시대</span><span>연도<small>${escapeHtml(timeAxis.stage_label)}</small></span></div>
@@ -2194,6 +2178,7 @@
       </div>
     </section>
     <aside class="spacetime-sidecar">
+      <nav class="spacetime-panel-links" aria-label="시공간 탐색 도구"><button type="button" data-spacetime-panel-target="canvas">표로</button><button type="button" data-spacetime-panel-target="minimap">전체 위치</button><button type="button" data-spacetime-panel-target="inspector">인물 정보</button><button type="button" data-spacetime-panel-target="meanwhile">동시대</button></nav>
       ${renderMinimap()}
       <details id="spacetimeNameOverflow" class="spacetime-name-overflow"${overflowDisclosureWasOpen ? " open" : ""} hidden>
         <summary>표에 다 담지 못한 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 전체 이름 보기</summary>
@@ -2203,10 +2188,35 @@
       ${renderStickyInspector(selectedTrack, navigationItems.length)}
     </aside>
     </div>
+    <section class="spacetime-status-row">
+      <span class="spacetime-status-primary"><b>${visibleTracks.length}</b> ${needle ? "검색" : "전체"} 인물</span>
+      <span class="spacetime-status-primary"><b>${compiled.unresolvedPosition.length}</b> 위치 미확정</span>
+      <span class="spacetime-status-primary"><b>${escapeHtml(cameraZoomLabel())}</b> 줌</span>
+      <details class="spacetime-status-more">
+        <summary>상태 더보기</summary>
+        <div class="spacetime-status-more-content">
+          <span><b>${primarySegmentCount}</b> 전체 주 위치 구간</span><span><b>${counterpartyCount}</b> 전체 상대 정치체 제외</span><span><b>${compiled.unresolvedChronology.length}</b> 전체 연대 미확정</span><span><b id="spacetimeDomPersonCount">0</b> 화면 내 인물 요소</span><span><b id="spacetimeDomSegmentCount">0</b> 화면 내 활동 구간 요소</span><span><b id="spacetimeDomLabelCount">0</b> 이름 표시</span><span><b id="spacetimeDeferredLabelCount">0</b> 이름 표시 보류</span><span><b>${escapeHtml(timeAxis.stage_label)}</b> 시간축</span><span><b>${escapeHtml(spaceHeader.stage_label)}</b> 공간축</span><span><b>${escapeHtml(lod.representationStage(lodWeights))}</b> 세부 표현 수준</span>${(compiled.unresolvedPosition.length || compiled.partitioned.relation_review.length) ? '<span class="spacetime-integrity-status"><b>!</b> 근거 없는 위치는 자동 추정하지 않습니다.</span>' : ""}
+        </div>
+      </details>
+      <details class="spacetime-precision-legend">
+        <summary>표시 기준</summary>
+        <div class="spacetime-precision-content"><strong>공간 배치 정밀도</strong><span><i class="is-place"></i>장소</span><span><i class="is-subregion"></i>하위 권역 범위</span><span><i class="is-macroregion"></i>광역 권역 범위</span><small>점선은 배치 정밀도 범위이며 실제 이동 경로가 아닙니다.</small></div>
+      </details>
+    </section>
+    ${renderMeanwhile(meanwhileSummary, meanwhileRegionCode, meanwhilePolityId)}
     <section class="spacetime-unresolved-grid"><article class="card"><div class="spacetime-unresolved-head"><div><p class="eyebrow">공간 배치 검토</p><h3>위치 미확정</h3></div><strong>${compiled.unresolvedPosition.length}</strong></div><p>검토된 정치체 권역·장소 기능으로 가로 위치를 확정할 수 없어 좌표를 만들지 않은 활동입니다.</p>${unresolvedRows(compiled.unresolvedPosition)}</article><article class="card"><div class="spacetime-unresolved-head"><div><p class="eyebrow">연대 검토</p><h3>연대 미확정</h3></div><strong>${compiled.unresolvedChronology.length}</strong></div><p>활동 시작·종료 연도를 둘 다 확정할 수 없는 경우 세로축에 임의 기간을 만들지 않습니다.</p>${unresolvedRows(compiled.unresolvedChronology)}</article></section>`;
 
     bindCameraViewport(mount, projection, navigationItems);
     const scroll = mount.querySelector(".spacetime-scroll");
+    // These shortcuts navigate the same mounted panels on every viewport.
+    const panelTargets = { canvas: ".spacetime-scroll", minimap: "#spacetimeMinimapSurface", inspector: ".spacetime-sticky-inspector", meanwhile: ".spacetime-meanwhile" };
+    mount.querySelectorAll("[data-spacetime-panel-target]").forEach((button) => button.addEventListener("click", () => {
+      const target = mount.querySelector(panelTargets[button.dataset.spacetimePanelTarget]);
+      if (!target) return;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+      target.focus({ preventScroll: true });
+    }));
     if (pendingActivityFocus) {
       const requested = pendingActivityFocus;
       pendingActivityFocus = null;

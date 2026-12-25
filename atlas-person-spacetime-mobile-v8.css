@@ -232,9 +232,12 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-scroll {
-    height: 55vh;
-    min-height: 410px;
-    max-height: 560px;
+    /* A useful canvas, not a fixed half-screen preview. The smaller fallback
+     * handles browsers without dynamic viewport units. */
+    height: clamp(240px, calc(100vh - 220px), 920px);
+    height: clamp(240px, calc(100dvh - 220px), 920px);
+    min-height: 240px;
+    max-height: none;
   }
 
   /* Macroregion first. Subregion returns above overview zoom through existing LOD. */
@@ -248,8 +251,8 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band strong {
-    font-size: 9.5px;
-    letter-spacing: .045em;
+    font-size: 11px;
+    letter-spacing: .02em;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band small {
@@ -304,6 +307,10 @@
   }
 
   /* Sidecar hierarchy: minimap before inspector, selection expands inspector. */
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-panel-links {
+    order: 0;
+    grid-column: 1 / -1;
+  }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-sidecar {
     position: relative;
     top: auto;
@@ -360,8 +367,9 @@
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-inspector-actions button {
     min-width: 0;
-    height: 30px;
-    font-size: 9px;
+    min-height: 44px;
+    height: auto;
+    font-size: 12px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-selection-evidence-list {
@@ -386,11 +394,6 @@
 }
 
 @media (max-width: 560px) {
-  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-scroll {
-    height: 53vh;
-    min-height: 390px;
-  }
-
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-surface {
     height: 80px;
   }
@@ -409,17 +412,12 @@
     grid-template-columns: 30px 44px minmax(48px,1fr) 44px minmax(44px,auto);
   }
 
-  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-scroll {
-    height: 52vh;
-    min-height: 380px;
-  }
-
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-surface {
     height: 76px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-inspector-actions button {
-    font-size: 8.5px;
+    font-size: 12px;
   }
 }
 
@@ -453,4 +451,42 @@
     color: #eee4d0; font-size: 13px; font-weight: 720; cursor: pointer;
   }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions button:focus-visible { outline: 2px solid #e4c98b; outline-offset: 2px; }
+}
+
+/* Shared canvas-first shortcuts: one DOM and one set of handlers, responsive grid only. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-panel-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  grid-column: 1 / -1;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-panel-links button {
+  min-height: 44px;
+  min-width: 0;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--atlas-text-secondary);
+  background: transparent;
+  border: 1px solid var(--atlas-material-hairline-soft);
+  cursor: pointer;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-panel-links button:focus-visible {
+  outline: 2px solid var(--atlas-focus-ring);
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-panel-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-status-row > .spacetime-status-primary,
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-status-more > summary {
+    font-size: 12px;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-status-more > summary {
+    min-height: 44px;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-legend {
+    flex: 1 0 100%;
+  }
 }
