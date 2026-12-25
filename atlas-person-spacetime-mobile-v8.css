@@ -498,6 +498,9 @@
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-panel {
   min-width: 0; order: 1; border-bottom: 1px solid var(--atlas-material-hairline-soft);
 }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-panel:not([open]) > .spacetime-minimap {
+  display: none;
+}
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-panel > summary {
   min-height: 44px; padding: 12px 6px; box-sizing: border-box;
   cursor: pointer; font-size: 13px; color: var(--atlas-text-secondary);
