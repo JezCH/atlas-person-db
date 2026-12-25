@@ -15,11 +15,11 @@
     position: sticky;
     top: var(--person-table-sticky-top, 0px);
     z-index: 40;
-    background-color: var(--atlas-canvas);
+    background-color: var(--atlas-canvas-deep);
   }
 
   #personDomainRoot .person-card-grid.person-table-grid.person-monumental-register > .person-table-head .person-table-head-cell {
     /* Opaque cells prevent scrolled names from showing through. */
-    background-color: var(--atlas-canvas);
+    background-color: var(--atlas-canvas-deep);
   }
 }
