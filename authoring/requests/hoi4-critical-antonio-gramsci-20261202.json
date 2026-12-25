@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-antonio-gramsci-20261202:v1",
+  "person": {
+    "canonical_name_en": "Antonio Gramsci",
+    "display_name_ko": "안토니오 그람시",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Italy",
+    "display_name_ko": "이탈리아 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Political theorist",
+    "role_display_name_ko": "정치사상가",
+    "start_year": 1929,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1935,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Antonio Gramsci (1891–1937) wrote the Prison Notebooks in 1929–1935 during incarceration under the Fascist government. Their analyses of hegemony, intellectuals, consent, civil society and political organization became enduring contributions to political and cultural theory. This is the documented intellectual activity interval, not a government or party leadership tenure. Representative culture domain is consistent with the existing Karl Marx intellectual-activity classification."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanford Encyclopedia of Philosophy — Antonio Gramsci",
+      "canonical_url": "https://plato.stanford.edu/entries/gramsci/",
+      "citation_text": "Scholarly synthesis identifies Gramsci's life dates and Prison Notebooks written 1929–1935, including hegemony and political/cultural theory."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Casa Museo Antonio Gramsci — Biography",
+      "canonical_url": "https://www.casamuseogramsci.it/en/antonio-gramsci-eng/biography/",
+      "citation_text": "Museum biography records the commencement of the notebooks in February 1929 and death on 27 April 1937."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "안토니오 그람시",
+      "url": "https://namu.wiki/w/%EC%95%88%ED%86%A0%EB%8B%88%EC%98%A4%20%EA%B7%B8%EB%9E%8C%EC%8B%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse current Production polity ID and existing spatial disposition. No new coordinates or geometry inferred."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical coverage gap review, second batch; individual consistency rationale: Karl Marx is registered as culture; Gramsci's distinctive theory of cultural hegemony and political domination cannot be represented by Marx's identity.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2,324 live canonical Person identities and registered names; no match for candidate identity after spelling/alias review.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding identity; not used as a historical authority",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%88%ED%86%A0%EB%8B%88%EC%98%A4%20%EA%B7%B8%EB%9E%8C%EC%8B%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-shivaji-20261211:v1",
+  "person": {
+    "canonical_name_en": "Shivaji",
+    "display_name_ko": "시바지",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Maratha Empire",
+    "display_name_ko": "마라타 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "reign",
+    "role": "Chhatrapati",
+    "role_display_name_ko": "차트라파티",
+    "start_year": 1674,
+    "end_year": 1680,
+    "notes": "Coronation as Maratha sovereign in 1674 until death in 1680; no disputed birth year asserted.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Shivaji — southasia.ucla.edu",
+      "canonical_url": "https://southasia.ucla.edu/history-politics/mughals-and-medieval/shivaji-and-the-marathas/",
+      "citation_text": "Coronation as Maratha sovereign in 1674 until death in 1680; no disputed birth year asserted."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "시바지 본슬레",
+      "url": "https://namu.wiki/w/%EC%8B%9C%EB%B0%94%EC%A7%80%20%EB%B3%B8%EC%8A%AC%EB%A0%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical polity identity Maratha Empire supported by cited activity sources; explicit spatial hold pending reviewed geographic binding; no invented geometry."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%8B%9C%EB%B0%94%EC%A7%80%20%EB%B3%B8%EC%8A%AC%EB%A0%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

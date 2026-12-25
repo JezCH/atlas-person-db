@@ -1,0 +1,71 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:lie:representative:v1",
+  "person": {
+    "canonical_name_en": "Sophus Lie",
+    "display_name_ko": "소푸스 리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician",
+    "role_display_name_ko": "수학자",
+    "start_year": 1888,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1893,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1842–1899; collaborated with Friedrich Engel at Leipzig on three-volume Theorie der Transformationsgruppen, published 1888–1893; major foundation of Lie group theory."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Sophus Lie",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lie/",
+      "citation_text": "Records Leipzig appointment, Engel collaboration and three-volume publication 1888–1893."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed Korean name, full Marius Sophus Lie and Lie group searches yielded 리 군 and 리(인명), not an independent exact Person page.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-khorloogiin-choibalsan-20261203:v1",
+  "person": {
+    "canonical_name_en": "Khorloogiin Choibalsan",
+    "display_name_ko": "허를러깅 처이발상",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Mongolia",
+    "display_name_ko": "몽골",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "eeb89f37-a16b-4690-81e5-da910e829ee6"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1939,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1952,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Choibalsan governed the Mongolian People's Republic as premier from 1939 until death in 1952, including Stalinist repression and one-party consolidation. Reuse existing Mongolia state identity: 1992 constitutional transition did not create a different international state. Mongolian People's Republic is historical state-form context; formal temporal designation remains separate. Not Bogd Khanate."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Museum of Mongolia — exhibition on Marshal Kh. Choibalsan",
+      "canonical_url": "https://www.nationalmuseum.mn/index.php?ex=21&hall=7&p=exhibitions&tab=temporary",
+      "citation_text": "Official museum chronology explicitly establishes premiership of the MPR, 1939–1952."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Mongolian Military Museum — Marshall Choibalsan Khorloo",
+      "canonical_url": "https://artsandculture.google.com/asset/marshall-choibalsan-khorloo/MwF3lcBjXGwHbA?hl=en",
+      "citation_text": "Museum identifies premiership from 1939 until death in 1952."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "허를러깅 처이발상",
+      "url": "https://namu.wiki/w/%ED%97%88%EB%A5%BC%EB%9F%AC%EA%B9%85%20%EC%B2%98%EC%9D%B4%EB%B0%9C%EC%83%81"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing polity; no new spatial facts."
+  },
+  "review_context": {
+    "task": "User-authorized strict HOI4 historical gap registration",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-03 bounded Production Person search absent; polity catalog alternative stems checked.",
+    "namuwiki_evidence_method": "Exact indexed mirror Person title/identity verified",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%97%88%EB%A5%BC%EB%9F%AC%EA%B9%85%20%EC%B2%98%EC%9D%B4%EB%B0%9C%EC%83%81",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03",
+    "source_revalidation": "2026-12-03 exact public source search results rechecked; primary/academic links substituted where needed. No change to existing canonical Source asserted."
+  }
+}

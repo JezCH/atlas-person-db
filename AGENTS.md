@@ -21,7 +21,19 @@ This file is an entry point, not a second source of project policy.
 2. Work on the smallest relevant touch set.
 3. Run focused checks and respect required preflight/approval gates.
 4. Record a durable checkpoint with results, caveats, and exact resume point.
-5. Stop after completing the requested work unit unless explicitly asked to process more.
+5. Stop after completing the requested work unit unless explicitly asked to process more. The existing scheduled ATLAS 프로젝트 총괄 (including Run now) has standing explicit multi-unit authorization under WORK_EXECUTION.md; for it, a completed unit is a checkpoint, not a stop instruction.
 
 ## Automation-specific constraint
 GitHub issue dispatch, tests, and status checks are not proof of an AI execution trigger. Never claim a Codex Cloud or ChatGPT Work agent was automatically launched unless an actual supported integration was invoked and its run was verified. Do not use unofficial ChatGPT UI scripting, credential sharing, or a ChatGPT Plus subscription as an API key.
+
+## On-demand agent capability kit
+- For an exact code symbol or defect, first use `node scripts/atlas-agent-context.mjs --query 'symbol'` in the checkout; its file hits, imports and symbols are lexical hints, not final evidence. Read returned source before editing.
+- Load only a matching repository skill: `skills/atlas-code-intelligence/SKILL.md`, `skills/atlas-polity-identity/SKILL.md`, or `skills/atlas-experience-reuse/SKILL.md`. These supplement rather than override `WORK_EXECUTION.md`.
+- `agent-memory/lessons.v1.json` contains concise merged-fix precedents only. It is not a live task queue, evidence of current Production state, or permission to mutate. Do not start whole-repo scanning or new model calls just to populate memory.
+
+## Scoped capability expansion
+- For a specific module, run `node scripts/atlas-agent-dependency-map.mjs --path scripts/exact-file.mjs` to see static literal importers and candidate tests. This is not a JS call graph or Runtime/Supabase proof.
+- Select matching specialist skills only: `skills/atlas-temporal-evidence/SKILL.md`, `skills/atlas-person-identity/SKILL.md`, or `skills/atlas-source-provenance/SKILL.md`; they never authorize canonical writes.
+
+## Optional experience review
+- For merged code fixes only, `node scripts/atlas-agent-lesson-suggest.mjs --pr NUMBER` creates a read-only candidate JSON for human inspection. Do not auto-promote into `agent-memory/lessons.v1.json` or run this on every unrelated PR.

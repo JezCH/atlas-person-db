@@ -36,7 +36,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Supreme Ruler based at Omsk. Source endpoints differ: resignation decree 4 January versus detention 15 January 1920; retain year-level 1918-1920 only. Not a Russian emperor or ruler of the Soviet government."
+    "notes": "Supreme Ruler based at Omsk. Source endpoints differ: resignation decree 4 January versus detention 15 January 1920; retain year-level 1918-1920 only. Not a Russian emperor or ruler of the Soviet government. The Omsk anti-Bolshevik government was a rival actual political authority during the civil war, not the Soviet government."
   },
   "sources": [
     {
@@ -50,6 +50,12 @@
       "title": "Alexander Kolchak: identity and documented death",
       "canonical_url": "https://en.wikipedia.org/wiki/Alexander_Kolchak",
       "citation_text": "Identity corroboration and deceased status; death year 1920."
+    },
+    {
+      "source_type": "government_reference",
+      "title": "U.S. Department of State — Foreign Relations of the United States, 1919, Russia, list of documents",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1919Russia/papers",
+      "citation_text": "Contemporaneous diplomatic record distinguishes the Omsk government and Kolchak's Supreme Ruler claim from the Soviet authorities and other regional governments."
     }
   ],
   "external_references": {
@@ -62,15 +68,15 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "evidence": "Reviewed historical political context and source-backed command location; current exact live query Russia did not return Russian State or South Russia. Canonical protected name/alias/tombstone resolver is required before any create or reuse. Spatial remains reviewed_hold; no inferred geometry or unverified Place binding."
   },
   "review_context": {
-    "registration_state": "NEEDS_PREFLIGHT",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
     "production_access": false,
     "source_review_only": true,
     "namuwiki_method": "Independent exact Person article verified by external index/mirror, with same-person full name and historical context. Origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%BD%9C%EC%B0%A8%ED%81%AC",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim.",
+    "apply_gate": "Original 2026-10-20 user-selected cohort; 2026-12-25 user requests completion of unapplied PRs. Public identity screen excludes exact English-name matches, and the original Antonov request is already applied and deliberately not replayed. Apply only after current canonical protected preflight and CI; preserve all specific historical approval and safety gates.",
     "review_checkpoint": "https://github.com/JezCH/atlas-person-db/issues/1374#issuecomment-6270116498",
     "authorization": "User 2026-10-20 KST approved all four, including Antonov; draft only under standing no-Production restriction."
   }

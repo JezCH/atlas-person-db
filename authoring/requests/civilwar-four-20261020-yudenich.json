@@ -36,7 +36,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Northwestern Army campaign against Petrograd in 1919; NOT the Allied Northern Region government. Russian State is nominal White political affiliation, not sovereign control of Estonia or Petrograd. Institutional archival catalogue gives life dates 1862-1933; reject inconsistent mirror infobox 1851 birth."
+    "notes": "Northwestern Army campaign against Petrograd in 1919; NOT the Allied Northern Region government. Russian State is nominal White political affiliation, not sovereign control of Estonia or Petrograd. Institutional archival catalogue gives life dates 1862-1933; reject inconsistent mirror infobox 1851 birth. Kolchak recognized Yudenich as commander-in-chief in the northwest in June 1919. Retain the 1919 campaign as the representative activity, rather than inferring sovereignty over Estonia."
   },
   "sources": [
     {
@@ -50,6 +50,12 @@
       "title": "Nikolai Yudenich: identity and documented death",
       "canonical_url": "https://en.wikipedia.org/wiki/Nikolai_Yudenich",
       "citation_text": "Identity corroboration and deceased status; death year 1933."
+    },
+    {
+      "source_type": "academic_reference",
+      "title": "Tigran Martirosyan — Yudenich, Nikolaĭ Nikolayevich, 1914-1918-online (2023)",
+      "canonical_url": "https://encyclopedia.1914-1918-online.net/article/yudenich-nikolai-nikolayevich-1-1/",
+      "citation_text": "Confirms Yudenich's 1919 appointment by Kolchak, Northwestern Army command and autumn campaign; the selected campaign year does not extend to formal army dissolution in January 1920."
     }
   ],
   "external_references": {
@@ -62,15 +68,15 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "evidence": "Reviewed historical political context and source-backed command location; current exact live query Russia did not return Russian State or South Russia. Canonical protected name/alias/tombstone resolver is required before any create or reuse. Spatial remains reviewed_hold; no inferred geometry or unverified Place binding."
   },
   "review_context": {
-    "registration_state": "NEEDS_PREFLIGHT",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
     "production_access": false,
     "source_review_only": true,
     "namuwiki_method": "Independent exact Person article verified by external index/mirror, with same-person full name and historical context. Origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%9D%B4%20%EC%9C%A0%EB%8D%B0%EB%8B%88%EC%B9%98",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim.",
+    "apply_gate": "Original 2026-10-20 user-selected cohort; 2026-12-25 user requests completion of unapplied PRs. Public identity screen excludes exact English-name matches, and the original Antonov request is already applied and deliberately not replayed. Apply only after current canonical protected preflight and CI; preserve all specific historical approval and safety gates.",
     "review_checkpoint": "https://github.com/JezCH/atlas-person-db/issues/1374#issuecomment-6270116498",
     "authorization": "User 2026-10-20 KST approved all four, including Antonov; draft only under standing no-Production restriction."
   }

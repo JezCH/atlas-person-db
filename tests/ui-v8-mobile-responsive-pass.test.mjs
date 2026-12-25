@@ -7,7 +7,7 @@ const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "
 test("UI V8 loads the static mobile hierarchy layer after Person Chronicle Detail", () => {
   const html = read("index.html");
   const detail = html.indexOf("atlas-person-chronicle-detail.css?v=20261008-detail-lux2-chronicle-v1");
-  const mobile = html.indexOf("atlas-ui-mobile-v8.css?v=20261010-vis3-05t-d-appbar-microtype-v1");
+  const mobile = html.indexOf("atlas-ui-mobile-v8.css?v=20261117-vis3-05t-mobile-caption-v1");
   assert.ok(detail >= 0);
   assert.ok(mobile > detail);
   assert.match(html, /atlas-main-authority-nav\.js\?v=[a-z0-9-]+/);
@@ -54,10 +54,13 @@ test("UI P4 leaves compact Person Register geometry to one canonical mobile owne
   assert.match(view, /person-register-count/);
 });
 
-test("UI V8 keeps Detail rich on mobile while centering the portrait-first hero", () => {
+test("UI V8 keeps real portraits ahead of identity, but absent portraits yield to historical facts", () => {
   const css = read("atlas-ui-mobile-v8.css");
+  const chronicle = read("atlas-person-chronicle-detail.css");
 
-  assert.match(css, /Detail: portrait first, identity second, then editorial chronology/);
+  assert.ok(css.includes("A real portrait leads; the existing Chronicle no-portrait rule"));
+  assert.ok(chronicle.includes(".person-detail-portrait:not(.has-portrait)"));
+  assert.match(chronicle, /\.person-detail-portrait:not\(\.has-portrait\)\s*\{[\s\S]*?order: 2;/);
   assert.match(css, /#personMainDetail\.person-main-detail \{[\s\S]*?width: calc\(100vw - 8px\)/);
   assert.match(css, /\.person-chronicle-hero \.person-detail-portrait \{\n    width: min\(248px, 70vw\)/);
   assert.match(css, /\.person-chronicle-identity \{\n    text-align: center;/);

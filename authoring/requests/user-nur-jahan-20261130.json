@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-nur-jahan-20261130:representative:v1",
+  "person": {
+    "canonical_name_en": "Nur Jahan",
+    "display_name_ko": "누르 자한",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Mughal Empire",
+    "display_name_ko": "무굴 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "d4fc6a78-5076-453e-b2cd-8f21de07604e"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "general_activity",
+    "role": "Empress consort and de facto political authority",
+    "role_display_name_ko": "황후·실질적 국정 운영자",
+    "start_year": 1622,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_year": 1627,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Nur Jahan (Mihrunissa / Mehr-un-Nissa, Noor Jahan, 1577–1645), wife of Jahangir from 1611. Representative period of intensified delegated political authority following her father's death in 1622 until Jahangir's death in 1627, not an independent imperial reign or a precisely dated formal regency. The approximate start represents a gradual transition; earlier influence is not denied. Contemporary coinage and farmans document imperial prerogatives shared with her."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ellison Banks Findly — Nur Jahan: Empress of Mughal India, Prologue",
+      "canonical_url": "https://academic.oup.com/book/47976/chapter-abstract/422337050",
+      "citation_text": "Oxford University Press biography documents the 1611 marriage, loss of political power after Jahangir's death in 1627, and death in 1645."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "S. Tandon — Nur Jahan in Tazkiras, University of Delhi",
+      "canonical_url": "https://journals.du.ac.in/humsoc/pdf/TANDON%20Nur%20Jahan.pdf",
+      "citation_text": "Discusses the delegation of imperial powers especially after Itmad-ud-Daulah's death in 1622, including coinage and farmans."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "INFLIBNET — Jahangir and Shahjahan: Policies and their Achievements",
+      "canonical_url": "https://ebooks.inflibnet.ac.in/icp01/chapter/jahangir-shahjahan-policies-and-their-achievements/",
+      "citation_text": "Distinguishes the earlier 1611–1622 phase of influence from the later phase, documenting coins in her name and shared imperial orders."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Lalbhai Dalpatbhai Museum — Lesser known Mughal Portraits and Coins",
+      "canonical_url": "https://ldmuseum.co.in/lesser-known-mughal-portraits-coins.php",
+      "citation_text": "Museum collection includes coinage of Jahangir bearing Nur Jahan's name."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-30",
+      "document_title": "누르 자한",
+      "url": "https://namu.wiki/w/%EB%88%84%EB%A5%B4%20%EC%9E%90%ED%95%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse existing Mughal Empire polity and its established placement. No new polity, invented place or coordinate."
+  },
+  "review_context": {
+    "task": "User explicitly approved Nur Jahan registration on 2026-11-30. John von Neumann existing and untouched. Jahangir not approved.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity census 2300; no matching English or Korean variants for Nur Jahan.",
+    "namuwiki_evidence_method": "Indexed independent mirror document title review",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EB%88%84%EB%A5%B4%20%EC%9E%90%ED%95%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-30"
+  }
+}

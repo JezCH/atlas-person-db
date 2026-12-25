@@ -1,0 +1,96 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:five-historical-state-country-names:2026-12-05:v1",
+  "release_order": 3032,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "designation_pr": 3029,
+    "production_apply": 47495231665,
+    "artifact": 15921904833,
+    "baseline_digest": "sha256:d2e8735cf5aff52dde058b73e59b99427052f7ad2bb32fa16c8f0179ce8d49ac",
+    "readback": "Protected #3029 run 47495231665 committed=true/replay=false, artifact 15921904833, baseline sha256:d2e8735cf5aff52dde058b73e59b99427052f7ad2bb32fa16c8f0179ce8d49ac. Actual downloaded Python comparison with 15922420763: all 2837 Activity rows and catalogs exactly equal, 4517 Activity-source links unchanged; five temporal state_form rows added separately. Public 19 original Activities all with correct labels: Hanover 2 electorate/4 kingdom; Saxony 3 electorate/3 kingdom; Savoy 1 county/1 duchy; Apulia 1 county/2 duchy; Negros 1 provisional/1 cantonal republic. Actual full current catalog checked no collision with proposed EN/KO names. Neutral labels identify existing country/state identities only, not claim continuity into later modern states or fixed borders. Norman Apulia avoids conflating general geographic Apulia or later Sicily. Savoy designation upper bound is modeled coverage, not a claim of dissolution. Preserve original canonical keys, UUIDs, designations, sources, dates, and geometry. No other mutations."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-0-en",
+      "polity_id": "15236151-3a4c-4e08-acab-bbf0f51f96eb",
+      "locale": "en",
+      "expected_name": "Kingdom of Hanover",
+      "replacement_name": "Hanover"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-0-ko",
+      "polity_id": "15236151-3a4c-4e08-acab-bbf0f51f96eb",
+      "locale": "ko",
+      "expected_name": "하노버 왕국",
+      "replacement_name": "하노버"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-1-en",
+      "polity_id": "be139c7d-f43c-4bf6-8542-9a372d64c06d",
+      "locale": "en",
+      "expected_name": "Kingdom of Saxony",
+      "replacement_name": "Saxony"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-1-ko",
+      "polity_id": "be139c7d-f43c-4bf6-8542-9a372d64c06d",
+      "locale": "ko",
+      "expected_name": "작센 왕국",
+      "replacement_name": "작센"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-2-en",
+      "polity_id": "f48c1835-d324-4b02-9e41-efb4a70d9e26",
+      "locale": "en",
+      "expected_name": "Duchy of Savoy",
+      "replacement_name": "Savoy"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-2-ko",
+      "polity_id": "f48c1835-d324-4b02-9e41-efb4a70d9e26",
+      "locale": "ko",
+      "expected_name": "사보이 공국",
+      "replacement_name": "사보이"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-3-en",
+      "polity_id": "b030c005-1c9c-56fa-9d7e-1ce0a0da66bf",
+      "locale": "en",
+      "expected_name": "Duchy of Apulia and Calabria",
+      "replacement_name": "Norman Apulia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-3-ko",
+      "polity_id": "b030c005-1c9c-56fa-9d7e-1ce0a0da66bf",
+      "locale": "ko",
+      "expected_name": "아풀리아와 칼라브리아 공국",
+      "replacement_name": "노르만 아풀리아"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-4-en",
+      "polity_id": "94a4b95a-437a-4359-bff2-3c560c3f30b0",
+      "locale": "en",
+      "expected_name": "Cantonal Republic of Negros",
+      "replacement_name": "Negros"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "country-name-4-ko",
+      "polity_id": "94a4b95a-437a-4359-bff2-3c560c3f30b0",
+      "locale": "ko",
+      "expected_name": "네그로스 칸톤 공화국",
+      "replacement_name": "네그로스"
+    }
+  ]
+}

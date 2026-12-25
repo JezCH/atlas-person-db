@@ -77,5 +77,20 @@
     "strict_prepare": "4/4 passed after Antonov primary relation correction; no DB calls",
     "existing_focused_regression": "26/26 passed",
     "production": "not accessed"
+  },
+  "reconciliation_20261225": {
+    "antonov": {
+      "person_id": "19884451-1d93-46a0-8e22-33832d535d23",
+      "activity_id": "31e6caf1-d767-48ae-9af1-4a5fd9ac6cdb",
+      "status": "ALREADY_PRESENT_RUNTIME_VERIFIED",
+      "notes": "Existing main manifest preserved; exclude from this PR's apply set."
+    },
+    "remaining": [
+      "Anton Denikin",
+      "Alexander Kolchak",
+      "Nikolai Yudenich"
+    ],
+    "status": "CURRENT_PROTECTED_PREFLIGHT_REQUIRED",
+    "identity_projection_count": 2626
   }
 }

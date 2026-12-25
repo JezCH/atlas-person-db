@@ -1,0 +1,252 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_italy_modern_state_continuity_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_SAME_COUNTRY_STATE_FORM_RELINK",
+  "release_order": 2984,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first whole-polity normalization #1895; preserve previously locked medieval/Napoleonic separation (#1940).",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47328868462/artifacts/15838746200",
+    "baseline_digest": "sha256:79954c139924042753a678a09c3d7d380937486dcccfe2bb56657dc2d890c609",
+    "sources": [
+      "https://comunicazione.camera.it/eventi/80-costituente/il-referendum-istituzionale",
+      "https://www.senato.it/CESUS/2026/2giugno/",
+      "https://blogs.loc.gov/law/2013/05/the-italian-legislature-and-legislative-process-a-recent-institution-in-an-ancient-legal-system/",
+      "https://archivio.quirinale.it/aspr/presidente/biografia/alcide-de-gasperi",
+      "https://www.treccani.it/enciclopedia/vittorio-emanuele-ii-re-d-italia_%28Enciclopedia-dei-ragazzi%29/",
+      "https://storia.camera.it/organi/prima-sottocommissione-costituente",
+      "https://www.treccani.it/enciclopedia/giuseppe-garibaldi/"
+    ],
+    "decision": "The 1861 Kingdom and post-1946 Italian Republic are state forms of modern Italy, notwithstanding regime change and wartime territorial settlement. Preserve the existing kingdom UUID reserved by prior verified three-way split #1940 for the modern state; medieval and Napoleonic kingdoms remain independent. Relink only the two republican original Activities of Togliatti and De Gasperi, retaining all 5 source pairs, exact day boundaries, role/relation/notes and UUIDs; add state-form designations. Garibaldi's 1848–1867 own-side Risorgimento activity spans pre-state national movement and state formation; original context and source are untouched pending appropriate context modeling. No deletion/rename until external references and authoring lifecycle preserved. Year-level state-form boundary preserves ambiguity within 1946 rather than pretending referendum date equals formal transition day."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "italy-togliatti-same-country",
+      "activity_id": "2ecda4fa-2dd8-4f46-afa8-76904aa5b913",
+      "baseline_before": {
+        "person_id": "d6cb27c2-e219-4805-9a03-1eabb7ce5a3d",
+        "role_id": "e267f6f9-4f3f-4843-8596-5f55742617d7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "2ecda4fa-2dd8-4f46-afa8-76904aa5b913",
+        "person_id": "d6cb27c2-e219-4805-9a03-1eabb7ce5a3d",
+        "role_id": "e267f6f9-4f3f-4843-8596-5f55742617d7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": 1946,
+          "month": 7,
+          "day": 19,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1948,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "italy-de-gasperi-same-country",
+      "activity_id": "0eeaa84c-a07a-402d-bd88-22aefd1be3af",
+      "baseline_before": {
+        "person_id": "af27db83-7da7-4778-b7d3-b7ccd1352888",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1953,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7",
+        "source_count": 3
+      },
+      "after": {
+        "activity_id": "0eeaa84c-a07a-402d-bd88-22aefd1be3af",
+        "person_id": "af27db83-7da7-4778-b7d3-b7ccd1352888",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1953,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1946,
+          "month": 7,
+          "day": 13,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1953,
+          "month": 8,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "italy-state-form-15a95162-75b9-4b86-9394-5e9a6cc54a17",
+      "exact_before": {
+        "designation_absent_id": "15a95162-75b9-4b86-9394-5e9a6cc54a17"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "15a95162-75b9-4b86-9394-5e9a6cc54a17",
+          "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+          "designation_type": "state_form",
+          "valid_from_year": 1861,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1946,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Modern kingdom proclaimed 17 March 1861; monarchy replaced following the 1946 institutional referendum. Year boundaries avoid conflating referendum with the formal succession of institutional acts. Distinct medieval and Napoleonic kingdoms excluded."
+        },
+        "names": [
+          {
+            "id": "fa5b036f-a9a6-46c9-b038-24c85f92d792",
+            "polity_designation_id": "15a95162-75b9-4b86-9394-5e9a6cc54a17",
+            "locale": "en",
+            "name": "Kingdom of Italy",
+            "is_preferred": true
+          },
+          {
+            "id": "7cc5c8e6-b017-4f59-9335-87aaf7ab9269",
+            "polity_designation_id": "15a95162-75b9-4b86-9394-5e9a6cc54a17",
+            "locale": "ko",
+            "name": "이탈리아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "15a95162-75b9-4b86-9394-5e9a6cc54a17",
+            "source_id": "a56ba889-f922-4c2e-bf97-c504364d20c0",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/vittorio-emanuele-ii-re-d-italia_%28Enciclopedia-dei-ragazzi%29/"
+          },
+          {
+            "polity_designation_id": "15a95162-75b9-4b86-9394-5e9a6cc54a17",
+            "source_id": "d62d7c95-faf7-411d-a1a6-4ecf7970cf50",
+            "source_locator_key": "https://archivio.quirinale.it/aspr/presidente/biografia/alcide-de-gasperi"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "italy-state-form-8fa98a22-2477-4b8f-88e5-76ab261ac001",
+      "exact_before": {
+        "designation_absent_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+          "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+          "designation_type": "state_form",
+          "valid_from_year": 1946,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Republican state form established following the June 1946 referendum; constitution effective January 1948. Ongoing state form, no invented end date."
+        },
+        "names": [
+          {
+            "id": "2fa55662-675d-41ec-afc2-e1247c00b7bb",
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "locale": "en",
+            "name": "Italian Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "9b44fb12-259b-458a-807c-e7cff62b5915",
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "locale": "ko",
+            "name": "이탈리아 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "source_id": "d62d7c95-faf7-411d-a1a6-4ecf7970cf50",
+            "source_locator_key": "https://archivio.quirinale.it/aspr/presidente/biografia/alcide-de-gasperi"
+          },
+          {
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "source_id": "95054ea7-67f6-4b65-81d9-ff68777c5c82",
+            "source_locator_key": "https://storia.camera.it/organi/prima-sottocommissione-costituente"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "existing_activity_source_pairs_preserved": 5,
+    "designation_additions": 2,
+    "designation_source_links": 4,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

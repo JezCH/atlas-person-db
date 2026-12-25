@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_italy_national_unification_context_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_ITALY_UNIFICATION_ACTIVITY_CONTEXT_RELINK",
+  "release_order": 3015,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first normalization #1895",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47486589815/artifacts/15918523586",
+    "baseline_digest": "sha256:c6642f4004910c5dc90a60a0e299e1b9eb849aba74d5e1daee76622230963e2b",
+    "sources": [
+      "https://www.treccani.it/enciclopedia/giuseppe-garibaldi/"
+    ],
+    "decision": "Country-first #1895. Exact protected Baseline A 15918523586: generic Italy has one activity, Garibaldi 1848–1867, role Revolutionary and military leader, relation active_in, explicit notes national-unification leadership without sovereign rule. The existing Risorgimento UUID has his separate 1860 Commander of Expedition of the Thousand activity using the very same normalized Treccani source UUID 477bcc50-2c82-43af-84d4-3c9c8d9c3ba5 and locator. Treccani explicitly describes his 1848 return, unification campaigns and 1867 attempt on Rome. This is a historical political movement context, not a sovereign state activity before 1861. Relink the broad activity to the existing movement, do not merge the two original activities or split their dates, preserve exact role/relation/notes and source. Both movement and generic Italy share identical static Europe/Italy placement, no functions/overrides; actual full compiler verification after relink required. Modern Kingdom survivor 88921412… preserves all 13 original activities and Kingdom/Republic designations. No generic Italy retirement or modern name change in this phase; separately evaluate zero references and retired-name routing. Remove only already-retired Italian Republic's obsolete static binding after #3012 committed and independent public 404, with no change to surviving mappings. Medieval, Napoleonic Italy, other states, P14 untouched."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "italy-garibaldi-risorgimento-context",
+      "activity_id": "a569cbe1-5f6d-41f8-a673-7b630881ac9a",
+      "baseline_before": {
+        "person_id": "4755388b-6d6d-40d7-9ab6-9bf3bf28f1c9",
+        "polity_id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7",
+        "role_id": "df96dea7-e0c8-4173-ad5e-0bb00caabfe5",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1848,
+        "activity_end": 1867,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "4755388b-6d6d-40d7-9ab6-9bf3bf28f1c9",
+        "polity_id": "677ffc52-fe61-4207-a12c-b24b57aa1cf1",
+        "role_id": "df96dea7-e0c8-4173-ad5e-0bb00caabfe5",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1848,
+        "activity_end": 1867,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "a569cbe1-5f6d-41f8-a673-7b630881ac9a",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1848,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 1,
+    "designation_additions": 0,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

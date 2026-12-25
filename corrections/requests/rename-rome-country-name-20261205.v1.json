@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:rome-country-name:2026-12-05:v1",
+  "release_order": 3003,
+  "evidence": {
+    "user_direction": "Current country-first normalization #1895; user requested continuing entire polity cleanup.",
+    "relink_pr": 2999,
+    "retirement_pr": 3002,
+    "retirement_production_run": 47455281096,
+    "artifact": 15904357668,
+    "baseline_digest": "sha256:b3ce5a3bd51f79e95d9765aed79abd00a6db5bbe2c20e26325853fa65c92e741",
+    "readback": "Protected retirement committed=true, replay=false; exact Spartacus opposition context relation and timestamp preserved. Old Republic UUID ea997325-953a-5c95-b5ea-3c34b47ceb56 public 404; survivor 5d9a6186-bbe6-5d1a-ba93-02190ae4c417 public 200, 62 distinct original Activities, five direct sources including pending-records.json. 16 explicit Republic labels, 43 explicit Empire labels, three unresolved transition-year labels (Maecenas, Livy, Vitruvius, all approximate year-only -27). Search Rome returns only existing survivor.",
+    "boundary_decision": "Use historically neutral country-level Rome/로마 for the three ambiguous transition-year activities through the existing canonical fallback, without fabricating day precision or choosing a state-form. Preserve explicit Roman Republic and Roman Empire designations for the other 59 Activities and all underlying historical data. This is not a new temporal classification; ambiguous points remain null for designation. Preserve 395 east/west separation and all other Roman identities. No geography or Activity/source mutation.",
+    "dependency": "Retain existing canonical key Roman Empire, UUID, names in historical designations, all Sources and retirement redirect. Verify all 62 activities, exact three neutral fallbacks, both historical labels and old-name search after apply."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "rome-country-name-en",
+      "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "locale": "en",
+      "expected_name": "Roman Empire",
+      "replacement_name": "Rome"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "rome-country-name-ko",
+      "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "locale": "ko",
+      "expected_name": "로마 제국",
+      "replacement_name": "로마"
+    }
+  ]
+}

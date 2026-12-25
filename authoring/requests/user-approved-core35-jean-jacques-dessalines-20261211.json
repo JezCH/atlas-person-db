@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-jean-jacques-dessalines-20261211:v1",
+  "person": {
+    "canonical_name_en": "Jean-Jacques Dessalines",
+    "display_name_ko": "장자크 데살린",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "First Empire of Haiti",
+    "display_name_ko": "아이티 제1제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "reign",
+    "role": "Emperor",
+    "role_display_name_ko": "황제",
+    "start_year": 1804,
+    "end_year": 1806,
+    "notes": "Independent Haiti in 1804; imperial rule later that year to death in 1806; year precision does not equate January governorship with accession.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Jean-Jacques Dessalines — archives.bpl.org",
+      "canonical_url": "https://archives.bpl.org/agents/people/1188",
+      "citation_text": "Independent Haiti in 1804; imperial rule later that year to death in 1806; year precision does not equate January governorship with accession."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Jean-Jacques Dessalines — www.haitidocs.org",
+      "canonical_url": "https://www.haitidocs.org/doc/ht-lois-actes-dessalines-1804-1806",
+      "citation_text": "Independent Haiti in 1804; imperial rule later that year to death in 1806; year precision does not equate January governorship with accession."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Jean-Jacques Dessalines — www.haiti-reference.info",
+      "canonical_url": "https://www.haiti-reference.info/pages/plan/histoire-et-societe/documents-historiques/constitutions/imperiale-1805-texte/",
+      "citation_text": "Independent Haiti in 1804; imperial rule later that year to death in 1806; year precision does not equate January governorship with accession."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "장 자크 데살린",
+      "url": "https://namu.wiki/w/%EC%9E%A5%20%EC%9E%90%ED%81%AC%20%EB%8D%B0%EC%82%B4%EB%A6%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical polity identity First Empire of Haiti supported by cited activity sources; explicit spatial hold pending reviewed geographic binding; no invented geometry."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9E%A5%20%EC%9E%90%ED%81%AC%20%EB%8D%B0%EC%82%B4%EB%A6%B0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

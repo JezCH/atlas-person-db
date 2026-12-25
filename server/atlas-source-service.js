@@ -40,6 +40,15 @@ function optionalYear(value) {
   return year;
 }
 
+function validPublicationDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  if (year === 0 || month < 1 || month > 12 || day < 1) return false;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return day <= days[month - 1];
+}
+
 function optionalJson(value, code) {
   if (value == null) return null;
   if (typeof value !== "object" || Array.isArray(value)) throw new Error(code);
@@ -56,7 +65,7 @@ function normalizeBibliographicSource(raw, { requireKeyWithoutUrl = true } = {})
   const citationText = text(raw?.citation_text) || title;
   const publicationDate = text(raw?.publication_date) || null;
   const publicationYear = optionalYear(raw?.publication_year);
-  if (publicationDate && !/^\d{4}-\d{2}-\d{2}$/.test(publicationDate)) throw new Error("SOURCE_PUBLICATION_DATE_INVALID");
+  if (publicationDate && !validPublicationDate(publicationDate)) throw new Error("SOURCE_PUBLICATION_DATE_INVALID");
   return Object.freeze({
     source_key:sourceKey,
     source_type:sourceType,
@@ -82,7 +91,19 @@ async function lockKeys(client, keys) {
   }
 }
 
-async function createSource(client, raw, { lock = true, keyCollision = "replay" } = {}) {
+// An exact URL identifies a bibliographic location, not an interchangeable
+// historical assertion. Reviewed Human Authoring opts into evidence parity so
+// URL reuse can never silently replace a new Activity's claimed title/citation.
+function assertExactSourceUrlEvidence(current, requested) {
+  if (current?.source_type !== requested?.source_type ||
+      current?.title !== requested?.title ||
+      current?.citation_text !== requested?.citation_text) {
+    throw new Error("SOURCE_CANONICAL_URL_ASSERTION_COLLISION_REVIEW_REQUIRED");
+  }
+}
+
+async function createSource(client, raw, { lock = true, keyCollision = "replay", urlReuseEvidence = "legacy" } = {}) {
+  if (!["legacy", "exact"].includes(urlReuseEvidence)) throw new Error("SOURCE_URL_REUSE_EVIDENCE_MODE_INVALID");
   const source = normalizeBibliographicSource(raw);
   if (lock) await lockKeys(client, [
     `atlas-source:key:${source.source_key}`,
@@ -91,7 +112,7 @@ async function createSource(client, raw, { lock = true, keyCollision = "replay" 
 
   if (source.canonical_url) {
     const byUrl = await client.query(`
-      select id::text,source_key
+      select id::text,source_key,source_type,title,citation_text
         from atlas_v2.sources
        where canonical_url=$1
        order by id
@@ -99,6 +120,7 @@ async function createSource(client, raw, { lock = true, keyCollision = "replay" 
        for update`, [source.canonical_url]);
     if (byUrl.rows.length > 1) throw new Error("SOURCE_CANONICAL_URL_AMBIGUOUS_REVIEW_REQUIRED");
     if (byUrl.rows.length === 1) {
+      if (urlReuseEvidence === "exact") assertExactSourceUrlEvidence(byUrl.rows[0], source);
       return Object.freeze({ entity:"source", id:String(byUrl.rows[0].id).toLowerCase(), source_key:String(byUrl.rows[0].source_key), replay:true });
     }
   }
@@ -192,6 +214,7 @@ module.exports = Object.freeze({
   generatedSourceKey,
   normalizeBibliographicSource,
   createSource,
+  assertExactSourceUrlEvidence,
   insertExactSource,
   rewriteSourceCitation
 });

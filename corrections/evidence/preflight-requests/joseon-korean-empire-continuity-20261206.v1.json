@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3075,
+  "head_sha": "64196ef8a9e0032c5d2d919ab2be2898e4919304",
+  "plan_path": "corrections/plans/polity-joseon-korean-empire-continuity-20261206.v1.json",
+  "batch_id": "country_first_joseon_korean_empire_20261206_v1",
+  "activity_ids": [
+    "55668008-066e-441f-b55e-e86d3315cad2",
+    "f020cfaf-459f-491a-833a-a5dcded729b3",
+    "4b9acb54-f5f5-4410-a064-42b6bf974043"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 2,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 3,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 2,
+    "designation_names": 4,
+    "designation_sources": 5,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

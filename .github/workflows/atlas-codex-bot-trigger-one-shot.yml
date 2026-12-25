@@ -1,0 +1,14 @@
+name: ATLAS Codex archived one-shot dispatcher
+
+# Historical pilot completed. Manual inspection only; never invokes a model.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  archived:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Archived pilot. See docs/ATLAS_CODEX_PATCH_RELAY_V1.md. No model dispatched.'

@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:li-shizhen:representative:v1",
+  "person": {
+    "canonical_name_en": "Li Shizhen",
+    "display_name_ko": "이시진",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Ming Dynasty",
+    "display_name_ko": "명나라",
+    "existing_id": "756460ea-0f77-519e-9e91-43dfb694926a",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physician and pharmacologist",
+    "role_display_name_ko": "의학자·본초학자",
+    "start_year": 1578,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1578,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1518–1593; first completed draft of Bencao gangmu in 1578 in Ming China; later revisions and posthumous printing distinguished."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UNESCO Memory of the World — Ben Cao Gang Mu",
+      "canonical_url": "https://www.unesco.org/en/memory-world/ben-cao-gang-mu-bencaogangmu-compendium-materia-medica?hub=1081",
+      "citation_text": "Identifies first draft completed in 1578 under Ming."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Library of Congress — Ben cao gang mu",
+      "canonical_url": "https://www.loc.gov/resource/gdcwdl.wdl_13551/?sp=1",
+      "citation_text": "National Library of China resource identifies author lifespan and first draft date."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed 이시진, 李時珍, 이시전, 본초강목 searches yielded independent book article 본초강목 and related mentions, not independent exact Person page.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

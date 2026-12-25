@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-70-20261213:diponegoro-java-war-1825-1830:v1",
+  "person": {
+    "canonical_name_en": "Diponegoro",
+    "display_name_ko": "디포네고로",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Diponegoro's Javanese resistance",
+    "display_name_ko": "디포네고로의 자바 저항세력",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "general_activity",
+    "role": "Leader of the Java War anti-colonial resistance",
+    "role_display_name_ko": "자바 전쟁 반식민 저항 지도자",
+    "start_year": 1825,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1830,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Diponegoro (Dipanegara, 1785–1855), a Yogyakarta prince who led the Java War resistance coalition against Dutch colonial rule 1825–1830. The descriptive actor name represents the documented independent resistance coalition, not a claimed modern nation-state, the official Yogyakarta sultanate as a whole, a new sovereign kingdom, or service to the Dutch colonial administration. End of this leadership phase is capture in 1830, not death in exile in 1855. Year-level boundaries only."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UNESCO Memory of the World — Babad Diponegoro or Autobiographical Chronicle of Prince Diponegoro (1785–1855)",
+      "canonical_url": "https://www.unesco.org/en/memory-world/babad-diponegoro-or-autobiographical-chronicle-prince-diponegoro-1785-1855-javanese-nobleman",
+      "citation_text": "International archival register identifies the historical Yogyakarta prince, life dates, and his personal autobiographical record written in exile."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Archives of Indonesia — Babad Diponegoro",
+      "canonical_url": "https://mow.anri.go.id/warisan-dokumenter/dunia/detail/babad-diponegoro-or-autobiographical-chronicle-of-prince-diponegoro-1785-1855-a-javanese-nobleman-indonesian-national-hero-and-pan-islamist",
+      "citation_text": "National archive identifies Diponegoro as the leader of the Java War resistance against Dutch colonial rule in 1825–1830."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Journal of Asian Studies — Prince Diponegoro: Progenitor of Indonesian Nationalism",
+      "canonical_url": "https://www.cambridge.org/core/journals/journal-of-asian-studies/article/abs/prince-diponegoro-progenitor-of-indonesian-nationalism/037AE3854988443C63CA4C56BE35C0F2",
+      "citation_text": "Historical scholarship identifies Diponegoro as leader of the 1825–1830 native rebellion against the Dutch and distinguishes the coalition from the formal colonial government."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Memorial of the Korean Provisional Government — Indonesian independence movement history",
+      "canonical_url": "https://www.nmkpg.go.kr/webzine/story/cn.do?rid=326",
+      "citation_text": "Historical account establishes the 1825 uprising led by Diponegoro, broad support among Javanese peasants, nobility and Muslim leaders, and termination of the main struggle in 1830."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-24",
+      "document_title": "디파느가라",
+      "url": "https://namu.wiki/w/%EB%94%94%ED%8C%8C%EB%8A%90%EA%B0%80%EB%9D%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Fresh current live polity queries Diponegoro, Dipanegara, Javanese, Java War, 자바 and resistance showed no matching existing actor; approved country-first rule prioritizes actual distinct indigenous resistance actors for such historical leadership, consistent with existing Lenca resistance and Cửu Chân resistance. Descriptive actor name, not asserted official state name. No invented territorial geometry or place-function UUID."
+  },
+  "review_context": {
+    "user_authorization": "#3117 explicit selected 70 registration; not a generic candidate",
+    "production_screen": "Current 2612-person canonical identity projection checked English/Javanese/Korean variants, no same-person match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%94%94%ED%8C%8C%EB%8A%90%EA%B0%80%EB%9D%BC",
+    "apply_gate": "Protected duplicate/tombstone and source preflight; atomic authoring; exact public readback; no PHFC or visual acceptance claim."
+  }
+}

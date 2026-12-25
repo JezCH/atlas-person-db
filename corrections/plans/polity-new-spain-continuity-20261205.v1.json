@@ -1,0 +1,221 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_new_spain_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_NEW_SPAIN_COLONIAL_ADMINISTRATION_CONTINUITY_RELINK",
+  "release_order": 3005,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first whole-population normalization #1895; preserve colonial identity rather than merge into independent Mexico or mainland Spain.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47455281096/artifacts/15904357668",
+    "baseline_digest": "sha256:b3ce5a3bd51f79e95d9765aed79abd00a6db5bbe2c20e26325853fa65c92e741",
+    "sources": [
+      "https://www.mcu.es/ccbae/es/consulta_aut/registro.cmd?control=BAA20170208204",
+      "https://www.nps.gov/coro/learn/historyculture/antonio-de-mendoza.htm",
+      "https://www.loc.gov/item/2007574373/",
+      "https://www.worldhistory.org/article/2017/colonial-government-in-the-spanish-empire/",
+      "https://www.worldhistory.org/image/16081/viceroyalty-of-new-spain-c-1800/"
+    ],
+    "decision": "Cortés's documented 1522–1528 governorship and the later 1535 viceregal administration refer to successive Spanish colonial administrations of New Spain, not independent sovereignty or a new unrelated polity. Preserve distinct governor/viceroy/intellectual roles and all dates and provenance. Keep the Viceroyalty UUID with two existing Activities and retain historical state-form labels: early attested 1522–1534 phase New Spain, 1535–1821 Viceroyalty (year-level display boundaries, not exact dates or fixed boundaries). Do not merge independent Mexico, Spain, Aztec polity or other colonies. Latest protected baseline artifact downloaded and exact Cortés row and source checked against fresh public detail; both current polities have no direct sources/governance in public detail. Both UUIDs have reviewed americas/mesoamerica static placement and no override or PlaceFunction. Exact full-interval before/after UI model+compiler checks required. After relink, verify all three Activities and guarded zero-external-reference retirement of old UUID, then neutral preferred name New Spain/누에바에스파냐, preserve historical alias and clean stale spatial binding. No physical deletion in this phase."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "new-spain-continuity-3f6c64f3-6541-4319-8a8b-c82500413237",
+      "activity_id": "3f6c64f3-6541-4319-8a8b-c82500413237",
+      "baseline_before": {
+        "person_id": "c586abbe-f30b-41b1-bbdf-895890d56e8e",
+        "role_id": "367a9bb6-0bb3-423d-a68a-baf97cd80375",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1522,
+        "activity_end": 1528,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "bebeab93-987a-4897-adcd-fdfb7d7142c3",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "3f6c64f3-6541-4319-8a8b-c82500413237",
+        "person_id": "c586abbe-f30b-41b1-bbdf-895890d56e8e",
+        "role_id": "367a9bb6-0bb3-423d-a68a-baf97cd80375",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1522,
+        "activity_end": 1528,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1522,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1528,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "new-spain-colonial-end-source",
+      "exact_before": {
+        "source_absent_id": "b3e8153d-7d20-4e29-8135-9d2759dfb1b3"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b3e8153d-7d20-4e29-8135-9d2759dfb1b3",
+          "source_key": "bibliographic:country-continuity-new-spain:20261205",
+          "source_type": "web_bibliographic_reference",
+          "title": "Viceroyalty of New Spain, c. 1800 — World History Encyclopedia",
+          "canonical_url": "https://www.worldhistory.org/image/16081/viceroyalty-of-new-spain-c-1800/",
+          "citation_text": "The description identifies New Spain as a colonial administrative center and records its dissolution in 1821 with the emergence of independent Mexico.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "new-spain-form-ff1e4543-63e4-4cb8-b89c-7321158b9501",
+      "exact_before": {
+        "designation_absent_id": "ff1e4543-63e4-4cb8-b89c-7321158b9501"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "ff1e4543-63e4-4cb8-b89c-7321158b9501",
+          "polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+          "designation_type": "state_form",
+          "valid_from_year": 1522,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1534,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Documented royal governorship and subsequent pre-viceregal colonial administration. 1522 is the supported start of the represented governorship phase, not a claim that the name first appeared in that year."
+        },
+        "names": [
+          {
+            "id": "f02ad5b6-977a-4452-8fd0-dcbe6a1f7901",
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9501",
+            "locale": "en",
+            "name": "New Spain",
+            "is_preferred": true
+          },
+          {
+            "id": "f02ad5b6-977a-4452-8fd0-dcbe6a1f7902",
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9501",
+            "locale": "ko",
+            "name": "누에바에스파냐",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9501",
+            "source_id": "cc473420-5e95-469c-a5eb-8bf4b547c882",
+            "source_locator_key": "https://www.mcu.es/ccbae/es/consulta_aut/registro.cmd?control=BAA20170208204"
+          },
+          {
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9501",
+            "source_id": "b225ab8d-db37-4251-be20-569895a95a70",
+            "source_locator_key": "https://www.nps.gov/coro/learn/historyculture/antonio-de-mendoza.htm"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "new-spain-form-ff1e4543-63e4-4cb8-b89c-7321158b9502",
+      "exact_before": {
+        "designation_absent_id": "ff1e4543-63e4-4cb8-b89c-7321158b9502"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "ff1e4543-63e4-4cb8-b89c-7321158b9502",
+          "polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+          "designation_type": "state_form",
+          "valid_from_year": 1535,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1821,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conventional year-level viceregal administration from the first viceroy in 1535 to colonial dissolution in 1821. No claim of unchanged territory or exact transition day."
+        },
+        "names": [
+          {
+            "id": "f02ad5b6-977a-4452-8fd0-dcbe6a1f7903",
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9502",
+            "locale": "en",
+            "name": "Viceroyalty of New Spain",
+            "is_preferred": true
+          },
+          {
+            "id": "f02ad5b6-977a-4452-8fd0-dcbe6a1f7904",
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9502",
+            "locale": "ko",
+            "name": "누에바에스파냐 부왕령",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9502",
+            "source_id": "b225ab8d-db37-4251-be20-569895a95a70",
+            "source_locator_key": "https://www.nps.gov/coro/learn/historyculture/antonio-de-mendoza.htm"
+          },
+          {
+            "polity_designation_id": "ff1e4543-63e4-4cb8-b89c-7321158b9502",
+            "source_id": "b3e8153d-7d20-4e29-8135-9d2759dfb1b3",
+            "source_locator_key": "https://www.worldhistory.org/image/16081/viceroyalty-of-new-spain-c-1800/"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 1,
+    "designation_additions": 2,
+    "designation_source_links": 4,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

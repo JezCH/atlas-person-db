@@ -12,7 +12,7 @@ test("UI V5 loads Chronicle Detail after the global shell and Person Register", 
   assert.ok(foundation >= 0 && register > foundation);
   assert.ok(detail > register, "Chronicle Detail must override the older detail/table presentation layers");
   assert.match(html, /atlas-person-chronicle-detail\.css\?v=20261008-detail-lux2-chronicle-v1/);
-  assert.match(html, /atlas-person-main\.js\?v=20261003-ui-v5-detail-v1/);
+  assert.match(html, /atlas-person-main\.js\?v=20261119-person-deeplink-domain-v2/);
 });
 
 test("DETAIL-M1 binds Chronicle material to the shared monumental token scale", () => {
@@ -132,11 +132,11 @@ test("DETAIL-M4 preserves the Chronicle disclosure while making evidence metadat
     "person-evidence-facts strong",
     "person-evidence-boundary-meta b"
   ]) assert.ok(evidence.includes(selector),selector);
-  assert.match(evidence,/font-size:\s*9px/);
-  assert.match(evidence,/font-size:\s*10px/);
+  assert.match(evidence,/font-size:\s*10\.5px/);
+  assert.match(evidence,/font-size:\s*12px/);
   assert.match(evidence,/color:\s*var\(--atlas-text-secondary\)/);
   assert.match(evidence,/color:\s*var\(--atlas-text\)/);
-  assert.match(css,/\.person-chronicle-section \.person-source-item small\s*\{\s*color: var\(--atlas-text-secondary\);\s*font-size: 9px;/);
+  assert.match(css,/\.person-chronicle-section \.person-source-item small\s*\{\s*color: var\(--atlas-text-secondary\);\s*font-size: 10\.5px;/);
   assert.match(evidence,/\.person-chronicle-activity \.person-evidence-inspector \{/);
   assert.match(evidence,/\.person-chronicle-activity \.person-evidence-boundaries/);
 });

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -115,8 +116,10 @@ test("Production visual acceptance requires every viewport Person name at 500 an
   assert.match(verifier, /at1500\.zoom === "1500%"/);
   assert.match(verifier, /reviewedDisplayPlaceCount/);
   assert.match(verifier, /semantic\.buildReviewedPlaceGeometry/);
-  assert.match(verifier, /at500\.placeMarkerCount === at500\.reviewedDisplayPlaceCount/);
-  assert.match(verifier, /at1500\.placeMarkerCount === at1500\.reviewedDisplayPlaceCount/);
+  assert.match(verifier, /at500\.placeSourceCount === at500\.reviewedDisplayPlaceCount/);
+  assert.match(verifier, /at1500\.placeSourceCount === at1500\.reviewedDisplayPlaceCount/);
+  assert.match(verifier, /at1500\.placeGlobalOverlap\.count === 0/);
+  assert.match(verifier, /globalPlaceOverlapCode/);
   assert.doesNotMatch(verifier, /EXPECTED_REVIEWED_PLACE_COUNT/);
   assert.doesNotMatch(verifier, /bandContainment\.label_violation_count === 0/);
   assert.match(verifier, /bandContainment\.rail_violation_count === 0/);
@@ -201,4 +204,397 @@ test("final acceptance documentation keeps established stable-world invariants",
   assert.match(doc, /no local region\/time compression/);
   assert.match(doc, /Missing, unknown, future, or unclassified values remain neutral/);
   assert.match(doc, /leftover_artifacts: \[\]/);
+});
+
+test("the selected Person label and its connector share selection state", () => {
+  const view = read("atlas-person-spacetime-view.js");
+  const css = read("atlas-person-spacetime-monumental-canvas.css");
+  assert.ok(view.includes('spacetime-label-connector${personSelected ? " is-selected" : ""}" data-spacetime-person="'));
+  assert.ok(view.includes('data-spacetime-anchor-x='));
+  assert.ok(view.includes('data-spacetime-home-left='));
+  assert.ok(view.includes('spacetime-track-label${personSelected ? " is-selected" : ""}'));
+  assert.match(css, /\.spacetime-label-connector\.is-selected\s*\{[^}]*--spacetime-selection-metal-strong/);
+});
+
+test("changing the selected Person moves the connector accent without moving either line", () => {
+  const source = read("atlas-person-spacetime-view.js");
+  const start = source.indexOf("  function renderLabels(");
+  const end = source.indexOf("  function restoreCameraViewport(", start);
+  assert.ok(start >= 0 && end > start);
+  const context = vm.createContext({ escapeHtml: String, selectedPersonId: "one" });
+  vm.runInContext(source.slice(start, end), context);
+  const tracks = ["one", "two"].map(person_id => ({ track: { person_id, display_name: person_id } }));
+  const labels = { placed: tracks.map(({ track }, i) => ({
+    person_id: track.person_id, region_left: 100 + i * 50,
+    connector: { x1: 5, x2: 22, y1: 35, length: 17 },
+    label_x: 122 + i * 50, label_y: 30, width: 50
+  })) };
+  const render = () => context.renderLabels(tracks, labels, { labels: 0.7 }, "");
+  const lines = (html) => Array.from(html.matchAll(/<i class="spacetime-label-connector( is-selected)?" data-spacetime-person="[^"]+" aria-hidden="true" style="([^"]+)"/g),
+    ([, selected, style]) => [Boolean(selected), style]);
+  assert.deepEqual(lines(render()), [[true, "left:105px;top:35px;width:17px"], [false, "left:155px;top:35px;width:17px"]]);
+  context.selectedPersonId = "two";
+  assert.deepEqual(lines(render()), [[false, "left:105px;top:35px;width:17px"], [true, "left:155px;top:35px;width:17px"]]);
+});
+
+
+test("borrowed full-width Person name stays centered on its historical rail, while home-fit labels retain their preferred side", () => {
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(read("atlas-person-spacetime-label-engine.js"), sandbox);
+  const engine = sandbox.module.exports;
+  const options = {
+    labelHeight:22, charWidth:9.4, cjkCharWidth:14, labelChromeWidth:13,
+    labelWidthSafety:6, maxHorizontalShift:600, borrowHorizontalSpace:true,
+    preserveFullTextWidth:true
+  };
+  const wide = engine.packLabels([{
+    person_id:"wide", text:"알렉산더 대왕", anchor_x:200, anchor_y:44,
+    min_left:180, max_right:220, forced:false
+  }], {width:600,height:150}, options);
+  assert.equal(wide.deferred.length, 0);
+  assert.equal(wide.placed.length, 1);
+  assert.ok(wide.placed[0].width > 40);
+  assert.ok(Math.abs(wide.placed[0].label_x + wide.placed[0].width / 2 - 200) < 0.01,
+    "a borrowed label must span around the owning rail, not start entirely in the next leaf");
+  const short = engine.packLabels([{
+    person_id:"short", text:"A", anchor_x:300, anchor_y:44,
+    min_left:280, max_right:350, forced:false
+  }], {width:600,height:150}, options);
+  assert.equal(short.deferred.length, 0);
+  assert.equal(short.placed.length, 1);
+  assert.ok(short.placed[0].label_x >= 280 && short.placed[0].rect.right <= 350);
+  assert.ok(short.placed[0].label_x > 300, "home-fit labels still start to the right of their rail");
+});
+
+test("cross-band marker marks only labels exceeding their actual source band and follows selection without moving X/Y", () => {
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(read("atlas-person-spacetime-label-engine.js"), sandbox);
+  const engine = sandbox.module.exports;
+  const view = read("atlas-person-spacetime-view.js");
+  const packStart = view.indexOf("  function packTrackLabels(");
+  const packEnd = view.indexOf("  function reasonLabel(", packStart);
+  const renderStart = view.indexOf("  function renderLabels(");
+  const renderEnd = view.indexOf("  function restoreCameraViewport(", renderStart);
+  assert.ok(packStart > 0 && packEnd > packStart && renderStart > 0 && renderEnd > renderStart);
+  const context = vm.createContext({
+    runtime: () => ({labelEngine:engine}), selectedPersonId:"wide",
+    PERSON_NAME_LABEL_PACK_HEIGHT:22, text:(v) => String(v || "").trim(), escapeHtml:String
+  });
+  vm.runInContext(view.slice(packStart, packEnd), context);
+  vm.runInContext(view.slice(renderStart, renderEnd), context);
+  const tracks = [
+    {track:{person_id:"wide",track_id:"w",display_name:"알렉산더 대왕"},
+      x:200, y:44, label_zone_left:180, label_zone_right:220, presentation_band_code:"western-europe"},
+    {track:{person_id:"short",track_id:"s",display_name:"A"},
+      x:300, y:96, label_zone_left:280, label_zone_right:350, presentation_band_code:"western-europe"}
+  ];
+  const pack = context.packTrackLabels(tracks, 150, 600, false);
+  assert.equal(pack.deferred.length, 0);
+  assert.equal(pack.placed.length, 2);
+  const wide = pack.placed.find(label => label.person_id === "wide");
+  const short = pack.placed.find(label => label.person_id === "short");
+  assert.equal(wide.borrowed_from_home_band, true);
+  assert.equal(short.borrowed_from_home_band, false);
+  assert.equal(wide.anchor_x, 200);
+  assert.equal(wide.anchor_y, 44);
+  const html = context.renderLabels(tracks, pack, {labels:1}, "");
+  assert.match(html, /class="spacetime-label-home-anchor is-selected" aria-hidden="true" style="left:200px;top:55px"/);
+  assert.match(html, /data-spacetime-person="wide"[^>]+data-spacetime-label-borrowed="true"/);
+  assert.match(html, /data-spacetime-person="short"[^>]+data-spacetime-label-borrowed="false"/);
+  assert.equal((html.match(/class="spacetime-label-home-anchor/g) || []).length, 1);
+  context.selectedPersonId = "short";
+  const changed = context.renderLabels(tracks, pack, {labels:1}, "");
+  assert.match(changed, /class="spacetime-label-home-anchor" aria-hidden="true" style="left:200px;top:55px"/);
+  assert.doesNotMatch(changed, /class="spacetime-label-home-anchor is-selected"/);
+  const css = read("atlas-person-spacetime-monumental-canvas.css");
+  assert.match(css, /\.spacetime-label-home-anchor\s*\{[^}]*pointer-events: none/);
+  assert.match(css, /\.spacetime-label-home-anchor\.is-selected\s*\{/);
+  const loader = read("atlas-main-authority-nav.js");
+  assert.match(loader, /homeband=20261121-centered-rail-origin-v1/);
+  assert.match(view, /spacetime-label-engine\.js\?v=.*homeband=20261121-centered-rail-origin-v1/);
+});
+
+test("real-Chrome audit checks every borrowed name's home marker against its own Person rail", () => {
+  const script = read("scripts/verify-spacetime-production-visual.mjs");
+  const markerSource = 'const labelAssociationCode = `';
+  const first = script.indexOf(markerSource);
+  const last = script.indexOf('`;', first + markerSource.length);
+  assert.ok(first >= 0 && last > first);
+  const probe = vm.runInNewContext("(" + script.slice(first + markerSource.length, last) + ")");
+  assert.equal(typeof probe, "function");
+
+  const element = (id, coords, borrowed) => ({
+    dataset: borrowed === undefined
+      ? {spacetimePerson:id}
+      : {spacetimePerson:id,spacetimeLabelBorrowed:borrowed ? "true" : "false"},
+    getBoundingClientRect: () => coords
+  });
+  const longLabel = element("long", {left:150,top:200,right:260,bottom:222}, true);
+  const shortLabel = element("short", {left:302,top:240,right:341,bottom:262}, false);
+  const marker = element("long", {left:197.5,top:219.5,right:202.5,bottom:224.5});
+  const longRail = element("long", {left:198,top:180,right:202,bottom:260});
+  const shortRail = element("short", {left:298,top:230,right:302,bottom:300});
+
+  const accepted = probe([longLabel,shortLabel], [marker], [longRail,shortRail]);
+  assert.equal(accepted.label_count, 2);
+  assert.equal(accepted.borrowed_count, 1);
+  assert.equal(accepted.marker_count, 1);
+  assert.equal(accepted.violation_count, 0);
+
+  const displaced = element("long", {left:224,top:219.5,right:229,bottom:224.5});
+  const wrong = probe([longLabel,shortLabel], [displaced], [longRail,shortRail]);
+  assert.ok(wrong.violations.some(v => v.reason === "home_marker_not_on_person_rail"));
+  const missing = probe([longLabel,shortLabel], [], [longRail,shortRail]);
+  assert.ok(missing.violations.some(v => v.reason === "borrowed_name_missing_home_marker"));
+  const orphan = probe([longLabel,shortLabel], [marker,element("short", {left:298,top:259,right:303,bottom:264})], [longRail,shortRail]);
+  assert.ok(orphan.violations.some(v => v.reason === "orphan_home_marker"));
+
+  assert.match(script, /at500\.labelAssociation\.violation_count === 0/);
+  assert.match(script, /at1500\.labelAssociation\.violation_count === 0/);
+  const view = read("atlas-person-spacetime-view.js");
+  assert.match(view, /data-spacetime-person="\$\{escapeHtml\(item\.track\.person_id\)\}"><\/i>/);
+});
+
+test("Inspector rerender restores the same Person and Activity button without scrolling", () => {
+  const source = read("atlas-person-spacetime-view.js");
+  const helperStart = source.indexOf("  function captureRenderFocus(");
+  const helperEnd = source.indexOf("  function horizontalCameraGeometry(", helperStart);
+  assert.ok(helperStart >= 0 && helperEnd > helperStart);
+  const makeButton = (personId, activityId) => ({
+    dataset: { spacetimePerson: personId, spacetimeInspectorActivity: activityId },
+    focus: (options) => calls.push({ personId, activityId, ...options })
+  });
+  const calls = [];
+  const original = makeButton("person-one", "activity-one");
+  const replacement = makeButton("person-one", "activity-one");
+  const mismatchedPerson = makeButton("person-two", "activity-one");
+  let buttons = [original];
+  const mount = { contains: (node) => buttons.includes(node), querySelectorAll: () => buttons };
+  const context = vm.createContext({ document: { activeElement: original } });
+  vm.runInContext(source.slice(helperStart, helperEnd), context);
+  const snapshot = context.captureRenderFocus(mount);
+  buttons = [mismatchedPerson, replacement];
+  assert.equal(context.restoreRenderFocus(mount, snapshot), true);
+  assert.deepEqual(calls, [{ personId: "person-one", activityId: "activity-one", preventScroll: true }]);
+  buttons = [mismatchedPerson];
+  assert.equal(context.restoreRenderFocus(mount, snapshot), false);
+  assert.equal(calls.length, 1);
+});
+
+
+test("canvas Person name, rail and Activity keyboard focus survives rerender by canonical identities", () => {
+  const source = read("atlas-person-spacetime-view.js");
+  const helperStart = source.indexOf("  function captureRenderFocus(");
+  const helperEnd = source.indexOf("  function horizontalCameraGeometry(", helperStart);
+  assert.ok(helperStart >= 0 && helperEnd > helperStart);
+  const calls = [];
+  const cssClass = {label:"spacetime-track-label",rail:"spacetime-track-rail",glyph:"spacetime-activity-glyph"};
+  const element = (kind,personId,activityId = "") => ({
+    id:"",
+    dataset:{spacetimePerson:personId,spacetimeActivity:activityId},
+    classList:{contains:(cls)=>cls===cssClass[kind]},
+    focus:(options)=>calls.push({kind,personId,activityId,preventScroll:options?.preventScroll===true})
+  });
+  const context = vm.createContext({document:{activeElement:null,getElementById:()=>null}});
+  vm.runInContext(source.slice(helperStart, helperEnd), context);
+  for (const kind of ["label","rail","glyph"]) {
+    const active = element(kind,"person-a","activity-a");
+    const replacement = element(kind,"person-a","activity-a");
+    const sameActivityWrongPerson = element(kind,"person-b","activity-a");
+    const samePersonWrongActivity = element(kind,"person-a","activity-b");
+    let nodes = [active];
+    const mount = {
+      contains:(node)=>nodes.includes(node),
+      querySelectorAll:(selector)=>nodes.filter(node=>selector==="."+cssClass[kind])
+    };
+    context.document.activeElement = active;
+    const snapshot = context.captureRenderFocus(mount);
+    assert.equal(snapshot.canvasKind,kind);
+    assert.equal(snapshot.canvasPersonId,"person-a");
+    // A Person label has no Activity identity; rails and glyphs do.
+    // Do not fabricate two DOM labels for one Person in the fixture.
+    nodes = kind === "label" ? [sameActivityWrongPerson,replacement]
+      : [sameActivityWrongPerson,samePersonWrongActivity,replacement];
+    assert.equal(context.restoreRenderFocus(mount,snapshot),true);
+    assert.deepEqual(calls.at(-1),{kind,personId:"person-a",activityId:"activity-a",preventScroll:true});
+    const priorCalls = calls.length;
+    nodes = [sameActivityWrongPerson, ...(kind==="label" ? [] : [samePersonWrongActivity])];
+    assert.equal(context.restoreRenderFocus(mount,snapshot),false,
+      "focus must not jump to another Person or Activity");
+    assert.equal(calls.length,priorCalls);
+  }
+  // A bare historical canvas surface is not a focusable Person control.
+  const inactive = {id:"",dataset:{spacetimePerson:"person-a"},classList:{contains:()=>false}};
+  const mount = {contains:el=>el===inactive};
+  context.document.activeElement = inactive;
+  assert.equal(context.captureRenderFocus(mount),null);
+});
+
+
+test("Production Chrome activates the Person label by Space and checks stable focus identity", () => {
+  const verifier = read("scripts/verify-spacetime-production-visual.mjs");
+  assert.match(verifier, /const labelActivation = \{ key:" ", code:"Space", windowsVirtualKeyCode:32 \}/);
+  assert.match(verifier, /Input\.dispatchKeyEvent", \{ \.\.\.labelActivation, type:"keyDown" \}/);
+  assert.match(verifier, /Input\.dispatchKeyEvent", \{ \.\.\.labelActivation, type:"keyUp" \}/);
+  assert.match(verifier, /selectedLabelFocus === personSelected/);
+  const loader = read("atlas-main-authority-nav.js");
+  const shell = read("index.html");
+  assert.match(loader, /homeband=20261121-centered-rail-origin-v1&canvasfocus=20261121-a11y-v1/);
+  assert.match(shell, /inspector=20261121-activity-focus-v1&canvasfocus=20261121-a11y-v1/);
+});
+
+
+test("spatial uncertainty buttons restore only the same Person and Activity after rerender", () => {
+  const source = read("atlas-person-spacetime-view.js");
+  const start = source.indexOf("  function captureRenderFocus(");
+  const end = source.indexOf("  function horizontalCameraGeometry(", start);
+  assert.ok(start > 0 && end > start);
+  const calls = [];
+  const make = (person, activity) => ({
+    id:"",
+    dataset:{spacetimePerson:person,spacetimeActivity:activity},
+    classList:{contains:(cls)=>cls==="spacetime-spatial-uncertainty"},
+    focus:(options)=>calls.push({person,activity,preventScroll:options?.preventScroll})
+  });
+  const first = make("p1","a1"), replacement = make("p1","a1");
+  const wrongPerson = make("p2","a1"), wrongActivity = make("p1","a2");
+  let available = [first];
+  const mount = {
+    contains:el=>available.includes(el),
+    querySelectorAll:()=>available
+  };
+  const context = vm.createContext({document:{activeElement:first,getElementById:()=>null}});
+  vm.runInContext(source.slice(start,end),context);
+  const snapshot = context.captureRenderFocus(mount);
+  assert.equal(snapshot.canvasKind,"uncertainty");
+  assert.equal(snapshot.canvasPersonId,"p1");
+  assert.equal(snapshot.canvasActivityId,"a1");
+  available = [wrongPerson,wrongActivity,replacement];
+  assert.equal(context.restoreRenderFocus(mount,snapshot),true);
+  assert.deepEqual(calls,[{person:"p1",activity:"a1",preventScroll:true}]);
+  available = [wrongPerson,wrongActivity];
+  assert.equal(context.restoreRenderFocus(mount,snapshot),false);
+  assert.equal(calls.length,1);
+});
+
+test("actual virtualized canvas refresh preserves keyboard focus when a focused label is replaced", () => {
+  const source = read("atlas-person-spacetime-view.js");
+  const helperStart = source.indexOf("  function captureRenderFocus(");
+  const helperEnd = source.indexOf("  function horizontalCameraGeometry(", helperStart);
+  const virtualStart = source.indexOf("  function bindVirtualizedLayers(");
+  const virtualEnd = source.indexOf("  function bindPinchCameraZoom(", virtualStart);
+  assert.ok(helperStart > 0 && helperEnd > helperStart && virtualStart > 0 && virtualEnd > virtualStart);
+  let nodes = [];
+  const focused = [];
+  let scrollHandler = null, queuedFrame = null, replacementCount = 0;
+  const newLabel = () => ({
+    id:"",
+    dataset:{spacetimePerson:"p1"},
+    classList:{contains:(cls)=>cls==="spacetime-track-label"},
+    focus:(options)=>focused.push({person:"p1",preventScroll:options?.preventScroll})
+  });
+  const layers = {
+    "#spacetimeRailLayer":{},
+    "#spacetimeUncertaintyLayer":{},
+    "#spacetimeActivityLayer":{},
+    "#spacetimeLabelLayer":{}
+  };
+  Object.defineProperty(layers["#spacetimeLabelLayer"],"innerHTML",{
+    set:()=>{replacementCount++;nodes = [newLabel()];}
+  });
+  const canvas={contains:()=>false,addEventListener:()=>{},getBoundingClientRect:()=>({left:0,top:0})};
+  const hint={hidden:false};
+  const mount={
+    contains:el=>nodes.includes(el),
+    querySelector:(selector)=>layers[selector]|| (selector===".spacetime-canvas"?canvas:selector==="#spacetimeViewportEmptyHint"?hint:null),
+    querySelectorAll:(selector)=>selector===".spacetime-track-label"?nodes:[]
+  };
+  const scroll={
+    scrollLeft:0,scrollTop:0,clientWidth:600,clientHeight:500,
+    addEventListener:(name,callback)=>{if(name==="scroll")scrollHandler=callback;}
+  };
+  const document={activeElement:null,getElementById:()=>null};
+  const context=vm.createContext({
+    document,
+    runtime:()=>({performance:{
+      viewportWorldRect:()=>({visible_left:scroll.scrollLeft,visible_top:scroll.scrollTop,visible_width:600,visible_height:500}),
+      cullTrackSegments:()=>[]
+    }}),
+    selectedPersonId:null, selectedActivityId:null,
+    visibleRailLabelItems:()=>[{person_id:"p1"}],
+    packTrackLabels:()=>({placed:[],deferred:[]}),
+    renderOverflowNameList:()=>({count:0,person_ids:[],html:""}),
+    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>"",renderActivityGlyphs:()=>"",
+    cameraInsets:()=>({}),
+    requestAnimationFrame:(fn)=>{queuedFrame=fn;return 1;}
+  });
+  vm.runInContext(source.slice(helperStart,helperEnd),context);
+  vm.runInContext(source.slice(virtualStart,virtualEnd),context);
+  const state={
+    visibleTracks:[],projectedTracks:[],projection:{},presentation:{},
+    contentWidth:600,timelineHeight:500,needle:"",
+    lodWeights:{labels:1,rails:1,activities:1},
+    meanwhileOrdinal:null,meanwhilePersonIds:new Set()
+  };
+  context.bindVirtualizedLayers(mount,scroll,state);
+  assert.equal(replacementCount,1);
+  assert.equal(nodes.length,1);
+  assert.equal(typeof scrollHandler,"function");
+  document.activeElement=nodes[0];
+  scroll.scrollLeft=11;
+  scrollHandler();
+  assert.equal(typeof queuedFrame,"function");
+  queuedFrame();
+  assert.equal(replacementCount,2,"changed viewport causes actual DOM label replacement");
+  assert.deepEqual(focused,[{person:"p1",preventScroll:true}]);
+  const loader=read("atlas-main-authority-nav.js");
+  const shell=read("index.html");
+  assert.match(loader,/canvasfocus=20261121-a11y-v1&virtualfocus=20261121-uncertainty-v1/);
+  assert.match(shell,/canvasfocus=20261121-a11y-v1&virtualfocus=20261121-uncertainty-v1/);
+});
+
+test("dense overflow keyboard focus follows the identical Person across Inspector rerender",()=>{
+  const source=read("atlas-person-spacetime-view.js");
+  const start=source.indexOf("  function captureRenderFocus(");
+  const end=source.indexOf("  function horizontalCameraGeometry(",start);
+  assert.ok(start>0&&end>start);
+  const calls=[];
+  const original={id:"",dataset:{spacetimeOverflowPerson:"person-a"}};
+  const matching={id:"",dataset:{spacetimeOverflowPerson:"person-a"},focus:options=>calls.push({who:"list-a",preventScroll:options?.preventScroll})};
+  const other={id:"",dataset:{spacetimeOverflowPerson:"person-b"},focus:()=>calls.push({who:"wrong"})};
+  const heading={id:"",dataset:{spacetimeInspectorName:"person-a"},focus:options=>calls.push({who:"inspector-a",preventScroll:options?.preventScroll})};
+  const wrongHeading={id:"",dataset:{spacetimeInspectorName:"person-b"},focus:()=>calls.push({who:"wrong-heading"})};
+  let nodes=[original],currentHeading=null;
+  const mount={contains:node=>nodes.includes(node),
+    querySelector:selector=>selector==="[data-spacetime-inspector-name]"?currentHeading:null,
+    querySelectorAll:selector=>selector==="[data-spacetime-overflow-person]"?nodes:[]};
+  const context=vm.createContext({document:{activeElement:original,getElementById:()=>null},selectedPersonId:null});
+  vm.runInContext(source.slice(start,end),context);
+  const snapshot=context.captureRenderFocus(mount);
+  assert.equal(snapshot.overflowPersonId,"person-a");
+  nodes=[other,matching];currentHeading=wrongHeading;
+  assert.equal(context.restoreRenderFocus(mount,snapshot),true);
+  assert.deepEqual(calls.at(-1),{who:"list-a",preventScroll:true});
+  nodes=[other,heading];currentHeading=heading;context.selectedPersonId="person-a";
+  assert.equal(context.restoreRenderFocus(mount,snapshot),true);
+  assert.deepEqual(calls.at(-1),{who:"inspector-a",preventScroll:true});
+  nodes=[other,wrongHeading];currentHeading=wrongHeading;
+  const count=calls.length;
+  assert.equal(context.restoreRenderFocus(mount,snapshot),false);
+  assert.equal(calls.length,count);
+});
+
+test("expanded dense disclosure persists and live Chrome checks Inspector keyboard focus",()=>{
+  const view=read("atlas-person-spacetime-view.js");
+  const css=read("atlas-person-spacetime-instrument-tools.css");
+  const chrome=read("scripts/verify-spacetime-production-visual.mjs");
+  const nav=read("atlas-main-authority-nav.js"),html=read("index.html");
+  assert.match(view,/overflowDisclosureWasOpen = mount\.querySelector\("#spacetimeNameOverflow"\)\?\.open === true/);
+  assert.match(view,/overflowDisclosureWasOpen \? " open" : ""/);
+  assert.match(view,/tabindex="-1" data-spacetime-inspector-name/);
+  assert.match(css,/data-spacetime-inspector-name\]:focus/);
+  assert.match(chrome,/Dense overflow Person selection lost the keyboard focus destination/);
+  assert.match(chrome,/Dense overflow disclosure unexpectedly collapsed/);
+  assert.ok(nav.includes("overflowfocus=20261121-identity-v1"));
+  assert.ok(html.includes("overflowfocus=20261121-identity-v1"));
 });

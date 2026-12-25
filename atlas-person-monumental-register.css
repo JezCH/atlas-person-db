@@ -97,7 +97,7 @@
   border-right: 1px solid rgba(48, 54, 59, .72);
   background: transparent;
   color: inherit;
-  font-size: 8.5px;
+  font-size: 11.5px;
   font-weight: 760;
   line-height: 1.25;
   letter-spacing: .04em;
@@ -127,14 +127,14 @@
 .person-monumental-register > .person-table-head .person-table-head-title {
   padding: 5px 9px 3px;
   color: #687178;
-  font-size: 7.5px;
+  font-size: 11px;
   letter-spacing: .07em;
 }
 
 .person-monumental-register > .person-table-head .person-table-activity-subhead {
   border-top: 1px solid rgba(48, 54, 59, .62);
   color: #7f878d;
-  font-size: 7.5px;
+  font-size: 11px;
 }
 
 .person-monumental-register > .person-table-head .person-table-activity-subhead > span {
@@ -203,7 +203,7 @@
   text-orientation: mixed;
   color: #d4cfc4;
   font-family: var(--atlas-font-display);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 650;
   line-height: 1.22;
   letter-spacing: -.01em;
@@ -213,7 +213,7 @@
   max-width: 72px;
   color: #656e74;
   font-family: inherit;
-  font-size: 7px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: .035em;
@@ -346,6 +346,8 @@
   background: rgba(255, 255, 255, .03);
 }
 
+/* VIS-01: names and source-backed Activities remain readable at desktop widths;
+ * existing mobile two-line layout keeps its own geometry and all facts. */
 /* 1. Name — the primary historical object. */
 .person-monumental-register .person-table-identity,
 .person-monumental-register .person-register-identity,
@@ -368,7 +370,7 @@
   margin: 0;
   color: #e9e5dd;
   font-family: var(--atlas-font-display);
-  font-size: 15px;
+  font-size: 17.5px;
   font-weight: 620;
   line-height: 1.24;
   letter-spacing: -.025em;
@@ -425,9 +427,9 @@
 }
 
 .person-monumental-register .person-table-identity > .person-card-canonical {
-  color: #7d858b;
+  color: #b1b8bc;
   font-family: inherit;
-  font-size: 8.5px;
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: .015em;
@@ -442,8 +444,8 @@
   justify-content: flex-start;
   gap: 0;
   margin-top: 1px;
-  color: #697279;
-  font-size: 7.5px;
+  color: #a8b1b6;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -476,7 +478,7 @@
   padding: 1px 12px 0 0;
   border: 0;
   color: #c7c2b8;
-  font-size: 10.5px;
+  font-size: 12.5px;
   font-weight: 750;
   line-height: 1.45;
   letter-spacing: .025em;
@@ -510,7 +512,7 @@
   align-items: flex-start;
   padding-top: 1px;
   color: #747d83;
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .person-monumental-register .person-table-activities .person-card-activity {
@@ -549,7 +551,7 @@
 
 .person-monumental-register .person-table-activities .person-card-activity-head b {
   color: #ddd9d0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 760;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -561,8 +563,8 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #7a8389;
-  font-size: 7.8px;
+  color: #acb5b9;
+  font-size: 11px;
   font-weight: 750;
   line-height: 1.35;
 }
@@ -574,16 +576,16 @@
 
 .person-monumental-register .person-table-activities .person-card-activity-role {
   grid-column: 2;
-  color: #9ca2a5;
-  font-size: 8.8px;
+  color: #c2c6c4;
+  font-size: 12px;
   font-weight: 650;
   line-height: 1.45;
 }
 
 .person-monumental-register .person-table-activities .person-card-activity-period {
   grid-column: 3;
-  color: #bdb8ae;
-  font-size: 8.8px;
+  color: #d4cec2;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: .018em;
@@ -597,7 +599,7 @@
 .person-monumental-register .person-table-activities .person-card-activity > small {
   grid-column: 1 / -1;
   color: #737c82;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.35;
 }
 
@@ -611,7 +613,7 @@
   border-radius: 0;
   background: transparent;
   color: #a98f58;
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 700;
 }
 
@@ -627,7 +629,7 @@
   padding: 2px 3px 0 0;
   border: 0;
   color: #656e74;
-  font-size: 7.5px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.35;
   text-align: right;
@@ -648,6 +650,30 @@
 
 .person-monumental-register .person-era-group[data-atlas-era="unknown"]::before {
   display: none;
+}
+
+/* VIS-01 density regression: actual 1600px Chrome measured 61.38px ordinary
+ * row height after the font enlargement, above the 56px factual scan gate.
+ * Keep 17.5px Person names and 12–13px historical facts; reclaim vertical
+ * height only from the three identity text line boxes, extra flex gap and
+ * status margin. Multi-Activity rows, all facts and mobile layout are intact. */
+@media (min-width: 1101px) {
+  .person-monumental-register .person-register-entry:not(.has-multiple-activities) {
+    padding-block: 2px;
+  }
+  .person-monumental-register .person-register-entry:not(.has-multiple-activities) .person-table-identity {
+    gap: 1px;
+  }
+  .person-monumental-register .person-register-entry:not(.has-multiple-activities) .person-table-identity > strong {
+    line-height: 1.16;
+  }
+  .person-monumental-register .person-register-entry:not(.has-multiple-activities) .person-table-identity > .person-card-canonical {
+    line-height: 1.2;
+  }
+  .person-monumental-register .person-register-entry:not(.has-multiple-activities) .person-table-status-inline {
+    margin-top: 0;
+    line-height: 1.2;
+  }
 }
 
 /* Mid-width keeps the factual header aligned to the same two-row grammar
@@ -886,7 +912,7 @@
 
   .person-monumental-register .person-era-band-range {
     max-width: none;
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .person-monumental-register .person-era-rows > .person-card,
@@ -1017,7 +1043,7 @@
     flex: 0 1 auto;
     min-width: 0;
     color: #aaada9;
-    font-size: 8.4px;
+    font-size: 9.5px;
     line-height: 1.25;
     text-align: left;
     overflow-wrap: anywhere;
@@ -1033,7 +1059,7 @@
     flex: 0 0 auto;
     margin-left: auto;
     color: #aaa59c;
-    font-size: 7.8px;
+    font-size: 9px;
     line-height: 1.2;
     text-align: right;
     white-space: nowrap;
@@ -1054,7 +1080,7 @@
 
   .person-monumental-register .person-relation-badge {
     color: #8d959b;
-    font-size: 7.8px;
+    font-size: 9px;
   }
 
   .person-monumental-register .person-table-status-inline {
@@ -1129,6 +1155,20 @@
   }
 }
 
+/* UI-01 mobile overflow fix: a long factual Activity date must wrap inside
+ * its own Activities column. Production Chrome at 390px found one period
+ * span at x=199.45..396.56 (body scrollWidth=397, viewport=390).
+ * Preserve the full BCE/CE text; do not mask the failure with body clipping. */
+@media (max-width: 760px) {
+  .person-monumental-register .person-table-activities .person-card-activity-period {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 340px) {
   .person-monumental-register .person-era-rows > .person-card,
   .person-monumental-register .person-register-entry {
@@ -1162,7 +1202,7 @@
   }
 
   .person-monumental-register .person-register-range {
-    font-size: 8.5px;
+    font-size: 9px;
   }
 
 }
@@ -1171,5 +1211,184 @@
   .person-monumental-register .person-register-entry,
   .person-monumental-register .person-table-identity > strong {
     transition: none;
+  }
+}
+
+
+/* UI-01 P0 — factual two-line mobile register, from 2026-11-20 user feedback.
+ * Replaces the cramped name/polity/date three-column presentation at <=760px.
+ * Flat register rows, complete source-backed Activity data and era groupings
+ * remain; long names and chronology wrap within their own cells, never clip. */
+@media (max-width: 760px) {
+  .person-monumental-register .person-era-rows > .person-card,
+  .person-monumental-register .person-register-entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+    grid-template-areas:
+      "identity range"
+      "activities activities";
+    align-items: start;
+    column-gap: 10px;
+    row-gap: 4px;
+    padding-block: 9px;
+    min-width: 0;
+  }
+
+  .person-monumental-register .person-register-identity,
+  .person-monumental-register .person-table-identity {
+    grid-area: identity;
+    min-width: 0;
+    padding-inline-end: 0;
+  }
+  .person-monumental-register .person-table-identity > strong {
+    font-size: 16.5px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .person-monumental-register .person-register-range {
+    grid-area: range;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    text-align: end;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .person-monumental-register .person-register-activities,
+  .person-monumental-register .person-register-entry.has-multiple-activities .person-register-activities {
+    grid-area: activities;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    padding: 0 0 0 11px;
+  }
+  .person-monumental-register .person-register-entry.has-multiple-activities {
+    grid-template-areas:
+      "identity identity"
+      "activities activities";
+    padding-block: 5px;
+  }
+  .person-monumental-register .person-register-entry.has-multiple-activities .person-register-identity {
+    padding-block: 6px 3px;
+  }
+  .person-monumental-register .person-register-entry.has-multiple-activities .person-card-activity,
+  .person-monumental-register .person-register-entry.has-multiple-activities .person-card-activity + .person-card-activity {
+    min-height: 44px;
+    padding-block: 7px;
+  }
+  .person-monumental-register .person-table-activities .person-card-activity {
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 7px;
+    row-gap: 2px;
+    padding-block: 2px;
+  }
+  .person-monumental-register .person-card-activity-head {
+    min-width: 0;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+  }
+  .person-monumental-register .person-table-activities .person-card-activity-head b {
+    font-size: 12.5px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .person-monumental-register .person-table-activities .person-card-activity-role {
+    flex: 0 1 auto;
+    min-width: 0;
+    color: #c3c6c0;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .person-monumental-register .person-table-activities .person-card-activity-period {
+    flex: 0 1 auto;
+    margin-left: auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: #c9c3b9;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: end;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .person-monumental-register .person-relation-badge {
+    color: #adb7bc;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .person-monumental-register .person-table-activities .person-card-activity > small {
+    flex-basis: 100%;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .person-monumental-register .person-era-band > span {
+    font-size: 12px;
+  }
+  .person-monumental-register .person-era-band-range {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 340px) {
+  .person-monumental-register .person-era-rows > .person-card,
+  .person-monumental-register .person-register-entry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+    column-gap: 6px;
+  }
+}
+
+
+/* Mobile progressive Person rows: show the complete register beyond row 48. */
+@media (max-width:760px) {
+  /* The deferred row has four children, but the normal mobile register only
+     has three columns. Give placeholders their own explicit two-column map;
+     otherwise the fourth child creates an offscreen implicit grid track. */
+  .person-monumental-register .person-era-rows > .person-table-deferred {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name range" "activities activities";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 3px;
+    /* Desktop's inline estimate includes full Activity rows. Keeping that
+       100–180px estimate for a two-line mobile placeholder makes the list
+       look almost empty and pushes later Persons unnecessarily far away. */
+    min-height: 56px !important;
+    padding: 7px 0;
+  }
+  .person-monumental-register .person-era-rows > .person-table-deferred .person-table-deferred-name {
+    grid-area: name;
+    grid-column: auto;
+    padding: 0 2px 0 11px;
+    font-size: 15px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    color: var(--atlas-text);
+  }
+  .person-monumental-register .person-era-rows > .person-table-deferred .person-table-deferred-range {
+    grid-area: range;
+    grid-column: auto;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.25;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .person-monumental-register .person-era-rows > .person-table-deferred .person-table-deferred-activities {
+    grid-area: activities;
+    grid-column: auto;
+    padding: 0 2px 0 11px;
+    font-size: 11px;
+    line-height: 1.3;
+    opacity: .8;
+  }
+  .person-monumental-register .person-era-rows > .person-table-deferred .person-table-deferred-count {
+    display: none;
   }
 }

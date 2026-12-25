@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3039,
+  "head_sha": "ed2bbdbd8ac2f0dc57a4aa86f0dc500ce6c7ef81",
+  "plan_path": "corrections/plans/polity-nigeria-state-form-preservation-20261206.v1.json",
+  "batch_id": "country_first_nigeria_designations_20261206_v1",
+  "activity_ids": [],
+  "polity_ids": [
+    "9e89d0fa-a64e-4d9b-b702-70692bcc0cd4"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 2,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 2,
+    "designation_names": 4,
+    "designation_sources": 4,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

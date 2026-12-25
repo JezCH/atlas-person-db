@@ -207,7 +207,7 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-region-head-layer.is-macro .spacetime-region-head-band strong {
-    font-size: 8.5px;
+    font-size: 9.5px;
     letter-spacing: .045em;
   }
 
@@ -216,7 +216,7 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-sticky-corner {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-sticky-corner small {
@@ -224,16 +224,16 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-era-axis > div span {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: .03em;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-axis span {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-axis span.is-major {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-era-boundary b {
@@ -246,12 +246,14 @@
     height: 5px;
   }
 
-  /* Labels remain readable, but occupy less simultaneous horizontal space. */
+  /* Labels are the primary history navigation, not 9px decorative captions.
+   * Packing reserves the larger desktop-sized rectangle, so 12px mobile text
+   * stays inside the calculated collision geometry without moving history Y. */
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-track-label {
-    height: 17px;
-    padding: 0 3px 0 4px;
-    font-size: 9px;
-    line-height: 17px;
+    height: 21px;
+    padding: 0 4px 0 5px;
+    font-size: 12px;
+    line-height: 21px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-activity-glyph {
@@ -312,13 +314,13 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-inspector-actions {
-    grid-template-columns: repeat(5,minmax(0,1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-inspector-actions button {
     min-width: 0;
     height: 30px;
-    font-size: 7.5px;
+    font-size: 9px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-selection-evidence-list {
@@ -376,7 +378,7 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-inspector-actions button {
-    font-size: 7px;
+    font-size: 8.5px;
   }
 }
 
@@ -386,4 +388,28 @@
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-sidecar {
     scroll-behavior: auto;
   }
+}
+
+/* The 390px first view previously showed an unexplained empty BCE grid.
+ * This visible guide is only mounted when no actual rail intersects the viewport. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty[hidden] { display: none !important; }
+@media (min-width: 761px) { .spacetime-viewport-empty { display: none !important; } }
+@media (max-width: 760px) {
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty {
+    position: absolute; z-index: 34; top: 50%; left: 50%;
+    transform: translate(-50%,-50%); display: grid; gap: 8px;
+    width: min(300px,calc(100% - 36px)); padding: 16px 14px;
+    box-sizing: border-box; color: #e5e1d7; text-align: center;
+    background: rgba(21,26,30,.95); border: 1px solid #666052;
+    box-shadow: 0 10px 30px rgba(0,0,0,.38);
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty strong { font-size: 15px; line-height: 1.35; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty p { margin: 0; font-size: 12px; line-height: 1.5; color: #b8b4ab; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions { display: grid; gap: 7px; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions button {
+    min-height: 42px; padding: 6px 10px; border: 1px solid #7a6a4b;
+    border-radius: 4px; background: rgba(192,174,136,.12);
+    color: #eee4d0; font-size: 13px; font-weight: 720; cursor: pointer;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions button:focus-visible { outline: 2px solid #e4c98b; outline-offset: 2px; }
 }

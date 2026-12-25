@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:afghanistan-country-name:2026-12-03:v1",
+  "release_order": 2971,
+  "evidence": {
+    "user_direction": "Country-first normalization, retire only resulting unreferenced duplicates.",
+    "production_pr": 2968,
+    "production_run": 47161942518,
+    "artifact": 15752798999,
+    "readback": "Survivor has three original Activities, with Kingdom label on Amanullah and Zahir, Republic label on Daoud; redundant Republic has zero Activities, direct sources, governance periods. Original 2835 Activities and 4509 source links unchanged.",
+    "dependency": "After retirement; preserve historical labels through exact existing designations and redirect."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "afghanistan-country-name-en",
+      "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "locale": "en",
+      "expected_name": "Kingdom of Afghanistan",
+      "replacement_name": "Afghanistan"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "afghanistan-country-name-ko",
+      "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "locale": "ko",
+      "expected_name": "아프가니스탄 왕국",
+      "replacement_name": "아프가니스탄"
+    }
+  ]
+}

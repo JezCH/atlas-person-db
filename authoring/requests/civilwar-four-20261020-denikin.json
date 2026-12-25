@@ -36,7 +36,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Representative southern White command, not king of Russia. Year-level span covers the AFSR command; no precise day or conversion between Julian/Gregorian dates asserted. South Russia is a source label requiring canonical polity review, not permission to create a new Polity."
+    "notes": "Representative southern White command, not king of Russia. Year-level span covers the AFSR command; no precise day or conversion between Julian/Gregorian dates asserted. South Russia is a source label requiring canonical polity review, not permission to create a new Polity. The southern White administration exercised its own regional political and military authority; formal recognition of Kolchak in 1919 is not a claim that the entire selected command period was subordinate from its beginning. The owner label remains the reviewed South Russia historical actor, not a mere region or sovereign-state assertion."
   },
   "sources": [
     {
@@ -50,6 +50,12 @@
       "title": "Anton Denikin: identity and documented death",
       "canonical_url": "https://en.wikipedia.org/wiki/Anton_Denikin",
       "citation_text": "Identity corroboration and deceased status; death year 1947."
+    },
+    {
+      "source_type": "government_reference",
+      "title": "U.S. Department of State — Foreign Relations of the United States, 1919, Russia, list of documents",
+      "canonical_url": "https://history.state.gov/historicaldocuments/frus1919Russia/papers",
+      "citation_text": "Documents the Volunteer Army administration in southern Russia and Denikin's 1919 declaration of allegiance to Kolchak. Recognition does not imply a separate internationally recognized sovereign state or effective central command throughout the selected period."
     }
   ],
   "external_references": {
@@ -62,15 +68,15 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "evidence": "Reviewed historical political context and source-backed command location; current exact live query Russia did not return Russian State or South Russia. Canonical protected name/alias/tombstone resolver is required before any create or reuse. Spatial remains reviewed_hold; no inferred geometry or unverified Place binding."
   },
   "review_context": {
-    "registration_state": "NEEDS_PREFLIGHT",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
     "production_access": false,
     "source_review_only": true,
     "namuwiki_method": "Independent exact Person article verified by external index/mirror, with same-person full name and historical context. Origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%88%ED%86%A4%20%EB%8D%B0%EB%8B%88%ED%82%A8",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim.",
+    "apply_gate": "Original 2026-10-20 user-selected cohort; 2026-12-25 user requests completion of unapplied PRs. Public identity screen excludes exact English-name matches, and the original Antonov request is already applied and deliberately not replayed. Apply only after current canonical protected preflight and CI; preserve all specific historical approval and safety gates.",
     "review_checkpoint": "https://github.com/JezCH/atlas-person-db/issues/1374#issuecomment-6270116498",
     "authorization": "User 2026-10-20 KST approved all four, including Antonov; draft only under standing no-Production restriction."
   }

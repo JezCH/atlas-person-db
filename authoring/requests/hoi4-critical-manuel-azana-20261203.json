@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-manuel-azana-20261203:v1",
+  "person": {
+    "canonical_name_en": "Manuel Azaña",
+    "display_name_ko": "마누엘 아사냐",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Second Spanish Republic",
+    "display_name_ko": "스페인 제2공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1936,
+    "start_month": 5,
+    "start_day": 11,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1939,
+    "end_month": 3,
+    "end_day": 3,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Manuel Azaña Díaz (1880–1940) served as president of the Second Spanish Republic during the civil war. Elected 10 May 1936 and assumed office 11 May; resigned in exile on 27 February 1939, with the formal office-end convention of 3 March 1939 in Archontology. The record denotes the formal republican presidency, not effective control of all Spain. The rival Spanish State of Franco is an existing separate polity. The wartime Republic cannot be assigned to the Spanish monarchy or Nationalist government. Earlier prime-ministerial activities are distinct."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Spanish Ministry of Territorial Policy and Democratic Memory — President at War: 1936–1939",
+      "canonical_url": "https://mptmd.gob.es/en/portal/memoria-democratica/actividades-de-difusion/manuel-azana/vida-y-obra/presidente-en-guerra",
+      "citation_text": "Official historical account of election on 10 May 1936 and wartime presidency."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology — Spain: Heads of State 1931–1939",
+      "canonical_url": "https://archontology.org/nations/spain/spain_1931_39s/index.php",
+      "citation_text": "Formal presidency 11 May 1936–3 March 1939, rival Nationalist polity in 1936."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biblioteca Nacional de España — Azaña, Manuel",
+      "canonical_url": "https://www.bne.es/es/autores/azana-manuel",
+      "citation_text": "Institutional biography of republican leadership and resignation in 1939."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "마누엘 아사냐",
+      "url": "https://namu.wiki/w/%EB%A7%88%EB%88%84%EC%97%98%20%EC%95%84%EC%82%AC%EB%83%90"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Spanish Second Republic was a distinct concurrent political authority from the existing Nationalist Spanish State; no territorial geometry asserted."
+  },
+  "review_context": {
+    "task": "User-authorized continued strict HOI4 roster gap review. Franco is already registered. The rival Republican political authority in the civil war cannot be explained by Franco's Person or polity.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Targeted English and Korean Person searches; no matching Person. Existing polity catalog and relevant peer activities reviewed.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A7%88%EB%88%84%EC%97%98%20%EC%95%84%EC%82%AC%EB%83%90",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}

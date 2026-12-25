@@ -1,0 +1,30 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:joseon-korean-empire-country-name:2026-12-06:v1",
+  "release_order": 3079,
+  "evidence": {
+    "user_direction": "Country-first #1895; neutral, time-qualified country identity; preserve separate historical designations and roles.",
+    "baseline_digest": "sha256:ae715c7947996823619ad5a80e24765fd8130e31af119ef7c12e7b611aadb2a7",
+    "artifact": 15990712327,
+    "readback": "Actual #3075 and #3078 committed, exact old 404 and survivor 200 with 19 activities and 17 Joseon/2 Korean Empire historical labels. Protected retirement verified zero external references across 17 classes, exactly two owned name rows. All 2840 activity rows and 4531 links unchanged by retirement. Korean and English period-qualified country name is editorial and denotes the historical 1392–1910 dynastic identity; not an official historical name, modern state, or territorial claim. AKS Joseon and NIKH directly read; 1897 state-form transition and 1910 rupture preserved. Existing canonical key Joseon, all source links, dates, roles, names of historical phases and redirect preserved. Remove old static spatial binding only; survivor east-asia/korean-peninsula remains."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "joseon-country-en",
+      "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+      "locale": "en",
+      "expected_name": "Joseon",
+      "replacement_name": "Korea (1392–1910)"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "joseon-country-ko",
+      "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+      "locale": "ko",
+      "expected_name": "조선",
+      "replacement_name": "한국(1392~1910년)"
+    }
+  ]
+}

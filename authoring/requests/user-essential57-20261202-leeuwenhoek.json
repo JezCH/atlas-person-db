@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:leeuwenhoek:representative:v1",
+  "person": {
+    "canonical_name_en": "Antonie van Leeuwenhoek",
+    "display_name_ko": "안토니 판 레이우엔훅",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Dutch Republic",
+    "display_name_ko": "네덜란드 공화국",
+    "existing_id": "ca23bccc-7651-4ced-8f1a-8cb0d3fc629f",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Microscopist",
+    "role_display_name_ko": "현미경 연구자",
+    "start_year": 1676,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1676,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1632–1723; 9 October 1676 Delft letter documenting microscopic organisms in water, a representative milestone of microbiology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Society — Letter from Antoni van Leeuwenhoek to Henry Oldenburg",
+      "canonical_url": "https://makingscience.royalsociety.org/items/el_l1_22/letter-from-antoni-van-leeuwenhoek-to-henry-oldenburg-dated-at-delft",
+      "citation_text": "Archive identifies 1676 Delft letter concerning little animals in water."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "안토니 판레이우엔훅",
+      "url": "https://namu.wiki/w/%EC%95%88%ED%86%A0%EB%8B%88%20%ED%8C%90%EB%A0%88%EC%9D%B4%EC%9A%B0%EC%97%94%ED%9B%85"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical Person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%88%ED%86%A0%EB%8B%88%20%ED%8C%90%EB%A0%88%EC%9D%B4%EC%9A%B0%EC%97%94%ED%9B%85",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

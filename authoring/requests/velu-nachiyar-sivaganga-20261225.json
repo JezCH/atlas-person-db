@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:velu-nachiyar-sivaganga-1780-c1790-20261225:v1",
+  "person": {
+    "canonical_name_en": "Velu Nachiyar",
+    "display_name_ko": "벨루 나치야르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Sivaganga",
+    "display_name_ko": "시바강가 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Queen Regnant",
+    "role_display_name_ko": "여왕",
+    "start_year": 1780,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1790,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Velu Nachiyar (also Velu Nachiar, conventionally 1730–1796) fled following her husband's death in 1772, then returned with the Marudu brothers and was restored in 1780 under a settlement requiring tribute to the Nawab of Arcot. The district government's history records her succession in 1780 and delegation of administration to the Marudu brothers; the district's two accounts differ on her death (about 1790 versus 25 December 1796). Live History India describes a decade of rule before her daughter Vellachi succeeded. Approximate end c.1790 represents the conventional royal tenure, not a verified date of death or exclusive personal executive control. Exile 1772–1780 is not counted as reigning."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sivaganga District, Government of Tamil Nadu — History",
+      "canonical_url": "https://sivaganga.nic.in/about-district/history/",
+      "citation_text": "Records Sivaganga political history, 1780 restoration and succession, tribute to Nawab and delegated administration; states death approximately 1790."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sivaganga District, Government of Tamil Nadu — Eminent Personalities",
+      "canonical_url": "https://sivaganga.nic.in/tourism/eminent-personalities/",
+      "citation_text": "Records her birth and death as 1730–1796, flight, restoration and succession in 1780, and delegation to Marudu brothers."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Live History India — Velu Nachiyar: Tamil Queen Who Took On The British, And Won",
+      "canonical_url": "https://www.livehistoryindia.com/story/herstory/velu-nachiyar",
+      "citation_text": "Describes coronation in 1780 and rule for a decade before succession by Vellachi."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "District history establishes Sivaganga as historical royal territory distinct from Ramnad, with tribute to Arcot. Prior runtime activity and name/alias screening showed no matching polity or Person. No reviewed canonical Place UUID or historic geometry resolved; no modern district boundary substituted."
+  }
+}

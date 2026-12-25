@@ -1,0 +1,268 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_croatia_dalmatia_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_SAME_COUNTRY_HISTORICAL_TITLE_CONTINUITY",
+  "release_order": 3065,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; one medieval Croatian political identity across attested royal title variations; no merger with Hungary or modern Croatia",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47637169295/artifacts/15982491403",
+    "baseline_digest": "sha256:cb31779ec3dae078c122ae60e9a440f73411cd6c9b62f0144b515b2d98d8dc4a",
+    "decision": "Exact baseline: old Croatia-Dalmatia owns one Petar Activity and one source, survivor owns three Activities. Public both 200 no direct sources/governance, same static Europe/Balkans, no overrides. Croatian Encyclopedia Petar article directly read: king approx 1058–1074, son of Stephen I, first ruler with contemporaneously attested composite royal title; disputed charter authenticity and timing/conditions of Dalmatian control explicitly unclear. Not a new state founded in 1058. Croatia.eu directly read: later Croatian kings and composite kingdom appellations, separate Croatian coronation, Sabor and Ban in Hungarian personal union. Directly read Tomislav and Matija Korvin encyclopedia articles corroborate approximate royal phase 925–928 and concurrent Croatia-Hungary kingship 1458–1490. Preserve historical labels as scoped modeled Activity coverage, NOT exhaustive exclusive official-name intervals or exact transition dates. First royal designation 925–928 overlaps prior Principality in uncertain transition year 925 intentionally; each current Activity has only one fully containing designation. Composite title is conventional_temporal_label for modeled Petar reign, not claim actual Dalmatian control from accession, and note preserves old title. Personal-union label distinguishes 1458–1490 from independent medieval kingdom; no merger of modern Croatia, Croatia-Slavonia, composite Hungary-Croatia or other political communities. No dates, roles, notes, geometry or Activity ID changes. Unrelated #3063 Mikhail I authoring landed after this baseline; do not overwrite or compare counts as if no concurrent authoring. Protected dry-run requires current exact target and count deltas. Guarded retirement only after verified relink."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "croatia-dalmatia-petar-relink",
+      "activity_id": "538d4157-cf96-48cf-99f2-d956cf32fb13",
+      "baseline_before": {
+        "person_id": "095b67ad-0e54-47d4-9427-9141611fa592",
+        "role_id": "2b9aad5c-63c0-4992-b5ea-5def2331c4c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1058,
+        "activity_end": 1074,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "43a5b3df-4e3b-47a4-903e-d6d88d418109",
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "095b67ad-0e54-47d4-9427-9141611fa592",
+        "role_id": "2b9aad5c-63c0-4992-b5ea-5def2331c4c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1058,
+        "activity_end": 1074,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "538d4157-cf96-48cf-99f2-d956cf32fb13",
+        "polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1058,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1074,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "croatia-state-development-source",
+      "exact_before": {
+        "source_absent_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80001",
+          "source_key": "bibliographic:croatia-eu:development-of-the-state",
+          "source_type": "academic_reference",
+          "title": "Croatia.eu — Development of the state",
+          "canonical_url": "https://www.croatie.eu/index.php/en/home-en/croatia-in-europe-through-the-ages/development-of-the-state",
+          "citation_text": "Describes the later Croatian kings including Petar Krešimir IV and the Croatia-Dalmatia kingdom designation in medieval documents; describes the separate Croatian coronation and institutions in the personal union with Hungary. The national account is used alongside the Croatian Encyclopedia's cautions about charter authenticity and uncertain Dalmatian control.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "croatia-historical-name-10",
+      "exact_before": {
+        "designation_absent_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80010",
+          "polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+          "designation_type": "state_form",
+          "valid_from_year": 925,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 928,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Coverage of existing Tomislav royal Activity c.925–928 only; royal title attested around 925, no specific coronation date. Approximate overlap with pre-royal label in 925 reflects uncertain transition."
+        },
+        "names": [
+          {
+            "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80011",
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80010",
+            "locale": "en",
+            "name": "Kingdom of Croatia",
+            "is_preferred": true
+          },
+          {
+            "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80012",
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80010",
+            "locale": "ko",
+            "name": "크로아티아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80010",
+            "source_id": "0ab0ff04-0077-457d-9026-e00a34f8503f",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/tomislav"
+          },
+          {
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80010",
+            "source_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80001",
+            "source_locator_key": "https://www.croatie.eu/index.php/en/home-en/croatia-in-europe-through-the-ages/development-of-the-state"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "croatia-historical-name-20",
+      "exact_before": {
+        "designation_absent_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80020",
+          "polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+          "designation_type": "conventional_temporal_label",
+          "valid_from_year": 1058,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1074,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Historical compound royal title of the same Croatian kingdom, scoped to the existing Petar Activity. The first securely attested title and actual acquisition of Dalmatian control cannot be dated precisely; this does not assert the full territory was controlled throughout his reign or establish an exclusive official-name boundary."
+        },
+        "names": [
+          {
+            "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80021",
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80020",
+            "locale": "en",
+            "name": "Kingdom of Croatia and Dalmatia",
+            "is_preferred": true
+          },
+          {
+            "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80022",
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80020",
+            "locale": "ko",
+            "name": "크로아티아·달마티아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80020",
+            "source_id": "48a87998-5e5d-476a-97fe-8422b34d374b",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/petar-kresimir-iv"
+          },
+          {
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80020",
+            "source_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80001",
+            "source_locator_key": "https://www.croatie.eu/index.php/en/home-en/croatia-in-europe-through-the-ages/development-of-the-state"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "croatia-historical-name-30",
+      "exact_before": {
+        "designation_absent_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80030"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80030",
+          "polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+          "designation_type": "conventional_temporal_label",
+          "valid_from_year": 1458,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1490,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Coverage of existing concurrent Croatian kingship of Matthias Corvinus within Hungarian-Croatian union. Not a claim of separate sovereign independence or of the union beginning or ending with this reign."
+        },
+        "names": [
+          {
+            "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80031",
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80030",
+            "locale": "en",
+            "name": "Kingdom of Croatia (in union with Hungary)",
+            "is_preferred": true
+          },
+          {
+            "id": "42f7b3a2-439c-4ac2-bb18-a31b75f80032",
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80030",
+            "locale": "ko",
+            "name": "크로아티아 왕국(헝가리와 동군연합)",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80030",
+            "source_id": "2f5f7bc7-fdb3-4954-ad5b-dfa92de37752",
+            "source_locator_key": "https://www.enciklopedija.hr/clanak/matija-korvin"
+          },
+          {
+            "polity_designation_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80030",
+            "source_id": "42f7b3a2-439c-4ac2-bb18-a31b75f80001",
+            "source_locator_key": "https://www.croatie.eu/index.php/en/home-en/croatia-in-europe-through-the-ages/development-of-the-state"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "designation_additions": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

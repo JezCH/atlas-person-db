@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:one-day-career:petrov:20261217:v1",
+  "person": {
+    "canonical_name_en": "Stanislav Petrov",
+    "display_name_ko": "스타니슬라프 페트로프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+    "canonical_name_en": "Soviet Union",
+    "display_name_ko": "소련",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Soviet air defense early-warning officer",
+    "role_code": "soviet_air_defense_early_warning_officer",
+    "role_display_name_ko": "소련 방공군 조기경보 장교",
+    "start_year": 1973,
+    "end_year": 1984,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Approximate 1973 represents early 1970s assignment, not exact appointment; 1984 retirement marks end of military service. Retain distinct duty-day incident on 26 September 1983 and original sources. The role does not claim continuous duty shifts or nuclear launch authority."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Guardian — Stanislav Petrov obituary",
+      "canonical_url": "https://www.theguardian.com/world/2017/oct/11/stanislav-petrov-obituary",
+      "citation_text": "Documents assignment to Soviet early-warning system in the early 1970s, military retirement in 1984, subsequent civilian engineering."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. National Park Service — Stanislav Petrov",
+      "canonical_url": "https://home.nps.gov/people/stanislav_petrov.htm",
+      "citation_text": "Identifies Soviet Air Defense Forces lieutenant colonel and the separately documented 26 September 1983 duty-officer incident."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-09-19",
+      "document_title": "스타니슬라프 페트로프",
+      "url": "https://namu.wiki/w/%EC%8A%A4%ED%83%80%EB%8B%88%EC%8A%AC%EB%9D%BC%ED%94%84%20%ED%8E%98%ED%8A%B8%EB%A1%9C%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing Soviet Union identity; no spatial changes."
+  },
+  "review_context": {
+    "task": "User-authorized one-day Activity correction; add distinct source-supported sustained career without deleting an accurate event",
+    "person_reuse_id": "57c344e4-ad5f-4d23-a4f9-0fb0e38d755f",
+    "relationship_to_original": "Preserve existing exact event Activity and UUID, reuse existing Person UUID. New career activity, not a duplicate Person or replacement of event.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
+  }
+}

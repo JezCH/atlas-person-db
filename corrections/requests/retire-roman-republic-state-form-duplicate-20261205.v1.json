@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:roman-republic-state-form-duplicate:2026-12-05:v1",
+  "release_order": 3001,
+  "evidence": {
+    "user_direction": "Current country-first normalization #1895 and user-approved physical removal of redundancies resulting from current normalization.",
+    "relink_pr": 2999,
+    "production_apply": 47374498795,
+    "artifact": 15861985285,
+    "baseline_digest": "sha256:45a06785c4295d8ea5fb47645b34aefa97e856741e92fe81b79f6cfa3a160ad3",
+    "readback": "Both eight-Activity plans committed=true, replay=false; 16 original Activities/23 normalized source pairs preserved, public Republic zero Activities, two preferred names, no governance. Survivor has all 62 original Activities, 16 Republic/43 Empire explicit labels and 3 27 BCE ambiguous-point fallback labels retaining existing Empire preferred name. One original Republic direct source pending-records.json also present on survivor; exact source catalog unique ID a30be4b7-5a35-5781-8a41-eb6c1d836180, repository-source:pending-records.json:8b78952fb503f17cc79de160232d60d75623b9605360c3db6fb1a36209b02f2a, sha256 8b78952fb503f17cc79de160232d60d75623b9605360c3db6fb1a36209b02f2a, bytes 10686 from protected baseline 15857764151. The redundant direct polity-source association may be removed, not the shared Source or Activity source pairs. Require exact 3 owned refs and zero external refs; any unexpected reference blocks deletion. Preserve redirect and historical labels. Do not rename until 27 BCE ambiguity is reviewed; preserve 395 administrative-territorial separation, Western/Eastern Roman, provincial and Holy Roman identities."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "roman-republic-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "ea997325-953a-5c95-b5ea-3c34b47ceb56",
+        "canonical_key": "Roman Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Roman Republic",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "로마 공화정",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 3,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

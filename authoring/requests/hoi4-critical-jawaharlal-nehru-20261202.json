@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-jawaharlal-nehru-20261202:v1",
+  "person": {
+    "canonical_name_en": "Jawaharlal Nehru",
+    "display_name_ko": "자와할랄 네루",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "India",
+    "display_name_ko": "인도",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "00ec4b0c-6002-5791-825c-43465632102d"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1947,
+    "start_month": 8,
+    "start_day": 15,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1964,
+    "end_month": 5,
+    "end_day": 27,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Jawaharlal Nehru (1889–1964) was the first Prime Minister of independent India, serving continuously from 15 August 1947 until his death on 27 May 1964. His premiership established the post-independence government's institutions and foreign-policy direction. Existing ATLAS India identity is reused, consistent with Indira Gandhi's activities. This records the continuous prime-ministerial tenure, not a claim of personal sovereignty."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Prime Minister of India — Shri Jawaharlal Nehru",
+      "canonical_url": "https://www.pmindia.gov.in/en/former_pm/shri-jawaharlal-nehru/",
+      "citation_text": "Official former prime ministers chronology: 15 August 1947–27 May 1964."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nehru Portal — Prime Minister",
+      "canonical_url": "https://nehruportal.nic.in/prime-minister",
+      "citation_text": "Ministry of Culture portal records first premiership and post-independence institutional developments."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Government of India, Press Information Bureau — Jawaharlal Nehru",
+      "canonical_url": "https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=48&relid=44825",
+      "citation_text": "Records life dates 14 November 1889–27 May 1964 and first premiership."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "자와할랄 네루",
+      "url": "https://namu.wiki/w/%EC%9E%90%EC%99%80%ED%95%A0%EB%9E%84%20%EB%84%A4%EB%A3%A8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing polity identity and its established placement; no newly inferred coordinates. Protected preflight required."
+  },
+  "review_context": {
+    "task": "User requested strict HOI4 historical coverage gap review and registration; selected after comparison with currently registered peers.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity projection 2321 Persons; canonical names and Korean names reviewed, no matching identity.",
+    "namuwiki_evidence_method": "Indexed independent mirror title and matching historical identity",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9E%90%EC%99%80%ED%95%A0%EB%9E%84%20%EB%84%A4%EB%A3%A8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
