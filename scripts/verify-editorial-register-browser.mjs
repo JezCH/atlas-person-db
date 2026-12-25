@@ -115,6 +115,19 @@ try{
     assert.ok(engraving.width===5&&engraving.pointerEvents==="none"&&engraving.ticks,"Decorative era engraving "+JSON.stringify(engraving));
     evidence.push({width,engraving});
   }
+  if(width>760&&width<=1100){
+    const columns=await ev('(()=>{const h=document.querySelector(".person-monumental-register > .person-table-head"),r=document.querySelector(".person-register-entry"),c=h.querySelector(".person-table-col-count"),split=e=>getComputedStyle(e).gridTemplateColumns.split(" ").map(parseFloat);return {header:split(h),row:split(r),countWidth:c.getBoundingClientRect().width,countWhitespace:getComputedStyle(c).whiteSpace}})()');
+    assert.equal(columns.header.length,4,"Compact table header track count");
+    assert.equal(columns.row.length,3,"Compact register track count");
+    assert.ok(columns.header.slice(1).every((v,i)=>Math.abs(v-columns.row[i])<=2),"Header and row misalignment "+JSON.stringify(columns));
+    assert.ok(columns.countWidth>=55&&columns.countWhitespace==="nowrap","Count heading does not fit "+JSON.stringify(columns));
+    evidence.push({width,columns});
+  }
+  if(width===390){
+    const inset=await ev('(()=>{const v=document.querySelector("#personDomainRoot .person-main-view"),r=document.querySelector(".person-register-entry"),b=r.getBoundingClientRect(),c=getComputedStyle(v);return {left:b.left,right:document.documentElement.clientWidth-b.right,padding:parseFloat(c.paddingLeft),rowHeight:b.height}})()');
+    assert.ok(inset.padding>=5&&inset.left>=9&&inset.right>=9,"Mobile reading inset "+JSON.stringify(inset));
+    evidence.push({width,inset});
+  }
   console.log('LOCAL_EDITORIAL_MEASUREMENT', JSON.stringify({width,measured}));
   const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));
