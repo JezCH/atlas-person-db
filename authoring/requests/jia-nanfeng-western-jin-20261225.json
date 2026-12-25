@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:jia-nanfeng-western-jin-291-300-20261225:v1",
+  "person": {
+    "canonical_name_en": "Jia Nanfeng",
+    "display_name_ko": "가남풍",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Western Jin Dynasty",
+    "display_name_ko": "서진",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "77ee4f18-ba76-4e89-a925-431d00b1d214"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Empress and de facto ruler",
+    "role_display_name_ko": "황후·실권자",
+    "start_year": 291,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 300,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Jia Nanfeng (賈南風, c.256/257–300) became empress consort of Emperor Hui (Sima Zhong) in 290. Following the removal of Yang Jun and the political upheavals of 291, she exercised predominant influence over the Western Jin court, including the issuance of imperial edicts, until her deposition and death in 300. The Cambridge History of China identifies 291–300 as the decade of her rule; the 2011 study of imperial edicts qualifies her authority as relative superiority over councilors. This interval represents de facto political power, not formal imperial accession or an officially conferred regency. Emperor Hui remained the titular emperor. No invented month/day boundaries."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "晉書 卷三十一 — 惠賈皇后",
+      "canonical_url": "https://zh.wikisource.org/zh-hant/晉書/卷031",
+      "citation_text": "Primary dynastic history identifies Jia Nanfeng, her empress consort status, role in imperial edicts and court struggles, deposition and death at Sima Lun's instigation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Empress Jia and Imperial Edicts during the Reign of Emperor Hui of the Western Jin Dynasty (2011)",
+      "canonical_url": "https://cir.nii.ac.jp/crid/1390290699823315200",
+      "citation_text": "Specialist research explicitly covers Empress Jia's political influence during 291–300 and her management of imperial edicts to secure relative superiority over councilors."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Albert E. Dien and Keith N. Knapp (eds.), The Cambridge History of China, Volume 2: The Six Dynasties, 220–589 (2019)",
+      "canonical_url": "https://djvu.online/file/4a7hZpSl33KKj",
+      "citation_text": "Western Jin historical synthesis explicitly identifies the decade 291–300 as Empress Jia's period of rule."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "가남풍",
+      "url": "https://namu.wiki/w/%EA%B0%80%EB%82%A8%ED%92%8D"
+    }
+  }
+}
