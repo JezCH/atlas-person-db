@@ -159,7 +159,9 @@ test("phase II material harmony uses established neutral roles without changing 
 
 test("phase II engraving reuses the noninteractive chapter margin and keeps the factual timeline separate",()=>{
  const reg=read("atlas-person-monumental-register.css"), detail=read("atlas-person-chronicle-detail.css"), html=read("index.html"), browser=read("scripts/verify-editorial-register-browser.mjs");
- const block=reg.slice(reg.indexOf("/* EDITORIAL-ENGRAVING-II"));
+ const start=reg.indexOf("/* EDITORIAL-ENGRAVING-II"), next=reg.indexOf("/* EDITORIAL-LAYOUT-II",start+1);
+ assert.ok(start>=0&&next>start,"Engraving and independent layout sections must remain ordered");
+ const block=reg.slice(start,next);
  assert.match(block,/@media \(min-width:761px\) and \(forced-colors:none\)/);
  assert.match(block,/\.person-era-band::after/);
  assert.match(block,/repeating-linear-gradient/);
