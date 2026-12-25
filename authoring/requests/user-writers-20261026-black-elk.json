@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:black-elk:representative:v1",
+  "person": {
+    "canonical_name_en": "Black Elk",
+    "display_name_ko": "블랙 엘크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Oglala Lakota spiritual teacher recounting life and visions to John Neihardt",
+    "role_display_name_ko": "오글랄라 라코타 종교 지도자·생애와 환시 구술",
+    "start_year": 1931,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1931,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1863–1950. 1931 Pine Ridge Reservation testimony documented by Neihardt's June 1931 contemporary letter and Nebraska Press account; NPS biography gives 1930, so primary dated record prevails. The 1932 book is Neihardt's mediated publication, not Black Elk's own print authorship. United States denotes territorial context, not allegiance or denial of Oglala identity. He also became a Catholic catechist."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Nebraska–Lincoln — Letter from John G. Neihardt to Ray Lyman Wilbur, June 1931",
+      "canonical_url": "https://neihardt.unl.edu/content/nei.j4c.15.49-51.html",
+      "citation_text": "Contemporary report of Pine Ridge meetings to obtain Black Elk's life story and accounts of visions."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Nebraska Press — Black Elk and Flaming Rainbow",
+      "canonical_url": "https://www.nebraskapress.unl.edu/nebraska-paperback/9780803283763/black-elk-and-flaming-rainbow/",
+      "citation_text": "Documents 1931 interviews on Pine Ridge Reservation and their relation to Black Elk Speaks."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. National Park Service — Black Elk",
+      "canonical_url": "https://www.nps.gov/people/black-elk.htm",
+      "citation_text": "Documents identity as Oglala Lakota holy man, death in 1950 and religious roles; its secondary interview year differs from dated primary letter."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 7d09bc56-1ea0-515e-a3e7-9863361b6f15 verified via public detail; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicitly approved writer cohort, not A waitlist",
+    "production_screen": "2656 live identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_review": "Indexed site:namu.wiki and site:namu.moe searches, name variants: Black Elk, Nicholas Black Elk, Hehaka Sapa, 블랙 엘크, 검은 엘크, 검은고라니, 헤하카 사파. No independent exact-person document surfaced. No invented link; not a claim of exhaustive site contents.",
+    "source_review": "Institutional and primary/academic sources reviewed 2026-12-25. Protected preflight and public detail readback required."
+  }
+}
