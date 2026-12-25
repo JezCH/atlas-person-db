@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:kim-sowol:representative:v1",
+  "person": {
+    "canonical_name_en": "Kim Sowol",
+    "display_name_ko": "김소월",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1742fd4e-6e63-4210-9081-fcb166b42d6f",
+    "canonical_name_en": "Korea under Japanese Rule",
+    "display_name_ko": "일제강점기 조선",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet publishing Azaleas",
+    "role_display_name_ko": "시인·진달래꽃 시집 간행",
+    "start_year": 1925,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1925,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1902–1934. His lifetime poetry collection Jindallaekkot was issued by Maemunsa on 26 December 1925. Distinguish the 1922 periodical publication of the individual poem. Existing colonial Korea actor represents literary context, not consent to annexation or Japanese identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 한국민족문화대백과사전 — 진달래꽃 (시집)",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0054622",
+      "citation_text": "Identifies the 1925 collection by Kim Sowol, distinct from the earlier individual poem."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "국가유산청 국가유산 디지털 서비스 — 김소월 시집 진달래꽃",
+      "canonical_url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=4411104700100&ctptUid=13983497568923023269",
+      "citation_text": "Official heritage catalogue verifies the lifetime first edition, Maemunsa 1925-12-26, and 1902–1934 life dates."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "김소월",
+      "url": "https://namu.wiki/w/%EA%B9%80%EC%86%8C%EC%9B%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 1742fd4e-6e63-4210-9081-fcb166b42d6f extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2645 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%B9%80%EC%86%8C%EC%9B%94",
+    "source_review": "2026-12-25 indexed institutional source results and exact indexed NamuWiki person article verified; protected preflight and public detail readback required. No PHFC or visual acceptance claim."
+  }
+}
