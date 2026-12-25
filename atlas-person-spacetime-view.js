@@ -7,7 +7,7 @@
   const AXIS_WIDTH = 140;
   const ERA_AXIS_WIDTH = 68;
   const DEFAULT_TIMELINE_HEIGHT = 4200;
-  // Shared actual name-rectangle height for clipping and packing (desktop 22px, mobile 21px).
+  // Shared actual name-rectangle height for clipping and packing (22px on every viewport).
   const PERSON_NAME_LABEL_PACK_HEIGHT = 22;
   const CAMERA_HEADER_HEIGHT = 36;
   const CAMERA_MIN_ZOOM = 0.5;
@@ -1193,8 +1193,7 @@
       labels,
       { width:packingWidth, height:packingHeight },
       {
-        // Reserve the actual 14px inscription width; geometry must cover
-        // rendered text on both desktop and the smaller mobile label.
+        // Reserve the shared 14px inscription width on every viewport.
         // The label engine never adjusts historical Y or the world/camera.
         labelHeight:PERSON_NAME_LABEL_PACK_HEIGHT,
         charWidth:9.4,
@@ -1375,29 +1374,65 @@
     })).join("");
   }
 
-  function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null) {
+  function selectActivityCaptions(candidates, personRects, viewportRect, labelEngine) {
+    const occupied = [...personRects];
+    const accepted = [];
+    const ordinaryPeople = new Set();
+    const activityCaptions = new Set();
+    const bounds = viewportRect ? {
+      left:viewportRect.visible_left, right:viewportRect.visible_left + viewportRect.visible_width,
+      top:viewportRect.visible_top, bottom:viewportRect.visible_top + viewportRect.visible_height
+    } : null;
+    // Deterministic priority: active Activity, selected Person, then ordinary
+    // context. One ordinary caption per Person; repeat spatial slices only once.
+    const ordered = [...candidates].sort((a,b) => a.priority-b.priority || a.rect.top-b.rect.top || a.rect.left-b.rect.left || String(a.activityId).localeCompare(String(b.activityId)));
+    for (const item of ordered) {
+      const rect = item.rect;
+      if (!Object.values(rect).every(Number.isFinite) || rect.right <= rect.left || rect.bottom <= rect.top) continue;
+      if (bounds && (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom)) continue;
+      if (!item.selected && ordinaryPeople.has(item.personId)) continue;
+      const key = JSON.stringify([item.personId,item.activityId,item.labelText,item.bandCode]);
+      if (activityCaptions.has(key)) continue;
+      if (occupied.some((other) => labelEngine.rectanglesOverlap(rect, other, 3))) continue;
+      accepted.push(item);
+      occupied.push(rect);
+      activityCaptions.add(key);
+      if (!item.selected) ordinaryPeople.add(item.personId);
+    }
+    return accepted;
+  }
+
+  function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null, labelPack = { placed: [] }, viewportRect = null) {
     const { uncertainty, presentationLayout, labelEngine } = runtime();
-    return tracks.flatMap((track) => (track.primary_segments || []).flatMap((segment) => {
+    // Person names own the primary reading layer. Political captions can use
+    // only its remaining visible space; all underlying Activity rails survive.
+    const visibleNames = new Set(labelPack.placed.map((label) => label.person_id));
+    const candidates = tracks.flatMap((track) => (track.primary_segments || []).flatMap((segment) => {
       const personSelected = selectedPersonId === track.person_id;
       const segmentOpacity = personSelected ? 1 : opacity;
-      if (segmentOpacity <= 0.01) return [];
+      if (segmentOpacity <= 0.01 || (!personSelected && !visibleNames.has(track.person_id))) return [];
       const y1 = projection.yForOrdinal(segment.start_ordinal);
       const y2 = projection.yForOrdinal(segment.end_ordinal);
       const y = (y1 + y2) / 2;
       const geometry = presentationLayout.geometryForSegment(presentation, segment);
       const fallbackX = segment.x_anchor * contentWidth;
       const labelText = polityLabel(segment.activity);
-      const naturalWidth = labelEngine.estimateWidth(
-        { text:labelText },
-        { minLabelWidth:28, maxLabelWidth:140, charWidth:6.2, cjkCharWidth:9 }
-      ) + 10;
+      const naturalWidth = labelEngine.naturalWidth(
+        { text:labelText }, { minLabelWidth:28, charWidth:7.2, cjkCharWidth:10, labelChromeWidth:12, labelWidthSafety:4 }
+      );
       const box = presentationLayout.activityBox(presentation, segment, naturalWidth, { minWidth:28, maxWidth:150 });
-      const left = Number.isFinite(Number(box?.left)) ? Number(box.left) : fallbackX + 6;
-      const widthStyle = Number.isFinite(Number(box?.width)) ? `width:${Number(box.width)}px;` : "";
+      // The caption is secondary. Never clip or float it outside its allotted
+      // band just to make it appear. Full text remains in the rail and Inspector.
+      if (!box || box.width + 0.1 < naturalWidth || !Number.isFinite(y)) return [];
+      const left = box.left;
+      const widthStyle = `width:${box.width}px;`;
+      const rect = { left, right:left + box.width, top:y - 10, bottom:y + 10 };
       const bandCode = text(box?.band_code) || text(geometry?.band_code) || text(segment.subregion_code) || text(segment.macroregion_code);
       const meanwhileActive = meanwhileOrdinal != null && segment.start_ordinal <= meanwhileOrdinal && meanwhileOrdinal <= segment.end_ordinal;
-      return [`<button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" style="left:${left}px;top:${y}px;${widthStyle}opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`];
-    })).join("");
+      const html = `<button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" style="left:${left}px;top:${y}px;${widthStyle}opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
+      return [{ personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, html }];
+    }));
+    return selectActivityCaptions(candidates, labelPack.placed.map((label) => label.rect), viewportRect, labelEngine).map((item) => item.html).join("");
   }
 
   function renderLabels(projectedTracks, labelPack, lodWeights, needle, meanwhilePersonIds = new Set()) {
@@ -1722,7 +1757,7 @@
         if (railLayer) railLayer.innerHTML = renderRails(segmentTracks, state.projection, state.contentWidth, state.lodWeights.rails, state.presentation, state.meanwhileOrdinal);
         if (uncertaintyLayer) uncertaintyLayer.innerHTML = renderSpatialUncertainty(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities);
         if (labelLayer) labelLayer.innerHTML = renderLabels(personItems, labelPack, state.lodWeights, state.needle, state.meanwhilePersonIds);
-        if (activityLayer) activityLayer.innerHTML = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal);
+        if (activityLayer) activityLayer.innerHTML = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect);
         updateCount("spacetimeDomPersonCount", personItems.length);
         updateCount("spacetimeDomSegmentCount", segmentIds.length);
         updateCount("spacetimeDomLabelCount", labelPack.placed.length);
@@ -2163,7 +2198,7 @@
       </div>
       <div class="spacetime-time-axis" style="height:${timelineHeight}px">
         <div class="spacetime-era-axis" style="--spacetime-era-content-opacity:${timeAxis.era_opacity}">${eras.map((era) => `<div class="person-era-${escapeHtml(era.code)}" data-spacetime-era="${escapeHtml(era.code)}" style="top:${era.top}px;height:${era.height}px"><span>${escapeHtml(era.label)}</span></div>`).join("")}</div>
-        <div class="spacetime-year-axis" data-axis-stage="${escapeHtml(timeAxis.stage)}">${ticks.map((tick) => `<span class="${tick.major ? "is-major" : ""}" data-spacetime-year="${tick.year}" style="top:${tick.y}px">${escapeHtml(tick.label)}</span>`).join("")}</div>
+        <div class="spacetime-year-axis" data-axis-stage="${escapeHtml(timeAxis.stage)}">${ticks.map((tick) => `<span class="${tick.major ? "is-major" : ""}" data-spacetime-year="${tick.year}" style="top:${tick.y}px" title="${escapeHtml(tick.label)}" aria-label="${escapeHtml(tick.label)}">${escapeHtml(responsive.mobile ? (tick.year < 0 ? `−${Math.abs(tick.year)}` : String(tick.year)) : tick.label)}</span>`).join("")}</div>
       </div>
       <div class="spacetime-canvas${selectedPersonId ? " has-person-selection" : ""}" style="width:${contentWidth}px;height:${timelineHeight}px">
         ${ticks.map((tick) => `<i class="spacetime-century-line${tick.major ? " is-major" : ""}" style="top:${tick.y}px"></i>`).join("")}
@@ -2191,8 +2226,8 @@
       <nav class="spacetime-panel-links" aria-label="시공간 탐색 도구"><button type="button" data-spacetime-panel-target="canvas">표로</button><button type="button" data-spacetime-panel-target="minimap">전체 위치</button><button type="button" data-spacetime-panel-target="inspector">인물 정보</button><button type="button" data-spacetime-panel-target="meanwhile">동시대</button></nav>
       <details id="spacetimeMinimapPanel" class="spacetime-minimap-panel"${minimapOpen ? " open" : ""}><summary>전체 시공간 지도</summary>${renderMinimap()}</details>
       <details id="spacetimeNameOverflow" class="spacetime-name-overflow"${overflowDisclosureWasOpen ? " open" : ""} hidden>
-        <summary>표에 다 담지 못한 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 전체 이름 보기</summary>
-        <p>활동선은 지도에 있습니다. 이름을 선택하면 현재 화면의 해당 활동선과 인물 상세 정보가 강조됩니다.</p>
+        <summary>현재 화면의 추가 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 이름 보기</summary>
+        <p>겹침을 막기 위해 일부 이름만 목록에 표시합니다. 활동선과 역사적 위치는 그대로입니다. 이름을 누르면 해당 인물이 선택됩니다.</p>
         <ul id="spacetimeNameOverflowList" class="spacetime-name-overflow-list"></ul>
       </details>
       ${renderStickyInspector(selectedTrack, navigationItems.length)}

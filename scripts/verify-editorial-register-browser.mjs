@@ -88,9 +88,9 @@ try{
  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text)+"\nExpression: "+expression.slice(0,240));return r.result.value;};
  const wait=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timeout: '+expression);};
  await call('Page.enable');
- for(const width of [1600,1440,1240,1101,1100,768,390]){
-  const height=width===390?844:1000;
-  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
+ for(const width of [1600,1440,1240,1101,1100,768,412,390,360]){
+  const height=width===360?780:width===390?844:width===412?915:1000;
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=412});
   await call('Page.navigate',{url:'about:blank'});
   await call('Page.navigate',{url:origin+'/'});
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length === 12');
@@ -143,12 +143,12 @@ try{
    for(const chapter of chapters)assert.ok(chapter.height<=chapter.line+2&&chapter.scrollWidth<=chapter.width+2,'Wrapped or clipped chapter '+width+' '+JSON.stringify(chapter));
   }
   if(width>=1240){assert.ok(Math.abs(measured.sidebar.w-measured.clientWidth)<=2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');assert.ok(measured.sidebar.h<=96,'Wide masthead wraps or consumes excessive height '+width);}
-  if(width===390){
+  if(width<=412){
    assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-polity-filter")).display==="none"'));
    await ev('document.querySelector(".person-era-filter-toggle").click()');
    assert.ok(await ev('document.querySelector(".person-era-filter-toggle").getAttribute("aria-expanded")==="true" && getComputedStyle(document.querySelector(".person-era-polity-filter")).display!=="none"'));
    const expanded=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-   fs.writeFileSync(path.join(out,'register-390-filters.png'),Buffer.from(expanded.data,'base64'));
+   fs.writeFileSync(path.join(out,'register-'+width+'-filters.png'),Buffer.from(expanded.data,'base64'));
    const polityValue=await ev('Array.from(document.querySelector(".person-era-polity-filter").options).find(o=>o.textContent.includes("조선"))?.value');
    assert.ok(polityValue,'Expected fixture polity option');
    await ev('(()=>{const s=document.querySelector(".person-era-polity-filter");s.value='+JSON.stringify(polityValue)+';s.dispatchEvent(new Event("change",{bubbles:true}));})()');
@@ -169,7 +169,7 @@ try{
   await wait('document.querySelectorAll(".person-register-entry[data-person-id]").length===1');
   assert.ok(await ev('document.querySelector(".person-register-entry").textContent.includes("이순신")'));
   // Exercise the existing list -> selected Person route, not a recreated DOM.
-  if(width===1440||width===390){
+  if(width===1440||width<=412){
    await ev('document.querySelector(".person-register-entry[data-person-id]").click()');
    await wait('document.querySelector("#personMainDetail:not([hidden]) .person-chronicle-identity h2")?.textContent==="이순신" && document.querySelectorAll("#personMainDetail .person-chronicle-activity").length===2');
    await wait('!!document.querySelector("#personMainDetail > .person-detail-overlay-close")');
@@ -198,7 +198,7 @@ try{
    assert.equal(world.selected,uid(7));
    assert.ok(world.scrollWidth>=world.viewport&&world.bodyWidth<=width+2,'Spacetime page overflow '+width);
    assert.notEqual(world.legend,"none",'Precision disclosure unavailable');
-   if(width===390){
+   if(width<=412){
     assert.ok(world.zoomHeight>=44,'Mobile zoom control target');
     const responsive=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),p=m.querySelector(".spacetime-meanwhile"),n=m.querySelector(".spacetime-panel-links");return {canvasHeight:s.clientHeight,viewportHeight:innerHeight,canvasBeforePanel:!!(s.compareDocumentPosition(p)&Node.DOCUMENT_POSITION_FOLLOWING),canvasCount:m.querySelectorAll(".spacetime-scroll").length,inspectorCount:m.querySelectorAll(".spacetime-sticky-inspector").length,targets:[...n.querySelectorAll("button")].map(b=>b.getBoundingClientRect().height)}})()');
     assert.ok(responsive.canvasHeight>=responsive.viewportHeight*.65,'Canvas must use most of the mobile height');
@@ -208,6 +208,17 @@ try{
     assert.ok(await ev('document.activeElement.classList.contains("spacetime-sticky-inspector")'),'Inspector shortcut reaches existing panel');
     await ev('document.querySelector("[data-spacetime-panel-target=canvas]").click()');
     assert.ok(await ev('document.activeElement.classList.contains("spacetime-scroll")'),'Return reaches same canvas');
+   }
+   const reading=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),labels=[...m.querySelectorAll(".spacetime-track-label")],over=m.querySelector("#spacetimeNameOverflow"),mini=m.querySelector("#spacetimeMinimapPanel");return {labels:labels.map(l=>({size:parseFloat(getComputedStyle(l).fontSize),height:l.getBoundingClientRect().height,width:l.clientWidth,scroll:l.scrollWidth})),overflowOrder:Number(getComputedStyle(over).order),miniOrder:Number(getComputedStyle(mini).order),overflowSummary:getComputedStyle(over.querySelector("summary")).minHeight}})()');
+   assert.ok(reading.labels.length>0 && reading.labels.every(l=>l.size>=14&&l.height>=21&&l.scroll<=l.width+1),'Full readable label geometry '+width+' '+JSON.stringify(reading));
+   if(width<=412)assert.ok(reading.overflowOrder<reading.miniOrder&&parseFloat(reading.overflowSummary)>=44,'Dense names must precede minimap');
+   const captionProbe='(()=>{const m=document.querySelector("#personSpacetimeMount"),names=[...m.querySelectorAll(".spacetime-track-label")],polities=[...m.querySelectorAll(".spacetime-activity-glyph")],overlap=(a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top};return {cross:polities.reduce((n,p)=>n+names.filter(a=>overlap(a,p)).length,0),within:polities.reduce((n,p,i)=>n+polities.slice(i+1).filter(q=>overlap(p,q)).length,0)}})()';
+   const captions=await ev(captionProbe);
+   assert.equal(captions.cross,0,'Political captions must not cover names '+width);
+   assert.equal(captions.within,0,'Political captions must not cover each other '+width);
+   if(width<=412){
+    const ticks=await ev('(()=>{const axis=document.querySelector(".spacetime-year-axis"),a=axis.getBoundingClientRect();return [...axis.querySelectorAll("span")].every(s=>{const r=s.getBoundingClientRect();return r.left>=a.left-1&&r.right<=a.right+1&&!!s.title})})()');
+    assert.ok(ticks,'Mobile years must fit without losing era metadata');
    }
    assert.ok(world.eraGradient.includes("187, 164, 122"),'Missing editorial era line');
    evidence.push({width,world});
@@ -219,9 +230,25 @@ try{
    assert.ok(await ev('document.querySelector(".spacetime-precision-legend").open && document.querySelector(".spacetime-precision-content").textContent.includes("실제 이동 경로가 아닙니다")'));
    const legendImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
+   // The user-reported collision occurs even at the maximum 1500% zoom.
+   if(width<=412){
+    for(let step=0;step<12;step++){
+     const before=await ev('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)');
+     if(before===1500)break;
+     await ev('document.querySelector("#spacetimeCameraZoomIn").click()');
+     await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+before);
+    }
+    assert.equal(await ev('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)'),1500);
+    await ev('document.querySelector("#spacetimeFocusPerson").click()');
+    await wait('!!document.querySelector(".spacetime-track-label.is-selected")');
+    const dense=await ev(captionProbe);
+    assert.equal(dense.cross+dense.within,0,'No caption collision at 1500% on '+width);
+    const maxImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(out,'spacetime-max-'+width+'.png'),Buffer.from(maxImage.data,'base64'));
+   }
    const jump=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),r=m.querySelector("#spacetimeRegionJump"),top=s.scrollTop,zoom=m.querySelector(".spacetime-frame").dataset.spacetimeZoom;r.value="americas";r.dispatchEvent(new Event("change",{bubbles:true}));const band=m.querySelector(".is-macro [data-spacetime-band=americas]"),canvas=s.querySelector(".spacetime-canvas"),expected=Math.max(0,Math.min(s.scrollWidth-s.clientWidth,parseFloat(band.style.left)+parseFloat(band.style.width)/2-(s.clientWidth-canvas.offsetLeft)/2));return {topPreserved:s.scrollTop===top,zoomPreserved:m.querySelector(".spacetime-frame").dataset.spacetimeZoom===zoom,offsetError:Math.abs(expected-s.scrollLeft),optionCount:r.options.length}})()');
    assert.ok(jump.topPreserved&&jump.zoomPreserved&&jump.offsetError<=2&&jump.optionCount>40,'Geographic jump must pan existing camera '+JSON.stringify(jump));
-   if(width===390){
+   if(width<=412){
     await ev('document.querySelector("[data-spacetime-panel-target=minimap]").click()');
     await wait('document.querySelector("#spacetimeMinimapPanel").open && document.querySelector("#spacetimeMinimapCanvas").width>0');
     await ev('document.querySelector("#spacetimeMinimapPanel").open=false');

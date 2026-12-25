@@ -269,7 +269,9 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-axis span {
-    font-size: 9px;
+    font-size: 10px;
+    right: 4px;
+    letter-spacing: 0;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-axis span.is-major {
@@ -286,20 +288,14 @@
     height: 5px;
   }
 
-  /* Labels are the primary history navigation, not 9px decorative captions.
-   * Packing reserves the larger desktop-sized rectangle, so 12px mobile text
-   * stays inside the calculated collision geometry without moving history Y. */
-  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-track-label {
-    height: 21px;
-    padding: 0 4px 0 5px;
-    font-size: 12px;
-    line-height: 21px;
-  }
+  /* Person labels use the shared monumental canvas inscription (14px/22px).
+   * The canonical packer already reserves that exact rectangle; no mobile
+   * text shrink, separate name strip, or historical displacement. */
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-activity-glyph {
-    height: 19px;
-    padding: 2px 4px;
-    font-size: 8px;
+    height: 20px;
+    padding: 2px 5px;
+    font-size: 10px;
   }
 
   /* Sidecar hierarchy: minimap before inspector, selection expands inspector. */
@@ -524,7 +520,17 @@
   }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-jump:not(:focus-within) .spacetime-year-jump-help { display: none; }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-jump button { padding: 4px; }
-  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-name-overflow { order: 3; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-name-overflow { order: 0; grid-column: 1 / -1; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-panel { order: 3; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-name-overflow > summary {
+    min-height: 44px; box-sizing: border-box; padding: 10px 6px; font-size: 14px;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-overflow-person {
+    min-height: 44px;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-overflow-person strong {
+    font-size: 14px;
+  }
 }
 @media (max-width: 340px) {
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls { grid-template-columns: minmax(0,1fr); }

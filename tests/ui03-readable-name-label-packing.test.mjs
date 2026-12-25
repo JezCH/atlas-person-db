@@ -36,7 +36,7 @@ test("UI-03 P0 increases actual Person name glyphs on desktop/mobile and preserv
   assert.match(desktopLabel, /height: 22px/);
   assert.match(desktopLabel, /font-size: 14px/);
   assert.match(desktopLabel, /line-height: 22px/);
-  assert.match(mobile, /\.spacetime-track-label \{\s*height: 21px;[\s\S]*?font-size: 12px;\s*line-height: 21px/);
+  assert.doesNotMatch(mobile, /\.spacetime-track-label\s*\{/,"Shared 14px/22px canvas owner applies on mobile too");
   assert.match(desktopLabel, /border-left: 2px solid var\(--spacetime-person-domain-edge\)/);
   assert.doesNotMatch(desktopLabel.slice(0,550), /text-overflow: ellipsis/);
 });
@@ -223,3 +223,31 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.ok(result.every(x=>x.y>=111&&x.y<=209));
   assert.match(view,/overlap <= 0\.5/);
 });
+
+ test("Dense mobile names are reachable before auxiliary panels with full-size touch targets", () => {
+  assert.match(mobile, /\.spacetime-name-overflow \{ order: 0; grid-column: 1 \/ -1; \}/);
+  assert.match(mobile, /\.spacetime-minimap-panel \{ order: 3; \}/);
+  assert.match(mobile, /\.spacetime-overflow-person \{\s*min-height: 44px;/);
+  assert.match(view, /현재 화면의 추가 인물/);
+ });
+
+ test("Shared caption allocation never obscures a Person name or another political caption", () => {
+  const begin = view.indexOf("  function selectActivityCaptions(");
+  const end = view.indexOf("  function renderActivityGlyphs(",begin);
+  const select = new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const rect = (left,top,width=48,height=20) => ({left,top,right:left+width,bottom:top+height});
+  const row = (id,area,priority=2,personId=id,activityId=id) => ({personId,activityId,labelText:"polity",bandCode:"europe",selected:priority<2,priority,rect:area,html:id});
+  const rows = [
+    row("name collision",rect(20,10)),
+    row("selected",rect(90,50),0),
+    row("overlapping caption",rect(100,55)),
+    row("outside",rect(175,80)),
+    row("free",rect(20,90),2,"free"),
+    row("repeated ordinary person",rect(90,90),2,"free","different activity"),
+    row("selected duplicate slice",rect(20,130),0,"selected","selected")
+  ];
+  const selected = select(rows,[rect(10,10,70,22)],{visible_left:0,visible_top:0,visible_width:200,visible_height:160},engine);
+  assert.deepEqual(selected.map(x=>x.html),["selected","free"]);
+  assert.match(view,/renderActivityGlyphs\(segmentTracks, state\.projection, state\.contentWidth, state\.lodWeights\.activities, state\.presentation, state\.meanwhileOrdinal, labelPack, cullRect\)/);
+  assert.match(view,/renderRails\(segmentTracks, state\.projection, state\.contentWidth/);
+ });
