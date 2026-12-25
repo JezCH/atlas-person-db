@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:calderon-de-la-barca:representative:v1",
+  "person": {
+    "canonical_name_en": "Pedro Calderón de la Barca",
+    "display_name_ko": "페드로 칼데론 데 라 바르카",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b7f3e13a-4b68-5fd9-aad6-b2b951de0996",
+    "canonical_name_en": "Spanish Monarchy",
+    "display_name_ko": "스페인 군주국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Playwright publishing Life Is a Dream",
+    "role_display_name_ko": "극작가·인생은 꿈 출간",
+    "start_year": 1636,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1636,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1600–1681. Madrid first collection of plays published in 1636; contemporaneous Zaragoza edition documented by Spanish National Library. Representative publication year, not conjectural premiere or fictional setting."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Real Academia de la Historia — 1636",
+      "canonical_url": "https://historia-hispanica.rah.es/hechos/1381713-1636",
+      "citation_text": "Records the Madrid publication of Calderón's first collection in 1636, including La vida es sueño."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biblioteca Virtual Miguel de Cervantes / Biblioteca Nacional de España — La vida es sueño",
+      "canonical_url": "https://www.cervantesvirtual.com/obra/la-vida-es-sueno-2/",
+      "citation_text": "Digitized catalogue establishes author identity 1600–1681 and Zaragoza printing in 1636."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "페드로 칼데론 데 라 바르카",
+      "url": "https://namu.wiki/w/%ED%8E%98%EB%93%9C%EB%A1%9C%20%EC%B9%BC%EB%8D%B0%EB%A1%A0%20%EB%8D%B0%20%EB%9D%BC%20%EB%B0%94%EB%A5%B4%EC%B9%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity b7f3e13a-4b68-5fd9-aad6-b2b951de0996 extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2645 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%8E%98%EB%93%9C%EB%A1%9C%20%EC%B9%BC%EB%8D%B0%EB%A1%A0%20%EB%8D%B0%20%EB%9D%BC%20%EB%B0%94%EB%A5%B4%EC%B9%B4",
+    "source_review": "2026-12-25 indexed institutional source results and exact indexed NamuWiki person article verified; protected preflight and public detail readback required. No PHFC or visual acceptance claim."
+  }
+}

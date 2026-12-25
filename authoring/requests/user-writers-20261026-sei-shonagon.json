@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:sei-shonagon:representative:v1",
+  "person": {
+    "canonical_name_en": "Sei Shōnagon",
+    "display_name_ko": "세이 쇼나곤",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "e029b047-544a-52c7-8897-4e494ac72af4",
+    "canonical_name_en": "Japan",
+    "display_name_ko": "일본",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Court writer composing The Pillow Book",
+    "role_display_name_ko": "궁정 작가·마쿠라노소시 집필",
+    "start_year": 996,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1008,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Historical Heian court writer, not fictional character. Japan Search dates composition to 996–1008. Treat endpoints as approximate literary composition chronology, not precisely dated tenure, death or continuous service to Teishi. Reuse Japan identity consistent with existing Murasaki Shikibu."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Japan Search / National Diet Library — Makura no Soshi (The Pillow Book)",
+      "canonical_url": "https://jpsearch.go.jp/en/gallery/ndl-plZ27mlWQ1P",
+      "citation_text": "Dates composition between 996 and 1008 and identifies author as Empress Teishi's court lady."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Poetry Foundation — Sei Shōnagon",
+      "canonical_url": "https://www.poetryfoundation.org/poets/sei-shonagon",
+      "citation_text": "Identifies historical Heian poet, courtier and author of The Pillow Book."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "세이 쇼나곤",
+      "url": "https://namu.wiki/w/%EC%84%B8%EC%9D%B4%20%EC%87%BC%EB%82%98%EA%B3%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity e029b047-544a-52c7-8897-4e494ac72af4 extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2645 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%84%B8%EC%9D%B4%20%EC%87%BC%EB%82%98%EA%B3%A4",
+    "source_review": "2026-12-25 indexed institutional source results and exact indexed NamuWiki person article verified; protected preflight and public detail readback required. No PHFC or visual acceptance claim."
+  }
+}
