@@ -100,3 +100,13 @@
   #personDomainRoot .person-main-view { gap: 4px; }
   #personDomainRoot .registration-summary[data-state="error"] { margin-bottom: 3px; }
 }
+
+/* EDITORIAL-LAYOUT-II — a consistent reading inset for the Person surface,
+ * not a global mobile padding change that would shrink the Spacetime canvas.
+ * Preserve the full-width detail overlay, sticky offsets and touch sizes. */
+@media (max-width:760px) {
+  #personDomainRoot .person-main-view {
+    box-sizing: border-box;
+    padding-inline: clamp(3px, 1.5vw, 8px);
+  }
+}
