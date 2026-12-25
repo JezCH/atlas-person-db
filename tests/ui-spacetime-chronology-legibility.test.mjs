@@ -41,9 +41,9 @@ test("UI-03A inspector keeps selected activity legible with six navigation actio
 });
 
 test("UI-03A responsive hierarchy and deployed lazy stylesheet versions stay attached", () => {
-  assert.match(mobile, /\.spacetime-region-head-layer\.is-macro \.spacetime-region-head-band strong \{\s*font-size: 9\.5px/);
+  assert.match(mobile, /\.spacetime-region-head-layer\.is-macro \.spacetime-region-head-band strong \{\s*font-size: 11px/);
   assert.match(mobile, /\.spacetime-year-axis span\.is-major \{\s*font-size: 10px/);
-  assert.match(mobile, /\.spacetime-inspector-actions button \{\s*min-width: 0;\s*height: 30px;\s*font-size: 9px/);
+  assert.match(mobile, /\.spacetime-inspector-actions button \{\s*min-width: 0;\s*min-height: 44px;\s*height: auto;\s*font-size: 12px/);
   for (const name of [
     "atlas-person-spacetime-monumental-canvas.css",
     "atlas-person-spacetime-instrument-tools.css",
