@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Hong Taiji",
+    "display_name_ko": "홍타이지",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-06",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-06",
+      "document_title": "숭덕제",
+      "url": "https://namu.wiki/w/%EC%88%AD%EB%8D%95%EC%A0%9C"
+    }
+  },
+  "polity": {
+    "canonical_name_en": "Later Jin (Jurchen)",
+    "display_name_ko": "후금(後金)",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "2113c54b-b341-43ef-927c-991feebfdcea"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Khan",
+    "role_display_name_ko": "칸",
+    "start_year": 1626,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1636,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Hong Taiji (皇太極, Huang Taiji, Qing Taizong, Chongde Emperor; 1592–1643) succeeded Nurhaci as khan in 1626, consolidated the Later Jin state, instituted administrative reforms and adopted the Manchu ethnonym in 1635. The khan phase ends with the change of state name and imperial title in 1636, not death or collapse of the state. Year precision is deliberate. The existing Later Jin identity is reused pending separate polity normalization."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Palace Museum — 皇太极",
+      "canonical_url": "https://www.dpm.org.cn/court/lineage/226251.html",
+      "citation_text": "Records Hong Taiji's reign 1626–1643, accession following Nurhaci, institutional reforms, imperial title and Great Qing state name in 1636, and succession by Fulin after his death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Palace Museum — 大清皇帝第一人——皇太极小传",
+      "canonical_url": "https://www.dpm.org.cn/explode/others/209915.html",
+      "citation_text": "Biographical study of Hong Taiji, his accession in 1626, consolidation of political authority and creation of the Great Qing imperial government."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "New World Encyclopedia — Huang Taiji",
+      "canonical_url": "https://www.newworldencyclopedia.org/entry/Hong_Taiji",
+      "citation_text": "Identifies Huang/Hong Taiji, 1592–1643, ruler from 1626 until death; records adoption of imperial title, Manchu ethnonym in 1635 and change of state name from Later Jin to Qing in 1636."
+    }
+  ]
+}

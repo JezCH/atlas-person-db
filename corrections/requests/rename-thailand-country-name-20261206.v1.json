@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:thailand-country-name:2026-12-06:v1",
+  "release_order": 3061,
+  "evidence": {
+    "user_direction": "Country-first #1895",
+    "designation_pr": 3055,
+    "production_apply": 47630871152,
+    "artifact": 15980055254,
+    "baseline_digest": "sha256:99026b60ce75e1a41be8a6b47bb7debb47bb10a876ac85a521f89f0e387e8179",
+    "readback": "Actual downloaded artifact 15980055254: all three ordered steps committed=true/replay=false; precise 1939 Siam boundary, 2 Thailand name designations, 2 new Sources, +4 names/+5 designation-source links. Full Python comparison vs 15980105268 all 2837 Activity row objects identical, all 4519 existing Activity source links preserved, only two Source catalog additions. Public Thailand 200 five Activities, three Kingdom of Siam designations preserved; two Phibun tenures cross name boundaries so use neutral country fallback. Thai Parliament Museum official history establishes 6 Oct 1939 legal amendment, FRUS 7 Sep 1945 restoration, UN May 11 1949 notification, Thai consulate short/long names. No collision in current full polity catalog. No Activity split, source loss, geometry or old historical state merge."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "thailand-en",
+      "polity_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+      "locale": "en",
+      "expected_name": "Kingdom of Thailand",
+      "replacement_name": "Thailand"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "thailand-ko",
+      "polity_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+      "locale": "ko",
+      "expected_name": "태국 왕국",
+      "replacement_name": "태국"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "ecuador_preserve_existing_state_form_designation_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_EXACT_DESIGNATION_OWNER_RELINK",
+  "release_order": 2965,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User approved country-first full normalization and resulting redundant polity retirement; #1895. Ecuador same-state judgment previously #2962, existing historical designation from #1237, exact before will be checked live by #2964 protected writer.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "no_activity_rewrite_or_relink": true,
+    "territory_geometry_mutation_forbidden": true,
+    "no_polity_delete_or_retire": true
+  },
+  "evidence": {
+    "original_designation_manifest": "https://github.com/JezCH/atlas-person-db/pull/1237",
+    "old_protected_audit": "https://github.com/JezCH/atlas-person-db/actions/runs/38128160741/artifacts/11697859340",
+    "latest_activity_baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47068258297/artifacts/15699992300",
+    "retirement_block": "https://github.com/JezCH/atlas-person-db/actions/runs/47068742705",
+    "writer": "https://github.com/JezCH/atlas-person-db/pull/2964",
+    "preservation": "Reuse exact designation UUID, both names, 1830–1834 dates, certainty/calendar, notes and Source UUID+locator from original reviewed #1237 bundle. Historical snapshot is not asserted current; protected serializable dry_run compares complete live bundle and refuses destination interval overlap. Only polity_id changes. Verify public Flores 1830–1834 State of Ecuador designation before retrying retirement with external-reference guard."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "ecuador-state-form-owner-only-20261203",
+      "exact_before": {
+        "designation": {
+          "id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+          "polity_id": "a059470d-3985-4a0c-a3b0-e1de2f47e2f6",
+          "designation_type": "state_form",
+          "valid_from_year": 1830,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1834,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Reviewed temporal state-form label preserving the existing ATLAS State of Ecuador phase for the modeled 1830-1834 presidential Activity on the stable Ecuador identity."
+        },
+        "names": [
+          {
+            "id": "2de3a3a1-5e37-5ffa-a551-fa4df317eab0",
+            "polity_designation_id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+            "locale": "en",
+            "name": "State of Ecuador",
+            "is_preferred": true
+          },
+          {
+            "id": "e2285fe2-8a85-55fe-9aa8-68b6213d9bc4",
+            "polity_designation_id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+            "locale": "ko",
+            "name": "에콰도르국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+            "source_id": "9e0f4fbe-e2a5-4290-a44b-a55db6697171",
+            "source_locator_key": "https://biblioteca.bne.gob.ec/cgi-bin/koha/opac-authoritiesdetail.pl?authid=2727"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+          "polity_id": "57123aad-b06f-46c1-8b42-d213e36abfa0",
+          "designation_type": "state_form",
+          "valid_from_year": 1830,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1834,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Reviewed temporal state-form label preserving the existing ATLAS State of Ecuador phase for the modeled 1830-1834 presidential Activity on the stable Ecuador identity."
+        },
+        "names": [
+          {
+            "id": "2de3a3a1-5e37-5ffa-a551-fa4df317eab0",
+            "polity_designation_id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+            "locale": "en",
+            "name": "State of Ecuador",
+            "is_preferred": true
+          },
+          {
+            "id": "e2285fe2-8a85-55fe-9aa8-68b6213d9bc4",
+            "polity_designation_id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+            "locale": "ko",
+            "name": "에콰도르국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "6180cb24-0ef5-590d-aaba-2c4bb1075fd2",
+            "source_id": "9e0f4fbe-e2a5-4290-a44b-a55db6697171",
+            "source_locator_key": "https://biblioteca.bne.gob.ec/cgi-bin/koha/opac-authoritiesdetail.pl?authid=2727"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designations_relinked": 1,
+    "designation_names_preserved": 2,
+    "designation_sources_preserved": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

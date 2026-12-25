@@ -3,10 +3,10 @@
 
   const dataStore=window.ATLAS_CLIENT_DATA_STORE;
   const QUEUE_REVIEW_LABELS=Object.freeze({
-    PENDING:"검토 대기",IN_REVIEW:"검토 중",APPROVED:"승인됨",
+    PENDING:"검토 대기",WAITLIST_USER_SELECTED:"선정·등록 대기 (미승인)",IN_REVIEW:"검토 중",APPROVED:"승인됨",
     HOLD:"보류",REJECTED:"반려",DUPLICATE_EXISTING:"기등록 인물과 중복"
   });
-  const QUEUE_ORIGIN_LABELS=Object.freeze({ reviewed_intake:"검토를 거쳐 접수" });
+  const QUEUE_ORIGIN_LABELS=Object.freeze({ reviewed_intake:"검토를 거쳐 접수","admin-waitlist-intake":"관리자 대기열 접수" });
   function queueDomainLabel(value) {
     const code=String(value ?? "").trim();
     return !code ? "미분류" : (window.ATLAS_PERSON_DOMAIN_REGISTRY?.LABELS?.[code] || "분야 확인 필요");
@@ -26,11 +26,15 @@
 
   const QUEUE_URL="/api/atlas-read?__atlas_read_surface=registration-queue";
   const REFRESH_INTERVAL_MS=10000;
+  // Poll the small registration queue frequently, not the full Person roster.
+  const PERSON_ROSTER_REFRESH_INTERVAL_MS=120000;
   let activeRoot=null;
   let refreshTimer=null;
   let requestSerial=0;
+  let lastForcedPersonsAt=0;
   let focusListenerRegistered=false;
   let queueRows=[];
+  let quotaSuspended=false;
   function escapeHtml(value) {
     return String(value ?? "")
       .replaceAll("&","&amp;")
@@ -55,6 +59,11 @@
     const response=await fetch(url,{ method:"GET",credentials:"same-origin",cache:"no-store",headers:{ accept:"application/json" } });
     let payload=null;
     try { payload=await response.json(); } catch {}
+    if (response.status===402) {
+      const error=new Error("ATLAS_QUOTA_402");
+      error.status=402;
+      throw error;
+    }
     if (!response.ok || payload?.ok !== true) throw new Error(payload?.code || payload?.error || `HTTP ${response.status}`);
     return payload;
   }
@@ -105,8 +114,15 @@
           row?.review_state,queueReviewStateLabel(row?.review_state),row?.origin,queueOriginLabel(row?.origin),row?.candidate_id
         ].some((value)=>String(value || "").toLocaleLowerCase("ko").includes(needle)))
       : queueRows;
+    const resultCount=activeRoot?.querySelector("#registrationQueueMatchCount");
+    const resultLabel=needle
+      ? `검색 결과 ${rows.length.toLocaleString("ko-KR")}건 · 전체 ${queueRows.length.toLocaleString("ko-KR")}건`
+      : `등록대기열 ${rows.length.toLocaleString("ko-KR")}건`;
+    // Do not repeat live-region announcements on unchanged ten-second refreshes.
+    if (resultCount && resultCount.textContent !== resultLabel) resultCount.textContent=resultLabel;
     if (!rows.length) {
-      body.innerHTML='<tr><td colspan="6" class="registration-review-empty">표시할 등록대기 후보가 없습니다.</td></tr>';
+      const emptyText=needle ? "검색 조건과 일치하는 등록대기 후보가 없습니다." : "현재 등록대기 후보가 없습니다.";
+      body.innerHTML=`<tr><td colspan="6" class="registration-review-empty">${emptyText}</td></tr>`;
       return;
     }
     body.innerHTML=rows.map((row)=>`<tr>
@@ -129,22 +145,37 @@
   async function refresh({ forcePersons=true }={}) {
     const root=activeRoot;
     if (!root?.isConnected) return;
+    if (quotaSuspended) {
+      setStatus("서비스 사용량 제한(HTTP 402)으로 자동 갱신을 중단했습니다. 서비스 복구 후 페이지를 다시 열어주세요.","error");
+      return;
+    }
     const serial=++requestSerial;
     const refreshButton=root.querySelector("#registrationReviewRefresh");
     if (refreshButton) refreshButton.disabled=true;
     setStatus("등록 현황을 불러오는 중","loading");
+    const now=Date.now();
+    const forceRoster = forcePersons || !lastForcedPersonsAt
+      || now-lastForcedPersonsAt >= PERSON_ROSTER_REFRESH_INTERVAL_MS;
+    if (forceRoster) lastForcedPersonsAt=now;
     try {
       if (!dataStore?.loadPersons) throw new Error("인물 조회 기능을 사용할 수 없습니다");
       const [persons,queue]=await Promise.all([
-        dataStore.loadPersons({force:forcePersons}),
+        dataStore.loadPersons({force:forceRoster}),
         getJson(QUEUE_URL)
       ]);
       if (serial !== requestSerial || root !== activeRoot) return;
       renderRegistered(persons,queue);
       renderQueue(queue);
-      setStatus(`DB 최신 스냅샷 조회 · ${new Date().toLocaleTimeString("ko-KR")}`,"ready");
+      setStatus(`${forceRoster ? "인물·대기열 최신 조회" : "대기열 최신 조회 · 인물 명부 재사용"} · ${new Date().toLocaleTimeString("ko-KR")}`,"ready");
     } catch(error) {
       if (serial !== requestSerial || root !== activeRoot) return;
+      const quotaFailure=error?.status===402
+        || /(?:ATLAS_SOURCE_HTTP_402|ATLAS_QUOTA_402|HTTP[ _]402)\b/.test(String(error?.message || ""));
+      if (quotaFailure) {
+        quotaSuspended=true;
+        setStatus("서비스 사용량 제한(HTTP 402)으로 자동 갱신을 중단했습니다. 서비스 복구 후 페이지를 다시 열어주세요.","error");
+        return;
+      }
       console.error("ATLAS registration review refresh failed",error);
       setStatus("갱신 실패 · 데이터를 불러오지 못했습니다. 다시 시도해 주세요.","error");
     } finally {
@@ -164,7 +195,7 @@
       <section class="registration-review-section">
         <div class="registration-review-section-head registration-review-queue-head">
           <div><small>등록 대기열</small><h3>등록대기열</h3></div>
-          <label>검색<input id="registrationQueueSearch" type="search" placeholder="이름 · 분야 · 상태" /></label>
+          <label>검색<input id="registrationQueueSearch" type="search" placeholder="이름 · 분야 · 상태" /><span id="registrationQueueMatchCount" class="registration-review-match-count" role="status" aria-live="polite" aria-atomic="true">결과 불러오는 중</span></label>
         </div>
         <div class="registration-review-table-wrap registration-review-queue-wrap">
           <table class="registration-review-table registration-review-queue-table">
@@ -194,8 +225,12 @@
         refreshTimer=null;
         return;
       }
+      // No user can observe a background tab's queue changes. Avoid idle
+      // reads (and preserve the regular cadence as soon as it is visible).
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      if (quotaSuspended) return;
       if (activeRoot.querySelector("#registrationReviewStatus")?.dataset.state==="loading") return;
-      refresh({forcePersons:true});
+      refresh({forcePersons:false});
     },REFRESH_INTERVAL_MS);
   }
 

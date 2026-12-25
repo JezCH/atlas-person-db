@@ -1,5 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { DENSE_WINDOWS, interpolateYearTickY, centeredWorldScrollTarget } from "./spacetime-dense-viewport-plan.mjs";
+import { activityLinkedMeanwhileIsConsistent } from "./spacetime-visual-interaction-contract.mjs";
+import { verifyUi07DesktopJourney, verifyUi07MobileJourney } from "./verify-ui07-production-journey.mjs";
 
 const DEBUG_URL = process.env.ATLAS_CDP_URL || "http://127.0.0.1:9222";
 const PRODUCTION_URL = process.env.ATLAS_PRODUCTION_URL || "https://atlas-person-db.vercel.app/#atlas-spacetime";
@@ -150,6 +153,28 @@ const overlapCode = `
   return { count:overlaps.length, overlaps };
 }`;
 
+const globalPlaceOverlapCode = `
+(elements) => {
+  // Inspect every reviewed Place marker, including offscreen X positions.
+  // The older generic overlap probe only checked the visible viewport.
+  const rows = elements.filter((el) => {
+    const r = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && Number(style.opacity) > 0.02;
+  }).map((el) => {
+    const r = el.getBoundingClientRect();
+    return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,text:(el.textContent||"").trim()};
+  });
+  const overlaps = [];
+  for (let i=0;i<rows.length;i++) for (let j=i+1;j<rows.length;j++) {
+    const a=rows[i], b=rows[j];
+    const width=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+    const height=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+    if (width > 0.5 && height > 0.5) overlaps.push({a:a.text,b:b.text,width,height});
+  }
+  return {count:overlaps.length,overlaps};
+}`;
+
 const bandContainmentCode = `
 (labels,bands,rails) => {
   const bandMap = new Map(bands.map((el) => {
@@ -183,6 +208,241 @@ const bandContainmentCode = `
   };
 }`;
 
+const labelAssociationCode = `
+(labels, markers, rails) => {
+  // The display label may borrow another subregion. Its origin tick must
+  // still identify the same Person and its actual historical activity rail.
+  const violations = [];
+  const markerByPerson = new Map();
+  const railByPerson = new Map();
+  for (const rail of rails) {
+    const id = rail.dataset.spacetimePerson;
+    if (!id) continue;
+    if (!railByPerson.has(id)) railByPerson.set(id, []);
+    railByPerson.get(id).push(rail);
+  }
+  for (const marker of markers) {
+    const id = marker.dataset.spacetimePerson;
+    if (!id || markerByPerson.has(id)) {
+      violations.push({ person_id:id || null, reason:"missing_or_duplicate_marker_person_id" });
+      continue;
+    }
+    markerByPerson.set(id, marker);
+  }
+  const borrowed = labels.filter(el => el.dataset.spacetimeLabelBorrowed === "true");
+  const borrowedIds = new Set(borrowed.map(el => el.dataset.spacetimePerson));
+  for (const label of borrowed) {
+    const id = label.dataset.spacetimePerson;
+    const marker = markerByPerson.get(id);
+    if (!marker) { violations.push({person_id:id,reason:"borrowed_name_missing_home_marker"}); continue; }
+    const m = marker.getBoundingClientRect();
+    const l = label.getBoundingClientRect();
+    const markerCenterX = (m.left + m.right) / 2;
+    const markerCenterY = (m.top + m.bottom) / 2;
+    const railsForPerson = railByPerson.get(id) || [];
+    if (!railsForPerson.length) {
+      violations.push({person_id:id,reason:"home_marker_without_person_rail"});
+      continue;
+    }
+    const closestRailDistance = Math.min(...railsForPerson.map(rail => {
+      const r = rail.getBoundingClientRect();
+      return Math.abs((r.left + r.right) / 2 - markerCenterX);
+    }));
+    if (closestRailDistance > 2) violations.push({person_id:id,reason:"home_marker_not_on_person_rail",distance_px:closestRailDistance});
+    const bottomGap = Math.abs(markerCenterY - l.bottom);
+    if (bottomGap > 2) violations.push({person_id:id,reason:"home_marker_not_on_label_bottom",distance_px:bottomGap});
+  }
+  for (const id of markerByPerson.keys()) {
+    if (!borrowedIds.has(id)) violations.push({person_id:id,reason:"orphan_home_marker"});
+  }
+  for (const label of labels) {
+    if (label.dataset.spacetimeLabelBorrowed !== "true" && label.dataset.spacetimeLabelBorrowed !== "false")
+      violations.push({person_id:label.dataset.spacetimePerson || null,reason:"missing_borrowed_classification"});
+  }
+  return {label_count:labels.length,borrowed_count:borrowed.length,marker_count:markers.length,
+    linked_count:borrowed.length-violations.filter(v=>v.reason==="borrowed_name_missing_home_marker").length,
+    violation_count:violations.length,violations:violations.slice(0,30)};
+}
+`;
+
+
+/* Exactly bounded existing-session Chrome sampling: 16 targeted windows per
+ * zoom, 4 screenshots total. The historical X/Y axes are read-only. */
+async function captureDenseWindows(client, zoom) {
+  const before = await evaluate(client, `(() => {
+    const s=document.querySelector(".spacetime-scroll");
+    const canvas=s?.querySelector(".spacetime-canvas");
+    if(!s||!canvas) return null;
+    const ticks=[...document.querySelectorAll(".spacetime-year-axis span[data-spacetime-year]")].map(el=>({
+      year:Number(el.dataset.spacetimeYear), y:parseFloat(el.style.top)
+    }));
+    const bands=[...document.querySelectorAll(".spacetime-region-head-layer.is-subregion .spacetime-region-head-band[data-spacetime-band]")].map(el=>({
+      code:el.dataset.spacetimeBand,left:parseFloat(el.style.left),width:parseFloat(el.style.width)
+    }));
+    return {left:s.scrollLeft,top:s.scrollTop,ticks,bands,
+      canvasLeft:canvas.offsetLeft,canvasTop:canvas.offsetTop,
+      clientWidth:s.clientWidth,clientHeight:s.clientHeight,
+      scrollWidth:s.scrollWidth,scrollHeight:s.scrollHeight};
+  })()`);
+  assert(before && before.ticks.length >= 2, "Dense historical probe could not read the real uniform time axis", before);
+  const samples=[];
+  const screenshots=[];
+  for(const window of DENSE_WINDOWS){
+    const band=before.bands.find(item=>item.code===window.subregion);
+    assert(band && band.width>0,"Dense historical probe is missing reviewed subregion "+window.subregion,band);
+    for(const year of window.years){
+      const y=interpolateYearTickY(before.ticks,year);
+      const target=centeredWorldScrollTarget({
+        worldX:band.left+band.width/2,worldY:y,
+        canvasLeft:before.canvasLeft,canvasTop:before.canvasTop,
+        clientWidth:before.clientWidth,clientHeight:before.clientHeight,
+        scrollWidth:before.scrollWidth,scrollHeight:before.scrollHeight
+      });
+      const actual=await evaluate(client,`(() => {
+        const s=document.querySelector(".spacetime-scroll");
+        s.scrollLeft=${target.left};
+        s.scrollTop=${target.top};
+        s.dispatchEvent(new Event("scroll"));
+        return {left:s.scrollLeft,top:s.scrollTop};
+      })()`);
+      await sleep(210);
+      const observed=await evaluate(client,`(() => {
+        const q=s=>document.querySelector(s);
+        const qa=s=>[...document.querySelectorAll(s)];
+        const scroll=q(".spacetime-scroll"),canvas=q(".spacetime-canvas");
+        const sr=scroll.getBoundingClientRect();
+        const axis=Number(canvas?.offsetLeft)||0, header=Number(canvas?.offsetTop)||0;
+        const viewport={left:sr.left+scroll.clientLeft+axis,top:sr.top+scroll.clientTop+header,
+          right:sr.left+scroll.clientLeft+scroll.clientWidth,
+          bottom:sr.top+scroll.clientTop+scroll.clientHeight};
+        const intersects=el=>{
+          const r=el.getBoundingClientRect();
+          return Math.min(r.right,viewport.right)-Math.max(r.left,viewport.left)>0.5
+            && Math.min(r.bottom,viewport.bottom)-Math.max(r.top,viewport.top)>0.5;
+        };
+        const ids=selector=>[...new Set(qa(selector).filter(intersects)
+          .filter(el=>Number(getComputedStyle(el).opacity)>0.02)
+          .map(el=>el.dataset.spacetimePerson).filter(Boolean))].sort();
+        const rails=ids(".spacetime-track-rail"),names=ids(".spacetime-track-label");
+        const overflowButtons=qa(".spacetime-overflow-person[data-spacetime-overflow-person]");
+        const overflowIds=overflowButtons.map(el=>el.dataset.spacetimeOverflowPerson).filter(Boolean);
+        const overflowUnique=[...new Set(overflowIds)];
+        const overflowDetails=q("#spacetimeNameOverflow");
+        const overflowSummaryVisible=Boolean(overflowDetails && !overflowDetails.hidden
+          && getComputedStyle(overflowDetails).display!=="none");
+        const overlap=(${overlapCode})(qa(".spacetime-track-label"));
+        const labelAssociation=(${labelAssociationCode})(
+          qa(".spacetime-track-label"),qa(".spacetime-label-home-anchor"),qa(".spacetime-track-rail"));
+        return {
+          person_count:Number(q("#spacetimeDomPersonCount")?.textContent||0),
+          label_count:Number(q("#spacetimeDomLabelCount")?.textContent||0),
+          deferred_count:Number(q("#spacetimeDeferredLabelCount")?.textContent||0),
+          overflow_item_count:overflowButtons.length,
+          overflow_unique_count:overflowUnique.length,
+          overflow_summary_visible:overflowSummaryVisible,
+          visible_rail_count:rails.length, visible_label_count:names.length,
+          missingVisibleLabelPersonIds:rails.filter(id=>!names.includes(id)),
+          extraVisibleLabelPersonIds:names.filter(id=>!rails.includes(id)),
+          unaccountedVisiblePersonIds:rails.filter(id=>!names.includes(id)&&!overflowUnique.includes(id)),
+          duplicateCanvasOverflowIds:names.filter(id=>overflowUnique.includes(id)),
+          overlap_count:overlap.count,overlap_pairs:overlap.overlaps.slice(0,3),
+          labelAssociation:{
+            borrowed_count:labelAssociation.borrowed_count,
+            linked_count:labelAssociation.linked_count,
+            violation_count:labelAssociation.violation_count,
+            violations:labelAssociation.violations.slice(0,4)
+          },
+          min_font_px:qa(".spacetime-track-label").reduce((min,el)=>
+            Math.min(min,parseFloat(getComputedStyle(el).fontSize)||Infinity),Infinity)
+        };
+      })()`);
+      const issues=[];
+      // The dense overflow count is never falsified. Full names still fit
+      // directly on the canvas whenever geometry permits; otherwise every
+      // deferred Person must remain individually discoverable/selectable.
+      if(observed.label_count+observed.overflow_item_count!==observed.person_count)
+        issues.push("unaccounted Person in canvas or full-name index");
+      if(observed.overflow_item_count!==observed.deferred_count
+         ||observed.overflow_unique_count!==observed.overflow_item_count)
+        issues.push("deferred name/overflow identity mismatch");
+      if(observed.deferred_count>0&&!observed.overflow_summary_visible)
+        issues.push("dense overflow index is hidden");
+      if(observed.overlap_count!==0) issues.push("overlapping Person names");
+      if(observed.unaccountedVisiblePersonIds.length||observed.duplicateCanvasOverflowIds.length
+         ||observed.extraVisibleLabelPersonIds.length)
+        issues.push("Person visible rail/label/overflow identity mismatch");
+      if(observed.labelAssociation.violation_count!==0) issues.push("Person origin marker/rail association");
+      if(observed.label_count>0 && observed.min_font_px<13.5)
+        issues.push("desktop name font silently shrunk");
+      const sample={zoom,area:window.area,subregion:window.subregion,year,
+        target,actual, ...observed,issues};
+      samples.push(sample);
+      if((window.subregion==="western-europe"&&year===1900)
+        ||(window.subregion==="china"&&year===1700)){
+        const filename=`spacetime-dense-${zoom}-${window.subregion}-${year}.png`;
+        await screenshot(client,filename);
+        screenshots.push(filename);
+      }
+    }
+  }
+  // End-to-end accessible Person selection from a crowded viewport.
+  // This is a user-driven selection (not a silent zoom/recenter).
+  const chosen=await evaluate(client,`(() => {
+    const button=document.querySelector("#spacetimeNameOverflowList [data-spacetime-overflow-person]");
+    if(!button) return null;
+    const personId=button.dataset.spacetimeOverflowPerson;
+    const disclosure=document.querySelector("#spacetimeNameOverflow");
+    if(disclosure) disclosure.open=true;
+    button.focus({preventScroll:true});
+    if(document.activeElement!==button) throw new Error("Dense Person overflow item must be keyboard-focusable");
+    button.click();
+    return personId;
+  })()`);
+  let overflowNavigation=null;
+  if(chosen){
+    await waitFor(client,"Boolean(document.querySelector('#spacetimeInspector:not(.is-empty)'))",10000);
+    const selected=await waitFor(client,
+      "Array.from(document.querySelectorAll('.spacetime-track-label.is-selected')).some(el=>el.dataset.spacetimePerson==="+JSON.stringify(chosen)+")",
+      10000);
+    const focusEvidence=await evaluate(client,`(() => {
+      const active=document.activeElement;
+      const inspectorName=document.querySelector("#spacetimeInspector [data-spacetime-inspector-name]");
+      const disclosure=document.querySelector("#spacetimeNameOverflow");
+      return {
+        inspector_person_id:inspectorName?.dataset?.spacetimeInspectorName || null,
+        focus_is_inspector_name:Boolean(active && inspectorName && active===inspectorName),
+        disclosure_still_open:Boolean(disclosure?.open),
+        active_element:active?.outerHTML?.slice(0,160) || null
+      };
+    })()`);
+    assert(focusEvidence.inspector_person_id===chosen && focusEvidence.focus_is_inspector_name,
+      "Dense overflow Person selection lost the keyboard focus destination",focusEvidence);
+    assert(focusEvidence.disclosure_still_open,
+      "Dense overflow disclosure unexpectedly collapsed when its Person was selected",focusEvidence);
+    overflowNavigation={person_id:chosen,inspector_open:true,selected_person_name_visible:Boolean(selected),
+      keyboard_focus_restored:focusEvidence.focus_is_inspector_name,
+      disclosure_still_open:focusEvidence.disclosure_still_open};
+    await evaluate(client,"document.querySelector('#spacetimeClearPerson')?.click()");
+    await waitFor(client,"Boolean(document.querySelector('#spacetimeInspector.is-empty'))",10000);
+  }
+  await evaluate(client,`(() => {
+    const s=document.querySelector(".spacetime-scroll");
+    s.scrollLeft=${before.left};
+    s.scrollTop=${before.top};
+    s.dispatchEvent(new Event("scroll"));
+    return true;
+  })()`);
+  await sleep(400);
+  return {zoom,windows:samples,screenshots,overflow_navigation:overflowNavigation,
+    observed_areas:[...new Set(samples.filter(s=>s.person_count>0).map(s=>s.area))],
+    failures:samples.filter(s=>s.issues.length).map(s=>({
+      subregion:s.subregion,year:s.year,zoom:s.zoom,issues:s.issues,
+      person_count:s.person_count,label_count:s.label_count,
+      deferred_count:s.deferred_count,overlap_count:s.overlap_count,
+      association_violations:s.labelAssociation.violations
+    }))};
+}
+
 async function collect500(client) {
   return evaluate(client, `(() => {
     const q=(s)=>document.querySelector(s);
@@ -196,6 +456,7 @@ async function collect500(client) {
     const header=q(".spacetime-region-head"), corner=q(".spacetime-sticky-corner"), scroll=q(".spacetime-scroll");
     const labelOverlap=(${overlapCode})(qa(".spacetime-track-label"));
     const bandContainment=(${bandContainmentCode})(qa(".spacetime-track-label"),qa(".spacetime-region-head-band[data-spacetime-band]"),qa(".spacetime-track-rail"));
+    const labelAssociation=(${labelAssociationCode})(qa(".spacetime-track-label"),qa(".spacetime-label-home-anchor"),qa(".spacetime-track-rail"));
     const dataViewport=(() => {
       const sr=scroll.getBoundingClientRect();
       const clientLeft=Number(scroll.clientLeft)||0;
@@ -234,6 +495,7 @@ async function collect500(client) {
         return semantic.buildReviewedPlaceGeometry(spatial.REVIEWED_PLACE_BINDINGS, axis.createSpatialContinuum(), width).length;
       })(),
       placeMarkerCount:qa(".spacetime-place-head-marker").length,
+      placeSourceCount:qa(".spacetime-place-head-marker").reduce((sum,el)=>sum+Number(el.dataset.spacetimePlaceCount||1),0),
       placeVisibleCount:Number(style(placeLayer).opacity) > 0.02 ? qa(".spacetime-place-head-marker").filter(el=>Number(style(el).opacity) > 0.02).length : 0,
       macro, sub,
       workspaceRect:rect(workspace),
@@ -259,6 +521,7 @@ async function collect500(client) {
       missingVisibleLabelPersonIds,
       extraVisibleLabelPersonIds,
       labelOverlap,
+      labelAssociation,
       bandContainment
     };
   })()`);
@@ -275,8 +538,10 @@ async function collect1500(client, geometry500) {
     const placeLayer=q(".spacetime-region-head-layer.is-place");
     const markers=qa(".spacetime-place-head-marker");
     const placeOverlap=(${overlapCode})(markers);
+    const placeGlobalOverlap=(${globalPlaceOverlapCode})(markers);
     const labelOverlap=(${overlapCode})(qa(".spacetime-track-label"));
     const bandContainment=(${bandContainmentCode})(qa(".spacetime-track-label"),qa(".spacetime-region-head-band[data-spacetime-band]"),qa(".spacetime-track-rail"));
+    const labelAssociation=(${labelAssociationCode})(qa(".spacetime-track-label"),qa(".spacetime-label-home-anchor"),qa(".spacetime-track-rail"));
     const scroll=q(".spacetime-scroll");
     const dataViewport=(() => {
       const sr=scroll.getBoundingClientRect();
@@ -313,8 +578,10 @@ async function collect1500(client, geometry500) {
         return semantic.buildReviewedPlaceGeometry(spatial.REVIEWED_PLACE_BINDINGS, axis.createSpatialContinuum(), width).length;
       })(),
       placeMarkerCount:markers.length,
+      placeSourceCount:markers.reduce((sum,el)=>sum+Number(el.dataset.spacetimePlaceCount||1),0),
       placeMarkers:markers.map(rect),
       placeOverlap,
+      placeGlobalOverlap,
       domPersonCount:Number((q("#spacetimeDomPersonCount")?.textContent||"0").trim())||0,
       domLabelCount:Number((q("#spacetimeDomLabelCount")?.textContent||"0").trim())||0,
       deferredLabelCount:Number((q("#spacetimeDeferredLabelCount")?.textContent||"0").trim())||0,
@@ -323,6 +590,7 @@ async function collect1500(client, geometry500) {
       missingVisibleLabelPersonIds,
       extraVisibleLabelPersonIds,
       labelOverlap,
+      labelAssociation,
       bandContainment,
       macro,sub,
       uncertaintyCount:qa(".spacetime-spatial-uncertainty").length,
@@ -490,7 +758,7 @@ async function main() {
     assert(at500.reviewedPlaceBindingCount > 0, "Reviewed Place registry is unavailable at 500%", at500);
     assert(at500.reviewedDisplayPlaceCount > 0, "Reviewed display Place plan is unavailable at 500%", at500);
     assert(at500.reviewedPlaceBindingCount >= at500.reviewedDisplayPlaceCount, "Reviewed display Place plan exceeds the source registry at 500%", at500);
-    assert(at500.placeMarkerCount === at500.reviewedDisplayPlaceCount, "Rendered Place marker count does not match the semantic-axis display plan at 500%", at500);
+    assert(at500.placeSourceCount === at500.reviewedDisplayPlaceCount && at500.placeMarkerCount <= at500.placeSourceCount, "Grouped Place markers lost reviewed Place identities at 500%", at500);
     assert(at500.placeVisibleCount === 0, "Reviewed Place markers are visibly leaking into 500%", at500);
     assert(at500.sidecarPosition === "sticky", "Desktop sidecar is not sticky", at500);
     assert(at500.inspectorPosition === "relative", "Inspector should scroll inside the sticky sidecar", at500);
@@ -509,7 +777,10 @@ async function main() {
     assert(at500.missingVisibleLabelPersonIds.length === 0, "A visible rail Person is missing a visible name at 500%", at500);
     assert(at500.extraVisibleLabelPersonIds.length === 0, "A visible Person name has no visible rail at 500%", at500);
     assert(at500.bandContainment.rail_violation_count === 0, "Presentation rails drift back toward band centers at 500%", at500.bandContainment);
+    assert(at500.labelAssociation.violation_count === 0, "Borrowed 500% Person labels lost their own historical rail anchor", at500.labelAssociation);
     await screenshot(client, "spacetime-500.png");
+    const dense500 = await captureDenseWindows(client, "500");
+    fs.writeFileSync(path.join(OUT_DIR,"dense-windows.json"), JSON.stringify({at_500_percent:dense500},null,2)+"\n");
 
     for (let i=0;i<5;i++) {
       await evaluate(client, "document.querySelector('#spacetimeCameraZoomIn')?.click()");
@@ -537,7 +808,8 @@ async function main() {
     assert(at1500.placeOpacity > 0.99, "Reviewed Place layer is not fully visible at 1500%", at1500);
     assert(at1500.reviewedPlaceBindingCount === at500.reviewedPlaceBindingCount, "Reviewed Place registry changed across camera zoom", { at500, at1500 });
     assert(at1500.reviewedDisplayPlaceCount === at500.reviewedDisplayPlaceCount, "Reviewed display Place plan changed across camera zoom", { at500, at1500 });
-    assert(at1500.placeMarkerCount === at1500.reviewedDisplayPlaceCount, "Rendered Place marker count does not match the semantic-axis display plan at 1500%", at1500);
+    assert(at1500.placeSourceCount === at1500.reviewedDisplayPlaceCount && at1500.placeMarkerCount <= at1500.placeSourceCount, "Grouped Place markers lost reviewed Place identities at 1500%", at1500);
+    assert(at1500.placeGlobalOverlap.count === 0, "Reviewed Place header markers overlap anywhere in the world at 1500%", at1500.placeGlobalOverlap);
     assert(at1500.placeOverlap.count === 0, "Reviewed Place header markers overlap at 1500%", at1500.placeOverlap);
     assert(at1500.labelOverlap.count === 0, "Visible Person labels overlap at 1500%", at1500.labelOverlap);
     assert(at1500.deferredLabelCount === 0, "Person names are deferred at 1500%", at1500);
@@ -546,29 +818,48 @@ async function main() {
     assert(at1500.missingVisibleLabelPersonIds.length === 0, "A visible rail Person is missing a visible name at 1500%", at1500);
     assert(at1500.extraVisibleLabelPersonIds.length === 0, "A visible Person name has no visible rail at 1500%", at1500);
     assert(at1500.bandContainment.rail_violation_count === 0, "Presentation rails drift back toward band centers at 1500%", at1500.bandContainment);
+    assert(at1500.labelAssociation.violation_count === 0, "Borrowed 1500% Person labels lost their own historical rail anchor", at1500.labelAssociation);
     assertNormalizedGeometryInvariant(at500.macro, at1500.macro, "Macroregion");
     assertNormalizedGeometryInvariant(at500.sub, at1500.sub, "Subregion");
     assert(at1500.uncertaintyCount > 0, "No C6 spatial uncertainty evidence was rendered in the inspected 1500% viewport", at1500);
     await screenshot(client, "spacetime-1500.png");
+    const dense1500 = await captureDenseWindows(client, "1500");
+    const denseWindowAcceptance = {at_500_percent:dense500,at_1500_percent:dense1500};
+    fs.writeFileSync(path.join(OUT_DIR,"dense-windows.json"),JSON.stringify(denseWindowAcceptance,null,2)+"\n");
 
     await waitFor(client, "document.querySelectorAll('.spacetime-track-label').length > 0", 10000);
     const personSelected = await evaluate(client, `(() => {
       const label=document.querySelector('.spacetime-track-label');
-      if (!label) return false;
-      label.click();
-      return true;
+      if (!label) return null;
+      label.focus({ preventScroll:true });
+      return document.activeElement === label ? label.dataset.spacetimePerson || null : null;
     })()`);
-    assert(personSelected, "No Person label was available for interaction acceptance");
+    assert(personSelected, "No focusable Person label was available for keyboard interaction acceptance");
+    const labelActivation = { key:" ", code:"Space", windowsVirtualKeyCode:32 };
+    await client.call("Input.dispatchKeyEvent", { ...labelActivation, type:"keyDown" });
+    await client.call("Input.dispatchKeyEvent", { ...labelActivation, type:"keyUp" });
     await waitFor(client, "Boolean(document.querySelector('#spacetimeInspector:not(.is-empty)'))", 10000);
+    const selectedLabelFocus = await evaluate(client, `(() => {
+      const active=document.activeElement;
+      return active?.classList?.contains('spacetime-track-label')
+        ? active.dataset.spacetimePerson || null : null;
+    })()`);
+    assert(selectedLabelFocus === personSelected,
+      "Keyboard-selected Person label lost focus or jumped to a different Person after rerender",
+      {personSelected,selectedLabelFocus});
     await waitFor(client, "document.querySelectorAll('[data-spacetime-inspector-activity]').length > 0", 10000);
 
-    const activitySelected = await evaluate(client, `(() => {
+    const activityFocus = await evaluate(client, `(() => {
       const button=[...document.querySelectorAll('[data-spacetime-inspector-activity]')].find((el)=>!el.disabled);
-      if (!button) return false;
-      button.click();
-      return true;
+      if (!button) return null;
+      button.focus();
+      if (document.activeElement !== button) return null;
+      return { person:button.dataset.spacetimePerson, activity:button.dataset.spacetimeInspectorActivity };
     })()`);
-    assert(activitySelected, "No inspectable Activity was available for interaction acceptance");
+    assert(activityFocus?.person && activityFocus?.activity, "No focusable Inspector Activity was available");
+    const activation = { key:" ", code:"Space", windowsVirtualKeyCode:32 };
+    await client.call("Input.dispatchKeyEvent", { ...activation, type:"keyDown" });
+    await client.call("Input.dispatchKeyEvent", { ...activation, type:"keyUp" });
     await waitFor(client, "Boolean(document.querySelector('.spacetime-meanwhile-line.is-activity-linked'))", 10000);
     await waitFor(client, "Boolean(document.querySelector('#spacetimeInspector output'))", 10000);
     await sleep(500);
@@ -581,7 +872,13 @@ async function main() {
       return {
         inspectorEmpty:q('#spacetimeInspector')?.classList.contains('is-empty') ?? true,
         selectedActivityButtons:document.querySelectorAll('.spacetime-inspector-activity.is-selected').length,
+        activityFocus:{
+          person:document.activeElement?.dataset?.spacetimePerson ?? null,
+          activity:document.activeElement?.dataset?.spacetimeInspectorActivity ?? null
+        },
         selectedOutput:(q('#spacetimeInspector output')?.textContent||'').trim(),
+        meanwhileLabel:(q('.spacetime-meanwhile-head small')?.textContent||'').trim(),
+        meanwhileMoment:(q('.spacetime-meanwhile-head strong')?.textContent||'').trim(),
         meanwhileText:(q('.spacetime-meanwhile:not(.is-empty)')?.textContent||'').replace(/\\s+/g,' ').trim(),
         linkedLine:Boolean(line),
         lineWidth:lr.width,
@@ -591,11 +888,105 @@ async function main() {
     })()`);
     assert(!interaction.inspectorEmpty, "Sticky inspector did not populate after Person selection", interaction);
     assert(interaction.selectedActivityButtons === 1, "Activity selection state is ambiguous", interaction);
+    assert(interaction.activityFocus.person === activityFocus.person && interaction.activityFocus.activity === activityFocus.activity,
+      "Keyboard activation did not retain focus on the same Inspector Activity", interaction);
     assert(/선택 Activity 중간 시점/.test(interaction.selectedOutput), "Inspector does not show Activity midpoint selection", interaction);
-    assert(/MEANWHILE/.test(interaction.meanwhileText) && /선택 Activity 중간 시점/.test(interaction.meanwhileText), "Activity selection did not drive Meanwhile", interaction);
+    assert(activityLinkedMeanwhileIsConsistent(interaction), "Activity selection did not drive Meanwhile", interaction);
     assert(interaction.linkedLine && interaction.lineWithinCanvas, "Activity-linked Meanwhile line is missing or outside the canvas", interaction);
     assert(Math.abs(interaction.lineWidth - interaction.canvasWidth) < 2, "Meanwhile line is not full-width", interaction);
     await screenshot(client, "spacetime-activity-meanwhile.png");
+
+    // UI-06B exact-SHA live acceptance: exercise an actual registered
+    // Activity origin, a different Person and the in-session origin return.
+    // Runs within the existing Spacetime Chrome script, not a fourth
+    // automatic paid workflow or a synthetic fixture.
+    const origin = await evaluate(client, `(() => {
+      const state=window.ATLAS_PERSON_SPACETIME_VIEW?.captureExplorationState?.();
+      const scroll=document.querySelector(".spacetime-scroll");
+      return {
+        personId:state?.selectedPersonId||null,
+        activityId:state?.selectedActivityId||null,
+        moment:state?.meanwhileOrdinal??null,
+        query:state?.query??null,
+        zoom:state?.zoom??null,
+        cameraX:scroll?.scrollLeft??null,
+        cameraY:scroll?.scrollTop??null,
+        returnVisible:Boolean(document.querySelector("#spacetimeReturnToActivity")),
+        origin:state?.activityOrigin||null,
+        route:location.hash
+      };
+    })()`);
+    assert(origin.personId && origin.activityId && Number.isInteger(origin.moment),
+      "UI-06B actual Activity was not selected with an evidence-backed historical moment", origin);
+    assert(origin.returnVisible && origin.origin?.activityId===origin.activityId,
+      "UI-06B first Activity selection did not expose an accessible origin-return control",origin);
+    const switched = await evaluate(client, `(() => {
+      const current=__ID_REPLACED__;
+      const button=[...document.querySelectorAll("[data-spacetime-meanwhile-person]")]
+        .find((el)=>el.dataset.spacetimeMeanwhilePerson!==current)
+        || document.querySelector("#spacetimeNextPerson:not([disabled])");
+      if (!button) return {attempted:false,route:location.hash};
+      const next=button.dataset.spacetimeMeanwhilePerson||null;
+      button.click();
+      return {attempted:true,next,route:location.hash};
+    })()`.replace("__ID_REPLACED__",JSON.stringify(origin.personId)));
+    assert(switched.attempted,
+      "The real Spacetime world did not offer a second registered Person for origin-return acceptance",
+      {origin,switched});
+    await waitFor(client,
+      `window.ATLAS_PERSON_SPACETIME_VIEW?.captureExplorationState?.()?.selectedPersonId !== ${JSON.stringify(origin.personId)} && Boolean(document.querySelector("#spacetimeReturnToActivity"))`,
+      25000);
+    const visited=await evaluate(client,`(() => ({
+      personId:window.ATLAS_PERSON_SPACETIME_VIEW?.captureExplorationState?.()?.selectedPersonId,
+      returnVisible:Boolean(document.querySelector("#spacetimeReturnToActivity")),
+      route:location.hash
+    }))()`);
+    assert(visited.personId && visited.personId!==origin.personId&&visited.returnVisible,
+      "UI-06B second Person should remain in the same historical exploration",visited);
+    await evaluate(client,`(() => {
+      const button=document.querySelector("#spacetimeReturnToActivity");
+      if(!button)throw new Error("UI06B_ORIGIN_BUTTON_LOST");
+      button.click();
+      return true;
+    })()`);
+    await waitFor(client,
+      `(() => {const s=window.ATLAS_PERSON_SPACETIME_VIEW?.captureExplorationState?.();
+        return s?.selectedPersonId===${JSON.stringify(origin.personId)}
+          && s?.selectedActivityId===${JSON.stringify(origin.activityId)}
+          && s?.meanwhileOrdinal===${Number(origin.moment)};
+      })()`,30000);
+    await sleep(350);
+    const restored=await evaluate(client,`(() => {
+      const state=window.ATLAS_PERSON_SPACETIME_VIEW?.captureExplorationState?.();
+      const scroll=document.querySelector(".spacetime-scroll");
+      return {
+        personId:state?.selectedPersonId, activityId:state?.selectedActivityId,
+        moment:state?.meanwhileOrdinal, query:state?.query, zoom:state?.zoom,
+        cameraX:scroll?.scrollLeft, cameraY:scroll?.scrollTop,
+        buttonVisible:Boolean(document.querySelector("#spacetimeReturnToActivity")),
+        route:location.hash
+      };
+    })()`);
+    assert(restored.personId===origin.personId&&restored.activityId===origin.activityId
+      &&restored.moment===origin.moment&&restored.query===origin.query
+      &&Math.abs(Number(restored.zoom)-Number(origin.zoom))<1e-6,
+      "UI-06B Activity/person/year/search/zoom did not restore after a different Person", {origin,visited,restored});
+    assert(Number.isFinite(restored.cameraX)&&Number.isFinite(restored.cameraY)
+      &&Math.abs(restored.cameraX-origin.cameraX)<45
+      &&Math.abs(restored.cameraY-origin.cameraY)<45,
+      "UI-06B Activity origin camera X/Y drifted after roundtrip", {origin,restored});
+    assert(restored.buttonVisible,
+      "UI-06B return button disappeared after returning to the first Activity",{origin,restored});
+    const ui06bRoundtrip={origin,visited,restored,status:"PASS"};
+    console.log("ATLAS_UI06B_PRODUCTION_ACTIVITY_ORIGIN_RETURN_PASS");
+    await screenshot(client,"ui06b-activity-origin-return.png");
+
+    // Existing exact-SHA Chromium session: test two actual registered Persons,
+    // source-graded overlap, History-scoped reload, native Back/Forward and Return.
+    const ui07Helpers = { evaluate, waitFor, screenshot, assert, sleep };
+    const ui07Desktop = await verifyUi07DesktopJourney(client, ui07Helpers);
+    console.log("ATLAS_UI07_DESKTOP_PRODUCTION_COMPARE_ROUNDTRIP_PASS");
+
 
     await client.call("Emulation.setDeviceMetricsOverride", MOBILE_VIEWPORT);
     await client.call("Page.navigate", { url: "about:blank" });
@@ -637,6 +1028,10 @@ async function main() {
     assert(mobile.statusSummaryVisible && !mobile.statusMoreOpen, "Mobile secondary status details are not collapsed by default", mobile);
     await screenshot(client, "spacetime-mobile-390.png");
 
+    // Reuse the same real selected pair, not synthetic historical Person IDs.
+    const ui07Mobile = await verifyUi07MobileJourney(client, ui07Helpers, ui07Desktop.pair, PRODUCTION_URL);
+    console.log("ATLAS_UI07_MOBILE_PRODUCTION_COMPARE_ROUNDTRIP_PASS");
+
     await sleep(500);
     const ignorableResource = (item) => {
       try {
@@ -651,6 +1046,14 @@ async function main() {
       if (genericNetworkConsoleError(msg) && nonIgnorableResourceErrors.length === 0) return false;
       return true;
     });
+    for(const [zoom,record] of [["500",dense500],["1500",dense1500]]) {
+      assert(record.windows.length === 16,"Dense acceptance must sample 16 bounded windows at "+zoom,record);
+      assert(record.observed_areas.includes("europe-1800-1950") && record.observed_areas.includes("east-asia-500-1900"),
+        "Historical dense windows did not expose any reviewed Person for both regions at "+zoom,record);
+      assert(record.failures.length === 0,"Dense historical Person accessibility acceptance failed at "+zoom,record.failures);
+      if(zoom==="500") assert(record.overflow_navigation?.selected_person_name_visible,
+        "Dense overflow Person could not be selected into the original historical canvas",record.overflow_navigation);
+    }
     assert(exceptions.length === 0, "Runtime exceptions detected during visual acceptance", exceptions);
     assert(nonIgnorableResourceErrors.length === 0, "Non-ignorable resource failures detected during visual acceptance", nonIgnorableResourceErrors);
     assert(filteredConsoleErrors.length === 0, "Console errors detected during visual acceptance", { console_errors:filteredConsoleErrors, resource_errors:resourceErrors });
@@ -664,12 +1067,16 @@ async function main() {
       live,
       at_500_percent:at500,
       at_1500_percent:at1500,
+      dense_window_acceptance:denseWindowAcceptance,
       interaction,
+      ui06b_roundtrip:ui06bRoundtrip,
+      ui07_desktop_roundtrip:ui07Desktop,
+      ui07_mobile_roundtrip:ui07Mobile,
       mobile,
       console_errors:filteredConsoleErrors,
       resource_errors:resourceErrors,
       runtime_exceptions:exceptions,
-      screenshots:["spacetime-500.png","spacetime-1500.png","spacetime-activity-meanwhile.png","spacetime-mobile-390.png"],
+      screenshots:["spacetime-500.png","spacetime-1500.png",...dense500.screenshots,...dense1500.screenshots,"spacetime-activity-meanwhile.png","ui06b-activity-origin-return.png","spacetime-mobile-390.png","ui07-desktop-compare.png","ui07-desktop-return.png","ui07-mobile-390-compare.png","ui07-mobile-390-return.png"],
       status:"PASS"
     };
     fs.writeFileSync(path.join(OUT_DIR,"visual-acceptance.json"), JSON.stringify(report,null,2)+"\n");

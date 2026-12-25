@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-baba-deep-singh-shahid-misl-20261212:v1",
+  "person": {
+    "canonical_name_en": "Baba Deep Singh",
+    "display_name_ko": "바바 딥 싱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Shahid Misl",
+    "display_name_ko": "샤히드 미슬",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "military_activity",
+    "role": "Sikh misl founder and military leader",
+    "role_display_name_ko": "시크 미슬 창시자·군사 지도자",
+    "start_year": 1757,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1757,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "The Punjabi University Encyclopaedia identifies Deep Singh as founder of the Sikh band organized as a misl in 1748, later named Shahid Misl after his martyrdom. In 1757 he led Sikh resistance against Durrani forces near Amritsar. The representative year is 1757, not a claim of a sovereign territorial principality at that date. The later Sikh Empire did not yet exist. Religious teaching and martyrdom underpin the representative religion domain; legendary post-injury episodes are not factual assertions."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Punjabi University — Encyclopaedia of Sikhism, Dīp Singh Shahīd Baba",
+      "canonical_url": "https://eos.learnpunjabi.org/DIP%20SINGH%20SHAHID%20BABA%20%281682-1757%29.html",
+      "citation_text": "Biographical identity, religious school, Sikh military leadership and death in 1757."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sikh History — Martyrdom of Baba Deep Singh, 1757",
+      "canonical_url": "https://sikh-history.co.uk/events/1757-martyrdom-baba-deep-singh/",
+      "citation_text": "Describes resistance to the Durrani-appointed commander in 1757, drawing on the encyclopedia."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Punjabi University — Encyclopaedia of Sikhism, MISLS",
+      "canonical_url": "https://eos.learnpunjabi.org/MISLS.html",
+      "citation_text": "Documents the 1748 reorganization, Deep Singh's command, the later Shahid name, 1757 conflict, and subsequent evolution into sovereign principalities."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Attested Sikh political-military community; not asserting later territorial extent for 1757. No canonical geometry or historical place function verified."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "바바 딥 싱 / 딥 싱 / 디프 싱",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "correction_of_blocked_request": "authoring/requests/legendary-warriors-baba-deep-singh-20261212.json",
+    "previous_apply_run": 48857262264,
+    "previous_block_code": "HUMAN_AUTHORING_PRIMARY_OPPOSES_FORBIDDEN",
+    "polity_review": "Production Sikh/Khalsa/Dal Khalsa/Punjab searches returned no suitable contemporary identity; Punjabi University identifies Shahid Misl as Deep Singh's own community. New community requested without territory claim."
+  }
+}

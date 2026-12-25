@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { relativeSpecifiers } from './atlas-agent-dependency-map.mjs';
 
 const MAX_QUERY = 120;
 const SOURCE_SCOPES = ['scripts', 'server', 'api', 'tests', 'db', 'config', 'atlas-*.js'];
@@ -48,13 +49,9 @@ function declarations(text) {
   return out;
 }
 function imports(text) {
-  const result = new Set();
-  const regex = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)['"](\.{1,2}\/[^'"\s)]+)['"]/g;
-  for (const match of text.matchAll(regex)) {
-    result.add(match[1]);
-    if (result.size >= 18) break;
-  }
-  return [...result];
+  // Share the comment/string/template-aware static import scanner with the
+  // dependency map. Lexical hints must not manufacture source edges.
+  return relativeSpecifiers(text).slice(0,18);
 }
 function excerpts(text, query) {
   const lines = text.split('\n');
@@ -85,17 +82,19 @@ export function buildContext({ root = process.cwd(), query, limit = 8 } = {}) {
   const base = fs.realpathSync(root);
   git(base, ['rev-parse', '--show-toplevel']);
   const head = git(base, ['rev-parse', 'HEAD']);
-  const names = git(base, ['grep', '-l', '-i', '-F', '-e', query, '--', ...SOURCE_SCOPES]);
-  const candidates = names ? names.split('\n').filter(n => CODE_EXT.test(n) && validRepositoryPath(base, n)) : [];
+  const names = git(base, ['grep', '-l', '-z', '-i', '-F', '-e', query, '--', ...SOURCE_SCOPES]);
+  const candidates = names ? names.split('\0').filter(n => CODE_EXT.test(n) && validRepositoryPath(base, n)) : [];
   candidates.sort((a, b) => {
     const rank = n => n.startsWith('scripts/') || n.startsWith('server/') || n.startsWith('api/') ? 0 : n.startsWith('tests/') ? 1 : 2;
     return rank(a) - rank(b) || a.localeCompare(b);
   });
-  const files = candidates.slice(0, limit).flatMap(name => {
+  const files = [];
+  for (const name of candidates) {
     const text = readText(path.join(base, name));
-    if (text === null) return [];
-    return [{path: name, matches: excerpts(text, query), symbols: declarations(text), relative_imports: imports(text)}];
-  });
+    if (text === null) continue;
+    files.push({path: name, matches: excerpts(text, query), symbols: declarations(text), relative_imports: imports(text)});
+    if (files.length === limit) break;
+  }
   const skills = Object.entries(SKILL_TAGS).filter(([name, expression]) =>
     expression.test(query) && fs.existsSync(path.join(base, 'skills', name, 'SKILL.md')))
     .map(([name]) => 'skills/' + name + '/SKILL.md');

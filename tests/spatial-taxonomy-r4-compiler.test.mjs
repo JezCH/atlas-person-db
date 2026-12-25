@@ -102,7 +102,19 @@ test('r4 stages retired-source migrations before strict compile and active-sourc
   const compiled = compileSpatialBindingsR4({ baseline: retainedBaseline, shards: loadReviewedBindingShards(shardDir), manifests: migrations, corrections, placeFunctions });
   assert.equal(compiled.migrated_polity_ids.length, expected.size);
   assert.deepEqual(new Set(compiled.migrated_polity_ids), new Set(expected.keys()));
-  for (const [polityId, subregion] of expected) assert.equal(compiled.index.polity_subregions[polityId], subregion, polityId);
+  // Migration history retains these identities; reviewed retirement removes only their live bindings.
+  const retired = new Set([
+    '9b44bca9-5696-4a2e-98eb-9f888e805634',
+    'cf32afb7-e889-4ced-a3ee-a85554b0da0a'
+  ]);
+  for (const [polityId, subregion] of expected) {
+    if (retired.has(polityId)) {
+      assert.equal(Object.hasOwn(compiled.index.polity_geography, polityId), false, polityId);
+      assert.equal(Object.hasOwn(compiled.index.polity_subregions, polityId), false, polityId);
+    } else {
+      assert.equal(compiled.index.polity_subregions[polityId], subregion, polityId);
+    }
+  }
   assert.equal(Object.values(compiled.index.polity_subregions).includes('east-africa-horn'), false, 'strict compiled output must contain zero retired east-africa-horn assignments');
 });
 

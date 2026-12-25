@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:saamaka-kaasi-c1690-1736-20261224:v1",
+  "person": {
+    "canonical_name_en": "Kaási",
+    "display_name_ko": "카아시",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Saamaka (Saramaka Maroons)",
+    "display_name_ko": "사마카",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Maroon resistance leader",
+    "role_display_name_ko": "마룬 저항 지도자",
+    "start_year": 1690,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1736,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Kaási Pumbu (Kaásipúmbu, Klaas) was an early Saamaka Lángu-clan and Kaásimarron resistance leader. Approximate start c.1690 is Frank Dragtenstein's reconstructed escape and onset of resistance; 1736 is the last documented personal leadership activity, after which his fate is uncertain. The historian's broader study ends c.1750, a conjectural death/community-history marker, not an established personal end date. The interval represents documented/reconstructed activity rather than a formal reign or uninterrupted paramount chieftainship. Saamaka existed as a resistance community before the 1762 treaty."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Frank Dragtenstein — Kaási de rebellenleider: Het vroege verzet tegen de slavernij in Suriname (Boom, 2023)",
+      "canonical_url": "https://www.boom.nl/geschiedenis/nieuwe-geschiedenis-1500-1870/100-14144_Kaasi-de-rebellenleider",
+      "citation_text": "Historical monograph identifies Kaási as leader of the Kaásimarrons and their prolonged resistance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Historisch Nieuwsblad — Rebellenleider in verzet tegen slavernij",
+      "canonical_url": "https://www.historischnieuwsblad.nl/rebellenleider-in-verzet-tegen-slavernij/",
+      "citation_text": "Review records arrival and escape around 1690, injury in 1736 and disappearance from the record, with conjectural death around 1750."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Verzetsmuseum — Opstanden",
+      "canonical_url": "https://www.verzetsmuseum.org/nl/kennisbank/opstanden",
+      "citation_text": "Identifies Kaási Pumbu as the leader of Kaásimarrons until 1736, when other groups took over."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bookshelf 2023 — New West Indian Guide, review of Dragtenstein",
+      "canonical_url": "https://www.sciencedirect.com/org/science/article/pii/S1382237324000205",
+      "citation_text": "Identifies Kaasipumbu as a major early Saamaka figure and Langu-clan leader arriving around 1690; relates colonial archival research to Richard Price's oral-history research."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nationaal Archief — Marrons: vredesverdragen (1760)",
+      "canonical_url": "https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/marrons-vredesverdragen-1760",
+      "citation_text": "Displays the original Saamaka-Dutch peace treaty dated 19 September 1762; corroborates the distinct historical community and later treaty recognition, not a founding date or a claim of modern state sovereignty."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-24",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Van Andel et al. and the Dutch National Archives establish the historical Saamaka community, with settlements in the Upper Suriname River and Pikin Lio; no verified canonical Place UUID or historical boundary binding resolved. Explicit reviewed spatial hold, no guessed coordinates, no current national borders. Same identity for both manifests."
+  }
+}

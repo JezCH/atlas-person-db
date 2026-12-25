@@ -14,6 +14,14 @@ on:
         description: 'Path under authoring/requests/ (required unless bootstrap_only=true)'
         required: false
         type: string
+      manifests_json:
+        description: 'Reviewed 2-5 manifest paths as JSON; only exact-SHA protected READY handoff'
+        required: false
+        type: string
+      approved_sha:
+        description: 'Immutable OIDC preflight main SHA for protected batch replay parity'
+        required: false
+        type: string
       bootstrap_only:
         description: 'Apply only bounded authoring ledger migrations; do not author Person/Activity data'
         required: true
@@ -27,10 +35,13 @@ on:
 
 permissions:
   contents: read
+  actions: write
   id-token: write
 
 concurrency:
   group: atlas-authoring-production
+  # Preserve pending canonical writes; never supersede an approved push.
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -50,6 +61,9 @@ jobs:
           fetch-depth: 0
 
       - name: Resolve approved Stage 2 authoring requests
+        env:
+          ATLAS_DISPATCH_MANIFESTS_JSON: ${{ inputs.manifests_json }}
+          ATLAS_DISPATCH_APPROVED_SHA: ${{ inputs.approved_sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -61,25 +75,61 @@ jobs:
           preflight_only=false
 
           if [[ "${{ github.event_name }}" == "push" ]] && git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- | grep -qx '.github/atlas-authoring-preflight.txt'; then
-            command="$(tr -d '\r\n' < .github/atlas-authoring-preflight.txt)"
-            mode="preflight"
-            manifest="$command"
-            if [[ "$command" =~ ^(preflight|apply)[[:space:]]+(.+)$ ]]; then
-              mode="${BASH_REMATCH[1]}"
-              manifest="${BASH_REMATCH[2]}"
-            fi
-            [[ "$manifest" =~ ^authoring/requests/[A-Za-z0-9._-]+\.json$ ]] || { echo "Rejected bounded authoring manifest path: $manifest" >&2; exit 1; }
-            if [[ "$mode" == "preflight" ]]; then
+            mapfile -t selector_lines < .github/atlas-authoring-preflight.txt
+            if [[ "${#selector_lines[@]}" -ge 2 ]]; then
+              # Reviewed multi-Person selector: read-only preflight, never bulk Apply.
+              [[ "${#selector_lines[@]}" -le 5 ]] || { echo 'Authoring preflight batch > 5 refused' >&2; exit 1; }
               preflight_only=true
+              for line in "${selector_lines[@]}"; do
+                [[ "$line" =~ ^preflight[[:space:]](authoring/requests/[A-Za-z0-9._-]+\.json)$ ]] || { echo 'Invalid batch selector line' >&2; exit 1; }
+                printf '%s\n' "${BASH_REMATCH[1]}" >> /tmp/atlas-candidates.txt
+              done
+              unique_count="$(sort -u /tmp/atlas-candidates.txt | wc -l | tr -d ' ')"
+              [[ "$unique_count" -eq "${#selector_lines[@]}" ]] || { echo 'Repeated reviewed manifest in batch' >&2; exit 1; }
+              echo "Trusted read-only batch preflight selected: ${#selector_lines[@]} requests"
+            else
+              command="$(tr -d '\r\n' < .github/atlas-authoring-preflight.txt)"
+              mode="preflight"
+              manifest="$command"
+              if [[ "$command" =~ ^(preflight|apply)[[:space:]]+(.+)$ ]]; then
+                mode="${BASH_REMATCH[1]}"
+                manifest="${BASH_REMATCH[2]}"
+              fi
+              [[ "$manifest" =~ ^authoring/requests/[A-Za-z0-9._-]+\.json$ ]] || { echo "Rejected bounded authoring manifest path: $manifest" >&2; exit 1; }
+              if [[ "$mode" == "preflight" ]]; then
+                preflight_only=true
+              fi
+              printf '%s\n' "$manifest" > /tmp/atlas-candidates.txt
+              echo "Trusted ${mode}-only request selected: $manifest"
             fi
-            printf '%s\n' "$manifest" > /tmp/atlas-candidates.txt
-            echo "Trusted ${mode}-only request selected: $manifest"
           elif [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.audit_all_approved }}" == "true" ]]; then
             [[ "${{ inputs.bootstrap_only }}" != "true" ]] || { echo 'audit_all_approved and bootstrap_only are mutually exclusive' >&2; exit 1; }
             [[ -z "${{ inputs.manifest }}" ]] || { echo 'audit_all_approved does not accept a single manifest' >&2; exit 1; }
             audit_all_approved=true
           elif [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.bootstrap_only }}" == "true" ]]; then
             bootstrap_only=true
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" && -n "$ATLAS_DISPATCH_MANIFESTS_JSON" ]]; then
+            [[ -z "${{ inputs.manifest }}" && "${{ inputs.audit_all_approved }}" != "true" && "${{ inputs.bootstrap_only }}" != "true" ]] || { echo 'Batch dispatch conflicts with single/audit/bootstrap' >&2; exit 1; }
+            [[ "$ATLAS_DISPATCH_APPROVED_SHA" =~ ^[a-f0-9]{40}$ ]] || { echo 'Immutable batch producer SHA missing' >&2; exit 1; }
+            git merge-base --is-ancestor "$ATLAS_DISPATCH_APPROVED_SHA" "$GITHUB_SHA" || { echo 'Unrelated/unsafe approved SHA' >&2; exit 1; }
+            jq -er 'type=="array" and (length>=2 and length<=5) and ((unique|length)==length) and all(.[]; type=="string" and test("^authoring/requests/[A-Za-z0-9._-]+\\.json$"))' <<<"$ATLAS_DISPATCH_MANIFESTS_JSON" >/dev/null || { echo 'Unreviewed batch paths' >&2; exit 1; }
+            jq -r '.[]' <<<"$ATLAS_DISPATCH_MANIFESTS_JSON" > /tmp/atlas-candidates.txt
+            mapfile -t verified_paths < /tmp/atlas-candidates.txt
+            mapfile -t approved_lines < .github/atlas-authoring-preflight.txt
+            [[ "${#verified_paths[@]}" -eq "${#approved_lines[@]}" ]] || { echo 'Global selector changed since approval' >&2; exit 1; }
+            original_selector="$(git show "$ATLAS_DISPATCH_APPROVED_SHA:.github/atlas-authoring-preflight.txt")"
+            current_selector="$(cat .github/atlas-authoring-preflight.txt)"
+            [[ "$original_selector" == "$current_selector" ]] || { echo 'Immutable batch selector SHA drift' >&2; exit 1; }
+            for i in "${!verified_paths[@]}"; do
+              manifest="${verified_paths[$i]}"
+              [[ "${approved_lines[$i]}" == "preflight $manifest" ]] || { echo 'Selector request identity mismatch' >&2; exit 1; }
+              approved_blob="$(git rev-parse "$ATLAS_DISPATCH_APPROVED_SHA:$manifest")"
+              current_blob="$(git rev-parse "$GITHUB_SHA:$manifest")"
+              [[ "$approved_blob" == "$current_blob" ]] || { echo "Reviewed manifest changed: $manifest" >&2; exit 1; }
+              jq -e '.schema=="atlas-human-authoring/v1" and .review_status=="approved" and .person.life_status=="deceased" and .person.representative_domain_reviewed==true and .polity.existing_id!=null and .review_context.preflight_required==true and .review_context.auto_continue_after_preflight==true' "$manifest" >/dev/null || { echo "Batch member not individually authorized: $manifest" >&2; exit 1; }
+            done
+            echo 'ATLAS_APPROVED_BATCH_DISPATCH=true' >> "$GITHUB_ENV"
+            echo "Protected exact-SHA batch dispatch selected ${#verified_paths[@]} approved manifests"
           elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             [[ -n "${{ inputs.manifest }}" ]] || { echo 'manifest is required unless bootstrap_only=true or audit_all_approved=true' >&2; exit 1; }
             printf '%s\n' "${{ inputs.manifest }}" > /tmp/atlas-candidates.txt
@@ -97,7 +147,50 @@ jobs:
             # Song Zhenzong registration 2026-09-24: refresh Runtime after committed Authoring write raced with a newer main deployment.
             # SSS+ Person batch 01 registration 2026-09-24: refresh Runtime after 8 committed Authoring Activities await Runtime projection.
             # It may also be used to record a no-content-change Runtime activation for activation-history verification.
-            if [[ ! -s /tmp/atlas-candidates.txt ]] && git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- | grep -qx '.github/workflows/atlas-authoring-apply.yml'; then
+            changed_for_audit="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" --)"
+            # Bounded recovery for the cancelled #2939 push. Only on the commit
+            # introducing this recovery marker; do not sweep staged approvals.
+            if [[ "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]] &&
+               ! git show "${{ github.event.before }}:.github/workflows/atlas-authoring-apply.yml" | grep -q 'ATLAS_RECOVERY_2939_V1'; then
+              # ATLAS_RECOVERY_2939_V1
+              recovery_sha=da3e1af9aa6b9a9e4253ae8c0c067bb2e5bf948c
+              git merge-base --is-ancestor "$recovery_sha" "$GITHUB_SHA"
+              for manifest in \
+                authoring/requests/hoi4-critical-ahmed-ben-bella-20261203.json \
+                authoring/requests/hoi4-critical-alexander-kerensky-20261203.json \
+                authoring/requests/hoi4-critical-bao-dai-20261203.json \
+                authoring/requests/hoi4-critical-bela-kun-20261203.json \
+                authoring/requests/hoi4-critical-habib-bourguiba-20261203.json \
+                authoring/requests/hoi4-critical-hari-singh-20261203.json \
+                authoring/requests/hoi4-critical-khorloogiin-choibalsan-20261203.json \
+                authoring/requests/hoi4-critical-mohammad-daoud-khan-20261203.json \
+                authoring/requests/hoi4-critical-mohammed-v-morocco-20261203.json \
+                authoring/requests/hoi4-critical-muhammad-naguib-first-20261203.json \
+                authoring/requests/hoi4-critical-muhammad-naguib-restored-20261203.json \
+                authoring/requests/hoi4-critical-philippe-petain-20261203.json \
+                authoring/requests/hoi4-critical-wang-jingwei-20261203.json
+              do
+                [[ "$(git rev-parse "$recovery_sha:$manifest")" == "$(git rev-parse "$GITHUB_SHA:$manifest")" ]] || { echo "Recovery manifest drift: $manifest" >&2; exit 1; }
+                printf '%s\n' "$manifest" >> /tmp/atlas-candidates.txt
+              done
+            fi
+
+            # ATLAS_RECOVERY_3099_BOUNDED_V1: replay only the exact timed-out user batch.
+            if [[ "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]] &&
+               ! git show "${{ github.event.before }}:.github/workflows/atlas-authoring-apply.yml" | grep -q 'ATLAS_RECOVERY_3099_BOUNDED_V1'; then
+              recovery_sha=3cc97acdcc04a399d7bfd9e8a0f7100221c40ee9
+              git merge-base --is-ancestor "$recovery_sha" "$GITHUB_SHA"
+              mapfile -t recovery_paths < <(git diff --name-only --diff-filter=A "$recovery_sha^" "$recovery_sha" -- 'authoring/requests/user-approved-core35-*-20261211.json')
+              [[ "${#recovery_paths[@]}" -eq 38 ]] || { echo 'Unexpected #3099 recovery cardinality' >&2; exit 1; }
+              for manifest in "${recovery_paths[@]}"; do
+                [[ "$(git rev-parse "$recovery_sha:$manifest")" == "$(git rev-parse "$GITHUB_SHA:$manifest")" ]] || { echo "Recovery manifest drift: $manifest" >&2; exit 1; }
+                printf '%s\n' "$manifest" >> /tmp/atlas-candidates.txt
+              done
+            fi
+
+            # Do not trigger the all-approved bulk audit for mixed workflow
+            # fixes: that is expensive and unrelated to a Runtime handoff fix.
+            if [[ ! -s /tmp/atlas-candidates.txt && "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]]; then
               audit_all_approved=true
               echo 'Workflow-only change selected the trusted read-only completeness audit instead of replaying a historical batch.'
             fi
@@ -107,6 +200,10 @@ jobs:
             [[ -n "$manifest" ]] || continue
             [[ "$manifest" =~ ^authoring/requests/[A-Za-z0-9._-]+\.json$ ]] || { echo "Rejected manifest path: $manifest" >&2; exit 1; }
             schema="$(jq -r '.schema // ""' "$manifest")"
+            if [[ "$preflight_only" == "true" && "$schema" != "atlas-human-authoring/v1" && "$schema" != "atlas-human-person-authoring/v1" ]]; then
+              echo "FAIL_CLOSED: read-only selector rejects non-human schema: $manifest" >&2
+              exit 1
+            fi
             if [[ "$schema" == "atlas-authoring-manifest/v2" ]]; then
               jq -e '
                 .review_status == "approved"
@@ -313,6 +410,10 @@ jobs:
                 done < /tmp/atlas-manifests.txt
               fi
             fi
+            if [[ "${ATLAS_AUTHORING_PREFLIGHT_ONLY:-false}" == "true" && "$bootstrap_required" == "true" ]]; then
+              echo 'FAIL_CLOSED: read-only preflight requires an already-ready runtime; bootstrap prohibited' >&2
+              exit 1
+            fi
             if ! git cat-file -e "${runtime_sha}^{commit}" 2>/dev/null; then
               if [[ "${ATLAS_AUTHORING_AUDIT_ALL_APPROVED:-false}" == "true" ]]; then
                 git fetch --no-tags --quiet origin main
@@ -385,7 +486,7 @@ jobs:
           [[ "$runtime_ready" == "true" ]] || { echo "Authoring runtime never became ready." >&2; exit 1; }
 
       - name: Bootstrap bounded authoring schema migrations
-        if: env.ATLAS_AUTHORING_SELECTED == 'true' && env.ATLAS_AUTHORING_BOOTSTRAP_REQUIRED == 'true' && env.ATLAS_AUTHORING_AUDIT_ALL_APPROVED != 'true'
+        if: env.ATLAS_AUTHORING_SELECTED == 'true' && env.ATLAS_AUTHORING_BOOTSTRAP_REQUIRED == 'true' && env.ATLAS_AUTHORING_AUDIT_ALL_APPROVED != 'true' && env.ATLAS_AUTHORING_PREFLIGHT_ONLY != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -883,7 +984,7 @@ jobs:
             echo "Refreshed Authoring runtime SHA: ${ATLAS_RUNTIME_SHA}" >&2
           }
 
-          post_human_batch() {
+          post_human_batch_one() {
             local operation="$1"
             local paths_json="$2"
             local requests_json="$3"
@@ -921,6 +1022,84 @@ jobs:
             return 1
           }
 
+          # Bound every HTTP invocation, including the canonical replay. Keep
+          # original request IDs, authentication, and full logical batch evidence.
+          post_human_batch() {
+            local op="$1" paths="$2" requests="$3" ids="$4" response="$5"
+            local limit=5 count offset n p r c part status
+            local -a parts=()
+            count="$(jq -er 'length' <<<"$requests")" || return 1
+            jq -e --argjson n "$count" 'type=="array" and length==$n' <<<"$paths" >/dev/null || return 1
+            jq -e --argjson n "$count" 'type=="array" and length==$n' <<<"$ids" >/dev/null || return 1
+            if (( count <= limit )); then
+              post_human_batch_one "$@"
+              return $?
+            fi
+            for ((offset=0; offset<count; offset+=limit)); do
+              p="$(jq -c --argjson a "$offset" --argjson b "$((offset+limit))" '.[$a:$b]' <<<"$paths")" || return 1
+              r="$(jq -c --argjson a "$offset" --argjson b "$((offset+limit))" '.[$a:$b]' <<<"$requests")" || return 1
+              c="$(jq -c --argjson a "$offset" --argjson b "$((offset+limit))" '.[$a:$b]' <<<"$ids")" || return 1
+              n="$(jq -er 'length' <<<"$r")" || return 1
+              part="${response%.json}.part-$(printf '%03d' "$offset").json"
+              echo "Bounded Authoring $op: offset=$offset count=$n total=$count" >&2
+              status="$(post_human_batch_one "$op" "$p" "$r" "$c" "$part")" || return 1
+              if [[ "$status" != "200" && ! ( "$op" == "apply_batch" && "$status" == "409" ) ]]; then
+                cp "$part" "$response" || return 1
+                echo "Chunk HTTP $status at $offset; preserve prior evidence, fail closed; replay canonical state before retrying writes." >&2
+                printf '%s' "$status"
+                return 0
+              fi
+              if [[ "$op" == "preflight_batch" ]]; then
+                jq -e --argjson n "$n" --argjson paths "$p" '
+                  .ok==true and .auth_method=="github_oidc"
+                  and .marker=="ATLAS_HUMAN_AUTHORING_BATCH_V1" and .schema=="atlas-human-authoring-batch/v1"
+                  and .operation=="preflight_batch" and .committed==false and .count==$n
+                  and (.results|type=="array" and length==$n)
+                  and (([.results[].index]|sort)==[range(0;$n)])
+                  and all(.results[]; (.status|IN("READY","ALREADY_PRESENT","BLOCKED")) and .manifest_path==$paths[.index])
+                  and .ready_count==([.results[]|select(.status=="READY")]|length)
+                  and .already_present_count==([.results[]|select(.status=="ALREADY_PRESENT")]|length)
+                  and .blocked_count==([.results[]|select(.status=="BLOCKED")]|length)
+                ' "$part" >/dev/null || { echo "Invalid preflight chunk at $offset" >&2; return 1; }
+              else
+                jq -e --argjson n "$n" --arg status "$status" '
+                  .auth_method=="github_oidc" and .marker=="ATLAS_HUMAN_AUTHORING_BATCH_V1"
+                  and .schema=="atlas-human-authoring-batch/v1" and .count==$n
+                  and (.results|type=="array") and (.failures|type=="array")
+                  and .succeeded_count==(.results|length) and .failed_count==(.failures|length)
+                  and (.succeeded_count+.failed_count)==$n
+                  and all(.results[]; .marker=="ATLAS_HUMAN_AUTHORING_V1" and .committed==true)
+                  and (if $status=="200" then .ok==true and .operation=="apply_batch" and .committed==true and .partial_commit==false and .failed_count==0
+                    else .ok==false and .code=="HUMAN_AUTHORING_BATCH_PARTIAL_FAILURE" and .failed_count>0 end)
+                ' "$part" >/dev/null || { echo "Invalid apply chunk at $offset; canonical replay required" >&2; return 1; }
+              fi
+              jq --argjson offset "$offset" '
+                .results |= map(if (.index|type)=="number" then .index += $offset else . end)
+                | if (.failures|type)=="array" then .failures |= map(if (.index|type)=="number" then .index += $offset else . end) else . end
+              ' "$part" > "$part.indexed" || return 1
+              parts+=("$part.indexed")
+            done
+            if [[ "$op" == "preflight_batch" ]]; then
+              jq -s '{
+                ok:true, auth_method:"github_oidc", marker:"ATLAS_HUMAN_AUTHORING_BATCH_V1",
+                schema:"atlas-human-authoring-batch/v1", operation:"preflight_batch", committed:false,
+                count:(map(.count)|add), ready_count:(map(.ready_count)|add),
+                already_present_count:(map(.already_present_count)|add), blocked_count:(map(.blocked_count)|add),
+                results:([.[].results[]])
+              }' "${parts[@]}" > "$response" || return 1
+              printf '200'
+            else
+              jq -s '([.[].results[]]) as $results | ([.[].failures[]]) as $failures |
+                {ok:($failures|length==0), auth_method:"github_oidc", marker:"ATLAS_HUMAN_AUTHORING_BATCH_V1",
+                 schema:"atlas-human-authoring-batch/v1", operation:"apply_batch", committed:($failures|length==0),
+                 partial_commit:(($results|length)>0 and ($failures|length)>0), count:(map(.count)|add),
+                 succeeded_count:($results|length), failed_count:($failures|length), results:$results, failures:$failures}
+                | if .failed_count>0 then .+{code:"HUMAN_AUTHORING_BATCH_PARTIAL_FAILURE"} else . end
+              ' "${parts[@]}" > "$response" || return 1
+              if jq -e '.failed_count==0' "$response" >/dev/null; then printf '200'; else printf '409'; fi
+            fi
+          }
+
           mapfile -t manifests < /tmp/atlas-manifests.txt
           all_human=true
           for manifest in "${manifests[@]}"; do
@@ -930,6 +1109,12 @@ jobs:
               break
             }
           done
+
+          if [[ "${ATLAS_AUTHORING_PREFLIGHT_ONLY:-false}" == "true" ]] &&
+             { [[ "$all_human" != "true" ]] || [[ "${#manifests[@]}" -eq 0 ]]; }; then
+            echo 'FAIL_CLOSED: read-only preflight cannot enter native or empty apply path' >&2
+            exit 1
+          fi
 
           if [[ "$all_human" == "true" && "${#manifests[@]}" -gt 0 ]]; then
             manifest_paths="$(printf '%s\n' "${manifests[@]}" | jq -R . | jq -s .)"
@@ -959,6 +1144,12 @@ jobs:
             blocked_count="$(jq -r '.blocked_count' "$preflight_response")"
             ready_count="$(jq -r '.ready_count' "$preflight_response")"
             already_present_count="$(jq -r '.already_present_count' "$preflight_response")"
+
+            if [[ "${ATLAS_APPROVED_BATCH_DISPATCH:-false}" == "true" ]] &&
+               { [[ "$ready_count" -ne "${#manifests[@]}" ]] || [[ "$blocked_count" -ne 0 ]] || [[ "$already_present_count" -ne 0 ]]; }; then
+              echo "FAIL_CLOSED: reviewed batch changed since preflight; no canonical write: READY=$ready_count BLOCKED=$blocked_count PRESENT=$already_present_count" >&2
+              exit 1
+            fi
 
             if [[ "${ATLAS_AUTHORING_PREFLIGHT_ONLY:-false}" == "true" ]]; then
               echo "Human Authoring preflight-only summary: READY=${ready_count}, ALREADY_PRESENT=${already_present_count}, BLOCKED=${blocked_count}"
@@ -1039,129 +1230,51 @@ jobs:
               ' "$response" >> "$verify_queue"
             fi
 
+            # The canonical transaction has committed before Runtime projection
+            # compilation. Do not compare new Activities with the stale public
+            # runtime projection here: workflow_run publishes it only after this
+            # Authoring job finishes. Instead, prove each committed request is
+            # an idempotent canonical ledger replay. The server validates
+            # Activity, Source links, domain, NamuWiki and spatial invariants
+            # inside SERIALIZABLE transactions and rolls them all back.
             verify_failed=false
-            while IFS= read -r item; do
-              [[ -n "$item" ]] || continue
-              manifest_path="$(jq -r '.manifest_path' <<<"$item")"
-              person_id="$(jq -r '.person_id' <<<"$item")"
-              relationship_id="$(jq -r '.relationship_id' <<<"$item")"
-              request_id="$(jq -r '.request_id' <<<"$item")"
-              readback="/tmp/atlas-authoring-evidence/responses/readback-${request_id//[:\/]/_}.json"
-              read_status="$(curl --silent --show-error \
-                --output "$readback" \
-                --write-out '%{http_code}' \
-                "${ATLAS_PERSON_READ_ENDPOINT}?__atlas_read_surface=person&person_id=${person_id}")"
-              if [[ "$read_status" != "200" ]]; then
-                echo "Production read-back failed for ${request_id}: HTTP ${read_status}" >&2
+            if [[ -s "$verify_queue" ]]; then
+              expected_replays="$(jq -s -c '.' "$verify_queue")"
+              replay_count="$(jq -r 'length' <<<"$expected_replays")"
+              replay_response="/tmp/atlas-authoring-evidence/responses/human-authoring-canonical-replay.json"
+              replay_status="$(post_human_batch "preflight_batch" "$manifest_paths" "$requests" "$candidate_ids" "$replay_response")"
+              if [[ "$replay_status" != "200" ]]; then
+                echo "Post-commit canonical replay preflight failed: HTTP ${replay_status}" >&2
+                cat "$replay_response" >&2 || true
                 verify_failed=true
-                continue
-              fi
-              manifest_schema="$(jq -r '.schema' "$manifest_path")"
-              if [[ "$manifest_schema" == "atlas-human-person-authoring/v1" ]]; then
-                if ! jq -e \
-                  --slurpfile manifest "$manifest_path" \
-                  --arg person_id "$person_id" '
-                    $manifest[0] as $m
-                    | .ok==true
-                    and .mode=="detail"
-                    and .person.id==$person_id
-                    and .person.activity_count==0
-                    and (.person.representative_domain // null)==$m.representative_domain
-                    and (.person.timeline_disposition.disposition // null)==$m.timeline_disposition.disposition
-                    and (.person.timeline_disposition.reason // null)==$m.timeline_disposition.reason
-                    and (.person.timeline_disposition.basis_code // null)==($m.timeline_disposition.basis_code // null)
-                    and (
-                      (.person.external_references.namuwiki.status // null)==($m.external_references.namuwiki.status // null)
-                      and (.person.external_references.namuwiki.document_title // null)==($m.external_references.namuwiki.document_title // null)
-                      and (.person.external_references.namuwiki.url // null)==($m.external_references.namuwiki.url // null)
-                    )
-                    and . as $read
-                    | all($m.sources[];
-                      . as $s
-                      | any($read.person.sources[]; (.canonical_url // null)==($s.canonical_url // null) and (.title // null)==($s.title // null))
-                    )
-                  ' "$readback" >/dev/null; then
-                  echo "Production person-only read-back mismatch for ${request_id}" >&2
-                  cat "$readback" >&2 || true
-                  verify_failed=true
-                  continue
-                fi
+              elif ! jq -e --argjson expected "$expected_replays" --argjson count "${#manifests[@]}" '
+                . as $reply
+                | .ok==true
+                  and .auth_method=="github_oidc"
+                  and .marker=="ATLAS_HUMAN_AUTHORING_BATCH_V1"
+                  and .schema=="atlas-human-authoring-batch/v1"
+                  and .operation=="preflight_batch"
+                  and .committed==false
+                  and .count==$count
+                  and (.results | type=="array" and length==$count)
+                  and all($expected[];
+                    . as $item
+                    | any($reply.results[];
+                        .status=="ALREADY_PRESENT"
+                        and .request_id==$item.request_id
+                        and .manifest_path==$item.manifest_path
+                        and .person_id==$item.person_id
+                        and (.relationship_id // null)==($item.relationship_id // null)
+                      )
+                  )
+              ' "$replay_response" >/dev/null; then
+                echo "Post-commit canonical ledger/source replay mismatch for ${replay_count} request(s)" >&2
+                cat "$replay_response" >&2 || true
+                verify_failed=true
               else
-                  if ! jq -e \
-                  --slurpfile manifest "$manifest_path" \
-                  --arg person_id "$person_id" \
-                  --arg relationship_id "$relationship_id" '
-                    $manifest[0] as $m
-                    | .ok==true
-                    and .mode=="detail"
-                    and .person.id==$person_id
-                    and any(.person.activities[];
-                      .id==$relationship_id
-                      and (.polity.canonical_name_en // null)==($m.polity.canonical_name_en // null)
-                      and (.relation.code // null)==($m.activity.relation_type // null)
-                      and (.period_basis.code // null)==($m.activity.period_basis // null)
-                      and (
-                        if $m.activity.start_year == null then
-                          .start.year==null
-                          and (.start.month // null)==null
-                          and (.start.day // null)==null
-                          and (.start.certainty // null)==null
-                          and (.start.calendar // null)==null
-                        else
-                          .start.year==$m.activity.start_year
-                          and (.start.month // null)==($m.activity.start_month // null)
-                          and (.start.day // null)==($m.activity.start_day // null)
-                          and (.start.certainty // null)==($m.activity.start_certainty // null)
-                          and (.start.calendar // null)==($m.activity.start_calendar // "unspecified_historical")
-                        end
-                      )
-                      and (
-                        if $m.activity.chronology_status=="ongoing" then
-                          .end.year==null
-                          and (.end.month // null)==null
-                          and (.end.day // null)==null
-                          and (.end.certainty // null)==null
-                          and (.end.calendar // null)==null
-                          and .end.status=="ongoing"
-                          and .end.as_of==$m.activity.ongoing_as_of
-                        elif $m.activity.end_year == null then
-                          .end.year==null
-                          and (.end.month // null)==null
-                          and (.end.day // null)==null
-                          and (.end.certainty // null)==null
-                          and (.end.calendar // null)==null
-                          and (.end.status // null)!="ongoing"
-                        else
-                          .end.year==$m.activity.end_year
-                          and (.end.month // null)==($m.activity.end_month // null)
-                          and (.end.day // null)==($m.activity.end_day // null)
-                          and (.end.certainty // null)==($m.activity.end_certainty // null)
-                          and (.end.calendar // null)==($m.activity.end_calendar // "unspecified_historical")
-                        end
-                      )
-                      and (
-                        if ($m.activity.role // null)==null then .role==null
-                        else
-                          ((.role.source_label // .role.canonical_name_en // "") | ascii_downcase | gsub("[^a-z0-9]"; ""))
-                          == (($m.activity.role // "") | ascii_downcase | gsub("[^a-z0-9]"; ""))
-                        end
-                      )
-                    )
-                    and (
-                      (.person.external_references.namuwiki.status // null)==($m.external_references.namuwiki.status // null)
-                      and (.person.external_references.namuwiki.document_title // null)==($m.external_references.namuwiki.document_title // null)
-                      and (.person.external_references.namuwiki.url // null)==($m.external_references.namuwiki.url // null)
-                    )
-                  ' "$readback" >/dev/null; then
-                  echo "Production read-back mismatch for ${request_id}" >&2
-                  cat "$readback" >&2 || true
-                  verify_failed=true
-                  continue
-                fi
-
+                echo "Canonical post-commit replay VERIFIED for ${replay_count} request(s); compiled public Runtime validation follows the independent Runtime Projection Compile workflow."
               fi
-              echo "Production read-back VERIFIED: ${request_id}"
-            done < "$verify_queue"
+            fi
 
             final_failed=false
             if [[ "$blocked_count" -gt 0 ]]; then
@@ -1270,3 +1383,38 @@ jobs:
           path: /tmp/atlas-authoring-evidence/
           if-no-files-found: error
           retention-days: 90
+
+      # GitHub workflow_run chaining can be suppressed after an upstream
+      # GITHUB_TOKEN workflow_dispatch. A committed Authoring mutation must
+      # explicitly dispatch Runtime rather than depending on another event.
+      # The Runtime workflow itself deduplicates these dispatches from legacy
+      # workflow_run triggers. Never redo the canonical Authoring mutation.
+      - name: Dispatch Runtime for committed canonical Authoring mutations
+        if: always() && github.event_name == 'workflow_dispatch' && env.ATLAS_AUTHORING_SELECTED == 'true' && env.ATLAS_AUTHORING_AUDIT_ALL_APPROVED != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          response_dir=/tmp/atlas-authoring-evidence/responses
+          mutated=false
+          batch="$response_dir/human-authoring-batch.json"
+          if [[ -s "$batch" ]] && jq -e '(.succeeded_count // 0) > 0 and (.results | type == "array")' "$batch" >/dev/null; then
+            mutated=true
+          fi
+          if [[ "$mutated" == "false" ]]; then
+            shopt -s nullglob
+            for response in "$response_dir"/*.json; do
+              if jq -e '.committed == true and (.marker | IN("ATLAS_HUMAN_AUTHORING_V1", "ATLAS_AUTHORING_MANIFEST_V2_STAGE2_NATIVE"))' "$response" >/dev/null 2>&1; then
+                mutated=true
+                break
+              fi
+            done
+          fi
+          if [[ "$mutated" != "true" ]]; then
+            echo 'No committed Person/Activity mutation; skip Runtime dispatch.'
+            exit 0
+          fi
+          echo "Canonical Authoring commit evidence found. Dispatching bounded Runtime Compile from producer $GITHUB_RUN_ID."
+          gh workflow run atlas-runtime-compile.yml --ref main -f authoring_run_id="$GITHUB_RUN_ID"
+          echo 'RUNTIME_DISPATCH_ACCEPTED; do not treat this as Runtime publication or Production readback completion.'

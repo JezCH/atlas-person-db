@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:johan-mauritz-nordenstam-20261213:v1",
+  "person": {
+    "canonical_name_en": "Johan Mauritz Nordenstam",
+    "display_name_ko": "요한 마우리츠 노르덴스탐",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Grand Duchy of Finland",
+    "display_name_ko": "핀란드 대공국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Vice-Chairman of the Economic Division of the Senate",
+    "role_display_name_ko": "원로원 경제부 부의장",
+    "start_year": 1858,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1882,
+    "end_month": 6,
+    "end_day": 8,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Vice-chairman of the Senate's Economic Division (1858–1882), the functional head of Finland's autonomous administration under the Russian emperor as Grand Duke. Died in office on 8 June 1882. Start recorded at year precision."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "J. V. Snellman: Kootut teokset — Nordenstam, Johan Mauritz",
+      "canonical_url": "https://snellman.kootutteokset.fi/fi/henkil%C3%B6t/nordenstam-johan-mauritz",
+      "citation_text": "Senate economic division vice-chairman 1858–82; other career offices."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Uppslagsverket Finland — Nordenstam, Johan Mauritz",
+      "canonical_url": "https://www.uppslagsverket.fi/sv/sok/view-170045-NordenstamJohanMauritz",
+      "citation_text": "Birth 21 September 1802; death 8 June 1882."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "World Statesmen — Finland",
+      "canonical_url": "https://www.worldstatesmen.org/Finland.html",
+      "citation_text": "Vice-chairmen of Senate's Economy Department: Nordenstam, 1 June 1858–8 June 1882."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-13",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Autonomous Grand Duchy of Finland (1809–1917) under Russian imperial sovereignty; North Europe. Existing modern Finland identity is not reused for this autonomous polity. Exact polity query returned no result; no geometry or display binding asserted."
+  },
+  "review_context": {
+    "task": "User explicitly selected Nordenstam for registration on 2026-12-13",
+    "production_screen": "Bounded Nordenstam search returned zero; bounded Grand Duchy of Finland polity query returned zero. Existing modern Finland starts in 1918 in live activity data.",
+    "namuwiki_evidence_method": "External indexed searches for Nordenstam, 노르덴스탐, 노르덴슈탐 and mirrors yielded no exact independent Person page.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-mutaguchi-renya-20261129:representative:v1",
+  "person": {
+    "canonical_name_en": "Renya Mutaguchi",
+    "display_name_ko": "무타구치 렌야",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Commander of the 15th Army",
+    "role_display_name_ko": "일본 제15군 사령관",
+    "start_year": 1943,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1944,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Renya Mutaguchi (牟田口廉也, 1888–1966), Imperial Japanese Army lieutenant general. Served as Fifteenth Army commander in 1943–1944 and led the Japanese side of the 1944 Imphal campaign; this records military service, not sole responsibility for the campaign outcome or territorial sovereignty over Burma. Year precision avoids conflicting appointment-day accounts. Korean alternative spelling 무다구치 렌야 refers to the same person."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Diet Library Authorities — 牟田口, 廉也, 1888-1966",
+      "canonical_url": "https://id.ndl.go.jp/auth/ndlna/001299266",
+      "citation_text": "Authority record identifies Mutaguchi Renya and life years 1888–1966."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Japan Center for Asian Historical Records — 第15軍戦闘序列, C13071048300",
+      "canonical_url": "https://www.jacar.archives.go.jp/das/meta/C13071048300",
+      "citation_text": "1943 archival record identifies lieutenant general Mutaguchi Renya as commander of the Fifteenth Army."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Generals of World War II — Renya Mutaguchi",
+      "canonical_url": "https://generals.dk/general/Mutaguchi/Renya/Japan.html",
+      "citation_text": "Career chronology places his Fifteenth Army command in 1943–1944."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Armouries — The Battles of Imphal and Kohima, 1944",
+      "canonical_url": "https://royalarmouries.org/objects-and-stories/stories/the-battles-of-imphal-and-kohima-1944",
+      "citation_text": "Identifies Mutaguchi as Japanese commander in the 1944 campaign and describes his involvement in the 1937 Marco Polo Bridge Incident."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "무타구치 렌야",
+      "url": "https://namu.wiki/w/%EB%AC%B4%ED%83%80%EA%B5%AC%EC%B9%98%20%EB%A0%8C%EC%95%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing Empire of Japan polity UUID confirmed in Production. Reuse its established placement; no inferred campaign coordinates or new polity. Protected preflight required."
+  },
+  "review_context": {
+    "task": "User explicitly approved Renya Mutaguchi registration on 2026-11-29 after individual review. William Slim not included in this authorization.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity 2299, no matching English, Japanese or Korean spelling",
+    "namuwiki_evidence_method": "Indexed independent document title and mirror",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%AC%B4%ED%83%80%EA%B5%AC%EC%B9%98%20%EB%A0%8C%EC%95%BC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

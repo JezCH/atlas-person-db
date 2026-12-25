@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:montenegro-country-name:2026-12-05:v1",
+  "release_order": 3021,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "retirement_pr": 3019,
+    "retirement_production_run": 47488016967,
+    "artifact": 15918883076,
+    "baseline_digest": "sha256:c4ca21fcc9f69daff2195f4be96fcc1ac2f80f6531714a18f29f5d49b73dd033",
+    "readback": "Protected #3019 47488016967 success, retirement artifact 15918883076, old UUID public 404 and survivor three original Activities showing correct Prince-Bishopric, Principality and Kingdom labels. Latest exact Baseline A 15919930901 sha256:254995a91bcdab849f38cfac2cd8648e7a3062c568aabef0c2752427f7b51bc7 contains 1155 polities, 2837 Activities and 4517 Activity-source links. Only Montenegro catalog identity is the historical pre-1918 survivor. Use neutral Montenegro/몬테네그로 as preferred names, preserving canonical key, existing retirement redirects and historical designations. This does not claim continuous independent statehood after 1918 or merge any post-2006 identity. Remove obsolete static binding only; surviving Europe/Balkans mapping unchanged. Exact-head Integrity/Codex, protected apply and public/spatial readback required."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "montenegro-country-name-en",
+      "polity_id": "71838f1f-0098-4ab1-bbc4-8679f1683c1d",
+      "locale": "en",
+      "expected_name": "Kingdom of Montenegro",
+      "replacement_name": "Montenegro"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "montenegro-country-name-ko",
+      "polity_id": "71838f1f-0098-4ab1-bbc4-8679f1683c1d",
+      "locale": "ko",
+      "expected_name": "몬테네그로 왕국",
+      "replacement_name": "몬테네그로"
+    }
+  ]
+}

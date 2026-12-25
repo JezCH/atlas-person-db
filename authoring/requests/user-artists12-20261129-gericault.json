@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:gericault:representative:v1",
+  "person": {
+    "canonical_name_en": "Théodore Géricault",
+    "display_name_ko": "테오도르 제리코",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of France",
+    "display_name_ko": "프랑스 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7e090994-f196-4957-8295-dcfa08c53fba"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1819,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1819,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Théodore Géricault (1791–1824). Paris Salon presentation of The Raft of the Medusa in 1819 during Bourbon Restoration; not the year of the shipwreck itself. Existing Kingdom of France identity used for restored monarchy."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Musée du Louvre — Romanticism, topicality, sensuality",
+      "canonical_url": "https://www.louvre.fr/en/explore/visitor-trails/the-louvre-s-masterpieces/romanticism-topicality-sensuality",
+      "citation_text": "Louvre identifies the artist's presentation of The Raft of the Medusa at the Salon in 1819."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "테오도르 제리코",
+      "url": "https://namu.wiki/w/%ED%85%8C%EC%98%A4%EB%8F%84%EB%A5%B4%20%EC%A0%9C%EB%A6%AC%EC%BD%94"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%85%8C%EC%98%A4%EB%8F%84%EB%A5%B4%20%EC%A0%9C%EB%A6%AC%EC%BD%94",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

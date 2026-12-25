@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-heinrich-himmler-20261202:v1",
+  "person": {
+    "canonical_name_en": "Heinrich Himmler",
+    "display_name_ko": "하인리히 힘러",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Reich (1933–1945)",
+    "display_name_ko": "독일국(1933–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "5dee6535-9839-4c8b-8de5-b7519d41801d"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Reichsführer-SS and Chief of German Police",
+    "role_display_name_ko": "친위대 국가지도자 겸 독일 경찰청장",
+    "start_year": 1936,
+    "start_month": 6,
+    "start_day": 17,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Heinrich Himmler (1900–1945) was SS leader from 1929; the representative activity begins with his formal appointment as Chief of German Police in June 1936 and ends in 1945 when he was dismissed. He centralized the SS-police apparatus and bore major responsibility for Nazi persecution, the concentration camp system and the Holocaust. This records institutional authority and historical responsibility, not sole sovereignty or military rank as head of state."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "United States Holocaust Memorial Museum — Heinrich Himmler",
+      "canonical_url": "https://encyclopedia.ushmm.org/content/en/article/heinrich-himmler",
+      "citation_text": "Life dates, police appointment and leadership of Nazi persecutory institutions."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsches Historisches Museum — Heinrich Himmler 1900–1945",
+      "canonical_url": "https://www.dhm.de/lemo/biografie/heinrich-himmler",
+      "citation_text": "Independent institutional biography and chronology."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "German History in Documents and Images — Appointment of the Chief of German Police, June 17, 1936",
+      "canonical_url": "https://germanhistorydocs.org/en/nazi-germany-1933-1945/ghdi%3Adocument-1507",
+      "citation_text": "Primary appointment decree."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "하인리히 힘러",
+      "url": "https://namu.wiki/w/%ED%95%98%EC%9D%B8%EB%A6%AC%ED%9E%88%20%ED%9E%98%EB%9F%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territory claim."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Hitler and Goebbels are registered; the SS and police leadership and its responsibility for the Holocaust are distinct historical institutions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2385 live canonical identities; no matching canonical name, Korean name or reviewed variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%ED%95%98%EC%9D%B8%EB%A6%AC%ED%9E%88%20%ED%9E%98%EB%9F%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

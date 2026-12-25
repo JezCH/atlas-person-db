@@ -1,0 +1,292 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_distinct_joseon_korean_empire_activities_20261207_v1",
+  "as_of": "2026-12-07",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3082,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "2026-12-07 user correction, #1895 issuecomment-7460562179; separate historical national-name UUIDs",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47657115181/artifacts/15990403943",
+    "baseline_digest": "sha256:e9c9e89ab07553756af967ec31bdbad64e9b8b2845510a622100b25987d321c7",
+    "decision": "Original pre-merge artifact 15990447445 proves Joseon 17 Activities and Korean Empire 2 on separate UUIDs. Actual latest 15990403943: three reviewed targets all currently belong to Joseon survivor. Restore Gojong's imperial and An Jung-geun's independence Activities to original Korean Empire UUID; preserve original IDs, roles, relations, full temporal precision and every normalized Source/locator (including two added verified Gojong source links). Correct Gojong's two erroneous same-polity notes; An's note already accurately describes Korean Empire. Relink exact existing Korean Empire designation bundle to original owner, preserving all dates, notes, source links and designation/name UUIDs. Joseon conventional designation remains on Joseon. No Activity or Source deletion. Precondition #3081 actual restoration of original Korean Empire UUID and exact protected rollback-only verification of this candidate. Original spatial binding and Joseon preferred name are separately restored. Do not invent identity relation vocabulary; audit exact live relation type for source-backed succession separately."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-distinct-national-name-gojong-joseon-king-transition",
+      "activity_id": "55668008-066e-441f-b55e-e86d3315cad2",
+      "baseline_before": {
+        "person_id": "b5526a78-a46c-449d-b69d-0201f688e43c",
+        "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1863,
+        "activity_end": 1897,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3
+      },
+      "after": {
+        "person_id": "b5526a78-a46c-449d-b69d-0201f688e43c",
+        "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1863,
+        "activity_end": 1897,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "55668008-066e-441f-b55e-e86d3315cad2",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1863,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1897,
+          "month": 10,
+          "day": 11,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Gojong succeeded to the Joseon throne in 1863. On 12 October 1897 he assumed the imperial title; the new state name Daehan was proclaimed on 13 October. The modeled Joseon kingship ends on 11 October, immediately before the imperial accession. ATLAS preserves Joseon and the Korean Empire as distinct historical national-name polity identities, with separate kingship and emperorship Activities.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-distinct-national-name-gojong-korean-empire-relink",
+      "activity_id": "f020cfaf-459f-491a-833a-a5dcded729b3",
+      "baseline_before": {
+        "person_id": "b5526a78-a46c-449d-b69d-0201f688e43c",
+        "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1897,
+        "activity_end": 1907,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3
+      },
+      "after": {
+        "person_id": "b5526a78-a46c-449d-b69d-0201f688e43c",
+        "polity_id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1897,
+        "activity_end": 1907,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "f020cfaf-459f-491a-833a-a5dcded729b3",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1897,
+          "month": 10,
+          "day": 12,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1907,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Gojong assumed the imperial title on 12 October 1897 and ruled the Korean Empire until Japan forced his abdication in 1907. The official proclamation followed on 13 October. ATLAS records this as a separate sovereign Activity on the Korean Empire polity, preserving the national-name and title transition from Joseon.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-distinct-national-name-an-jung-geun-korean-empire-relink",
+      "activity_id": "4b9acb54-f5f5-4410-a064-42b6bf974043",
+      "baseline_before": {
+        "person_id": "42cce5c4-984d-4195-8002-31ce90c545d2",
+        "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+        "role_id": "89296d6b-de9f-4c60-bb08-a5d4b0f613ed",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1907,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "42cce5c4-984d-4195-8002-31ce90c545d2",
+        "polity_id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+        "role_id": "89296d6b-de9f-4c60-bb08-a5d4b0f613ed",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1907,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "4b9acb54-f5f5-4410-a064-42b6bf974043",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1907,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1909,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-korean-empire-designation-owner",
+      "exact_before": {
+        "designation": {
+          "id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+          "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+          "designation_type": "state_form",
+          "valid_from_year": 1897,
+          "valid_from_month": 10,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1910,
+          "valid_to_month": 8,
+          "valid_to_day": 29,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Imperial state form from Gojong's accession on 12 October; new name decided 11 October, formally proclaimed 13 October. End follows the conventional annexation proclamation date; this does not imply unchanged effective sovereignty through 1910. Retain the 1910 interruption and do not merge Japanese-occupied Korea, provisional government or modern North/South Korea."
+        },
+        "names": [
+          {
+            "id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20021",
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "locale": "en",
+            "name": "Korean Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20022",
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "locale": "ko",
+            "name": "대한제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "source_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20002",
+            "source_locator_key": "https://encykorea.aks.ac.kr/Article/E0015187"
+          },
+          {
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "source_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20003",
+            "source_locator_key": "https://db.history.go.kr/diachronic/level.do?levelId=nh_042_0010"
+          },
+          {
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "source_id": "7a2be5f0-b7e2-4541-bb02-d7ad61bae45b",
+            "source_locator_key": "https://sillok.history.go.kr/id/kza_13410013_002"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+          "polity_id": "e76162a0-8a7e-4d81-8a76-3a068f4194e0",
+          "designation_type": "state_form",
+          "valid_from_year": 1897,
+          "valid_from_month": 10,
+          "valid_from_day": 12,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1910,
+          "valid_to_month": 8,
+          "valid_to_day": 29,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Imperial state form from Gojong's accession on 12 October; new name decided 11 October, formally proclaimed 13 October. End follows the conventional annexation proclamation date; this does not imply unchanged effective sovereignty through 1910. Retain the 1910 interruption and do not merge Japanese-occupied Korea, provisional government or modern North/South Korea."
+        },
+        "names": [
+          {
+            "id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20021",
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "locale": "en",
+            "name": "Korean Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20022",
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "locale": "ko",
+            "name": "대한제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "source_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20002",
+            "source_locator_key": "https://encykorea.aks.ac.kr/Article/E0015187"
+          },
+          {
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "source_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20003",
+            "source_locator_key": "https://db.history.go.kr/diachronic/level.do?levelId=nh_042_0010"
+          },
+          {
+            "polity_designation_id": "f0ac28da-c18c-4d49-8eb6-3e6b65c20020",
+            "source_id": "7a2be5f0-b7e2-4541-bb02-d7ad61bae45b",
+            "source_locator_key": "https://sillok.history.go.kr/id/kza_13410013_002"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "designation_relinks": 1,
+    "notes_corrections": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

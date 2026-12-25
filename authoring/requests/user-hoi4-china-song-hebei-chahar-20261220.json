@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-song-hebei-chahar-20261220:v1",
+  "person": {
+    "canonical_name_en": "Song Zheyuan",
+    "display_name_ko": "쑹저위안",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Hebei–Chahar Political Council",
+    "display_name_ko": "기찰정무위원회",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Chairman of Hebei–Chahar Political Council",
+    "role_display_name_ko": "기찰정무위원회 위원장",
+    "start_year": 1935,
+    "start_month": 12,
+    "start_day": null,
+    "end_year": 1937,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Nationalist-appointed regional political council, not independent sovereign state; power eroded during Japanese invasion in 1937. Identity variants: 宋哲元; 송철원; Sung Che-yuan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biographical Dictionary of Republican China — Song Zheyuan (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/song-zheyuan/",
+      "citation_text": "Documents Chahar governorship, Beiping–Tianjin command and chairmanship of the Hopei–Chahar Political Council."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Central University — Song Zheyuan (thesis)",
+      "canonical_url": "https://ir.lib.ncu.edu.tw/handle/987654321/47851?locale=zh-CN",
+      "citation_text": "Academic thesis identifies control of Hebei, Chahar, Beiping and Tianjin by late 1935."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Song Zheyuan",
+      "canonical_url": "https://www.cmcarchive.org/figures/song-zheyuan",
+      "citation_text": "Documents Song's regional command in 1935–1937 and chairmanship of the Hebei–Chahar Political Council."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "쑹저위안",
+      "url": "https://namu.wiki/w/%EC%91%B9%EC%A0%80%EC%9C%84%EC%95%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%91%B9%EC%A0%80%EC%9C%84%EC%95%88",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

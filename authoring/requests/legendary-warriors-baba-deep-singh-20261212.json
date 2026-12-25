@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-baba-deep-singh-20261212:v1",
+  "person": {
+    "canonical_name_en": "Baba Deep Singh",
+    "display_name_ko": "바바 딥 싱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Durrani Empire",
+    "display_name_ko": "두라니 제국",
+    "existing_id": "7945d38f-57cf-4686-a9a6-bb675e8c4a1a",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "opposes",
+    "period_basis": "military_activity",
+    "role": "Sikh warrior and religious leader opposing Durrani forces",
+    "role_display_name_ko": "두라니군에 저항한 시크교 지도자",
+    "start_year": 1757,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1757,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Opposed Durrani forces at Amritsar in 1757. This relation denotes opposition, not service to the Durrani Empire. Do not anachronistically assign him to the later Sikh Empire. His religious teaching and martyrdom justify religion as the representative domain; extraordinary post-injury stories remain tradition."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Punjabi University — Encyclopaedia of Sikhism, Dīp Singh Shahīd Baba",
+      "canonical_url": "https://eos.learnpunjabi.org/DIP%20SINGH%20SHAHID%20BABA%20%281682-1757%29.html",
+      "citation_text": "Biographical identity, religious school, Sikh military leadership and death in 1757."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sikh History — Martyrdom of Baba Deep Singh, 1757",
+      "canonical_url": "https://sikh-history.co.uk/events/1757-martyrdom-baba-deep-singh/",
+      "citation_text": "Describes resistance to the Durrani-appointed commander in 1757, drawing on the encyclopedia."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "바바 딥 싱 / 딥 싱 / 디프 싱",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:afghanistan-country-name:2026-12-04:v2",
+  "release_order": 2990,
+  "evidence": {
+    "user_direction": "Country-first normalization, retire only resulting unreferenced duplicates.",
+    "production_pr": 2968,
+    "production_run": 47161942518,
+    "artifact": 15752798999,
+    "readback": "Protected retirement committed=true; archived original spatial receipt with authoring request ID and materialized timestamp. Republic duplicate public 404; survivor 3 activities with two Kingdom and one Republic historical labels. Counts 1163 polities, 2835 activities, 4509 source pairs. Only preferred country names change.",
+    "dependency": "After retirement; preserve historical labels through exact existing designations and redirect.",
+    "retirement_pr": 2989,
+    "retirement_production_run": 47348793453,
+    "retirement_artifact": 15848367026,
+    "baseline_digest": "sha256:c2d42538b83c928a3693e8af16641a114758bd6dc3239c36484983e7ec2692a5"
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "afghanistan-country-name-en",
+      "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "locale": "en",
+      "expected_name": "Kingdom of Afghanistan",
+      "replacement_name": "Afghanistan"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "afghanistan-country-name-ko",
+      "polity_id": "660d3e55-22d6-46fa-8f93-5c389fb2247c",
+      "locale": "ko",
+      "expected_name": "아프가니스탄 왕국",
+      "replacement_name": "아프가니스탄"
+    }
+  ]
+}

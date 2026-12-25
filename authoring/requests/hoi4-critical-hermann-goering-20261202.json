@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-hermann-goering-20261202:v1",
+  "person": {
+    "canonical_name_en": "Hermann Göring",
+    "display_name_ko": "헤르만 괴링",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Reich (1933–1945)",
+    "display_name_ko": "독일국(1933–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "5dee6535-9839-4c8b-8de5-b7519d41801d"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Commissioner for the Four Year Plan",
+    "role_display_name_ko": "4개년 계획 전권위원",
+    "start_year": 1936,
+    "start_month": 10,
+    "start_day": 18,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Hermann Göring (1893–1946) held numerous offices in Nazi Germany. The selected representative activity is his formal economic authority as Commissioner for the Four Year Plan from 18 October 1936 until his removal in 1945. He directed rearmament-related economic policy, discriminatory economic persecution and exploitation of forced labor; he was also a Luftwaffe commander and was convicted at Nuremberg. Economic and state authority, rather than military fame, motivates this selection. The 1945 endpoint uses year precision."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "United States Holocaust Memorial Museum — Hermann Göring: Key Dates",
+      "canonical_url": "https://encyclopedia.ushmm.org/content/en/article/hermann-goering-key-dates",
+      "citation_text": "Identifies 18 October 1936 appointment, 1945 removal from offices, and life dates."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsches Historisches Museum — Hermann Göring 1893–1946",
+      "canonical_url": "https://www.dhm.de/lemo/biografie/hermann-goering",
+      "citation_text": "Independent biography and Four Year Plan responsibilities."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bundesarchiv — Akten der Reichskanzlei, Regierung Hitler, 1936",
+      "canonical_url": "https://aktenreichskanzlei.bundesarchiv.de/dokument/arh03d158",
+      "citation_text": "Contemporary government records on Göring's authority in the Four Year Plan."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "헤르만 괴링",
+      "url": "https://namu.wiki/w/%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EA%B4%B4%EB%A7%81"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territory claim."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. The Nazi state's economic mobilization and coercive administrative system cannot be explained by Hitler or Goebbels alone.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2385 live canonical identities; no matching canonical name, Korean name or reviewed variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EA%B4%B4%EB%A7%81",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

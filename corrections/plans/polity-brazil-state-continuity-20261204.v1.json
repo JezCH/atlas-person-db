@@ -1,0 +1,540 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_brazil_state_continuity_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_BRAZIL_STATE_FORM_CONTINUITY_RELINK",
+  "release_order": 2991,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first whole-polity normalization #1895, 2026-12-03 standard; supersedes older #2333 separation of monarchy and republic for this state-form question only. Prior separately gated zero-activity United States of Brazil row is not mutated or deleted.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47350141048/artifacts/15850462224",
+    "baseline_digest": "sha256:cb3d5479f113b981f0ad7e5b686fadb401c51dcd7fbaca7108b0fb57d29faf6e",
+    "sources": [
+      "https://guides.loc.gov/brazil-us-relations/empire-of-brazil",
+      "https://blogs.loc.gov/law/2014/11/brazil-global-legal-collection-highlights/?loclr=bloglaw",
+      "https://history.state.gov/historicaldocuments/frus1889/d39",
+      "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1-15-novembro-1889-532625-publicacaooriginal-14906-pe.html",
+      "https://dami.museuimperial.museus.gov.br/handle/acervo/10238",
+      "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+      "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/affonso-penna/nome-do-presidente"
+    ],
+    "decision": "The independent state of Brazil founded in 1822 changed from monarchy to federal republic in November 1889; the primary proclamation preserves the Brazilian nation and provincial territorial framework, not extinction of Brazil. Under the revised country-first rule, merge imperial and republican forms; no colonial or Portuguese crown merger. The existing Empire UUID retains two original imperial Activities and the direct legacy repository source 743df8e9… in place; select it to avoid loss or speculative transfer of that direct source and Pedro II legacy identity. The generic Brazil UUID has eight republican Activities, no public direct sources or governance periods. Relink eight originals, preserve fourteen Activity-source pairs, dates and notes. Prior #2333 verified republican continuity, old title and Afonso's note; it used a different state-form rule. Existing United States of Brazil zero-Activity row remains separately gated, not retired in this release. Designations distinguish monarchy and republican state form, not exclusive constitutional titles or unproved formal-name change day; Afonso notes retain the old constitutional title. After protected apply and readback, inspect all references and retirement redirect obligations before physically deleting only the redundant generic Brazil row, then rename survivor Brazil. Exact protected dry-run is authoritative for all legacy-source-key and other internal fields; any drift blocks writes. No geometry or new Person."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-7a021719-8a81-4367-9fd1-64e75f996563",
+      "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+      "baseline_before": {
+        "person_id": "070c0e51-946a-4378-b83c-c100c99e4084",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1906,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+        "person_id": "070c0e51-946a-4378-b83c-c100c99e4084",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1906,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1906,
+          "month": 11,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1909,
+          "month": 6,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+      "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "4cf709a4-6644-447f-a1a6-b1326518308e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1930,
+        "activity_end": 1934,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "4cf709a4-6644-447f-a1a6-b1326518308e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1930,
+        "activity_end": 1934,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1930,
+          "month": 11,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-b1f52253-fcbf-4ba4-a061-37491658bf38",
+      "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1934,
+        "activity_end": 1945,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1934,
+        "activity_end": 1945,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1945,
+          "month": 10,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+      "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1951,
+        "activity_end": 1954,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1951,
+        "activity_end": 1954,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1951,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1954,
+          "month": 8,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-db3aa305-ff94-460b-a88d-2ed044a4f638",
+      "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+      "baseline_before": {
+        "person_id": "58a8e97e-c6d9-4eab-b5d1-5190cd045fb1",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1961,
+        "activity_end": 1964,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+        "person_id": "58a8e97e-c6d9-4eab-b5d1-5190cd045fb1",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1961,
+        "activity_end": 1964,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1961,
+          "month": 9,
+          "day": 8,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1964,
+          "month": 4,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-fbd5f4db-fcd1-4782-9b71-56fae2e1e2b7",
+      "activity_id": "fbd5f4db-fcd1-4782-9b71-56fae2e1e2b7",
+      "baseline_before": {
+        "person_id": "ce801f91-6a3d-4e15-bbdf-eb971469205e",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1969,
+        "activity_end": 1974,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "fbd5f4db-fcd1-4782-9b71-56fae2e1e2b7",
+        "person_id": "ce801f91-6a3d-4e15-bbdf-eb971469205e",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1969,
+        "activity_end": 1974,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1969,
+          "month": 10,
+          "day": 30,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1974,
+          "month": 3,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-21feba6a-db22-4ce2-a51e-fdd65f2ca2dd",
+      "activity_id": "21feba6a-db22-4ce2-a51e-fdd65f2ca2dd",
+      "baseline_before": {
+        "person_id": "9020c2e1-3bc6-45c5-9506-44601ce59a43",
+        "role_id": "8d560e65-fffd-425a-a7ac-d92bbf13e731",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1992,
+        "activity_end": 1992,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "21feba6a-db22-4ce2-a51e-fdd65f2ca2dd",
+        "person_id": "9020c2e1-3bc6-45c5-9506-44601ce59a43",
+        "role_id": "8d560e65-fffd-425a-a7ac-d92bbf13e731",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1992,
+        "activity_end": 1992,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1992,
+          "month": 10,
+          "day": 2,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1992,
+          "month": 12,
+          "day": 28,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "brazil-state-continuity-52a26a9a-110e-413b-b516-960413cc39e4",
+      "activity_id": "52a26a9a-110e-413b-b516-960413cc39e4",
+      "baseline_before": {
+        "person_id": "9020c2e1-3bc6-45c5-9506-44601ce59a43",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1992,
+        "activity_end": 1995,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "52a26a9a-110e-413b-b516-960413cc39e4",
+        "person_id": "9020c2e1-3bc6-45c5-9506-44601ce59a43",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1992,
+        "activity_end": 1995,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1992,
+          "month": 12,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1995,
+          "month": 1,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "brazil-state-form-e138b07c-9cd5-4b85-b6dc-dfa6378576bf",
+      "exact_before": {
+        "designation_absent_id": "e138b07c-9cd5-4b85-b6dc-dfa6378576bf"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e138b07c-9cd5-4b85-b6dc-dfa6378576bf",
+          "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+          "designation_type": "state_form",
+          "valid_from_year": 1822,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1889,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Independent Brazilian monarchy 1822–1889; year boundaries preserve the conventional reign chronology and do not fabricate exclusive day boundaries. Pedro I's separate Portuguese reign remains untouched."
+        },
+        "names": [
+          {
+            "id": "087f9f7e-935a-450c-86da-7714ec609f40",
+            "polity_designation_id": "e138b07c-9cd5-4b85-b6dc-dfa6378576bf",
+            "locale": "en",
+            "name": "Empire of Brazil",
+            "is_preferred": true
+          },
+          {
+            "id": "61af1511-0676-4137-87a8-218b861d661b",
+            "polity_designation_id": "e138b07c-9cd5-4b85-b6dc-dfa6378576bf",
+            "locale": "ko",
+            "name": "브라질 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e138b07c-9cd5-4b85-b6dc-dfa6378576bf",
+            "source_id": "b071be06-8f84-4a10-8c94-2e846084d762",
+            "source_locator_key": "https://dami.museuimperial.museus.gov.br/handle/acervo/10238"
+          },
+          {
+            "polity_designation_id": "e138b07c-9cd5-4b85-b6dc-dfa6378576bf",
+            "source_id": "2f8d52fb-c845-56a6-8b0e-789edb4a9e13",
+            "source_locator_key": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "brazil-state-form-3de31243-bf51-46a6-9144-a42fd3df9775",
+      "exact_before": {
+        "designation_absent_id": "3de31243-bf51-46a6-9144-a42fd3df9775"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "3de31243-bf51-46a6-9144-a42fd3df9775",
+          "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+          "designation_type": "state_form",
+          "valid_from_year": 1889,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Republic proclaimed 15 November 1889, ongoing republican state form. Generic historical state-form label, not an assertion of exclusive formal name throughout the period; United States of Brazil and Federative Republic of Brazil official nomenclature differ, and the previous source audit did not establish an exact exclusive transition day."
+        },
+        "names": [
+          {
+            "id": "821698be-a5d1-4b19-bf24-fd45f9df0582",
+            "polity_designation_id": "3de31243-bf51-46a6-9144-a42fd3df9775",
+            "locale": "en",
+            "name": "Brazilian Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "6e18d61d-2d10-487b-821a-b73b7e507376",
+            "polity_designation_id": "3de31243-bf51-46a6-9144-a42fd3df9775",
+            "locale": "ko",
+            "name": "브라질 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "3de31243-bf51-46a6-9144-a42fd3df9775",
+            "source_id": "2f8d52fb-c845-56a6-8b0e-789edb4a9e13",
+            "source_locator_key": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm"
+          },
+          {
+            "polity_designation_id": "3de31243-bf51-46a6-9144-a42fd3df9775",
+            "source_id": "e91990eb-2d4a-4e05-afc0-9a5d9f6b741a",
+            "source_locator_key": "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/affonso-penna/nome-do-presidente"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 8,
+    "existing_activity_source_pairs_preserved": 14,
+    "designation_additions": 2,
+    "designation_source_links": 4,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

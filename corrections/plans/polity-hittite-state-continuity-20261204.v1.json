@@ -1,0 +1,342 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_hittite_state_continuity_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_SAME_HISTORICAL_STATE_PHASE_RELINK",
+  "release_order": 2985,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first policy #1895, historical period labels not separate countries.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47331077110/artifacts/15838288608",
+    "baseline_digest": "sha256:8415691c6a88d7c11b4e7cacf992bc5afd3a38239c8da455a98770221577a572",
+    "sources": [
+      "https://www.metmuseum.org/essays/the-hittites",
+      "https://doi.org/10.15184/aqy.2023.30",
+      "https://lrc.la.utexas.edu/eieol/hitol/00",
+      "https://academic.oup.com/book/36172/chapter-abstract/314547855"
+    ],
+    "decision": "Met describes Hattusa-based kingdom from c.1650 BCE, succession of weak rulers after Mursili I, new line of energetic kings c.1420 BCE, possible destruction of Hattusa by Kaska and subsequent recovery under Suppiluliuma. UT Austin distinguishes Old, Middle and New Kingdom periods, with sparse Middle Kingdom evidence. Oxford Bryce distinguishes a new era at Tudhaliya; dynasty change and temporary territorial losses do not independently establish extinction of the Hittite state at the conventional Old/New period boundary. Preserve the earlier existing kingdom UUID, two original activities and its direct repository source in place, relink four imperial Activities with 11 source pairs; keep both historically conventional labels and approximate period boundaries c.1650/c.1420/c.1200 based on Met periodization (UT gives c.1400/c.1180, explicitly acknowledge variation). Earlier broad kingdom designation encompasses Old and poorly documented Middle phases, not claim of uninterrupted territorial control or formally separate constitutions. Neo-Hittite successor states and other ancient Anatolian polities excluded. Later retirement only after external references zero and original lifecycle preserved. No geometry."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "hittite-suppiluliuma-i-same-state",
+      "activity_id": "27dddb52-66dc-451b-be9c-c8ee35a4733d",
+      "baseline_before": {
+        "person_id": "aa44d430-c945-47f7-be4f-2caf83dd5733",
+        "role_id": "f8fab98b-dd85-5783-9d03-2a3cac9f96c8",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -1344,
+        "activity_end": -1322,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fc8fc733-d72c-4e87-a202-2732d4e0c8fa",
+        "source_count": 5
+      },
+      "after": {
+        "activity_id": "27dddb52-66dc-451b-be9c-c8ee35a4733d",
+        "person_id": "aa44d430-c945-47f7-be4f-2caf83dd5733",
+        "role_id": "f8fab98b-dd85-5783-9d03-2a3cac9f96c8",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -1344,
+        "activity_end": -1322,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": -1344,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -1322,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Suppiluliuma I (scholarly transliteration Šuppiluliuma I) was the Hittite Great King who restored Hittite control in Anatolia, broke Mitanni dominance in Syria, established Hittite dynastic rule at major Syrian centers including Carchemish, and transformed Hatti into one of the dominant imperial powers of the Late Bronze Age. The user-supplied label Hittite is normalized to the historical imperial-period designation Hittite Empire, within the same Hittite state identity as the earlier kingdom phases. ATLAS uses c. 1344-1322 BCE as a representative modern chronology, but both boundaries are approximate: Hittite sources do not preserve regnal lengths in a king list and scholarly reconstructions have ranged substantially, with older references often using approximately 1370-1330 BCE. The interval therefore represents a reviewed approximate sovereign reign rather than exact accession and death dates.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "hittite-mursili-ii-same-state",
+      "activity_id": "1cb0dd5f-737d-442b-8796-93a0c076951d",
+      "baseline_before": {
+        "person_id": "18f04bb0-42c3-4575-ab41-e2bfa3e731c4",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -1321,
+        "activity_end": -1295,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fc8fc733-d72c-4e87-a202-2732d4e0c8fa",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "1cb0dd5f-737d-442b-8796-93a0c076951d",
+        "person_id": "18f04bb0-42c3-4575-ab41-e2bfa3e731c4",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -1321,
+        "activity_end": -1295,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": -1321,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -1295,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "hittite-muwatalli-ii-same-state",
+      "activity_id": "0db3b6c8-103e-4703-aae0-8054d6c847d0",
+      "baseline_before": {
+        "person_id": "a883fd2a-a3a1-4b99-bdce-82d9b0817ac5",
+        "role_id": "f8fab98b-dd85-5783-9d03-2a3cac9f96c8",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -1295,
+        "activity_end": -1272,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fc8fc733-d72c-4e87-a202-2732d4e0c8fa",
+        "source_count": 4
+      },
+      "after": {
+        "activity_id": "0db3b6c8-103e-4703-aae0-8054d6c847d0",
+        "person_id": "a883fd2a-a3a1-4b99-bdce-82d9b0817ac5",
+        "role_id": "f8fab98b-dd85-5783-9d03-2a3cac9f96c8",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": -1295,
+        "activity_end": -1272,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": -1295,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -1272,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Muwatalli II (also commonly spelled Muwattalli II in scholarly publications) was a Great King of the Hittite Empire and one of the principal rulers of its imperial period. He transferred the royal seat from Hattusa to Tarhuntassa, maintained and strengthened Hittite control in western Anatolia and Syria, concluded the treaty with Alaksandu of Wilusa, and commanded the Hittite forces against Ramesses II at the Battle of Kadesh in 1274 BCE. ATLAS uses c. 1295-1272 BCE as the representative reign chronology following Trevor Bryce's modern reconstruction. Both boundaries are approximate because Hittite absolute chronology remains reconstructed and other references retain differing endpoints, including c. 1295-1282 BCE. The user-supplied label Hittite is normalized to the historical imperial-period designation Hittite Empire within the same Hittite state identity.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "hittite-puduhepa-same-state",
+      "activity_id": "68cf8c17-42c9-4af7-9233-4a0195702461",
+      "baseline_before": {
+        "person_id": "7a8f0465-3211-4201-b454-ec0d6fcff5cc",
+        "role_id": "375f7920-87c6-47b2-bbb2-1cc20e514fd4",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -1259,
+        "activity_end": -1259,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fc8fc733-d72c-4e87-a202-2732d4e0c8fa",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "68cf8c17-42c9-4af7-9233-4a0195702461",
+        "person_id": "7a8f0465-3211-4201-b454-ec0d6fcff5cc",
+        "role_id": "375f7920-87c6-47b2-bbb2-1cc20e514fd4",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": -1259,
+        "activity_end": -1259,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": -1259,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -1259,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "hittite-period-e2a4dd26-2d6a-4a45-8d77-1d32d6adab99",
+      "exact_before": {
+        "designation_absent_id": "e2a4dd26-2d6a-4a45-8d77-1d32d6adab99"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "e2a4dd26-2d6a-4a45-8d77-1d32d6adab99",
+          "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+          "designation_type": "state_form",
+          "valid_from_year": -1650,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": -1420,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Broad earlier kingdom phase includes Old and Middle Kingdom, not assertion of a separate constitution or unchanged territory. Approximate transition follows Met c.1420 new royal line; UT Austin convention c.1400 differs."
+        },
+        "names": [
+          {
+            "id": "9d6c5d28-b9e8-4ea4-9b43-408204777dd4",
+            "polity_designation_id": "e2a4dd26-2d6a-4a45-8d77-1d32d6adab99",
+            "locale": "en",
+            "name": "Hittite Kingdom",
+            "is_preferred": true
+          },
+          {
+            "id": "d260c12a-a083-4df1-9c01-07d696cd0396",
+            "polity_designation_id": "e2a4dd26-2d6a-4a45-8d77-1d32d6adab99",
+            "locale": "ko",
+            "name": "히타이트 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "e2a4dd26-2d6a-4a45-8d77-1d32d6adab99",
+            "source_id": "68494ca6-6ab0-4edf-a28b-e6f4ba631993",
+            "source_locator_key": "https://www.metmuseum.org/essays/the-hittites"
+          },
+          {
+            "polity_designation_id": "e2a4dd26-2d6a-4a45-8d77-1d32d6adab99",
+            "source_id": "d237055a-8e47-458f-9a67-0bd23e1db826",
+            "source_locator_key": "https://doi.org/10.15184/aqy.2023.30"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "hittite-period-07cc55b9-832a-47c3-8724-8e438804b678",
+      "exact_before": {
+        "designation_absent_id": "07cc55b9-832a-47c3-8724-8e438804b678"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "07cc55b9-832a-47c3-8724-8e438804b678",
+          "polity_id": "e796a0f9-7072-5d00-ba32-b0968399ee05",
+          "designation_type": "state_form",
+          "valid_from_year": -1420,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": -1200,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "approximate",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Conventional later imperial/New Kingdom phase; approximate c.1420–1200 based on Met, not exact institutional start/end. UT Austin uses c.1400–1180. Preserve differing reconstructed reign chronology and later independent successor states."
+        },
+        "names": [
+          {
+            "id": "b2ddc66c-5e93-47f5-9b75-730141fda9d8",
+            "polity_designation_id": "07cc55b9-832a-47c3-8724-8e438804b678",
+            "locale": "en",
+            "name": "Hittite Empire",
+            "is_preferred": true
+          },
+          {
+            "id": "d2547041-ab8b-4836-b8fb-cdd2d756c191",
+            "polity_designation_id": "07cc55b9-832a-47c3-8724-8e438804b678",
+            "locale": "ko",
+            "name": "히타이트 제국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "07cc55b9-832a-47c3-8724-8e438804b678",
+            "source_id": "68494ca6-6ab0-4edf-a28b-e6f4ba631993",
+            "source_locator_key": "https://www.metmuseum.org/essays/the-hittites"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 4,
+    "existing_activity_source_pairs_preserved": 11,
+    "designation_additions": 2,
+    "designation_source_links": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

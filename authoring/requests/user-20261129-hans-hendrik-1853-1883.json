@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:hans-hendrik-1853-1883:v1",
+  "person": {
+    "canonical_name_en": "Hans Hendrik",
+    "display_name_ko": "한스 헨드리크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kalaallit (West Greenland Inuit)",
+    "display_name_ko": "칼라알리트(서부 그린란드 이누이트)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Arctic expedition guide and explorer",
+    "role_display_name_ko": "북극 탐사 안내자·탐험가",
+    "start_year": 1853,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1883,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Hans Hendrik (Suersaq, died 1889) was a West Greenland-born Inuk expedition participant. First expedition in 1853; last expedition in West Greenland in 1883. Interval is a career span, not continuous travel or residence in West Greenland: expeditions ranged across the Arctic and included periods among Inughuit. Kalaallit is the community of origin and contextual linkage, not a claim of exclusive territory or political rule."
+  },
+  "sources": [
+    {
+      "title": "Dictionary of Canadian Biography — Hans Hendrik",
+      "canonical_url": "https://www.biographi.ca/en/bio/hans_hendrik_11E.html?print=1",
+      "citation_text": "Biographical record describes early Arctic expedition and final West Greenland scientific expedition in 1883.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Dansk Biografisk Leksikon — Hans Hendrik",
+      "canonical_url": "https://biografiskleksikon.lex.dk/Hans_Hendrik/",
+      "citation_text": "Identifies Suersaq, 1853 recruitment, later expeditions and 1889 death.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "IWGIA — Indigenous World 2021: Kalaallit Nunaat",
+      "canonical_url": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland",
+      "citation_text": "Ethnographically distinguishes West Greenland Kalaallit, East Greenland Tunumiit and northern Inughuit. Community identity, not a sovereign state.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "West Greenland Inuit regional community, not an independent state; broad North America display placement, no territorial geometry. Exact canonical UUID binding after creation."
+  },
+  "review_context": {
+    "task": "User explicitly approved 2026-11-29 batch following historical review",
+    "production_screen": "Exact names/aliases rechecked against Production, zero matching target identities.",
+    "namuwiki_index_evidence": "Public index search on English and Korean names, including aliases, returned no independent exact person document."
+  }
+}

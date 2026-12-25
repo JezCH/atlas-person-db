@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:aron-kangeq-1858-1869:v1",
+  "person": {
+    "canonical_name_en": "Aron of Kangeq",
+    "display_name_ko": "아론 오브 캉에크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kalaallit (West Greenland Inuit)",
+    "display_name_ko": "칼라알리트(서부 그린란드 이누이트)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Artist and oral historian",
+    "role_display_name_ko": "화가·구전 역사 기록자",
+    "start_year": 1858,
+    "start_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_year": 1869,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Aalut Kangermiu (1822–1869), Inuit artist and storyteller in Kangeq, West Greenland. Dated cultural activity follows the 1858 request for collecting stories and drawings through death in 1869; start approximate. Kalaallit here is an ethnocultural community under colonial administration, not independent state or an assertion of political office."
+  },
+  "sources": [
+    {
+      "title": "Nuuk Art Museum — 200 years: Aalut Kangermiu 1822–1869",
+      "canonical_url": "https://www.nuukkunstmuseum.com/en/200-years-aalut-kangermiu-1822-1869/",
+      "citation_text": "Identifies artist and 1858 call for contributions.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Inuit Art Foundation — Aron of Kangeq",
+      "canonical_url": "https://www.inuitartfoundation.org/profiles/artist/Aron-of-Kangeq",
+      "citation_text": "Artist, drawings and prints, 1858 call and 1869 death.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "IWGIA — Indigenous World 2021: Kalaallit Nunaat",
+      "canonical_url": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland",
+      "citation_text": "Ethnographically distinguishes West Greenland Kalaallit, East Greenland Tunumiit and northern Inughuit. Community identity, not a sovereign state.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "West Greenland Inuit regional community, not an independent state; broad North America display placement, no territorial geometry. Exact canonical UUID binding after creation."
+  },
+  "review_context": {
+    "task": "User explicitly approved 2026-11-29 batch following historical review",
+    "production_screen": "Exact names/aliases rechecked against Production, zero matching target identities.",
+    "namuwiki_index_evidence": "Public index search on English and Korean names, including aliases, returned no independent exact person document."
+  }
+}

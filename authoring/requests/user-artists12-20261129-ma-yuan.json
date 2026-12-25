@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:ma-yuan:representative:v1",
+  "person": {
+    "canonical_name_en": "Ma Yuan",
+    "display_name_ko": "마원",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Southern Song",
+    "display_name_ko": "남송",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "fe073a4c-d967-56e2-bb31-f74bdde1af87"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1190,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1225,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ma Yuan (馬遠), leading Southern Song court painter in Hangzhou; Met dates his personal floruit approximately 1190–1225. Both ends approximate, not birth/death, exact employment boundaries or an assertion of a specific painting date. Distinct from Han general Ma Yuan (馬援)."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Metropolitan Museum of Art — Scholar viewing a waterfall",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/40086",
+      "citation_text": "Artist authority dates Ma Yuan's floruit ca.1190–1225 and identifies the Southern Song painting academy at Hangzhou."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Metropolitan Museum of Art — Daoist immortals in a landscape",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/48914",
+      "citation_text": "Collection record describes later practitioners of Ma Yuan's Southern Song academic tradition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "마원(남송)",
+      "url": "https://namu.wiki/w/%EB%A7%88%EC%9B%90(%EB%82%A8%EC%86%A1)"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A7%88%EC%9B%90(%EB%82%A8%EC%86%A1)",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

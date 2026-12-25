@@ -15,7 +15,7 @@ const EXPECTED = new Map([
   ["87ef772c-a363-4b1a-910b-93c2c90c3106", ["01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7", 1072, 1092, "west-asia", "iranian-plateau", "Isfahan"]],
   ["ca1b40e3-7854-453c-b34e-c854d8b87f53", ["01f4ce7b-aaa3-473a-a6fd-9c95c4a85ff7", 1040, 1063, "west-asia", "iranian-plateau", "Nishapur / Ray / Isfahan court sequence"]],
   ["c350d83a-ab5e-4c12-a48a-3157fb76509d", ["6539c314-ec29-42e0-a0c2-90991fb9ffd8", 1405, 1447, "south-asia", "northwest-south-asia", "Herat"]],
-  ["747c2472-b051-4412-8f7b-51f551a1ec17", ["68c83ef6-0023-5af9-a6e8-26ccf5b8e116", 1692, 1711, "west-asia", "arabia", "Rustaq"]],
+  ["747c2472-b051-4412-8f7b-51f551a1ec17", ["ac7279b2-da5c-42df-a217-ac60f16106ff", 1692, 1711, "west-asia", "arabia", "Rustaq"]],
   ["b8bd254a-612a-4a21-a625-ddc55ab9b763", ["a81055d7-ed0d-45a6-90c6-738e1a9ba94d", -165, -140, "europe", "eastern-europe", "Pontic steppe (Dnieper–Don)"]],
   ["5060c16c-b79d-42a2-92b0-d3c842fc86b4", ["70aedae1-9544-4e8a-bfd8-6feda3e142c7", 406, 406, "europe", "central-europe", "Rhine frontier (Mainz area)"]],
   ["fc4903bd-ab41-43c9-904d-3a0c0e0126e1", ["857597b9-4554-4eff-9b00-2441c7e09a47", 972, 972, "europe", "eastern-europe", "Dnieper rapids / Khortytsia"]],
@@ -305,20 +305,38 @@ function activity(activityId, polityId, startYear, endYear) {
 test("canonical Activity overrides are exact reviewed UUID/interval facts", () => {
   const validation = model.validateSpatialIndex(index);
   assert.equal(validation.valid, true, validation.errors.join("\n"));
-  // Keep legacy single-leaf overrides distinct from the five reviewed complex Activity overrides.
+  // Preserve exact historical regression expectations without freezing the number of
+  // future reviewed Activity overrides. Validate every additional single-leaf override
+  // with the same canonical resolver and fail-closed UUID/interval contract.
   const simpleRows = index.activity_spatial_overrides.filter((row) => !Array.isArray(row.segments) || row.segments.length === 0);
-  assert.equal(simpleRows.length, EXPECTED.size);
-  assert.deepEqual(new Set(simpleRows.map((row) => row.activity_id)), new Set(EXPECTED.keys()));
+  const simpleById = new Map(simpleRows.map((row) => [row.activity_id, row]));
+  assert.equal(simpleById.size, simpleRows.length, "duplicate Activity overrides");
 
-  for (const row of simpleRows) {
-    const expected = EXPECTED.get(row.activity_id);
-    assert.ok(expected, row.activity_id);
+  for (const [activityId, expected] of EXPECTED) {
+    const row = simpleById.get(activityId);
+    assert.ok(row, "missing historically reviewed Activity override: " + activityId);
     assert.deepEqual(
       [row.expected_polity_id, row.expected_start_year, row.expected_end_year, row.region_code, row.subregion_code, row.location_label],
-      expected
+      expected,
+      activityId
     );
-    assert.ok(row.reason);
-    assert.ok(Array.isArray(row.source_refs) && row.source_refs.length > 0);
+  }
+
+  const lookup = model.createSpatialLookup(index);
+  for (const row of simpleRows) {
+    assert.ok(row.reason, row.activity_id);
+    assert.ok(Array.isArray(row.source_refs) && row.source_refs.length > 0, row.activity_id);
+    const resolved = model.resolveActivityPlacement(
+      activity(row.activity_id, row.expected_polity_id, row.expected_start_year, row.expected_end_year),
+      lookup
+    );
+    assert.equal(resolved.status, "placed", row.activity_id);
+    assert.equal(resolved.segments.length, 1, row.activity_id);
+    assert.equal(resolved.segments[0].placement_basis, "activity_override", row.activity_id);
+    assert.equal(resolved.segments[0].region_code, row.region_code, row.activity_id);
+    assert.equal(resolved.segments[0].subregion_code, row.subregion_code, row.activity_id);
+    assert.equal(resolved.segments[0].location_label, row.location_label, row.activity_id);
+    assert.ok(resolved.segments[0].source_refs.length > 0, row.activity_id);
   }
 });
 

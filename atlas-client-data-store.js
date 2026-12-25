@@ -20,6 +20,9 @@
   const cache = new Map();
   const inFlight = new Map();
   const sourceState = new Map();
+  // An invalidated in-flight response may still settle for its original caller,
+  // but must never resurrect stale data or stale status in the shared cache.
+  const generation = new Map();
 
   function emit(key) {
     if (typeof window.CustomEvent !== "function") return;
@@ -61,16 +64,21 @@
     if (!force && cache.has(key)) return cache.get(key);
     if (inFlight.has(key)) return inFlight.get(key);
 
+    const requestGeneration = generation.get(key) || 0;
     setState(key, { status:"loading", error:null });
     const promise = Promise.resolve()
       .then(loader)
       .then((value) => {
-        cache.set(key, value);
-        setState(key, { status:"ready", loaded_at:new Date().toISOString(), error:null });
+        if ((generation.get(key) || 0) === requestGeneration) {
+          cache.set(key, value);
+          setState(key, { status:"ready", loaded_at:new Date().toISOString(), error:null });
+        }
         return value;
       })
       .catch((error) => {
-        setState(key, { status:"error", error:String(error?.message || error), loaded_at:null });
+        if ((generation.get(key) || 0) === requestGeneration) {
+          setState(key, { status:"error", error:String(error?.message || error), loaded_at:null });
+        }
         throw error;
       })
       .finally(() => {
@@ -128,13 +136,23 @@
   function patchPersonDomain(personId, representativeDomain) {
     const id = String(personId || "").trim();
     if (!id || !cache.has("personDomains")) return false;
+    const domain = String(representativeDomain || "").trim() || null;
+    // This is a local cache projection, never an alternate authoritative writer.
+    // Reject unknown codes rather than reporting a successful visual patch that
+    // disagrees with the fixed eight-domain Person registry.
+    const allowedCodes = window.ATLAS_PERSON_DOMAIN_REGISTRY?.CODES;
+    if (domain && (!Array.isArray(allowedCodes) || !allowedCodes.includes(domain))) return false;
     const current = cache.get("personDomains");
     const nextRows = current.rows.filter((row) => row.person_id !== id);
-    const domain = String(representativeDomain || "").trim() || null;
     if (domain) nextRows.push(Object.freeze({ person_id:id, representative_domain:domain }));
     nextRows.sort((a, b) => a.person_id.localeCompare(b.person_id));
     const byPersonId = {};
     for (const row of nextRows) if (row.representative_domain) byPersonId[row.person_id] = row.representative_domain;
+    // A previously started force refresh may contain pre-edit server data.
+    // Preserve the confirmed patch instead of letting that stale response
+    // overwrite the updated canonical domain in this shared client snapshot.
+    generation.set("personDomains", (generation.get("personDomains") || 0) + 1);
+    inFlight.delete("personDomains");
     cache.set("personDomains", Object.freeze({
       ...current,
       rows:Object.freeze(nextRows),
@@ -406,17 +424,14 @@
   }
 
   function invalidate(key) {
-    if (key) {
-      cache.delete(key);
-      inFlight.delete(key);
-      setState(key, { status:"idle", loaded_at:null, error:null });
-      return;
-    }
-    for (const sourceKey of Object.keys(SOURCES)) {
+    const clear = (sourceKey) => {
+      generation.set(sourceKey, (generation.get(sourceKey) || 0) + 1);
       cache.delete(sourceKey);
       inFlight.delete(sourceKey);
       setState(sourceKey, { status:"idle", loaded_at:null, error:null });
-    }
+    };
+    if (key) { clear(key); return; }
+    for (const sourceKey of Object.keys(SOURCES)) clear(sourceKey);
   }
 
   window.ATLAS_CLIENT_DATA_STORE = Object.freeze({

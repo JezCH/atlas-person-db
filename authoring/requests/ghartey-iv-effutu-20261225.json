@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:ghartey-iv-effutu-king-20261225:v1",
+  "person": {
+    "canonical_name_en": "Ghartey IV",
+    "display_name_ko": "가르테이 4세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Effutu (Simpa)",
+    "display_name_ko": "에푸투 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "국왕",
+    "start_year": 1872,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1897,
+    "end_month": 7,
+    "end_day": 30,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ghartey IV was enstooled as Odefa of Winneba (Simpa/Effutu) in 1872 after Henry Acquah I and died on 30 July 1897. This denotes the local traditional kingship, not independent international sovereignty throughout British Gold Coast colonial rule. Royal title and political authority are distinct from his earlier Fante Confederation leadership."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Francis Agbodeka — Ghartey IV, Encyclopaedia Africana",
+      "canonical_url": "https://encyclopaediaafricana.com/ghartey-iv/",
+      "citation_text": "Identifies Ghartey IV (c.1820–30 July 1897), first Fante Confederation president and King (Odefa) of Winneba 1872–97. The 1868–73 parenthetical describes the Confederation; its narrative mentions the earlier 1867 formation phase."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Anthony Ephirim-Donkor — The Making of an African King, revised and updated edition (2019)",
+      "canonical_url": "https://www.bloomsbury.com/us/making-of-an-african-king-9780761870708/",
+      "citation_text": "Chapter 6, The Lion King: describes leadership of the Fante Confederation 1868–1872, election as first King-President in December 1868, later relegation to Executive Council, and subsequent kingship of Simpa."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Effutu State — Ghartey IV",
+      "canonical_url": "https://effutustate.net/Ghartey-IV.html",
+      "citation_text": "Records first presidency of the Fante Confederacy, 1872 enstoolment as king after Henry Acquah I, and contemporary correspondence identifying Ghartey IV as King of Winneba in July 1897."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Winneba/Simpa is the historical seat of Effutu kingship in present-day Ghana. Its separate royal institution is documented by Ephirim-Donkor and Effutu State. No verified Place UUID or historical geometry; explicit hold."
+  }
+}

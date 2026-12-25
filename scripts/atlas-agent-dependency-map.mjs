@@ -25,33 +25,61 @@ function safeFile(root,name){
   try{return fs.realpathSync(full)===full&&fs.statSync(full).isFile()&&fs.statSync(full).size<=MAX_BYTES}
   catch{return false}
 }
-function blank(c){return c==='\n'?'\n':' '}
 export function codeMask(source){
-  let out='',state='code',escaped=false;
+  let out = "";
+  const stack = [{type:"code"}];
   for(let i=0;i<source.length;i++){
-    const c=source[i],next=source[i+1];
-    if(state==='code'){
-      if(c==='/'&&next==='/'){out+='  ';i++;state='line';continue}
-      if(c==='/'&&next==='*'){out+='  ';i++;state='block';continue}
-      if(c==='"'||c==="'"||c.charCodeAt(0)===96){out+=' ';state=c;escaped=false;continue}
+    const c=source[i],next=source[i+1],state=stack[stack.length-1];
+    const blank=ch=>ch==="\n"?"\n":" ";
+    if(state.type==="code"||state.type==="interpolation"){
+      if(c==="/"&&next==="/"){out+="  ";i++;stack.push({type:"line"});continue;}
+      if(c==="/"&&next==="*"){out+="  ";i++;stack.push({type:"block"});continue;}
+      if(c==="'"||c==='"'){out+=" ";stack.push({type:"quote",quote:c,escaped:false});continue;}
+      if(c==="`"){out+=" ";stack.push({type:"template",escaped:false});continue;}
+      if(state.type==="interpolation"){
+        if(c==="{"){state.depth++;out+=c;continue;}
+        if(c==="}"){state.depth--;out+=state.depth===0?" ":c;if(state.depth===0)stack.pop();continue;}
+      }
       out+=c;continue;
     }
-    if(state==='line'){out+=blank(c);if(c==='\n')state='code';continue}
-    if(state==='block'){
-      if(c==='*'&&next==='/'){out+='  ';i++;state='code'}
-      else out+=blank(c);
+    if(state.type==="line"){out+=blank(c);if(c==="\n")stack.pop();continue;}
+    if(state.type==="block"){if(c==="*"&&next==="/"){out+="  ";i++;stack.pop();}else out+=blank(c);continue;}
+    if(state.type==="template"){
+      if(state.escaped){out+=blank(c);state.escaped=false;continue;}
+      if(c==="\\"){out+=" ";state.escaped=true;continue;}
+      if(c==="$"&&next==="{"){out+="  ";i++;stack.push({type:"interpolation",depth:1});continue;}
+      out+=blank(c);
+      if(c==="`")stack.pop();
       continue;
     }
-    out+=blank(c);
-    if(escaped){escaped=false;continue}
-    if(c==='\\'){escaped=true;continue}
-    if(c===state)state='code';
+    if(state.type==="quote"){
+      out+=blank(c);
+      if(state.escaped){state.escaped=false;continue;}
+      if(c==="\\"){state.escaped=true;continue;}
+      if(c===state.quote)stack.pop();
+    }
   }
   return out;
 }
-function literal(source,start){
+function skipTrivia(source,start){
   let p=start;
-  while(p<source.length&&/\s/.test(source[p]))p++;
+  for(;;){
+    while(p<source.length&&/\s/.test(source[p]))p++;
+    if(source[p]==='/'&&source[p+1]==='/'){
+      const end=source.indexOf('\n',p+2);
+      p=end===-1?source.length:end+1;
+      continue;
+    }
+    if(source[p]==='/'&&source[p+1]==='*'){
+      const end=source.indexOf('*/',p+2);
+      p=end===-1?source.length:end+2;
+      continue;
+    }
+    return p;
+  }
+}
+function literal(source,start){
+  let p=skipTrivia(source,start);
   const quote=source[p];
   if(quote!=="'"&&quote!=='"')return null;
   const begin=++p;
@@ -63,20 +91,27 @@ function literal(source,start){
 }
 export function relativeSpecifiers(source){
   const mask=codeMask(source),result=new Set();
-  for(const match of mask.matchAll(/\b(?:import|require|from)\b/g)){
+  for(const match of mask.matchAll(/(?<![\p{ID_Continue}$#\u200c\u200d])(?:import|require|from)(?![\p{ID_Continue}$\u200c\u200d])/gu)){
     const token=match[0],i=match.index;
+    // Member helpers (including optional chaining) are not module imports.
+    let previous=i-1;
+    while(previous>=0&&/\s/.test(mask[previous]))previous--;
+    if(mask[previous]==='.')continue;
     if(token==='from'){
       const prefix=mask.slice(Math.max(0,i-320),i).split(';').pop();
       if(!/\b(?:import|export)\b/.test(prefix))continue;
     }
-    let j=i+token.length;
-    while(/\s/.test(source[j]||'!'))j++;
-    if(token!=='from'){
-      if(source[j]==='(')j++;
-      else if(token==='require')continue;
-    }
+    let j=skipTrivia(source,i+token.length);
+    const call=token!=='from'&&source[j]==='(';
+    if(call)j=skipTrivia(source,j+1);
+    else if(token==='require')continue;
     const found=literal(source,j);
-    if(found&&/^\.{1,2}\//.test(found))result.add(found);
+    if(!found||!/^\.{1,2}\//.test(found))continue;
+    if(call){
+      const separator=source[skipTrivia(source,j+found.length+2)];
+      if(separator!==')'&&separator!==',')continue;
+    }
+    result.add(found);
   }
   return [...result];
 }
@@ -126,7 +161,7 @@ export function analyzeDependencies({root=process.cwd(),target,depth=2,cap=25}={
     if(/^tests\/.+\.test\.(?:mjs|js|cjs)$/.test(p))
       tests.set(p,'static direct/transitive importer');
   for(const p of paths)
-    if(p.startsWith('tests/')&&p.includes(stem)&&/\.test\.(?:mjs|js|cjs)$/.test(p))
+    if(!tests.has(p)&&p.startsWith('tests/')&&p.includes(stem)&&/\.test\.(?:mjs|js|cjs)$/.test(p))
       tests.set(p,'filename match, not verified coverage');
   return {version:2,target,head_sha:git(base,['rev-parse','HEAD']).trim(),
     scope:'Static literal relative module edges only. Not full AST, call graph, runtime routes or verified test coverage.',

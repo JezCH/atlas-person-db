@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-lavrentiy-beria-20261202:v1",
+  "person": {
+    "canonical_name_en": "Lavrentiy Beria",
+    "display_name_ko": "라브렌티 베리야",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Soviet Union",
+    "display_name_ko": "소련",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "c7ddf754-0faa-576f-af97-9d322cf64f01"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "People's Commissar for Internal Affairs",
+    "role_display_name_ko": "내무인민위원",
+    "start_year": 1938,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Lavrentiy Pavlovich Beria (1899–1953), also rendered Lavrenty Beria or Lavrentii Beria, headed the NKVD from 1938 to late 1945 according to the Georgian Encyclopedia; year precision avoids conflicting 1945/1946 ministry-transition dates. His role in state repression and later administrative direction of the Soviet atomic project were distinct from Stalin's overarching rule and from the scientists' technical work. This Activity is the earlier NKVD tenure only, not his subsequent atomic project leadership or 1953 office."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Georgian Encyclopedia — Beria Lavrenty",
+      "canonical_url": "https://georgianencyclopedia.ge/index.php/en/form_eng/419",
+      "citation_text": "Biographical chronology and NKVD leadership 1938–1945."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Museum of Nuclear Science & History — Lavrentiy P. Beria",
+      "canonical_url": "https://ahf.nuclearmuseum.org/ahf/profile/lavrentiy-p-beria/",
+      "citation_text": "Independent biography 1899–1953 and distinction between political/administrative and scientific leadership."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "라브렌티 베리야",
+      "url": "https://namu.wiki/w/%EB%9D%BC%EB%B8%8C%EB%A0%8C%ED%8B%B0%20%EB%B2%A0%EB%A6%AC%EC%95%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing Production polity; no new geometry or territory claim."
+  },
+  "review_context": {
+    "task": "User-approved strict HOI4 gap registration. Stalin is registered, but Beria's state-security and nuclear-program administrative roles are independently necessary to explain Soviet institutions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2385 live canonical identities; no matching canonical name, Korean name or reviewed variants.",
+    "namuwiki_evidence_method": "Indexed mirror document title and corresponding historical identity",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%9D%BC%EB%B8%8C%EB%A0%8C%ED%8B%B0%20%EB%B2%A0%EB%A6%AC%EC%95%BC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

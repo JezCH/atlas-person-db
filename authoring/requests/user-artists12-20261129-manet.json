@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-artists12-20261129:manet:representative:v1",
+  "person": {
+    "canonical_name_en": "Édouard Manet",
+    "display_name_ko": "에두아르 마네",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Second French Empire",
+    "display_name_ko": "프랑스 제2제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "4f473a9c-4aab-4668-8092-8b370f8d4990"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1863,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1863,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Édouard Manet (1832–1883), not Claude Monet. Le Déjeuner sur l'herbe was exhibited at Paris Salon des Refusés in 1863 under Le Bain; representative public exhibition milestone."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Musée d'Orsay — Le Déjeuner sur l'herbe",
+      "canonical_url": "https://www.musee-orsay.fr/en/artworks/le-dejeuner-sur-lherbe-904",
+      "citation_text": "Museum documents rejection by the 1863 Salon and exhibition at Salon des Refusés."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Musée d'Orsay — Edouard Manet",
+      "canonical_url": "https://www.musee-orsay.fr/en/ressources/artists-personalities-catalog/edouard-manet-17551",
+      "citation_text": "Institutional artist authority confirms 1832–1883 identity."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-11-29",
+      "document_title": "에두아르 마네",
+      "url": "https://namu.wiki/w/%EC%97%90%EB%91%90%EC%95%84%EB%A5%B4%20%EB%A7%88%EB%84%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing historical Polity selected from current public catalog; no Place coordinates invented. Protected preflight must establish canonical Person/alias/Activity and spatial resolution."
+  },
+  "review_context": {
+    "task": "Explicit user-approved 12 artists, 2026-11-29, #1375 comment 7252156773; Thomas Cole HOLD, no other additions.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "Previous public 2,287 identity census negative; protected canonical preflight mandatory.",
+    "namuwiki_evidence_method": "Indexed independent Person title review, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%97%90%EB%91%90%EC%95%84%EB%A5%B4%20%EB%A7%88%EB%84%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
+  }
+}

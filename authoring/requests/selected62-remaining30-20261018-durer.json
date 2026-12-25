@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:selected62-remaining30-20261018:durer:representative:v1",
+  "person": {
+    "canonical_name_en": "Albrecht Durer",
+    "display_name_ko": "알브레히트 뒤러",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-18",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Holy Roman Empire",
+    "display_name_ko": "신성 로마 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "aefaece0-759c-5bde-b653-6eed173f98f8"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Printmaker",
+    "role_display_name_ko": "판화가",
+    "start_year": 1515,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1515,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Nuremberg printmaking represented by the 1515 Rhinoceros woodcut. The animal was seen in Lisbon, but Dürer did not travel there to see it; no Portuguese author residency is implied. Identity review: Albrecht Dürer the Younger; not his goldsmith father or the modern art-material brand."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "British Museum — Rhinoceros preparatory drawing",
+      "canonical_url": "https://www.britishmuseum.org/collection/object/P_SL-5218-161",
+      "citation_text": "Museum identifies Dürer’s preparatory drawing for the famous 1515 rhinoceros woodcut and explains its remote visual sources."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-18",
+      "document_title": "알브레히트 뒤러",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%B8%8C%EB%A0%88%ED%9E%88%ED%8A%B8%20%EB%92%A4%EB%9F%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "NEEDS_PREFLIGHT. Source-reviewed historical location/context only; exact canonical Person/alias/Polity/Activity/Place state is unknown. No live requests permitted during quota suspension. Reuse exact existing identities; no invented UUIDs, coordinates or surrogate cultural Polities."
+  },
+  "review_context": {
+    "task": "#2545 approved 62, remaining 30 after #2543/#2544/#2546",
+    "registration_state": "READY_FOR_PROTECTED_APPLY",
+    "draft_only": false,
+    "production_screen": "PROTECTED_PREFLIGHT_READY_45630299886",
+    "identity_review": "Albrecht Dürer the Younger; not his goldsmith father or the modern art-material brand.",
+    "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%B8%8C%EB%A0%88%ED%9E%88%ED%8A%B8%20%EB%92%A4%EB%9F%AC",
+    "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
+    "apply_gate": "Single explicitly selected #2545 request only. Existing Polity pinned to live exact EN/KO/type/historicity match; fresh canonical writer checks and protected CI required. No automatic continuation opt-in or polity creation.",
+    "prior_protected_preflight_run": 45630299886,
+    "prior_protected_preflight_status": "READY",
+    "source_draft_pr": 2549,
+    "existing_polity_identity_checked_at": "2026-11-25"
+  }
+}

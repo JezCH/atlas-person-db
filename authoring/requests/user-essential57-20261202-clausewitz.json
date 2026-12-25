@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:clausewitz:representative:v1",
+  "person": {
+    "canonical_name_en": "Carl von Clausewitz",
+    "display_name_ko": "카를 폰 클라우제비츠",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Prussia",
+    "display_name_ko": "프로이센 왕국",
+    "existing_id": "a5982b52-4f13-53c3-93f6-3cfe5075d630",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Military theorist and war college director",
+    "role_display_name_ko": "군사이론가·전쟁대학 행정책임자",
+    "start_year": 1818,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1830,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1780–1831; Berlin war school administrative directorship 1818–1830, the major period of theoretical work. On War was published after his death in 1832; no posthumous living activity asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Clausewitz, Carl von",
+      "canonical_url": "https://www.deutsche-biographie.de/gnd11852111X.html",
+      "citation_text": "Dates Berlin war school administrative directorship 1818–1830."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Clausewitz Studies — Biography and FAQ",
+      "canonical_url": "https://clausewitz.com/mobile/faqs.htm",
+      "citation_text": "Identifies Prussian context, career dates and posthumous publication."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "카를 폰 클라우제비츠",
+      "url": "https://namu.wiki/w/%EC%B9%B4%EB%A5%BC%20%ED%8F%B0%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EC%A0%9C%EB%B9%84%EC%B8%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%B9%B4%EB%A5%BC%20%ED%8F%B0%20%ED%81%B4%EB%9D%BC%EC%9A%B0%EC%A0%9C%EB%B9%84%EC%B8%A0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

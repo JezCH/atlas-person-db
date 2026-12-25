@@ -11,6 +11,7 @@
   const portraitPresentation = window.ATLAS_PERSON_PORTRAIT_PRESENTATION;
   const profileEditorFactory = window.ATLAS_PERSON_PROFILE_EDITOR;
   const evidenceView = window.ATLAS_PERSON_EVIDENCE_VIEW;
+  const compareView = window.ATLAS_PERSON_COMPARE_VIEW;
   const profileWriter = window.ATLAS_SERVER_WRITE_ADAPTER?.createAdapter?.() || null;
   const mainArea = document.querySelector(".main-area");
   const topbar = mainArea?.querySelector(":scope > .topbar");
@@ -21,9 +22,15 @@
   }
 
   let persons = [];
+  let personsById = new Map();
+  let personListLoaded = false;
   let facetCatalog = Object.freeze({ polities: [], relations: [], roles: [], period_bases: [] });
   let selectedPersonId = null;
   let query = "";
+  let searchRenderTimer = null;
+  // Person objects are immutable read snapshots; cache the expensive activity
+  // markup between search/filter passes, not across refreshed snapshots.
+  const personCardMarkupCache = new WeakMap();
   let sortOrder = "start-asc";
   let facetFilters = { polity_id: "", relation_type_id: "", domain: "" };
   let personDomainsById = Object.freeze({});
@@ -31,9 +38,12 @@
   let requestSerial = 0;
   let selectedPersonDetail = null;
   let selectedPortrait = null;
+  let comparisonIds = [];
+  let comparisonRequestSerial = 0;
+  const comparisonCache = new Map();
   let initialLoadPromise = null;
   const PERSON_PORTRAIT_IMAGE_SCRIPT_URL = "./atlas-person-portrait-image.js?v=20260924-upload-standard-v3";
-  const PERSON_EXCEL_EXPORT_SCRIPT_URL = "./atlas-person-excel-export.js?v=20260922-feature-split-v1";
+  const PERSON_EXCEL_EXPORT_SCRIPT_URL = "./atlas-person-excel-export.js?v=20261121-local-export-date-v1";
   let personPortraitImageModulePromise = null;
   let personExcelExportModulePromise = null;
   let excelExportInFlight = false;
@@ -104,28 +114,44 @@
     }
   }
 
+  function validHistoricalYear(value) {
+    return Number.isInteger(value) && value !== 0;
+  }
+
   function yearLabel(value) {
-    if (!Number.isInteger(value)) return "연도 미상";
+    if (!validHistoricalYear(value)) return "연도 미상";
     if (value < 0) return `BC ${Math.abs(value)}`;
-    if (value > 0) return `AD ${value}`;
-    return "연도 0";
+    return `AD ${value}`;
   }
 
   function rangeLabel(person) {
     const start = person?.first_activity_year;
     const end = person?.last_activity_year;
-    if (person?.activity_summaries?.some(a => a.end?.status === "ongoing")) return `${yearLabel(start)} – 현재`;
-    if (!Number.isInteger(start) && !Number.isInteger(end)) return "주요 활동연도 미상";
-    if (Number.isInteger(start) && Number.isInteger(end)) return `${yearLabel(start)} – ${yearLabel(end)}`;
-    return Number.isInteger(start) ? `${yearLabel(start)} – 종료 미상` : `시작 미상 – ${yearLabel(end)}`;
+    // The compact register has activity_summaries; a direct Person detail
+    // read instead has activities. Both must label an ongoing Activity as
+    // "현재" without inventing a closing year.
+    const isOngoing = [person?.activity_summaries, person?.activities].some(
+      items => Array.isArray(items) && items.some(a => a?.end?.status === "ongoing")
+    );
+    if (isOngoing) return `${yearLabel(start)} – 현재`;
+    if (!validHistoricalYear(start) && !validHistoricalYear(end)) return "주요 활동연도 미상";
+    if (validHistoricalYear(start) && validHistoricalYear(end)) return `${yearLabel(start)} – ${yearLabel(end)}`;
+    return validHistoricalYear(start) ? `${yearLabel(start)} – 종료 미상` : `시작 미상 – ${yearLabel(end)}`;
   }
 
   function boundaryLabel(boundary) {
     if (boundary?.status === "ongoing") return `현재 (${boundary.as_of || "확인일 미상"} 확인)`;
-    if (!boundary || !Number.isInteger(boundary.year)) return "연도 미상";
+    if (!validHistoricalYear(boundary?.year)) return "연도 미상";
     let label = yearLabel(boundary.year);
-    if (Number.isInteger(boundary.month)) label += ` ${boundary.month}월`;
-    if (Number.isInteger(boundary.day)) label += ` ${boundary.day}일`;
+    // The boundary's declared temporal granularity is authoritative.
+    // Year precision must never be shown as a day/month merely because
+    // residual date components are present. Null legacy precision remains
+    // compatible with the existing chronological display.
+    const granularity = String(boundary.granularity || "").trim();
+    const showMonth = !granularity || granularity === "month" || granularity === "day";
+    const showDay = !granularity || granularity === "day";
+    if (showMonth && Number.isInteger(boundary.month)) label += ` ${boundary.month}월`;
+    if (showDay && Number.isInteger(boundary.month) && Number.isInteger(boundary.day)) label += ` ${boundary.day}일`;
     if (boundary.certainty === "approximate") return `약 ${label}`;
     if (boundary.certainty === "uncertain") return `${label}?`;
     return label;
@@ -156,11 +182,29 @@
   }
 
   function sourceHtml(source) {
-    const display = source?.display_reference || source?.citation_text || source?.title || source?.canonical_url || "출처";
+    const title = String(source?.title ?? "").trim();
+    const citation = String(source?.citation_text ?? "").trim();
+    const display = String(source?.display_reference ?? "").trim() || citation || title || String(source?.canonical_url ?? "").trim() || "출처";
+    // A display reference is not a substitute for the canonical title or the
+    // assertion's citation. Preserve distinct evidence without repeating text.
+    const referenceDetails = [
+      title && title !== display ? ["자료 제목", title] : null,
+      citation && citation !== display && citation !== title ? ["인용", citation] : null
+    ].filter(Boolean).map(([label, value]) =>
+      `<small class="person-source-bibliography">${label}: ${escapeHtml(value)}</small>`
+    ).join("");
     const url = safeHttpUrl(source?.canonical_url);
     const locator = source?.locator ? `<small>위치: ${escapeHtml(source.locator)}</small>` : "";
     const type = source?.source_type ? `<span class="person-source-type">${escapeHtml(metaLabel("source_type", source.source_type, "출처 유형 확인 필요"))}</span>` : "";
-    return `<li class="person-source-item"><div>${type}${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(display)}</a>` : `<span>${escapeHtml(display)}</span>`}</div>${locator}</li>`;
+    const bibliography = [
+      source?.author_creator ? `저자: ${source.author_creator}` : null,
+      source?.institution ? `기관: ${source.institution}` : null,
+      source?.publisher ? `출판: ${source.publisher}` : null,
+      source?.publication_date ? `발행: ${source.publication_date}` : (source?.publication_year != null ? `발행: ${source.publication_year}` : null),
+      source?.external_identifier ? `식별자: ${source.external_identifier}` : null
+    ].filter(Boolean);
+    const bibliographyHtml = bibliography.length ? `<small class="person-source-bibliography">${escapeHtml(bibliography.join(" · "))}</small>` : "";
+    return `<li class="person-source-item"><div>${type}${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(display)}</a>` : `<span>${escapeHtml(display)}</span>`}</div>${referenceDetails}${bibliographyHtml}${locator}</li>`;
   }
 
   function sourceListHtml(sources) {
@@ -193,15 +237,18 @@
   }
 
   function personCard(person) {
+    const representativeDomain = String(personDomainsById?.[person?.id] || "").trim();
+    const cacheKey = `${selectedPersonId === person?.id ? "selected" : "normal"}:${representativeDomain}`;
+    const variants = personCardMarkupCache.get(person);
+    if (variants?.has(cacheKey)) return variants.get(cacheKey);
     const rawHistoricity = historicityLabel(person);
     const canonical = person?.canonical_name_en && person.canonical_name_en !== person.display_name
       ? `<small class="person-card-canonical">${escapeHtml(person.canonical_name_en)}</small>` : "";
     const selectedClass = selectedPersonId === person.id ? " is-selected" : "";
-    const representativeDomain = String(personDomainsById?.[person?.id] || "").trim();
     const domainAttribute = representativeDomain ? ` data-representative-domain="${escapeHtml(representativeDomain)}"` : "";
     const open = `<button class="person-card${selectedClass}" type="button" data-person-id="${escapeHtml(person.id)}"${domainAttribute}>`;
     const close = "</button>";
-    return `${open}
+    const markup = `${open}
       <span class="person-card-top"><span class="person-historicity">${escapeHtml(rawHistoricity)}</span><span>${escapeHtml(metaLabel("person_type", person.person_type, "인물 유형 확인 필요"))}</span></span>
       <strong>${escapeHtml(person.display_name || person.canonical_name_en || "이름 미상")}</strong>
       ${canonical}
@@ -209,12 +256,51 @@
       <span class="person-card-count">활동 ${Number(person.activity_count || 0)}건</span>
       ${compactActivitiesHtml(person)}
     ${close}`;
+    const cached = variants || new Map();
+    cached.set(cacheKey, markup);
+    if (!variants) personCardMarkupCache.set(person, cached);
+    return markup;
+  }
+
+  // On first render only the first visible stretch needs fully expanded
+  // Activities. Every other Person remains present, searchable and navigable
+  // as a lightweight row; the table view upgrades it near the viewport.
+  const INITIAL_EXPANDED_ROWS = 48;
+
+  function deferredPersonCard(person) {
+    const name = escapeHtml(person.display_name || person.canonical_name_en || "이름 미상");
+    const range = escapeHtml(rangeLabel(person));
+    const count = Math.max(0, Number(person.activity_count) || 0);
+    const estimatedHeight = Math.min(180, 56 + Math.min(count, 4) * 25);
+    const domain = String(personDomainsById?.[person?.id] || "").trim();
+    const domainAttribute = domain ? ` data-representative-domain="${escapeHtml(domain)}"` : "";
+    // Lightweight rows retain their own primary polity key for sorting.
+    const primaryPolity = person?.activity_summaries?.[0]?.polity;
+    const primaryPolityName = primaryPolity?.display_name || primaryPolity?.canonical_name_en || "";
+    const polityAttribute = primaryPolityName ? ` data-person-primary-polity="${escapeHtml(primaryPolityName)}"` : "";
+    const selectedClass = selectedPersonId === person.id ? " is-selected" : "";
+    return `<button class="person-card person-register-entry person-table-deferred${selectedClass}" type="button"
+      data-person-id="${escapeHtml(person.id)}" data-person-deferred="true"
+      data-person-range="${range}"${domainAttribute}${polityAttribute} style="min-height:${estimatedHeight}px"
+      aria-label="${name} · ${range} · 활동 ${count}건">
+      <strong class="person-table-deferred-name">${name}</strong>
+      <span class="person-table-deferred-range">${range}</span>
+      <span class="person-table-deferred-activities" aria-hidden="true">활동 내역은 접근 시 표시</span>
+      <span class="person-table-deferred-count">${count}건</span>
+    </button>`;
+  }
+
+  function personCardMarkup(personId) {
+    const person = personsById.get(String(personId || ""));
+    return person ? personCard(person) : null;
   }
 
   function groupSection({ title, description, rows }) {
     return `<section class="person-group person-group-historical" aria-labelledby="person-group-historical-title">
       <header class="person-group-head"><div><p class="eyebrow">인물 목록</p><h2 id="person-group-historical-title">${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p></div></header>
-      <div class="person-card-grid">${rows.length ? rows.map(personCard).join("") : '<p class="person-empty-state">현재 조건에 해당하는 인물이 없습니다.</p>'}</div>
+      <div class="person-card-grid">${rows.length ? rows.map((person, index) =>
+        index < INITIAL_EXPANDED_ROWS ? personCard(person) : deferredPersonCard(person)
+      ).join("") : '<p class="person-empty-state">현재 조건에 해당하는 인물이 없습니다.</p>'}</div>
     </section>`;
   }
 
@@ -259,17 +345,16 @@
   }
 
   function domainFilterCounts() {
-    const baseFilters = {
-      polity_id: facetFilters.polity_id,
-      relation_type_id: facetFilters.relation_type_id
-    };
-    const groups = reader.preparePersonGroups(persons, {
-      query,
-      sortOrder,
-      facetFilters: baseFilters,
-      secondaryPredicate: dashboardMatches
-    });
-    const baseRows = [...groups.historical, ...groups.other_or_uncertain];
+    // Counts do not depend on ordering or historicity. Reuse the already-loaded
+    // canonical Person snapshot instead of sorting and rebuilding facet metadata.
+    const baseRows = persons.filter((person) =>
+      reader.personMatchesQuery(person, query)
+      && reader.personMatchesFacets(person, {
+        polity_id: facetFilters.polity_id,
+        relation_type_id: facetFilters.relation_type_id
+      })
+      && dashboardMatches(person)
+    );
     const counts = { all: baseRows.length };
     const definitions = Array.isArray(domainRegistry?.DEFINITIONS) ? domainRegistry.DEFINITIONS : [];
     for (const item of definitions) counts[item.code] = 0;
@@ -312,14 +397,39 @@
     }));
   }
 
+  function cancelPendingSearchRender() {
+    if (searchRenderTimer === null) return;
+    clearTimeout(searchRenderTimer);
+    searchRenderTimer = null;
+  }
+
   function renderGroups() {
+    // A filter/sort/refresh render must consume the freshest query and cancel
+    // any delayed input render so it cannot redraw the same register twice.
+    cancelPendingSearchRender();
     const list = document.getElementById("personMainGroups");
     if (!list) return 0;
+    if (!personListLoaded) {
+      for (const child of [...list.children]) {
+        if (child.id !== "personEraNavigator") child.remove();
+      }
+      // An individual deep link needs only the bounded detail API. Offer an
+      // explicit path to the full registry instead of showing a false 0-person
+      // result or downloading every Person automatically.
+      list.insertAdjacentHTML("beforeend", `<section class="person-group person-group-historical">
+        <header class="person-group-head"><div><p class="eyebrow">개별 인물 보기</p>
+        <h3>전체 목록 탐색</h3><p>현재 선택한 인물의 상세정보를 표시합니다. 다른 인물을 탐색할 때 전체 목록을 불러옵니다.</p>
+        <button type="button" class="btn" data-person-list-load>전체 인물 목록 보기</button></div></header>
+      </section>`);
+      return 0;
+    }
     const groups = reader.preparePersonGroups(persons, {
       query,
       sortOrder,
       facetFilters: { polity_id: facetFilters.polity_id, relation_type_id: facetFilters.relation_type_id },
-      secondaryPredicate: secondaryMatches
+      secondaryPredicate: secondaryMatches,
+      includeFacetCatalog: false,
+      sortGroups: false
     });
     const rows = [
       ...groups.historical,
@@ -342,11 +452,22 @@
     return shown;
   }
 
-  function setSearchQuery(value) {
+  function setSearchQuery(value, { debounce = false } = {}) {
     const next = String(value ?? "");
     if (query === next) return false;
     query = next;
-    renderGroups();
+    if (!personListLoaded) { void ensurePersonsLoaded(); return true; }
+    if (debounce && next.trim()) {
+      // Update the query state immediately, but rebuild the large Person DOM
+      // only after typing settles. Programmatic queries remain synchronous.
+      cancelPendingSearchRender();
+      searchRenderTimer = setTimeout(() => {
+        searchRenderTimer = null;
+        renderGroups();
+      }, 150);
+    } else {
+      renderGroups();
+    }
     return true;
   }
 
@@ -376,6 +497,7 @@
     const next = !requested || validCodes.includes(requested) ? requested : "";
     if (facetFilters.domain === next) return false;
     facetFilters = { ...facetFilters, domain: next };
+    if (!personListLoaded) { void ensurePersonsLoaded(); return true; }
     renderGroups();
     return true;
   }
@@ -429,7 +551,13 @@
     const basis = basisLabel(activity.period_basis);
     const startMeta = boundaryMeta(activity.start);
     const endMeta = boundaryMeta(activity.end);
+    const confidenceLabel = activity.confidence
+      ? metaLabel("confidence", activity.confidence, "근거 수준 확인 필요") : null;
+    const chronologyLabel = activity.chronology_status
+      ? metaLabel("chronology", activity.chronology_status, "연대 검토 상태 확인 필요") : null;
     const semanticMeta = [
+      confidenceLabel ? `근거: ${confidenceLabel}` : null,
+      chronologyLabel ? `연대: ${chronologyLabel}` : null,
       activity.relation?.category ? `관계 분류: ${metaLabel("relation_category", activity.relation.category, "관계 분류 확인 필요")}` : null
     ].filter(Boolean);
     const activityId = escapeHtml(activity.id || "");
@@ -443,7 +571,9 @@
           <h4>${escapeHtml(polity)}</h4>
           <p class="person-activity-role-line"><span class="person-relation-badge">${escapeHtml(relation)}</span><span>${escapeHtml(role)}</span><span>${escapeHtml(basis)}</span></p>
         </div>
-        <div class="person-activity-actions"><button class="mini-btn danger delete" type="button" data-authoring-action="delete" data-activity-id="${activityId}">삭제</button></div>
+        <div class="person-activity-actions">${reader.UUID_PATTERN?.test?.(activity.id || "") ? `<button class="mini-btn person-activity-world-link" type="button" data-person-open-activity="${activityId}" title="이 활동을 기준으로 동시대 세계 살펴보기">동시대 세계</button>` : ""}
+          <button class="mini-btn danger delete" type="button" data-authoring-action="delete" data-activity-id="${activityId}">삭제</button>
+        </div>
       </header>
       <dl class="person-activity-dates">
         <div><dt>시작</dt><dd>${escapeHtml(boundaryLabel(activity.start))}${startMeta.length ? `<small>${startMeta.map(escapeHtml).join(" · ")}</small>` : ""}</dd></div>
@@ -457,7 +587,9 @@
 
   function portraitFrameHtml(person, portraitResult) {
     const displayName = person?.display_name || person?.canonical_name_en || "인물";
-    const presentation = portraitPresentation.presentationFor(person, personDomainsById?.[person?.id]);
+    // Direct Person links intentionally skip the full register; the exact detail
+    // already carries its authoritative representative domain.
+    const presentation = portraitPresentation.presentationFor(person, personDomainsById?.[person?.id] || person?.representative_domain);
     const portrait = portraitResult?.error ? null : (portraitResult?.portrait || null);
     const href = portrait ? safeHttpUrl(portrait.asset_url) : null;
     const meta = portrait ? [
@@ -474,9 +606,128 @@
       presentation.background_url ? `<img class="person-detail-portrait-background" src="${escapeHtml(presentation.background_url)}" alt="" aria-hidden="true" />` : '<span class="person-detail-portrait-neutral" aria-hidden="true"></span>',
       href ? `<img class="person-detail-portrait-subject" data-person-portrait-image src="${escapeHtml(href)}" alt="${escapeHtml(displayName)} 초상화" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ""
     ].join("");
-    const state = portraitResult?.error ? "초상화 조회 실패" : (href ? "초상화 등록" : "초상화 미등록");
+    const state = portraitResult?.loading ? "초상화 조회 중" : (portraitResult?.error ? "초상화 조회 실패" : (href ? "초상화 등록" : "초상화 미등록"));
     const legacyEmpty = href ? "" : '<span hidden class="person-detail-portrait-empty">없음</span>';
     return `<figure class="person-detail-portrait${href ? " has-portrait" : ""}" data-era="${escapeHtml(presentation.era_code)}" data-domain="${escapeHtml(presentation.domain_code || "")}" aria-label="${escapeHtml(displayName)} · ${escapeHtml(presentation.era_label)} · ${escapeHtml(presentation.domain_label)} · ${state}" title="${escapeHtml(titleParts.join(" · "))}">${layers}${legacyEmpty}<figcaption class="person-detail-portrait-state">${escapeHtml(state)}</figcaption></figure>`;
+  }
+
+  // A comparison belongs to one native browser-history Person entry, never to
+  // unrelated deep links, the global Person register, or account-level storage.
+  function validHistoryComparison(route, saved) {
+    const routeModel = window.ATLAS_ENTITY_ROUTE;
+    if (route?.domain !== "persons" || route?.entity_type !== "person" || !route?.entity_id
+      || saved?.version !== 1 || saved.routeHash !== route.canonical_hash) return null;
+    const ids = saved.personIds;
+    if (!Array.isArray(ids) || ids.length < 1 || ids.length > 2 || new Set(ids).size !== ids.length
+      || !ids.every((id) => typeof id === "string" && routeModel?.normalizeUuid?.(id) === id)) return null;
+    return ids.slice();
+  }
+
+  function persistComparisonHistory() {
+    const route = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash);
+    const nativeHistory = window.history;
+    if (!nativeHistory?.replaceState || route?.domain !== "persons"
+      || route.entity_type !== "person" || !route.entity_id) return false;
+    const current = nativeHistory.state && typeof nativeHistory.state === "object"
+      && !Array.isArray(nativeHistory.state) ? nativeHistory.state : {};
+    const next = { ...current };
+    const ids = comparisonIds.slice();
+    if (ids.length > 0 && ids.length <= 2 && new Set(ids).size === ids.length
+      && ids.every((id) => window.ATLAS_ENTITY_ROUTE?.normalizeUuid?.(id) === id)) {
+      if (validHistoryComparison(route, current.atlasPersonCompareV1)?.join(",") === ids.join(",")) return true;
+      next.atlasPersonCompareV1 = { version: 1, routeHash: route.canonical_hash, personIds: ids };
+    } else {
+      if (!("atlasPersonCompareV1" in current)) return true;
+      delete next.atlasPersonCompareV1;
+    }
+    try {
+      nativeHistory.replaceState(next, "", window.location.href);
+      return true;
+    } catch (error) {
+      console.warn("ATLAS Person comparison History snapshot unavailable", error);
+      return false;
+    }
+  }
+
+  function restoreComparisonFromHistory() {
+    const route = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash);
+    const restored = validHistoryComparison(route, window.history?.state?.atlasPersonCompareV1);
+    comparisonIds = restored || [];
+    // Invalidate any pending detail responses from a previous History entry.
+    void renderComparisonPanel();
+    return Boolean(restored);
+  }
+
+  function updateComparisonControls() {
+    const button = document.querySelector("#personMainDetail [data-person-compare-add]");
+    if (!button) return;
+    const isSelected = comparisonIds.includes(button.dataset.personCompareAdd);
+    button.setAttribute("aria-pressed", String(isSelected));
+    button.disabled = !isSelected && comparisonIds.length >= 2;
+    button.textContent = isSelected ? "비교에서 제외" :
+      comparisonIds.length >= 2 ? "비교 대상 2명 선택됨" : "이 인물을 비교에 추가 (" + (comparisonIds.length + 1) + "/2)";
+    const progress = document.getElementById("personCompareProgress");
+    if (progress) progress.textContent = comparisonIds.length === 1
+      ? "비교 인물 1명 선택됨 · 목록에서 두 번째 인물을 선택해 비교에 추가하세요."
+      : comparisonIds.length === 2 ? "비교 인물 2명 선택됨 · 아래 활동 기록을 나란히 표시합니다." : "";
+  }
+
+  // Newly completed comparisons must be discoverable from the detail button
+  // that creates them. A History restore is intentionally not auto-focused.
+  function focusComparisonPanel(panel) {
+    if (!panel?.isConnected || panel.hidden || document.getElementById("personMainView")?.hidden) return false;
+    panel.setAttribute("tabindex", "-1");
+    panel.scrollIntoView?.({ block:"start", behavior:"auto" });
+    panel.focus?.({ preventScroll:true });
+    return true;
+  }
+
+  async function renderComparisonPanel({ focusOnComplete = false } = {}) {
+    const panel = document.getElementById("personComparePanel");
+    const serial = ++comparisonRequestSerial;
+    updateComparisonControls();
+    persistComparisonHistory();
+    if (!panel) return;
+    if (comparisonIds.length !== 2) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+    const ids = comparisonIds.slice();
+    panel.hidden = false;
+    panel.innerHTML = '<p class="atlas-compare-disclaimer" role="status">두 인물의 등록된 활동과 출처를 불러오는 중입니다.</p>';
+    try {
+      // Only the two selected canonical details are read; never fetch the global register.
+      const records = await Promise.all(ids.map(async (id) => {
+        if (comparisonCache.has(id)) return comparisonCache.get(id);
+        const result = await reader.readPerson(id);
+        if (!result?.person || result.person.id !== id) throw new Error("INVALID_COMPARE_PERSON_RESPONSE");
+        comparisonCache.set(id, result.person);
+        return result.person;
+      }));
+      if (serial !== comparisonRequestSerial || !panel.isConnected
+        || ids.some((id, index) => comparisonIds[index] !== id)) return;
+      if (!compareView?.render) throw new Error("PERSON_COMPARE_VIEW_UNAVAILABLE");
+      panel.innerHTML = compareView.render(records, {
+        returnToExploration: Boolean(window.ATLAS_MAIN_AUTHORITY_NAV?.getExplorationReturnHash?.())
+      });
+      if (focusOnComplete) focusComparisonPanel(panel);
+    } catch (error) {
+      if (serial !== comparisonRequestSerial || !panel.isConnected) return;
+      console.error("ATLAS Person comparison failed", error);
+      panel.innerHTML = '<p class="atlas-compare-disclaimer" role="alert">인물 비교 자료를 불러오지 못했습니다. 다른 인물을 선택하거나 다시 시도해 주세요.</p>' +
+        '<button type="button" data-compare-close>비교 닫기</button>';
+    }
+  }
+
+  function openComparison(personIds) {
+    const routeModel = window.ATLAS_ENTITY_ROUTE;
+    if (!Array.isArray(personIds) || personIds.length !== 2) return false;
+    const ids = personIds.map((id) => routeModel?.normalizeUuid?.(id) || null);
+    if (!ids[0] || !ids[1] || ids[0] === ids[1]) return false;
+    comparisonIds = ids;
+    void renderComparisonPanel({ focusOnComplete:true });
+    return true;
   }
 
   function renderDetail(person) {
@@ -499,6 +750,10 @@
           <p class="person-detail-era">${escapeHtml(rangeLabel(person))}</p>
           <p class="person-detail-domain">${escapeHtml(domainLabel)}</p>
           <p class="person-detail-status"><span class="person-historicity">${escapeHtml(rawHistoricity)}</span><span class="person-type-badge">${escapeHtml(metaLabel("person_type", person.person_type, "인물 유형 확인 필요"))}</span>${timelineLabel ? `<span class="person-timeline-disposition">${escapeHtml(timelineLabel)}</span>` : ""}</p>
+          <button type="button" class="person-chronicle-spacetime-link" data-person-open-spacetime="${escapeHtml(person.id || "")}" aria-label="${escapeHtml(displayName)}의 시공간 인물도에서 위치 찾기">⌗ 시공간 인물도에서 찾기</button>
+          <button type="button" class="person-compare-add" data-person-compare-add="${escapeHtml(person.id || "")}" aria-pressed="false">이 인물을 비교에 추가</button>
+          <small id="personCompareProgress" class="person-compare-progress" role="status" aria-live="polite"></small>
+          ${window.ATLAS_MAIN_AUTHORITY_NAV?.getExplorationReturnHash?.() ? '<button type="button" class="person-chronicle-spacetime-link person-chronicle-return-link" data-person-return-spacetime>↶ 이전 시공간 탐험으로 돌아가기</button>' : ""}
         </div>
       </div>
       <div class="person-chronicle-body">
@@ -526,6 +781,17 @@
           <div class="person-detail-authoring-body">${profileEditorHtml(person, portraitResult)}</div>
         </details>
       </div>`;
+    updateComparisonControls();
+  }
+
+  function updatePortraitDetail(person, portraitResult) {
+    // The identity, chronology, evidence and open editor must not be recreated
+    // when the slower, optional portrait request finishes.
+    const panel = document.getElementById("personMainDetail");
+    const figure = panel?.querySelector?.(".person-chronicle-hero > .person-detail-portrait");
+    if (figure) figure.outerHTML = portraitFrameHtml(person, portraitResult);
+    const editor = panel?.querySelector?.(".person-detail-authoring .person-portrait-editor");
+    if (editor) editor.outerHTML = portraitEditorHtml(person, portraitResult);
   }
 
   function renderDetailLoading() {
@@ -568,28 +834,60 @@
     preview.hidden = false;
   }
 
+  function syncSelectedPersonRow(previousId, nextId) {
+    // Direct links without the full register still need the lightweight
+    // "전체 인물 목록 보기" placeholder. Never rebuild loaded Person rows.
+    if (!personListLoaded) { renderGroups(); return; }
+    const list = document.getElementById("personMainGroups");
+    if (!list?.querySelector) return;
+    // UUID-only selectors are safe and touch at most the old and new row.
+    for (const id of new Set([previousId, nextId])) {
+      if (!reader.UUID_PATTERN?.test?.(id || "")) continue;
+      const row = list.querySelector(`.person-card[data-person-id="${id}"]`);
+      row?.classList?.toggle("is-selected", id === nextId);
+    }
+  }
+
   async function selectPerson(personId, { force = false, updateRoute = true } = {}) {
     personId = String(personId || "").trim().toLowerCase();
     if (!personId || (!force && selectedPersonId === personId)) return false;
     clearPortraitPreviewUrl();
+    const previousPersonId = selectedPersonId;
     selectedPersonId = personId;
     selectedPersonDetail = null;
     selectedPortrait = null;
-    renderGroups();
+    syncSelectedPersonRow(previousPersonId, personId);
     renderDetailLoading();
     if (updateRoute) {
       window.dispatchEvent(new CustomEvent("atlas-person-selected", { detail:{ personId } }));
+      // Preserve an in-progress first selection on the newly opened Person entry.
+      if (comparisonIds.length) persistComparisonHistory();
     }
     const serial = ++requestSerial;
+    let portraitReady = false;
+    let portraitResult = null;
+    // Start both reads immediately, but never wait for the optional portrait
+    // before showing the authoritative detail. Handle rejection even if the
+    // Person detail fails so no orphan request can reject unobserved.
+    const portraitRequest = reader.readPortrait(personId).then(
+      (value) => { portraitReady = true; portraitResult = value; return value; },
+      (error) => { portraitReady = true; portraitResult = Object.freeze({ error }); return portraitResult; }
+    );
     try {
-      const [result, portraitResult] = await Promise.all([
-        reader.readPerson(personId),
-        reader.readPortrait(personId).catch((error) => Object.freeze({ error }))
-      ]);
+      const result = await reader.readPerson(personId);
       if (serial !== requestSerial || selectedPersonId !== personId) return false;
       selectedPersonDetail = result.person;
-      selectedPortrait = portraitResult?.portrait || null;
-      renderDetail(result.person, portraitResult);
+      comparisonCache.set(result.person.id, result.person);
+      selectedPortrait = portraitReady ? portraitResult?.portrait || null : null;
+      renderDetail(result.person, portraitReady ? portraitResult : { loading: true });
+      if (!portraitReady) {
+        void portraitRequest.then((value) => {
+          // A late portrait must never overwrite a newer selection.
+          if (serial !== requestSerial || selectedPersonId !== personId || selectedPersonDetail !== result.person) return;
+          selectedPortrait = value?.portrait || null;
+          updatePortraitDetail(result.person, value);
+        });
+      }
       return true;
     } catch (error) {
       if (serial !== requestSerial) return false;
@@ -602,7 +900,7 @@
   // Person list. Share one request between direct links and Person navigation.
   function ensurePersonsLoaded() {
     if (!initialLoadPromise) {
-      initialLoadPromise = loadPersons({ keepSelection: false }).then((outcome) => {
+      initialLoadPromise = loadPersons({ keepSelection: true }).then((outcome) => {
         if (!outcome.ok) initialLoadPromise = null; // allow the next visit to retry
         return outcome;
       });
@@ -613,8 +911,8 @@
   async function openPerson(personId, { updateRoute = false } = {}) {
     const id = String(personId || "").trim().toLowerCase();
     if (!reader.UUID_PATTERN?.test?.(id)) return false;
-    const loaded = await ensurePersonsLoaded();
-    if (!loaded.ok) return false;
+    // The router opens a canonical Person detail directly. Do not make the
+    // unrelated full-register endpoint a prerequisite for that exact read.
     return selectPerson(id, { force:true, updateRoute });
   }
 
@@ -625,10 +923,11 @@
     }
     requestSerial += 1;
     clearPortraitPreviewUrl();
+    const previousPersonId = selectedPersonId;
     selectedPersonId = null;
     selectedPersonDetail = null;
     selectedPortrait = null;
-    renderGroups();
+    syncSelectedPersonRow(previousPersonId, null);
     renderDetailPlaceholder();
     if (updateRoute) window.dispatchEvent(new CustomEvent("atlas-person-selection-cleared"));
     return true;
@@ -642,6 +941,8 @@
         dataStore.loadPersonDomains({ force }).catch(() => null)
       ]);
       persons = result.persons.slice();
+      personsById = new Map(persons.map((person) => [String(person.id), person]));
+      personListLoaded = true;
       personDomainsById = Object.freeze({ ...(domainResult?.by_person_id || {}) });
       facetCatalog = result.facet_catalog || reader.facetCatalog(persons);
       if (facetFilters.polity_id && !polityOptions().some((item) => item.id === facetFilters.polity_id)) {
@@ -899,6 +1200,8 @@
     if (exportButton) exportButton.disabled = true;
 
     try {
+      const loaded = await ensurePersonsLoaded();
+      if (!loaded.ok) throw loaded.error || new Error("PERSON_LIST_NOT_AVAILABLE");
       const exporter = await ensurePersonExcelExportModule();
       await exporter.exportPersons({ persons, boundaryLabel });
     } catch (error) {
@@ -922,6 +1225,7 @@
     personView.id = "personMainView";
     personView.className = "person-main-view";
     personView.innerHTML = `<section class="person-main-toolbar card"><div class="person-main-toolbar-heading"><h2>인물</h2></div><div class="person-main-actions" aria-label="인물 관리 도구"><button id="personMainRefresh" class="btn" type="button">↻ 새로고침</button><button id="personMainExcelExport" class="btn" type="button">⇩ 엑셀 출력</button><a class="btn" href="./admin.html">관리자</a></div><div class="person-main-controls"><select id="personMainSort" aria-label="인물 정렬"><option value="start-asc">활동연도 ↑ 과거→현재</option><option value="start-desc">활동연도 ↓ 현재→과거</option></select></div></section>
+      <section id="personComparePanel" class="atlas-person-compare" role="region" aria-labelledby="atlasCompareTitle" hidden></section>
       <div class="person-main-layout"><div id="personMainGroups" class="person-main-groups"></div><aside id="personMainDetail" class="person-main-detail card" aria-live="polite"><p class="person-detail-placeholder">왼쪽에서 인물을 선택하면 이름·설명·출처와 모든 활동 정보를 확인할 수 있습니다.</p></aside></div>`;
 
     topbar.insertAdjacentElement("afterend", personView);
@@ -937,6 +1241,7 @@
     const excelExport = document.getElementById("personMainExcelExport");
     const groups = document.getElementById("personMainGroups");
     const detail = document.getElementById("personMainDetail");
+    const comparePanel = document.getElementById("personComparePanel");
 
     sort?.addEventListener("change", () => {
       sortOrder = sort.value === "start-desc" ? "start-desc" : "start-asc";
@@ -945,12 +1250,32 @@
     refresh?.addEventListener("click", refreshPersons);
     excelExport?.addEventListener("click", exportCurrentExcel);
     groups?.addEventListener("click", (event) => {
+      if (event.target.closest("[data-person-list-load]")) {
+        void ensurePersonsLoaded();
+        return;
+      }
       if (event.target.closest("[data-person-dashboard-filter-clear]")) {
         clearDashboardFilter();
         return;
       }
       const card = event.target.closest("[data-person-id]");
       if (card) selectPerson(card.dataset.personId);
+    });
+    comparePanel?.addEventListener("click", (event) => {
+      if (event.target.closest("[data-compare-return-spacetime]")) {
+        window.dispatchEvent(new CustomEvent("atlas-person-return-to-exploration"));
+        return;
+      }
+      if (event.target.closest("[data-compare-close]")) {
+        comparisonIds = [];
+        void renderComparisonPanel();
+        return;
+      }
+      const remove = event.target.closest("[data-compare-remove]");
+      if (remove) {
+        comparisonIds = comparisonIds.filter((id) => id !== remove.dataset.compareRemove);
+        void renderComparisonPanel();
+      }
     });
     detail?.addEventListener("submit", handleProfileSubmit);
     detail?.addEventListener("submit", handlePortraitSubmit);
@@ -959,6 +1284,40 @@
       if (input) previewPortraitFile(input);
     });
     detail?.addEventListener("click", (event) => {
+      const compareButton = event.target.closest?.("[data-person-compare-add]");
+      if (compareButton) {
+        const id = String(compareButton.dataset.personCompareAdd || "").trim().toLowerCase();
+        if (id && selectedPersonDetail?.id === id && reader.UUID_PATTERN?.test?.(id)) {
+          const completing = comparisonIds.length === 1 && !comparisonIds.includes(id);
+          comparisonIds = comparisonIds.includes(id) ? comparisonIds.filter((item) => item !== id)
+            : comparisonIds.length < 2 ? [...comparisonIds, id] : comparisonIds;
+          void renderComparisonPanel({ focusOnComplete:completing });
+        }
+        return;
+      }
+      if (event.target.closest?.("[data-person-return-spacetime]")) {
+        window.dispatchEvent(new CustomEvent("atlas-person-return-to-exploration"));
+        return;
+      }
+      const activityButton = event.target.closest?.("[data-person-open-activity]");
+      if (activityButton) {
+        const activityId = String(activityButton.dataset.personOpenActivity || "").trim().toLowerCase();
+        const personId = String(selectedPersonDetail?.id || "").trim().toLowerCase();
+        if (reader.UUID_PATTERN?.test?.(personId) && reader.UUID_PATTERN?.test?.(activityId)
+          && selectedPersonId === personId
+          && selectedPersonDetail?.activities?.some((activity) => String(activity.id || "").toLowerCase() === activityId)) {
+          window.dispatchEvent(new CustomEvent("atlas-person-open-activity-spacetime", { detail:{ personId,activityId } }));
+        }
+        return;
+      }
+      const spacetimeButton = event.target.closest?.("[data-person-open-spacetime]");
+      if (spacetimeButton) {
+        const personId = String(spacetimeButton.dataset.personOpenSpacetime || "").trim().toLowerCase();
+        if (personId && selectedPersonDetail?.id === personId && reader.UUID_PATTERN?.test?.(personId)) {
+          window.dispatchEvent(new CustomEvent("atlas-person-open-spacetime", { detail: { personId } }));
+        }
+        return;
+      }
       const portraitDelete = event.target.closest("[data-person-portrait-delete][data-person-id]");
       if (portraitDelete) {
         deletePersonPortrait(portraitDelete.dataset.personId);
@@ -969,7 +1328,11 @@
       if (actionButton.dataset.authoringAction === "delete") deleteActivity(actionButton.dataset.activityId);
     });
     window.addEventListener("atlas-person-search-change", (event) => {
-      setSearchQuery(event?.detail?.query);
+      if (event?.detail?.composing) {
+        cancelPendingSearchRender();
+        return;
+      }
+      setSearchQuery(event?.detail?.query, { debounce: true });
     });
     window.addEventListener("atlas-person-polity-filter-change", (event) => {
       setPolityFilter(event?.detail?.polityId);
@@ -985,19 +1348,26 @@
   installShell();
   // Domain routing initializes later in index.html. Resolve the initial hash
   // now, then load on demand whenever the user navigates to Person.
-  const initialDomain = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash)?.domain || "persons";
-  if (initialDomain === "persons") void ensurePersonsLoaded();
+  const initialRoute = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash);
+  if ((!initialRoute || initialRoute.domain === "persons") && initialRoute?.entity_type !== "person") {
+    void ensurePersonsLoaded();
+  }
   window.addEventListener("atlas-authority-domain-changed", (event) => {
-    if (event?.detail?.domain === "persons") void ensurePersonsLoaded();
+    if (event?.detail?.domain !== "persons") return;
+    const route = window.ATLAS_ENTITY_ROUTE?.parseHash?.(window.location.hash);
+    if (route?.entity_type !== "person") void ensurePersonsLoaded();
   });
 
   window.ATLAS_PERSON_MAIN = Object.freeze({
     loadPersons,
     selectPerson,
     openPerson,
+    openComparison,
+    restoreComparisonFromHistory,
     clearSelection,
     getSelectedPersonId:() => selectedPersonId,
     renderGroups,
+    personCardMarkup,
     setSearchQuery,
     getSearchQuery: () => query,
     setPolityFilter,

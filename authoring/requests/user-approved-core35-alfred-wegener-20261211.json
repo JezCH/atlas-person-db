@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-alfred-wegener-20261211:v1",
+  "person": {
+    "canonical_name_en": "Alfred Wegener",
+    "display_name_ko": "알프레트 베게너",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "canonical_name_en": "Germany (1871–1945)",
+    "display_name_ko": "독일(1871–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Geophysicist and meteorologist",
+    "role_display_name_ko": "지구물리학자·기상학자",
+    "start_year": 1912,
+    "end_year": 1915,
+    "notes": "Continental-drift hypothesis introduced in 1912 and developed in 1915 book; representative intellectual interval.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Alfred Wegener — www.awi.de",
+      "canonical_url": "https://www.awi.de/en/about-us/organisation/alfred-wegener.html?L=0",
+      "citation_text": "Continental-drift hypothesis introduced in 1912 and developed in 1915 book; representative intellectual interval."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Alfred Wegener — pubs.usgs.gov",
+      "canonical_url": "https://pubs.usgs.gov/gip/dynamic/wegener.html",
+      "citation_text": "Continental-drift hypothesis introduced in 1912 and developed in 1915 book; representative intellectual interval."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "알프레트 베게너",
+      "url": "https://namu.wiki/w/%EC%95%8C%ED%94%84%EB%A0%88%ED%8A%B8%20%EB%B2%A0%EA%B2%8C%EB%84%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Germany (1871–1945); no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%ED%94%84%EB%A0%88%ED%8A%B8%20%EB%B2%A0%EA%B2%8C%EB%84%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted.",
+    "existing_candidate_id": "cross-20260921-alfred-wegener"
+  }
+}

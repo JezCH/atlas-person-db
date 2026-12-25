@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-huldrych-zwingli-20261211:v1",
+  "person": {
+    "canonical_name_en": "Huldrych Zwingli",
+    "display_name_ko": "울리히 츠빙글리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+    "canonical_name_en": "Switzerland",
+    "display_name_ko": "스위스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "religious_activity",
+    "role": "Religious reformer",
+    "role_display_name_ko": "종교개혁가",
+    "start_year": 1519,
+    "end_year": 1531,
+    "notes": "Zurich ministry and Reformation activity from 1519 to death in 1531; Old Swiss Confederacy.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Huldrych Zwingli — www.zb.uzh.ch",
+      "canonical_url": "https://www.zb.uzh.ch/en/fokus/beitrag/reformation",
+      "citation_text": "Zurich ministry and Reformation activity from 1519 to death in 1531; Old Swiss Confederacy."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Huldrych Zwingli — www.zuerich.com",
+      "canonical_url": "https://www.zuerich.com/en/inform-plan/useful-information-and-services/history-and-traditions",
+      "citation_text": "Zurich ministry and Reformation activity from 1519 to death in 1531; Old Swiss Confederacy."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "울리히 츠빙글리",
+      "url": "https://namu.wiki/w/%EC%9A%B8%EB%A6%AC%ED%9E%88%20%EC%B8%A0%EB%B9%99%EA%B8%80%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Switzerland; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9A%B8%EB%A6%AC%ED%9E%88%20%EC%B8%A0%EB%B9%99%EA%B8%80%EB%A6%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-mikhail-kutuzov-20261215:v1",
+  "registration_candidate_id": "gplist3-20260921-013",
+  "person": {
+    "canonical_name_en": "Mikhail Kutuzov",
+    "display_name_ko": "미하일 쿠투조프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-15",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Commander-in-chief of the Russian army",
+    "role_display_name_ko": "러시아군 총사령관",
+    "start_year": 1812,
+    "end_year": 1812,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Mikhail Illarionovich Golenishchev-Kutuzov (1745–1813) assumed overall command in 1812 during Napoleon’s invasion of Russia. The representative year is not the full career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oxford Bibliographies — Russian Campaign of 1812",
+      "canonical_url": "https://academic.oup.com/reference/62399/reference-article-abstract/555374004",
+      "citation_text": "Overall Russian command in August 1812 and campaign significance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fondation Napoléon — Kutuzov, Mikhail Illarionovich Golenishchev",
+      "canonical_url": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/kutuzov-mikhail-illarionovich-golenishchev/",
+      "citation_text": "Military biography and death in 1813."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia of Saint Petersburg — Kutuzov",
+      "canonical_url": "https://encspb.ru/object/2804021654?dv=2853872334&lc=en",
+      "citation_text": "Life years, field marshal in 1812 and command in 1812–1813."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-15",
+      "document_title": "미하일 쿠투조프",
+      "url": "https://namu.wiki/w/%EB%AF%B8%ED%95%98%EC%9D%BC%20%EC%BF%A0%ED%88%AC%EC%A1%B0%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing historical Russia UUID previously verified against live polity API; no invented coordinates."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; reuse original approved candidate identity from #1374.",
+    "production_screen": "Live 2524-person identity projection checked 2026-12-15; no matching English or Korean name.",
+    "domain_basis": "Original APPROVED/TIMELINE_ELIGIBLE candidate classification in #1374.",
+    "namuwiki_evidence_method": "Indexed exact mirror identity verified; no direct original access claim.",
+    "namuwiki_evidence_url": "https://namu.moe/w/미하일%20쿠투조프",
+    "phfc_status": "No PHFC-4.3 completion claim."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-alexei-leonov-20261213:v1",
+  "person": {
+    "canonical_name_en": "Alexei Leonov",
+    "display_name_ko": "알렉세이 레오노프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "c7ddf754-0faa-576f-af97-9d322cf64f01",
+    "canonical_name_en": "Soviet Union",
+    "display_name_ko": "소련",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Cosmonaut and first human spacewalker",
+    "role_display_name_ko": "우주비행사·인류 최초 우주유영",
+    "start_year": 1965,
+    "end_year": 1965,
+    "start_month": 3,
+    "end_month": 3,
+    "start_day": 18,
+    "end_day": 18,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Alexei Leonov (1934–2019) performed the first human extravehicular activity during the Soviet Voskhod 2 mission on 18 March 1965. The point records the event and the polity responsible for his expedition, not territorial sovereignty in outer space. Exploration is his representative historical identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "European Space Agency — Alexei Leonov, the first spacewalker, passes away",
+      "canonical_url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/alexei-leonov-the-first-spacewalker-passes-away",
+      "citation_text": "Confirms the first spacewalk on 18 March 1965 and his death in October 2019."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NASA — Russian Spacewalkers Wish Happy Birthday to First Spacewalker Alexei Leonov",
+      "canonical_url": "https://www.nasa.gov/blogs/spacestation/2019/05/29/russian-spacewalkers-wish-happy-birthday-to-first-spacewalker-alexei-leonov/",
+      "citation_text": "Corroborates the historic first spacewalk."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "알렉세이 레오노프",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A0%89%EC%84%B8%EC%9D%B4%20%EB%A0%88%EC%98%A4%EB%85%B8%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no invented territorial assertion or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 03; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 compact live canonical Person identity projection checked against English/Korean names and polity catalog confirmed existing UUIDs.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%95%8C%EB%A0%89%EC%84%B8%EC%9D%B4%20%EB%A0%88%EC%98%A4%EB%85%B8%ED%94%84",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

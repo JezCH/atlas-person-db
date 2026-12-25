@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-huo-qubing-20261213:v1",
+  "person": {
+    "canonical_name_en": "Huo Qubing",
+    "display_name_ko": "곽거병",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "34fac2d0-ba70-53e6-8e5a-47a9cd6ddfec",
+    "canonical_name_en": "Western Han",
+    "display_name_ko": "전한",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "General of Swift Cavalry",
+    "role_display_name_ko": "표기장군",
+    "start_year": -119,
+    "end_year": -119,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Huo Qubing (霍去病, 140–117 BCE) served Emperor Wu of Western Han. In 119 BCE he commanded a distinct force in the Mobei campaign alongside Wei Qing's separate command. This year is a representative historical activity point, not the full tenure. Earlier Hexi campaigns belong to separate chronology; later legendary embellishments are excluded."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sima Qian, Shiji 111 — Biographies of General Wei and the Swift Cavalry (Korean translation, National Institute of Korean History)",
+      "canonical_url": "https://db.history.go.kr/ancient/level.do?levelId=ko_020r_0330_0010",
+      "citation_text": "Biographical primary-source chapter records the Han generals' separate campaigns against the Xiongnu and their institutional roles."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Journal of Sinographic Philologies and Legacies — study of the Hanshu biography of Wei Qing and Huo Qubing",
+      "canonical_url": "https://www.jospl.org/journal/view.php?number=15",
+      "citation_text": "Scholarly discussion of Ban Gu's portrayal of Huo Qubing as a Han frontier commander and the account of his death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Turkic Atlas — Mobei campaign, 119 BC",
+      "canonical_url": "https://turkicatlas.org/events/battle-of-mobei-119-bc/",
+      "citation_text": "Identifies Huo Qubing's and Wei Qing's separate historical commands in 119 BCE; cites Shiji."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "곽거병",
+      "url": "https://namu.wiki/w/%EA%B3%BD%EA%B1%B0%EB%B3%91"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry, place assertion, or political ownership claim."
+  },
+  "review_context": {
+    "task": "User explicitly instructed individual review and registration of the selected 70 historical Persons on 2026-12-13; batch 01, four timeline-ready Persons.",
+    "production_screen": "2026-12-13 live compact canonical Person projection 2486 identities checked; no exact English/Korean identity match; existing polity UUID and military_activity precedents verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed; canonical host link stored.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%B3%BD%EA%B1%B0%EB%B3%91",
+    "source_revalidation": "2026-12-13 sources checked; bounded year-only representative event, not fabricated full career.",
+    "phfc_status": "Historical eligibility and registration facts reviewed; PHFC-4.3 full factual-cell closure not performed; no numeric score or legacy rank asserted."
+  }
+}

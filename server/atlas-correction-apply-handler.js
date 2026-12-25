@@ -70,10 +70,10 @@ function requireExecutionPlan(raw) {
   // Polity-Source linking is a reviewed non-destructive assertion-only unit.
   if (raw.operations.length === 0) {
     const assertions = raw.stage2_assertions;
-    const allowed = new Set(["assert_source", "assert_governance_context", "assert_governance_period", "assert_polity_designation", "assert_polity_source_link"]);
+    const allowed = new Set(["assert_source", "assert_governance_context", "assert_governance_period", "assert_polity_designation", "assert_polity_source_link", "relink_polity_designation"]);
     if (!Array.isArray(assertions) || assertions.length === 0 ||
         !assertions.every((item) => allowed.has(item?.type)) ||
-        !assertions.some((item) => item?.type === "assert_governance_context" || item?.type === "assert_governance_period" || item?.type === "assert_polity_designation" || item?.type === "assert_polity_source_link")) {
+        !assertions.some((item) => item?.type === "assert_governance_context" || item?.type === "assert_governance_period" || item?.type === "assert_polity_designation" || item?.type === "assert_polity_source_link" || item?.type === "relink_polity_designation")) {
       throw new Error("CORRECTION_V2_EXECUTION_PLAN_ASSERTION_ONLY_SCOPE_INVALID");
     }
   }
@@ -250,7 +250,8 @@ function createCorrectionApplyHandler({
       const code = String(error?.message || "CORRECTION_APPLY_FAILED");
       const conflict = /COLLISION|DRIFT|MISMATCH|CONFLICT|REQUIRED|UNSUPPORTED|NOT_FOUND|REAPPEARED|INVALID|LIMIT|APPROVED|TARGET|NO_CHANGE|SNAPSHOT|BASELINE/.test(code);
       return json(res, conflict ? 409 : 500, { ok: false, code,
-        ...(Array.isArray(error?.missing_activity_ids) ? { missing_activity_ids: error.missing_activity_ids } : {}) });
+        ...(Array.isArray(error?.missing_activity_ids) ? { missing_activity_ids: error.missing_activity_ids } : {}),
+        ...(code.startsWith("CORRECTION_POLITY_RETIRE_EXTERNAL_REFERENCES_PRESENT:") && error?.polity_retirement_reference_diagnostics ? { polity_retirement_reference_diagnostics: error.polity_retirement_reference_diagnostics } : {}) });
     } finally {
       if (client && typeof client.end === "function") { try { await client.end(); } catch {} }
     }

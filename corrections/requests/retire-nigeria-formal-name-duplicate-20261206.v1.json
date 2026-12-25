@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:nigeria-formal-name-duplicate:2026-12-06:v1",
+  "release_order": 3042,
+  "evidence": {
+    "user_direction": "Country-first #1895; user-approved physical removal of proven redundant political identities with preserved historical names and dependencies",
+    "designation_pr": 3039,
+    "production_apply": 47540979207,
+    "artifact": 15940959722,
+    "baseline_digest": "sha256:b3deeee807cc95067a99bf913939f3bbc15620f9657e1256b60786317e9d0e2e",
+    "readback": "Downloaded protected baseline comparison 15940808508 -> 15940959722: all 2837 Activity row objects identical, all 4519 existing Activity-source links preserved; only two new bibliographic Source catalog rows. Actual apply committed=true, replay=false, +2 designations/+4 names/+4 designation-source links on Nigeria survivor. Independent Federation 1960-10-01 through 1963-09-30; Federal Republic from 1963-10-01, open-ended. Hansard https://api.parliament.uk/historic-hansard/lords/1963/dec/17/nigeria-republic-bill and Nigerian government https://fmino.gov.ng/1st-october-nigerias-history/ confirm same country's transition. Exact latest catalog old UUID has 2 preferred names only, no primary Activity ownership; earlier public exact detail 200, no direct sources/governance. Keep Achebe's unchanged year-only 1960 literary milestone and fallback stable Nigeria. Both static bindings africa/west-africa; old static binding cleanup ONLY after committed retirement. Historical Obasanjo requests use Federal Republic name, not old UUID; existing identity resolver matches source-backed temporal designation for both 1976–1979 and 1999–2007 and prevents duplicate resurrection via retirement registry; no execution of those historical requests or changes to living-person eligibility. Canonical writer must verify exact 2 owned refs and zero external refs across all FK tables before deletion, abort otherwise. No deletion of designation or source evidence, no geometry change."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "nigeria-formal-name-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "45ea6210-7f4b-4270-96a3-bec278d65ff9",
+        "canonical_key": "Federal Republic of Nigeria",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "9e89d0fa-a64e-4d9b-b702-70692bcc0cd4",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Federal Republic of Nigeria",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "나이지리아 연방공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

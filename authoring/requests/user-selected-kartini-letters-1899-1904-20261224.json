@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-70-20261213:kartini-letters-1899-1904:v1",
+  "person": {
+    "canonical_name_en": "Kartini",
+    "display_name_ko": "카르티니",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Dutch East Indies",
+    "display_name_ko": "네덜란드령 동인도",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Writer and advocate of women's education",
+    "role_display_name_ko": "작가·여성 교육 및 권리 신장 운동가",
+    "start_year": 1899,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1904,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Raden Ajeng Kartini (1879–1904), also Raden Adjeng Kartini, married name Raden Ayu Djojoadhiningrat. Her surviving correspondence from 1899–1904 documents ideas on education and emancipation in colonial Java. The letters' posthumous 1911 publication is not her activity year. No claim to sovereign power or modern Indonesian citizenship. Same person appears in both approved #3117 and #2619, register once."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Archives of Indonesia — The Kartini Letters and Archive: the struggle for gender equality",
+      "canonical_url": "https://mowid.anri.go.id/index.php/2gkr-2bx5-f9ty",
+      "citation_text": "National archive identifies Kartini's personal letters and their historical influence on women's education and equality."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Netherlands Institute of Southeast Asian and Caribbean Studies — World heritage status for letters from Kartini",
+      "canonical_url": "https://www.kitlv.nl/world-heritage-status-kartini-letters-in-kitlv-collection/",
+      "citation_text": "Archival institution identifies Kartini (1879–1904) and the surviving handwritten letters in the Netherlands and Indonesia."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Indonesian National Disaster Management Agency Library — Kartini: Kumpulan Surat-Surat 1899–1904",
+      "canonical_url": "https://perpustakaan.bnpb.go.id/inlislite/opac/detail-opac?id=3329",
+      "citation_text": "Library catalogue identifies collected letters dated 1899–1904."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UNESCO International Centre for Documentary Heritage — Kartini letters and archive",
+      "canonical_url": "https://www.unescoicdh.org/home/print.php?code1=00000003&listCnt=10&menukey=272&mod=view&no=156327",
+      "citation_text": "Identifies Kartini's life and educational activities in colonial Dutch East Indies and the importance of the surviving correspondence."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-24",
+      "document_title": "카르티니",
+      "url": "https://namu.wiki/w/%EC%B9%B4%EB%A5%B4%ED%8B%B0%EB%8B%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Current EN, Dutch, Indonesian and Korean polity searches show no exact Dutch East Indies polity. Contemporary colonial administration is distinct from the later Republic of Indonesia and from the defunct VOC; use canonical atomic new-polity resolution after duplicate/tombstone gate, not sovereign Netherlands mainland, no guessed geometry."
+  },
+  "review_context": {
+    "user_authorization": "#3117 selected 70 and #2619 SS writers both explicitly authorize Kartini; one Person only",
+    "production_screen": "Current 2607 canonical person projection no Kartini or Korean name variants. Current live polity queries no exact match.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%B9%B4%EB%A5%B4%ED%8B%B0%EB%8B%88",
+    "apply_gate": "Protected preflight and individual readback required, preserve spatial HOLD and no PHFC completion claim."
+  }
+}

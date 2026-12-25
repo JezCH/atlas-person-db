@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:restore-joseon-national-name:2026-12-07:v1",
+  "release_order": 3083,
+  "evidence": {
+    "user_direction": "2026-12-07 explicit distinct historical national-name correction #1895",
+    "baseline_digest": "sha256:e9c9e89ab07553756af967ec31bdbad64e9b8b2845510a622100b25987d321c7",
+    "prior_artifact": 15990403943,
+    "original_artifact": 15990447445,
+    "decision": "Reverse #3079 editorial umbrella preferred name only. Original canonical key, UUID and original Joseon preferred names proven by pre-merge protected artifact. All source links, 17 original Joseon Activities and existing designation retained. Restore Korean Empire static binding exactly from pre-removal compiled index at 0dc62a3e; the single obsolete compiler correction is removed from active inputs, not from git history. Whole JSON comparison proves no unrelated changes. Merge only after #3081 actual original Korean Empire UUID restored, preferably after #3082 relink. Retain all other spatial evidence and current unrelated holdings."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "restore-joseon-en",
+      "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+      "locale": "en",
+      "expected_name": "Korea (1392–1910)",
+      "replacement_name": "Joseon"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "restore-joseon-ko",
+      "polity_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+      "locale": "ko",
+      "expected_name": "한국(1392~1910년)",
+      "replacement_name": "조선"
+    }
+  ]
+}

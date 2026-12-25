@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:italy-country-name:2026-12-05:v1",
+  "release_order": 3020,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "retirement_pr": 3018,
+    "retirement_production_run": 47487737284,
+    "artifact": 15918972363,
+    "baseline_digest": "sha256:e1f1e5da8d7c328c58003276efa3d565f7f69ae01be1c0b2c81010e7fd5d2ec7",
+    "readback": "Protected #3018 run 47487737284 committed=true/replay=false; artifact 15918972363 baseline sha256:e1f1e5da8d7c328c58003276efa3d565f7f69ae01be1c0b2c81010e7fd5d2ec7. Actual downloaded Baseline A comparison against 15918921806: all 2837 Activity rows exactly unchanged; 4517 source links preserved; 1156 Polities. Retired generic Italy placeholder had no external references following verified Garibaldi Risorgimento context repair #3015. Modern Kingdom survivor retains 13 activities, existing Kingdom/Republic historical labels and retirement redirects. Change preferred EN/KO names only; remove exact obsolete generic placeholder static binding; modern survivor and historical Risorgimento movement retain Europe/Italy placement. Earlier independent Italian states unchanged."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "italy-country-name-en",
+      "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+      "locale": "en",
+      "expected_name": "Kingdom of Italy",
+      "replacement_name": "Italy"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "italy-country-name-ko",
+      "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+      "locale": "ko",
+      "expected_name": "이탈리아 왕국",
+      "replacement_name": "이탈리아"
+    }
+  ]
+}

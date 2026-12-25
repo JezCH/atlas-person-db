@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3047,
+  "head_sha": "3f2a4f51ef81f235c206509e66d2b51b62eb3623",
+  "plan_path": "corrections/plans/polity-ethiopia-state-form-preservation-20261206.v1.json",
+  "batch_id": "country_first_ethiopia_state_forms_20261206_v1",
+  "activity_ids": [],
+  "polity_ids": [
+    "6c370a25-09c3-5897-8516-9aa664abda91"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 5,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 5,
+    "designation_names": 10,
+    "designation_sources": 12,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-johan-cruyff-2026-12-14:v1",
+  "person": {
+    "canonical_name_en": "Johan Cruyff",
+    "display_name_ko": "요한 크루이프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "2a3df3a5-6f18-42c0-8332-3ccaebdf3508",
+    "canonical_name_en": "Federal Republic of Germany",
+    "display_name_ko": "독일연방공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Footballer and captain of the 1974 World Cup runners-up",
+    "role_display_name_ko": "축구 선수·1974 월드컵 준우승 주장",
+    "start_year": 1974,
+    "end_year": 1974,
+    "start_month": 7,
+    "end_month": 7,
+    "start_day": 7,
+    "end_day": 7,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Johan Cruyff (1947–2016) led the Netherlands to the 1974 World Cup final on 7 July, losing to West Germany. The Federal Republic of Germany denotes the host polity in 1974, not Cruyff's nationality. This final is a representative event, not a claim of winning the tournament or a complete career chronology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UEFA — Johan Cruyff dies aged 68",
+      "canonical_url": "https://www.uefa.com/news/0253-0d80edf8ac4c-176533eac1a4-1000--johan-cruyff-dies-aged-68/",
+      "citation_text": "Life dates and Netherlands' 1974 final appearance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIFA — The Finals that made history",
+      "canonical_url": "https://inside.fifa.com/tournaments/mens/worldcup/qatar2022/news/the-finals-that-made-history",
+      "citation_text": "7 July 1974 final and West Germany's victory against Cruyff-led Netherlands."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "요한 크루이프",
+      "url": "https://namu.wiki/w/%EC%9A%94%ED%95%9C%20%ED%81%AC%EB%A3%A8%EC%9D%B4%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity verified via live catalog; event venue, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 06. Individual historical identity and representative achievement reviewed.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons: English/Korean variants and birth names screened; no matching identities.",
+    "domain_basis": "Existing canonical culture classification for sports (Muhammad Ali boxer and Jigoro Kano); no new taxonomy.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%9A%94%ED%95%9C%20%ED%81%AC%EB%A3%A8%EC%9D%B4%ED%94%84",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}
