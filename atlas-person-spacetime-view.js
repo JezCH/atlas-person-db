@@ -1422,28 +1422,32 @@
 
   // Caption annotations may move along their own visible Activity interval,
   // never the rail, Person's historical anchor, or region boundary.
-  function fitPolityCaption(item, occupied, bounds, labelEngine) {
+  function fitPolityCaption(item, occupied, bounds, labelEngine, borrow = false, targetY = null) {
     const original = item.rect;
     if (!item.placement) return original;
     const p = item.placement;
     const width = original.right - original.left;
     const half = (original.bottom-original.top)/2;
-    const left = Math.max(p.bandLeft + 2, bounds?.left ?? 0);
-    const right = Math.min(p.bandRight - 2, bounds?.right ?? p.bandRight);
+    // Borrow annotation space only after all home-band options are tried.
+    const extension = borrow && bounds ? width + 4 : 0;
+    const left = Math.max(p.bandLeft + 2 - extension, bounds?.left ?? 0);
+    const right = Math.min(p.bandRight - 2 + extension, bounds?.right ?? p.bandRight);
     const low = Math.max(p.visibleTop, (bounds?.top ?? p.visibleTop) + half);
     const high = Math.min(p.visibleBottom, (bounds?.bottom ?? p.visibleBottom) - half);
     if (low > high || width > right-left) return null;
-    const mid = (p.visibleTop+p.visibleBottom)/2;
+    const mid = targetY ?? (p.visibleTop+p.visibleBottom)/2;
     const clamp = y => Math.max(low,Math.min(high,y));
     // Search exact available gaps, not only a midpoint on one fixed side.
-    const ys = [...new Set([clamp(mid),low,high,...occupied.flatMap(r=>[clamp(r.top-half-3),clamp(r.bottom+half+3)])])].sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)||a-b);
+    const relevant = occupied.filter(r=>r.right+3>left && r.left-3<right && r.bottom+half+3>=low && r.top-half-3<=high);
+    const occupiedRects = relevant.map(rect=>({rect}));
+    const ys = [...new Set([clamp(mid),low,high,...relevant.flatMap(r=>[clamp(r.top-half-3),clamp(r.bottom+half+3)])])].sort((a,b)=>Math.abs(a-mid)-Math.abs(b-mid)||a-b);
     for (const y of ys) {
       const label = {anchor_y:y,height:half*2,width};
       const zones = [{left:Math.max(left,p.railX+4),right},{left,right:Math.min(right,p.railX-4)}];
       if (p.preferredSide === "left") zones.reverse();
       for (const zone of zones) {
         if (zone.right-zone.left<width) continue;
-        const intervals = labelEngine.freeIntervals(label,occupied.map(rect=>({rect})),zone,3);
+        const intervals = labelEngine.freeIntervals(label,occupiedRects,zone,3);
         if (!intervals.length) continue;
         const x = intervals.map(i=>p.railX<zone.left?i.left:i.right-width).sort((a,b)=>Math.abs(a+width/2-p.railX)-Math.abs(b+width/2-p.railX))[0];
         const rect = {left:x,right:x+width,top:y-half,bottom:y+half};
@@ -1461,19 +1465,71 @@
       left:viewportRect.visible_left, right:viewportRect.visible_left + viewportRect.visible_width,
       top:viewportRect.visible_top, bottom:viewportRect.visible_top + viewportRect.visible_height
     } : null;
-    // Deterministic priority: active Activity, selected Person, then ordinary
-    // context. One caption per canonical polity in the current viewport.
-    const ordered = [...candidates].sort((a,b) => a.priority-b.priority || a.rect.top-b.rect.top || a.rect.left-b.rect.left || String(a.activityId).localeCompare(String(b.activityId)));
-    for (const item of ordered) {
-      const rect = fitPolityCaption(item,occupied,bounds,labelEngine);
-      if (!rect || !Object.values(rect).every(Number.isFinite) || rect.right <= rect.left || rect.bottom <= rect.top) continue;
-      if (bounds && (rect.left < bounds.left || rect.right > bounds.right || rect.top < bounds.top || rect.bottom > bounds.bottom)) continue;
-      const key = item.polityKey;
-      if (!key || displayedPolities.has(key)) continue;
-      if (occupied.some((other) => labelEngine.rectanglesOverlap(rect, other, 3))) continue;
-      accepted.push({...item,rect});
-      occupied.push(rect);
-      displayedPolities.add(key);
+    // Repeated appearances give a polity alternative anchors, not priority
+    // over other identities. Reserve scarce home positions first.
+    const polityCandidates = new Map();
+    const order = (a,b)=>a.priority-b.priority || a.rect.top-b.rect.top || a.rect.left-b.rect.left || String(a.activityId).localeCompare(String(b.activityId));
+    const validRect = rect=>rect && Object.values(rect).every(Number.isFinite) && rect.right>rect.left && rect.bottom>rect.top
+      && (!bounds || (rect.left>=bounds.left && rect.right<=bounds.right && rect.top>=bounds.top && rect.bottom<=bounds.bottom));
+    const available = (item, used, borrow, targetY=null)=> {
+      const rect = fitPolityCaption(item,used,bounds,labelEngine,borrow,targetY);
+      return validRect(rect) && !used.some(other=>labelEngine.rectanglesOverlap(rect,other,3)) ? rect : null;
+    };
+    for (const item of candidates) {
+      if (!item.polityKey) continue;
+      if (!polityCandidates.has(item.polityKey)) polityCandidates.set(item.polityKey,[]);
+      polityCandidates.get(item.polityKey).push(item);
+    }
+    const ranked = [...polityCandidates.entries()].map(([key,items])=>{
+      items.sort(order);
+      const possible = items.filter(item=>available(item,personRects,false));
+      const anchorCount = new Set(possible.map(item=>item.placement ? JSON.stringify([item.placement.railX,item.placement.visibleTop,item.placement.visibleBottom]) : JSON.stringify(item.rect))).size;
+      const flex = (possible.length?possible:items).reduce((min,item)=>Math.min(min,item.placement ? Math.max(0,item.placement.visibleBottom-item.placement.visibleTop)*Math.max(0,item.placement.bandRight-item.placement.bandLeft) : 0),Infinity);
+      return {key,items,possible,anchorCount,flex,priority:items[0].priority};
+    }).sort((a,b)=>a.priority-b.priority || a.anchorCount-b.anchorCount || a.flex-b.flex || order(a.items[0],b.items[0]) || a.key.localeCompare(b.key));
+    for (const borrow of [false,true]) {
+      for (const group of ranked) {
+        if (displayedPolities.has(group.key)) continue;
+        for (const item of borrow ? group.items : group.possible) {
+          const rect = available(item,occupied,borrow);
+          if (!rect) continue;
+          accepted.push({...item,rect});
+          occupied.push(rect);
+          displayedPolities.add(group.key);
+          break;
+        }
+      }
+    }
+    // Bounded local repair: when a missing polity could fit if one already
+    // placed ordinary caption moved, try both ends of the actual Activity
+    // interval. Never remove a displayed identity to add another one.
+    for (const group of ranked) {
+      if (displayedPolities.has(group.key)) continue;
+      let recovered = false;
+      for (const item of group.items.slice(0,8)) {
+        const p = item.placement;
+        if (!p) continue;
+        const width = item.rect.right-item.rect.left;
+        const nearby = accepted.map((a,i)=>({a,i})).filter(({a})=>a.priority>=2 && a.placement
+          && a.rect.right>=p.bandLeft-width-4 && a.rect.left<=p.bandRight+width+4
+          && a.rect.bottom>=p.visibleTop-13 && a.rect.top<=p.visibleBottom+13).slice(0,6);
+        for (const {a,i} of nearby) {
+          const others = [...personRects,...accepted.filter((_,j)=>i!==j).map(x=>x.rect)];
+          for (const targetY of [p.visibleTop,p.visibleBottom]) {
+            const rect = available(item,others,true,targetY);
+            if (!rect) continue;
+            const moved = available(a,[...others,rect],false) || available(a,[...others,rect],true);
+            if (!moved) continue;
+            accepted[i] = {...a,rect:moved};
+            accepted.push({...item,rect});
+            displayedPolities.add(group.key);
+            recovered = true;
+            break;
+          }
+          if (recovered) break;
+        }
+        if (recovered) break;
+      }
     }
     return accepted;
   }
@@ -1495,13 +1551,13 @@
       );
       // Use the full home band on either side of the true rail. Text must
       // fit fully; no fabricated polity identity or arbitrary geography.
-      if (!geometry || !Number.isFinite(y) || naturalWidth > geometry.band_right - geometry.band_left - 4) return [];
+      if (!geometry || !Number.isFinite(y) || (viewportRect && naturalWidth > viewportRect.visible_width)) return [];
       const left = geometry.label_left;
       const rect = { left, right:left + naturalWidth, top:y - 10, bottom:y + 10 };
       const bandCode = text(geometry.band_code) || text(segment.subregion_code) || text(segment.macroregion_code);
       const placement = {bandLeft:geometry.band_left,bandRight:geometry.band_right,railX:geometry.rail_x,preferredSide:geometry.label_side,visibleTop,visibleBottom};
       const meanwhileActive = meanwhileOrdinal != null && segment.start_ordinal <= meanwhileOrdinal && meanwhileOrdinal <= segment.end_ordinal;
-      const render = (r) => `<i class="spacetime-polity-connector" aria-hidden="true" style="left:${Math.min(geometry.rail_x,r.left>geometry.rail_x?r.left:r.right)}px;top:${(r.top+r.bottom)/2}px;width:${Math.abs(geometry.rail_x-(r.left>geometry.rail_x?r.left:r.right))}px"></i><button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" data-spacetime-polity-key="${escapeHtml(key)}" style="left:${r.left}px;top:${(r.top+r.bottom)/2}px;width:${r.right-r.left}px;opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
+      const render = (r) => `<i class="spacetime-polity-connector" aria-hidden="true" style="left:${Math.min(geometry.rail_x,r.left>geometry.rail_x?r.left:r.right)}px;top:${(r.top+r.bottom)/2}px;width:${Math.abs(geometry.rail_x-(r.left>geometry.rail_x?r.left:r.right))}px"></i><button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" data-spacetime-polity-key="${escapeHtml(key)}" data-spacetime-polity-borrowed="${r.left<geometry.band_left || r.right>geometry.band_right ? "true" : "false"}" style="left:${r.left}px;top:${(r.top+r.bottom)/2}px;width:${r.right-r.left}px;opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
       return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, placement, render }];
     });
     const captions = selectActivityCaptions(candidates, labelPack.placed.map((label) => label.rect), viewportRect, labelEngine);

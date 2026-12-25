@@ -269,7 +269,7 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.equal(groups[1].activities.size,3);
   assert.equal(groups.filter(g=>!g.shown).length,1);
   const make=(key,left)=>({polityKey:key,activityId:key+left,personId:"a",priority:2,rect:{left,right:left+20,top:0,bottom:20}});
-  assert.deepEqual(api.selectActivityCaptions([make("p1",0),make("p1",30),make("p2",60)],[],null,engine).map(x=>x.polityKey),["p1","p2"]);
+  assert.deepEqual(api.selectActivityCaptions([make("p1",0),make("p1",30),make("p2",60)],[],null,engine).map(x=>x.polityKey).sort(),["p1","p2"]);
  });
 
  test("Polity caption tries unused space on the actual Activity span before deferring", () => {
@@ -282,4 +282,25 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.ok(result[0].rect.right<=56&&result[0].rect.top>=10&&result[0].rect.bottom<=90);
   const blocked=select([item],[{left:0,right:120,top:0,bottom:100}],{visible_left:0,visible_top:0,visible_width:120,visible_height:100},engine);
   assert.equal(blocked.length,0);
+ });
+
+ test("Constrained distinct polity takes priority over duplicate alternative anchors", () => {
+  const begin=view.indexOf("  function fitPolityCaption("),end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const select=new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const row=(key,id,left,top)=>({polityKey:key,activityId:id,priority:2,rect:{left,right:left+40,top,bottom:top+20}});
+  const rows=[row("repeat","a1",10,10),row("repeat","a2",80,40),row("unique","b1",10,10)];
+  assert.deepEqual(select(rows,[],{visible_left:0,visible_top:0,visible_width:160,visible_height:100},engine).map(x=>x.activityId),["b1","a2"]);
+ });
+ test("Long polity caption can recover nearby annotation space without displacing an identity", () => {
+  const begin=view.indexOf("  function fitPolityCaption("),end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const select=new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const long={polityKey:"long",activityId:"a",priority:2,rect:{left:55,right:145,top:40,bottom:60},placement:{bandLeft:0,bandRight:80,railX:45,preferredSide:"right",visibleTop:30,visibleBottom:70}};
+  const home={polityKey:"home",activityId:"b",priority:2,rect:{left:90,right:140,top:40,bottom:60},placement:{bandLeft:80,bandRight:160,railX:85,preferredSide:"right",visibleTop:40,visibleBottom:60}};
+  const result=select([long,home],[],{visible_left:0,visible_top:0,visible_width:220,visible_height:100},engine);
+  assert.equal(result.length,2);
+  assert.equal(result[0].polityKey,"home");
+  assert.equal(result[1].polityKey,"long");
+  assert.ok(result[1].rect.right>80);
+  assert.equal(engine.rectanglesOverlap(result[0].rect,result[1].rect,3),false);
+  assert.ok(result[1].rect.top+10>=long.placement.visibleTop&&result[1].rect.top+10<=long.placement.visibleBottom);
  });
