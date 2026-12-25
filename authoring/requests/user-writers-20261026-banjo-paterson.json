@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:banjo-paterson:representative:v1",
+  "person": {
+    "canonical_name_en": "Banjo Paterson",
+    "display_name_ko": "밴조 패터슨",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+    "canonical_name_en": "Australia",
+    "display_name_ko": "호주",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet editing and publishing Old Bush Songs",
+    "role_display_name_ko": "시인·오스트레일리아 민요집 Old Bush Songs 편찬",
+    "start_year": 1905,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1905,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1864–1941. The Australian Dictionary of Biography identifies his researched folk ballad edition Old Bush Songs published in 1905 during Sydney literary/editorial activity. Australia had federated in 1901. This avoids projecting modern Australia onto the 1895 colonial-era Waltzing Matilda composition and does not claim authorship of every folk song."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Australian Dictionary of Biography — Andrew Barton (Banjo) Paterson",
+      "canonical_url": "https://adb.anu.edu.au/biography/paterson-andrew-barton-banjo-7972",
+      "citation_text": "Establishes life dates and 1905 folk ballad edition Old Bush Songs."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Reserve Bank of Australia — A B 'Banjo' Paterson",
+      "canonical_url": "https://www.banknotes.rba.gov.au/australias-banknotes/people-on-the-banknotes/ab-banjo-paterson/",
+      "citation_text": "Official biographical timeline locates 1903–1906 editorship of the Evening News in Sydney."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "밴조 패터슨",
+      "url": "https://namu.wiki/w/%EB%B0%B4%EC%A1%B0%20%ED%8C%A8%ED%84%B0%EC%8A%A8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity b4523cbd-3ac7-4a69-9a7d-8200f770f07e extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2650 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%B0%B4%EC%A1%B0%20%ED%8C%A8%ED%84%B0%EC%8A%A8",
+    "source_review": "Institutional and exact indexed NamuWiki sources reviewed on 2026-12-25. Protected preflight and public readback required; no PHFC or visual acceptance claim."
+  }
+}
