@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:yugoslavia-country-name:2026-12-06:v1",
+  "release_order": 3060,
+  "evidence": {
+    "user_direction": "Country-first #1895",
+    "designation_pr": 3053,
+    "production_apply": 47630343118,
+    "artifact": 15980105268,
+    "baseline_digest": "sha256:60251f1e8c4e2447bd2040f22fae8149239b36cccaa889e889669a0fdd001824",
+    "readback": "Actual #3053 committed: five preserved historical state/name phases including original KSCS and final SFRY; Peter I exact dates and label verified. #3056 actual committed old KSCS deletion, artifact 15980105268 exact Python compare vs 15979481736: all 2837 Activity row objects identical, only old polity catalog UUID removed, 17 reference classes, external refs zero. Public old 404 survivor 200 four Activities. Full current catalog no Yugoslavia/유고슬라비아 name collision. Use neutral country identity name for cross-name tenure fallback; do not split continuous offices, alter historical dates, prior Serbia or independent successors. No geometry change."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "yugoslavia-en",
+      "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+      "locale": "en",
+      "expected_name": "Socialist Federal Republic of Yugoslavia",
+      "replacement_name": "Yugoslavia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "yugoslavia-ko",
+      "polity_id": "e40a7202-2036-4d7a-a31b-e88598743e61",
+      "locale": "ko",
+      "expected_name": "유고슬라비아 사회주의 연방공화국",
+      "replacement_name": "유고슬라비아"
+    }
+  ]
+}

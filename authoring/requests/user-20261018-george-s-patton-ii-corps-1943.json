@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-patton-20261018:ii-corps-1943:v1",
+  "request_id": "authoring:user-selected-patton-20261018:ii-corps-1943:v2",
   "person": {
     "canonical_name_en": "George S. Patton",
     "display_name_ko": "조지 S. 패튼",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
     "canonical_name_en": "United States",
     "display_name_ko": "미국",
     "polity_type": "historical_polity",
@@ -46,10 +47,11 @@
       "citation_text": "Library of Congress establishes Patton as United States II Corps commander in the March 1943 Tunisian campaign."
     },
     {
-      "source_type": "institutional_web",
-      "title": "Library of Congress — George S. Patton timeline",
+      "source_type": "web_bibliographic_reference",
+      "title": "Library of Congress — George S. Patton (1885–1945): Timeline",
       "canonical_url": "https://www.loc.gov/collections/george-s-patton-diaries/articles-and-essays/timeline/",
-      "citation_text": "Official personal papers timeline separately records the North African II Corps command and the Seventh Army Sicilian campaign."
+      "citation_text": "Library of Congress chronology: 1916 Pershing's Punitive Expedition; 1918–1921 304th Tank Brigade; 1938–1940 Third Cavalry; 1940–1941 Second Armored Brigade; 1941–1942 Second Armored Division; 1942 I Armored Corps; 1942–1943 Western Task Force/II Corps; 1943 resuming I Armored Corps; 1943–1944 Seventh Army; 1944–1945 Third Army; 1945 Fifteenth Army.",
+      "locator": "Official personal papers timeline separately records the North African II Corps command and the Seventh Army Sicilian campaign."
     }
   ],
   "external_references": {
@@ -61,7 +63,12 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Person-specific US military unit/office is not a sovereign Polity. Reuse existing US historical Polity on exact live Production preflight after 402 quota pause, no invented unit-as-Polity, German occupation state or personal place-function UUID. Distinguish father George Smith Patton (1856–1927), Patton IV, and fictional alternate-history derivative."
+    "state": "existing_polity",
+    "evidence": "Current Production polity query verified United States 7d09bc56-1ea0-515e-a3e7-9863361b6f15; existing approved context United States preserved. No new polity identity or spatial coordinates."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-patton-20261018:ii-corps-1943:v1",
+    "production_screen": "2026-12-21 English/Korean and short-form name search of current Production identity projection shows no same-person match; verified current polity IDs. Original historical activity, domain, NamuWiki and sources preserved.",
+    "apply_gate": "Explicit user-requested recovery only; protected preflight and item-isolated Apply required, no duplicate creation. For Patton LOC bibliography reuse one exact assertion and activity-specific locator. No PHFC completion claim."
   }
 }

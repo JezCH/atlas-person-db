@@ -14,10 +14,11 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "United States of America",
+    "canonical_name_en": "United States",
     "display_name_ko": "미국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
   },
   "activity": {
     "relation_type": "active_in",
@@ -56,17 +57,21 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "NEEDS_PREFLIGHT. Source-reviewed historical location/context only; exact canonical Person/alias/Polity/Activity/Place state is unknown. No live requests permitted during quota suspension. Reuse exact existing identities; no invented UUIDs, coordinates or surrogate cultural Polities."
+    "evidence": "Existing historical polity binding; protected preflight must verify canonical Person/alias/Activity/Place state. No new coordinates or polity."
   },
   "review_context": {
-    "task": "#2545 approved 62, remaining 30 after #2543/#2544/#2546",
-    "registration_state": "NEEDS_PREFLIGHT",
-    "draft_only": true,
-    "production_screen": "NOT_PERFORMED_USER_PROHIBITED",
+    "task": "#2545 approved 62; reaffirmed by user 2026-11-29 (12 artists)",
+    "registration_state": "AUTHORIZED_GOVERNED_APPLY_PENDING_PROTECTED_PREFLIGHT",
+    "draft_only": false,
+    "production_screen": "PUBLIC_IDENTITY_NO_NAME_MATCH_20261129; protected preflight mandatory",
     "identity_review": "Historical artist, not his R. Mutt signature as another Person; Rrose Sélavy is his artistic persona.",
     "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
     "namuwiki_evidence_url": "https://namu.moe/w/%EB%A7%88%EB%A5%B4%EC%85%80%20%EB%92%A4%EC%83%B9",
     "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
-    "apply_gate": "DRAFT / DO NOT MERGE OR APPLY. Fresh semantic duplicate and exact historical Polity preflight required; source review is not proof of DB absence. No PHFC /36 factual coverage score claimed."
+    "apply_gate": "Explicitly user-approved governed normal Authoring main-push apply. Fresh protected per-item preflight must return READY before writing; ALREADY_PRESENT is readback only, BLOCKED stays blocked. Immutable request ID and historical payload preserved. No auto-continuation allowlist change.",
+    "source_draft_pr": 2549,
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-11-29"
   }
 }

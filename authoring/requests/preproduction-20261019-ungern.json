@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:preproduction-20261019:ungern:representative:v1",
+  "request_id": "authoring:preproduction-20261019:ungern:representative:v2",
   "person": {
     "canonical_name_en": "Roman von Ungern-Sternberg",
     "display_name_ko": "로만 폰 운게른슈테른베르크",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "e38caeba-048a-47f7-9813-5c829f2afef5",
     "canonical_name_en": "Bogd Khanate of Mongolia",
     "display_name_ko": "복드 칸국",
     "polity_type": "historical_polity",
@@ -55,15 +56,17 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Bogd Khanate of Mongolia UUID e38caeba-048a-47f7-9813-5c829f2afef5; historical context of prior Bogd Khanate of Mongolia is preserved, no new polity or coordinate."
   },
   "review_context": {
     "registration_state": "NEEDS_PREFLIGHT",
-    "production_access": false,
-    "source_review_only": true,
+    "production_access": true,
+    "source_review_only": false,
     "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EB%A1%9C%EB%A7%8C%20%ED%8F%B0%20%EC%9A%B4%EA%B2%8C%EB%A5%B8%EC%8A%88%ED%85%8C%EB%A5%B8%EB%B2%A0%EB%A5%B4%ED%81%AC",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim."
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:ungern:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
   }
 }

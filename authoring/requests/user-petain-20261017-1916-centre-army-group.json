@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-petain-20261017:1916-centre-army-group:v1",
+  "request_id": "authoring:user-selected-petain-20261017:1916-centre-army-group:v2",
   "person": {
     "canonical_name_en": "Philippe Pétain",
     "display_name_ko": "필리프 페탱",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
     "canonical_name_en": "French Republic",
     "display_name_ko": "프랑스 공화국",
     "polity_type": "historical_polity",
@@ -61,13 +62,17 @@
   "external_references": {
     "namuwiki": {
       "status": "linked",
-      "checked_at": "2026-10-17",
+      "checked_at": "2026-12-03",
       "document_title": "필리프 페탱",
       "url": "https://namu.wiki/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1"
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed historical France context only. Bounded exact Production Person and France/French Republic Polity identity preflight, and Vichy regime Context linkage, are blocked by Vercel Hobby HTTP 402. Existing France umbrella historical UUID 1eaa48b6-dc60-49d6-91c4-49db556f4ddf / juridically continuous French Republic UUID b138f5e4-ff83-40f6-bdb1-83b08c0256cb sourced by Production-verified P2-01F; no invented PlaceFunction/coordinates, no artificial new sovereign Vichy."
+    "state": "existing_polity",
+    "evidence": "Current live exact polity UUID b138f5e4-ff83-40f6-bdb1-83b08c0256cb programmatically extracted. No new polity or place. Existing governance context boundaries preserved."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-petain-20261017:1916-centre-army-group:v1",
+    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2526. Current live existing Person UUID 46826175-e985-4e8a-ad85-2b01e2fdc088; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim."
   }
 }

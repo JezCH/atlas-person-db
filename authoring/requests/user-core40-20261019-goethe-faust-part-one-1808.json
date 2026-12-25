@@ -17,7 +17,8 @@
     "canonical_name_en": "Duchy of Saxe-Weimar",
     "display_name_ko": "작센바이마르 공국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "e097f478-5caa-4932-b088-096553a962af"
   },
   "activity": {
     "relation_type": "active_in",
@@ -57,5 +58,9 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Source-reviewed historical state/cultural activity association; existing exact canonical Person aliases, Polity identity and PlaceFunction must be checked by Production preflight. Last known Vercel Hobby HTTP 402 prevented fresh live UUID reconciliation; no guessed coordinates, no new surrogate regional state. Existing USER-CORE40 queue candidate reused instead of duplication."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "reconciliation_20261225": "Existing Person adca3072-010b-4dc5-ba2d-40d28b851bff; preserve existing representative domain and reviewed NamuWiki; distinct non-overlapping source-backed activity. Exact existing polity UUID. No new Person/Polity or existing activity rewrite."
   }
 }

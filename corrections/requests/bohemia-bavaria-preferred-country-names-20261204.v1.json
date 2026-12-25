@@ -1,0 +1,48 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:bohemia-bavaria-country-names:2026-12-04:v1",
+  "release_order": 2977,
+  "evidence": {
+    "user_direction": "Country-first normalization and actual removal of resulting unreferenced duplicates.",
+    "relink_pr": 2974,
+    "production_apply": 47313660639,
+    "artifact": 15829078689,
+    "readback": "Bohemia survivor 8 Activities, Duchy 0; Bavaria survivor 3 Activities with prior ducal, electoral, royal period designations and original direct repository Source, redundant Kingdom 0 Activities. Historical 2026-10-11 authenticated audit artifact 11697859340 shows only Activity and Runtime references on the two retiring UUIDs at that checkpoint; current exact zero-external-reference proof still required. All 2835 Activities and 4509 Activity-source links retained.",
+    "dependency": "After guarded duplicate retirement. Existing historical state-form designations are preserved. No modern state or geometry conflation."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bavaria-en",
+      "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+      "locale": "en",
+      "expected_name": "Electorate of Bavaria",
+      "replacement_name": "Bavaria"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bavaria-ko",
+      "polity_id": "aab6a809-8231-4e0b-9214-4eb076975928",
+      "locale": "ko",
+      "expected_name": "바이에른 선제후국",
+      "replacement_name": "바이에른"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bohemia-en",
+      "polity_id": "8ad4036a-5235-4771-a0f6-6dc6d1809eb7",
+      "locale": "en",
+      "expected_name": "Kingdom of Bohemia",
+      "replacement_name": "Bohemia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "bohemia-ko",
+      "polity_id": "8ad4036a-5235-4771-a0f6-6dc6d1809eb7",
+      "locale": "ko",
+      "expected_name": "보헤미아 왕국",
+      "replacement_name": "보헤미아"
+    }
+  ]
+}

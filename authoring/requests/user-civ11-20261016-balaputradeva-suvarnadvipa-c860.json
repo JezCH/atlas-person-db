@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-civ11-20261016:balaputradeva-suvarnadvipa-c860:v1",
+  "request_id": "authoring:user-selected-civ11-20261016:balaputradeva-suvarnadvipa-c860:v2",
   "person": {
     "canonical_name_en": "Balaputradeva",
     "display_name_ko": "발라푸트라데와",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "7db22a38-3fa8-456e-9def-4a94d3acb78c",
     "canonical_name_en": "Srivijaya",
     "display_name_ko": "스리위자야",
     "polity_type": "historical_polity",
@@ -54,7 +55,12 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed Srivijaya temporal context and Person Activity. Canonical live Polity/Place/PolityPlaceFunction identities cannot be verified while Production returns HTTP 402; no invented place UUID or coordinates. Exact identity/alias/semantic duplicate preflight is mandatory before any write."
+    "state": "existing_polity",
+    "evidence": "Current Production polity query verified Srivijaya 7db22a38-3fa8-456e-9def-4a94d3acb78c; existing approved context Srivijaya preserved. No new polity identity or spatial coordinates."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-civ11-20261016:balaputradeva-suvarnadvipa-c860:v1",
+    "production_screen": "2026-12-21 English/Korean and short-form name search of current Production identity projection shows no same-person match; verified current polity IDs. Original historical activity, domain, NamuWiki and sources preserved.",
+    "apply_gate": "Explicit user-requested recovery only; protected preflight and item-isolated Apply required, no duplicate creation. For Patton LOC bibliography reuse one exact assertion and activity-specific locator. No PHFC completion claim."
   }
 }

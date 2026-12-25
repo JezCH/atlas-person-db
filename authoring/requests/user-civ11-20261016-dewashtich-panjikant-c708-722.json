@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-civ11-20261016:dewashtich-panjikant-c708-722:v1",
+  "request_id": "authoring:user-selected-civ11-20261016:dewashtich-panjikant-c708-722:v2",
   "person": {
     "canonical_name_en": "Dewashtich",
     "display_name_ko": "데와슈티치",
@@ -44,6 +44,12 @@
       "title": "Encyclopaedia Iranica — DĒWĀŠTĪČ",
       "canonical_url": "https://www.iranicaonline.org/articles/dewastic/",
       "citation_text": "Individual historical ruler of Panjikant, ca.706?–722; archives include 14th year ruling Panč and distinguish his claimed Samarkand throne from effective power."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian Institution — The (Re)discovery of the Sogdians",
+      "canonical_url": "https://sogdians.si.edu/the-rediscovery-of-the-sogdians/",
+      "citation_text": "Identifies Devashtich as the last ruler of Panjikent, approximately 708–722, west of Samarkand; distinguishes his claimed wider Sogdian rule from his own local polity."
     }
   ],
   "external_references": {
@@ -55,6 +61,11 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Source-reviewed Principality of Panjikant temporal context and Person Activity. Canonical live Polity/Place/PolityPlaceFunction identities cannot be verified while Production returns HTTP 402; no invented place UUID or coordinates. Exact identity/alias/semantic duplicate preflight is mandatory before any write."
+    "evidence": "Encyclopaedia Iranica and Smithsonian independently establish Panjikant as the local political center distinct from Samarkand. Current live queries Panjikant/Panjikent/Penjikent and Korean variants show no exact identity. No verified Place UUID; explicit spatial HOLD. Do not merge with Sogdian Samarkand solely on claimed title."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-civ11-20261016:dewashtich-panjikant-c708-722:v1",
+    "production_screen": "2026-12-21 live identity name/alias screen no match; current canonical polity name/alias screen completed.",
+    "apply_gate": "User-requested recovery of these two explicitly selected historical people only. Original historical activities and NamuWiki retained; current polity continuity principle applied to the 1809 unified polity. Protected preflight and readback required. No PHFC completion claim."
   }
 }

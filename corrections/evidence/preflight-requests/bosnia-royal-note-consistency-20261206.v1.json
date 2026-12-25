@@ -1,0 +1,30 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3073,
+  "head_sha": "4c5f7a51ace56b25713742ff2886b5070cb509b0",
+  "plan_path": "corrections/plans/bosnia-royal-note-consistency-20261206.v1.json",
+  "batch_id": "country_first_bosnia_royal_notes_20261206_v1",
+  "activity_ids": [
+    "416151a4-ce9f-4ae9-9993-2207cc30a861"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

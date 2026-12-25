@@ -12,7 +12,7 @@ test("UI V5 loads Chronicle Detail after the global shell and Person Register", 
   assert.ok(foundation >= 0 && register > foundation);
   assert.ok(detail > register, "Chronicle Detail must override the older detail/table presentation layers");
   assert.match(html, /atlas-person-chronicle-detail\.css\?v=20261008-detail-lux2-chronicle-v1/);
-  assert.match(html, /atlas-person-main\.js\?v=20261003-ui-v5-detail-v1/);
+  assert.match(html, /atlas-person-main\.js\?v=20261119-person-deeplink-domain-v2/);
 });
 
 test("DETAIL-M1 binds Chronicle material to the shared monumental token scale", () => {
@@ -46,7 +46,9 @@ test("DETAIL-M3 uses one shared inscription type for historical identity heading
   assert.match(css, /\.person-chronicle-identity h2 \{[\s\S]*?font-family: var\(--atlas-font-inscription\);/);
   assert.match(css, /\.person-name-register b \{[\s\S]*?font-family: var\(--atlas-font-inscription\);/);
   assert.match(css, /\.person-chronicle-activity header h4 \{[\s\S]*?font-family: var\(--atlas-font-inscription\);/);
-  assert.equal((css.match(/font-family: var\(--atlas-font-inscription\);/g) || []).length, 3);
+  // Editorial sections now share the existing historical inscription face.
+  assert.match(css, /#personMainDetail \.person-chronicle-section > h3,\s*#personMainDetail \.person-chronicle-section \.person-detail-section-head > h3 \{[^}]*font-family: var\(--atlas-font-inscription\);/);
+  assert.equal((css.match(/font-family: var\(--atlas-font-inscription\);/g) || []).length, 4);
   assert.doesNotMatch(css, /font-family: var\(--atlas-font-display,/);
   assert.doesNotMatch(css, /font-family: var\(--atlas-font-display\)/);
 });
@@ -132,11 +134,11 @@ test("DETAIL-M4 preserves the Chronicle disclosure while making evidence metadat
     "person-evidence-facts strong",
     "person-evidence-boundary-meta b"
   ]) assert.ok(evidence.includes(selector),selector);
-  assert.match(evidence,/font-size:\s*9px/);
-  assert.match(evidence,/font-size:\s*10px/);
+  assert.match(evidence,/font-size:\s*10\.5px/);
+  assert.match(evidence,/font-size:\s*12px/);
   assert.match(evidence,/color:\s*var\(--atlas-text-secondary\)/);
   assert.match(evidence,/color:\s*var\(--atlas-text\)/);
-  assert.match(css,/\.person-chronicle-section \.person-source-item small\s*\{\s*color: var\(--atlas-text-secondary\);\s*font-size: 9px;/);
+  assert.match(css,/\.person-chronicle-section \.person-source-item small\s*\{\s*color: var\(--atlas-text-secondary\);\s*font-size: 10\.5px;/);
   assert.match(evidence,/\.person-chronicle-activity \.person-evidence-inspector \{/);
   assert.match(evidence,/\.person-chronicle-activity \.person-evidence-boundaries/);
 });

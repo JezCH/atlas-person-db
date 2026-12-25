@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-sutan-sjahrir-20261203:v1",
+  "person": {
+    "canonical_name_en": "Sutan Sjahrir",
+    "display_name_ko": "수탄 샤리르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-03",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of Indonesia",
+    "display_name_ko": "인도네시아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "2682c74a-3404-42be-93ae-9bcc5875a3b0"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "총리",
+    "start_year": 1945,
+    "start_month": 11,
+    "start_day": 14,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1947,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Sutan Sjahrir (1909–1966), also Sutan Syahrir and Soetan Sjahrir, was Indonesia's first prime minister and an important diplomat during the war of independence. His three successive cabinets began on 14 November 1945. The official cabinet III page gives 27 June 1947 while the consolidated cabinet roster gives 3 July 1947. Year precision for the end avoids conflating resignation and administrative cabinet handover. This is the consecutive premiership in the existing Republic of Indonesia, not the later federal polity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cabinet Secretariat of Indonesia — Kabinet Sjahrir I",
+      "canonical_url": "https://setkab.go.id/kabinet-sjahrir-i/",
+      "citation_text": "Official first cabinet interval beginning 14 November 1945."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cabinet Secretariat of Indonesia — Kabinet Sjahrir II",
+      "canonical_url": "https://setkab.go.id/kabinet-sjahrir-ii/",
+      "citation_text": "Official second cabinet interval 12 March–2 October 1946."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cabinet Secretariat of Indonesia — Kabinet Sjahrir III",
+      "canonical_url": "https://setkab.go.id/kabinet-sjahrir-iii/",
+      "citation_text": "Official third cabinet page ending 27 June 1947, distinguished from consolidated cabinet roster ending 3 July."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Islam Museum — Sutan Sjahrir",
+      "canonical_url": "https://www.islam.museum/en/person/sutan-sjahrir/",
+      "citation_text": "Independent biographical synthesis: first prime minister 1945–1947, diplomacy, death 1966."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "수탄 샤리르",
+      "url": "https://namu.wiki/w/%EC%88%98%ED%83%84%20%EC%83%A4%EB%A6%AC%EB%A5%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing live polity reused; no new geometry."
+  },
+  "review_context": {
+    "task": "User-authorized continued strict HOI4 roster gap review. Sukarno and Hatta already registered, but Sjahrir's first premiership, anti-occupation resistance and independence diplomacy are independent and institutionally distinct.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Targeted English and Korean Person searches; no matching Person. Existing polity catalog and relevant peer activities reviewed.",
+    "namuwiki_evidence_method": "Exact indexed historical Person page",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%88%98%ED%83%84%20%EC%83%A4%EB%A6%AC%EB%A5%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-03"
+  }
+}

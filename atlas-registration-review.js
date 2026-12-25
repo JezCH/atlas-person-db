@@ -3,10 +3,10 @@
 
   const dataStore=window.ATLAS_CLIENT_DATA_STORE;
   const QUEUE_REVIEW_LABELS=Object.freeze({
-    PENDING:"검토 대기",IN_REVIEW:"검토 중",APPROVED:"승인됨",
+    PENDING:"검토 대기",WAITLIST_USER_SELECTED:"선정·등록 대기 (미승인)",IN_REVIEW:"검토 중",APPROVED:"승인됨",
     HOLD:"보류",REJECTED:"반려",DUPLICATE_EXISTING:"기등록 인물과 중복"
   });
-  const QUEUE_ORIGIN_LABELS=Object.freeze({ reviewed_intake:"검토를 거쳐 접수" });
+  const QUEUE_ORIGIN_LABELS=Object.freeze({ reviewed_intake:"검토를 거쳐 접수","admin-waitlist-intake":"관리자 대기열 접수" });
   function queueDomainLabel(value) {
     const code=String(value ?? "").trim();
     return !code ? "미분류" : (window.ATLAS_PERSON_DOMAIN_REGISTRY?.LABELS?.[code] || "분야 확인 필요");
@@ -25,29 +25,16 @@
   }
 
   const QUEUE_URL="/api/atlas-read?__atlas_read_surface=registration-queue";
-  const SIGNAL_URL="/api/atlas-read?__atlas_read_surface=youtube-person-signals";
   const REFRESH_INTERVAL_MS=10000;
-  const LIVING_URL="/api/atlas-read?__atlas_read_surface=youtube-person-living";
+  // Poll the small registration queue frequently, not the full Person roster.
+  const PERSON_ROSTER_REFRESH_INTERVAL_MS=120000;
   let activeRoot=null;
   let refreshTimer=null;
   let requestSerial=0;
-  let minChannels=3;
-  let excludeLiving=false;
-  const livingEvidence=new Map();
-  let livingEvidenceUnavailableUntil=0;
+  let lastForcedPersonsAt=0;
+  let focusListenerRegistered=false;
   let queueRows=[];
-  let signalRows=[];
-  let lastSignalPayload=null;
-
-  function candidateStatusBadge(row) {
-    if(row?.source_id_union_verified===true)
-      return '<span class="registration-review-signal-identity" data-status="verified">원본 채널 ID 통합 검증</span>';
-    if(row?.identity_state==="short_name_identity_review")return '<span class="registration-review-signal-identity" data-status="ambiguous">이름·동명이인 확인 필요</span>';
-    if(row?.identity_state==="alias_union_needs_original_ids")return '<span class="registration-review-signal-identity" data-status="ambiguous">별칭 중복 · 원본 ID 재집계 필요</span>';
-    if(row?.identity_state==="registered_homonym_review")return '<span class="registration-review-signal-identity" data-status="ambiguous">동명이인 · 등록여부 검토</span>';
-    return '<span class="registration-review-signal-identity" data-status="unmatched">미등록 후보 · 검토 필요</span>';
-  }
-
+  let quotaSuspended=false;
   function escapeHtml(value) {
     return String(value ?? "")
       .replaceAll("&","&amp;")
@@ -72,6 +59,11 @@
     const response=await fetch(url,{ method:"GET",credentials:"same-origin",cache:"no-store",headers:{ accept:"application/json" } });
     let payload=null;
     try { payload=await response.json(); } catch {}
+    if (response.status===402) {
+      const error=new Error("ATLAS_QUOTA_402");
+      error.status=402;
+      throw error;
+    }
     if (!response.ok || payload?.ok !== true) throw new Error(payload?.code || payload?.error || `HTTP ${response.status}`);
     return payload;
   }
@@ -122,8 +114,15 @@
           row?.review_state,queueReviewStateLabel(row?.review_state),row?.origin,queueOriginLabel(row?.origin),row?.candidate_id
         ].some((value)=>String(value || "").toLocaleLowerCase("ko").includes(needle)))
       : queueRows;
+    const resultCount=activeRoot?.querySelector("#registrationQueueMatchCount");
+    const resultLabel=needle
+      ? `검색 결과 ${rows.length.toLocaleString("ko-KR")}건 · 전체 ${queueRows.length.toLocaleString("ko-KR")}건`
+      : `등록대기열 ${rows.length.toLocaleString("ko-KR")}건`;
+    // Do not repeat live-region announcements on unchanged ten-second refreshes.
+    if (resultCount && resultCount.textContent !== resultLabel) resultCount.textContent=resultLabel;
     if (!rows.length) {
-      body.innerHTML='<tr><td colspan="6" class="registration-review-empty">표시할 등록대기 후보가 없습니다.</td></tr>';
+      const emptyText=needle ? "검색 조건과 일치하는 등록대기 후보가 없습니다." : "현재 등록대기 후보가 없습니다.";
+      body.innerHTML=`<tr><td colspan="6" class="registration-review-empty">${emptyText}</td></tr>`;
       return;
     }
     body.innerHTML=rows.map((row)=>`<tr>
@@ -136,146 +135,6 @@
     </tr>`).join("");
   }
 
-  function renderSignalThresholds(snapshot,payload) {
-    const host=activeRoot?.querySelector("#youtubeSignalThresholds");
-    if (!host) return;
-    const counts=payload?.threshold_counts || {};
-    host.innerHTML=[3,5,10,15,20].map((threshold)=>{
-      const count=counts[String(threshold)] ?? counts[`>=${threshold}`] ?? null;
-      return `<button type="button" data-min-channels="${threshold}" class="${threshold===minChannels ? "is-active" : ""}">${threshold}+ 채널${count == null ? "" : ` · ${number(count)}개 후보`}</button>`;
-    }).join("");
-  }
-
-  function signalQuery(limit,offset=0) {
-    return SIGNAL_URL+"&mode=discovery"+"&min_channels="+encodeURIComponent(minChannels)+"&limit="+limit+"&offset="+offset;
-  }
-
-  function isVerifiedLiving(name) {
-    // Shared browser/server reviewed evidence always applies immediately,
-    // including when Wikidata is slow, unavailable or the previous result was unknown.
-    const local=window.ATLAS_REVIEWED_LIVING_PEOPLE?.reviewedLivingStatus?.(name,Date.now());
-    return local?.status==="living_likely" || livingEvidence.get(name)?.status==="living_likely";
-  }
-
-  function excludedByActiveFilters(row) {
-    return Boolean(
-      (excludeLiving && isVerifiedLiving(row.raw_name))
-    );
-  }
-
-  function immediatelyApplyVisibleFilters() {
-    const body=activeRoot?.querySelector("#youtubeSignalBody");
-    if(!body) return;
-    const filtered=signalRows.filter(row=>!excludedByActiveFilters(row));
-    // Remove stale rows before starting any async request. A checked filter
-    // must never display an excluded Person while the provider is pending.
-    if(lastSignalPayload) {
-      renderSignals({...lastSignalPayload,rows:filtered,
-        filtered_checked_count:lastSignalPayload.filtered_checked_count ?? signalRows.length});
-    } else {
-      body.innerHTML='<tr><td colspan="4" class="registration-review-empty">필터 적용 중</td></tr>';
-    }
-  }
-
-  async function ensureLivingEvidence(names) {
-    if(Date.now()<livingEvidenceUnavailableUntil) return true;
-    const missing=[...new Set(names)].filter(name=>
-      name && !window.ATLAS_REVIEWED_LIVING_PEOPLE?.reviewedLivingStatus?.(name,Date.now()) &&
-      (!livingEvidence.has(name)||livingEvidence.get(name).expires_at<=Date.now()));
-    let unavailable=false;
-    for(let index=0;index<missing.length;index+=25) {
-      try {
-        const payload=await getJson(LIVING_URL+"&names="+encodeURIComponent(JSON.stringify(missing.slice(index,index+25))));
-        if(!Array.isArray(payload.rows)) throw new Error("INVALID_LIVING_EVIDENCE_RESPONSE");
-        if(payload.evidence_unavailable===true) unavailable=true;
-        for(const row of payload.rows) {
-          if(typeof row?.name==="string" && ["living_likely","deceased","unknown"].includes(row?.status)) {
-            // An upstream outage must not cache an unverified "unknown" for an
-            // hour and hide future successful checks. Reviewed living records
-            // still exclude immediately, even when the provider is down.
-            if(payload.evidence_unavailable===true && row.status==="unknown") continue;
-            livingEvidence.set(row.name,{status:row.status,expires_at:Date.now()+60*60*1000});
-          }
-        }
-      } catch(error) {
-        unavailable=true;
-        livingEvidenceUnavailableUntil=Date.now()+60000;
-        console.warn("ATLAS living evidence unavailable; leaving unknown people visible",error);
-        break;
-      }
-    }
-    return unavailable;
-  }
-
-  async function collectVisibleSignals(initial) {
-    if(!excludeLiving) return initial;
-    const visible=[];
-    const pageSize=1000;
-    let offset=0;
-    let scanned=0;
-    let evidenceUnavailable=false;
-    let payload=initial;
-    for(let page=0;page<11;page++) {
-      const rows=Array.isArray(payload.rows) ? payload.rows : [];
-      scanned+=rows.length;
-      const candidates=rows.filter(row=>!excludedByActiveFilters(row));
-      for(let i=0;i<candidates.length && visible.length<300;i+=25) {
-        const batch=candidates.slice(i,i+25);
-        if(excludeLiving && await ensureLivingEvidence(batch.map(row=>row.raw_name))) evidenceUnavailable=true;
-        for(const row of batch) {
-          if(excludedByActiveFilters(row)) continue;
-          visible.push(row);
-          if(visible.length===300) break;
-        }
-      }
-      if(visible.length>=300||rows.length<pageSize||offset+rows.length>=Number(initial.stored_count||initial.available_count||0)) break;
-      offset+=rows.length;
-      payload=await getJson(signalQuery(pageSize,offset));
-    }
-    return {...initial,rows:visible,filtered_checked_count:scanned,filter_evidence_unavailable:evidenceUnavailable};
-  }
-
-  function filterRequestLimit() { return excludeLiving ? 1000 : 300; }
-
-  function renderSignals(payload) {
-    lastSignalPayload=payload;
-    signalRows=Array.isArray(payload?.rows) ? payload.rows : [];
-    const snapshot=payload?.snapshot || null;
-    const telemetry=activeRoot?.querySelector("#youtubeSignalTelemetry");
-    const reviewedExcluded=Number(payload?.reviewed_expanded_source_nonperson_excluded_count || 0);
-    const reviewedExcludedLabel=reviewedExcluded>0 ? ` · 확인된 비인물 표기 ${number(reviewedExcluded)}개 제외` : "";
-    if(telemetry) {
-      telemetry.innerHTML=snapshot
-        ? `<strong>누적 ${number(snapshot.channel_count)}개 채널 · ${number(snapshot.video_count)}개 영상</strong><span>Channel ID 중복 제거 · ${escapeHtml(dateTime(snapshot.generated_at))} · ${snapshot.source_state?.additional_title_context_extraction===true ? "제목 문맥 추가 추출 적용(인물 중심성 미확정)" : "구형 제목 앞부분 추출 통계 · 최신 제목 문맥 감사 미반영"} · 다음 ${escapeHtml(snapshot.source_state?.next_batch || "수집 대기")}${reviewedExcludedLabel}</span>`
-        : "<strong>아직 YouTube 수집 데이터가 없습니다.</strong>";
-    }
-    const count=activeRoot?.querySelector("#youtubeSignalVisibleCount");
-    if(count) count.textContent=excludeLiving
-      ? `상위 ${number(payload?.filtered_checked_count ?? signalRows.length)}명 확인 · 조건 일치 ${number(signalRows.length)}명 표시${excludeLiving ? " · 생존 미확인 포함" : ""}${payload?.filter_evidence_unavailable ? " · 생존 조회 실패(제외 불완전)" : ""}`
-      : `전체 ${number(payload?.available_count ?? 0)}개 이름 후보 · 현재 ${number(signalRows.length)}개 표시`;
-    renderSignalThresholds(snapshot,payload);
-    const body=activeRoot?.querySelector("#youtubeSignalBody");
-    if(!body) return;
-    if(!signalRows.length) {
-      body.innerHTML='<tr><td colspan="4" class="registration-review-empty">현재 필터 조건에 맞는 인물이 없습니다.</td></tr>';
-      return;
-    }
-    const maxChannels=Math.max(1,...signalRows.map(row=>Number(row?.distinct_channel_count || 0)));
-    body.innerHTML=signalRows.map(row=>{
-      const channels=Math.max(0,Number(row?.distinct_channel_count || 0));
-      const strength=Math.min(100,(channels/maxChannels)*100);
-      const name=String(row.raw_name||"");
-      const badge=candidateStatusBadge(row);
-      return `<tr class="registration-review-signal-row" style="--signal-strength:${strength.toFixed(2)}%">
-        <td class="registration-review-rank" data-label="순위">${number(row.rank)}</td>
-        <td class="registration-review-name" data-label="인물"><span class="registration-review-signal-raw-name">${escapeHtml(name)}</span>${badge}</td>
-        <td class="registration-review-number" data-label="채널">${row.count_lower_bound?"≥":""}${number(row.distinct_channel_count)}</td>
-        <td class="registration-review-number" data-label="영상">${row.count_lower_bound?"≥":""}${number(row.video_count)}</td>
-        <td class="registration-review-signal-bar" aria-hidden="true"><span></span></td>
-      </tr>`;
-    }).join("");
-  }
-
   function setStatus(message,state="idle") {
     const status=activeRoot?.querySelector("#registrationReviewStatus");
     if (!status) return;
@@ -286,48 +145,41 @@
   async function refresh({ forcePersons=true }={}) {
     const root=activeRoot;
     if (!root?.isConnected) return;
+    if (quotaSuspended) {
+      setStatus("서비스 사용량 제한(HTTP 402)으로 자동 갱신을 중단했습니다. 서비스 복구 후 페이지를 다시 열어주세요.","error");
+      return;
+    }
     const serial=++requestSerial;
     const refreshButton=root.querySelector("#registrationReviewRefresh");
     if (refreshButton) refreshButton.disabled=true;
-    setStatus("최신 등록·YouTube 신호를 불러오는 중","loading");
+    setStatus("등록 현황을 불러오는 중","loading");
+    const now=Date.now();
+    const forceRoster = forcePersons || !lastForcedPersonsAt
+      || now-lastForcedPersonsAt >= PERSON_ROSTER_REFRESH_INTERVAL_MS;
+    if (forceRoster) lastForcedPersonsAt=now;
     try {
       if (!dataStore?.loadPersons) throw new Error("인물 조회 기능을 사용할 수 없습니다");
-      const [persons,queue,signals]=await Promise.all([
-        dataStore.loadPersons({ force:forcePersons }),
-        getJson(QUEUE_URL),
-        getJson(signalQuery(filterRequestLimit()))
+      const [persons,queue]=await Promise.all([
+        dataStore.loadPersons({force:forceRoster}),
+        getJson(QUEUE_URL)
       ]);
       if (serial !== requestSerial || root !== activeRoot) return;
       renderRegistered(persons,queue);
       renderQueue(queue);
-      const filtered=await collectVisibleSignals(signals);
-      if(serial!==requestSerial||root!==activeRoot) return;
-      renderSignals(filtered);
-      setStatus(`DB 최신 스냅샷 조회 · ${new Date().toLocaleTimeString("ko-KR")}`,"ready");
-    } catch (error) {
+      setStatus(`${forceRoster ? "인물·대기열 최신 조회" : "대기열 최신 조회 · 인물 명부 재사용"} · ${new Date().toLocaleTimeString("ko-KR")}`,"ready");
+    } catch(error) {
       if (serial !== requestSerial || root !== activeRoot) return;
+      const quotaFailure=error?.status===402
+        || /(?:ATLAS_SOURCE_HTTP_402|ATLAS_QUOTA_402|HTTP[ _]402)\b/.test(String(error?.message || ""));
+      if (quotaFailure) {
+        quotaSuspended=true;
+        setStatus("서비스 사용량 제한(HTTP 402)으로 자동 갱신을 중단했습니다. 서비스 복구 후 페이지를 다시 열어주세요.","error");
+        return;
+      }
       console.error("ATLAS registration review refresh failed",error);
       setStatus("갱신 실패 · 데이터를 불러오지 못했습니다. 다시 시도해 주세요.","error");
     } finally {
-      if (serial === requestSerial && refreshButton) refreshButton.disabled=false;
-    }
-  }
-
-  async function refreshSignalsOnly() {
-    const root=activeRoot;
-    if (!root?.isConnected) return;
-    const serial=++requestSerial;
-    setStatus("YouTube 신호 조건 갱신 중","loading");
-    try {
-      const signals=await getJson(signalQuery(filterRequestLimit()));
-      if (serial !== requestSerial || root !== activeRoot) return;
-      const filtered=await collectVisibleSignals(signals);
-      if(serial!==requestSerial||root!==activeRoot) return;
-      renderSignals(filtered);
-      setStatus(`DB 최신 스냅샷 조회 · ${new Date().toLocaleTimeString("ko-KR")}`,"ready");
-    } catch (error) {
-      if (serial !== requestSerial || root !== activeRoot) return;
-      setStatus("유튜브 신호 갱신 실패 · 데이터를 불러오지 못했습니다. 다시 시도해 주세요.","error");
+      if (serial===requestSerial && refreshButton) refreshButton.disabled=false;
     }
   }
 
@@ -340,38 +192,11 @@
         </div>
         <div id="registrationRegisteredStats" class="registration-review-stats">${statCard("—","기등록 인물")}${statCard("—","역사적 실존")}${statCard("—","원본 등록 활동")}${statCard("—","비연대표 인물")}${statCard("—","등록대기열","현재 미등록 후보")}</div>
       </section>
-
       <section class="registration-review-section">
-        <div class="registration-review-section-head registration-review-signal-head">
-          <div><small>유튜브 발굴 단서</small><h3>미등록 역사 인물 발굴</h3><p>수집된 모든 배치는 하나의 채널 식별자 기반 누적 데이터로 관리합니다. 각 인물의 채널 수는 중복을 제거한 고유 채널 수입니다. 화면은 10초마다 최신 데이터베이스 집계를 확인합니다. 기등록 인물의 현재 이름·별칭을 대조하여 자동 제외합니다. 동명이인은 검토 대상으로 보류하며 신규 등록 확정이 아닙니다. 생존 제외는 Wikidata의 출생·사망 기록을 참고한 추정치이며 미확인 인물은 유지됩니다. <strong>발굴 신호일 뿐 등록 근거나 역사적 증거가 아닙니다.</strong></p></div>
+        <div class="registration-review-section-head registration-review-queue-head">
+          <div><small>등록 대기열</small><h3>등록대기열</h3></div>
+          <label>검색<input id="registrationQueueSearch" type="search" placeholder="이름 · 분야 · 상태" /><span id="registrationQueueMatchCount" class="registration-review-match-count" role="status" aria-live="polite" aria-atomic="true">결과 불러오는 중</span></label>
         </div>
-        <div class="registration-review-signal-toolbar">
-          <p class="registration-review-mode-info">기등록 인물은 자동 제외됩니다. 동명이인과 미확인 후보는 검토가 필요합니다. 제목에 이름이 언급된 사실만으로 해당 인물 중심 영상이 검증된 것은 아닙니다.</p>
-          <div id="youtubeSignalThresholds" class="registration-review-thresholds" aria-label="최소 채널 수"></div>
-          <div id="youtubeSignalFilters" class="registration-review-signal-filters" aria-label="유튜브 인물 필터">
-            <label><input type="checkbox" id="youtubeExcludeLiving">생존 추정 인물 제외</label>
-          </div>
-          <div class="registration-review-signal-meta">
-            <div id="youtubeSignalTelemetry" class="registration-review-telemetry"><strong>스냅샷 확인 중</strong></div>
-            <span id="youtubeSignalVisibleCount" class="registration-review-signal-visible">—</span>
-          </div>
-        </div>
-        <div class="registration-review-table-wrap registration-review-signal-wrap">
-          <table class="registration-review-table registration-review-signal-table">
-            <colgroup>
-              <col class="registration-review-signal-col-rank" />
-              <col class="registration-review-signal-col-name" />
-              <col class="registration-review-signal-col-channels" />
-              <col class="registration-review-signal-col-videos" />
-            </colgroup>
-            <thead><tr><th>순위</th><th>미등록 인물 후보</th><th>고유 채널</th><th>영상</th></tr></thead>
-            <tbody id="youtubeSignalBody"><tr><td colspan="4" class="registration-review-empty">불러오는 중</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="registration-review-section">
-        <div class="registration-review-section-head registration-review-queue-head"><div><small>등록 대기열</small><h3>등록대기열</h3></div><label>검색<input id="registrationQueueSearch" type="search" placeholder="이름 · 분야 · 상태" /></label></div>
         <div class="registration-review-table-wrap registration-review-queue-wrap">
           <table class="registration-review-table registration-review-queue-table">
             <thead><tr><th>이름</th><th>대표 분야</th><th>기존 등급</th><th>검토 상태</th><th>출처</th><th>갱신</th></tr></thead>
@@ -387,39 +212,27 @@
     activeRoot=root;
     if (refreshTimer) clearInterval(refreshTimer);
     root.innerHTML=template();
-    lastSignalPayload=null;
-    signalRows=[];
-    root.querySelector("#youtubeExcludeLiving").checked=excludeLiving;
-    root.querySelector("#registrationReviewRefresh")?.addEventListener("click",()=>refresh({ forcePersons:true }));
+    root.querySelector("#registrationReviewRefresh")?.addEventListener("click",()=>refresh({forcePersons:true}));
     root.querySelector("#registrationQueueSearch")?.addEventListener("input",renderQueueTable);
-    root.querySelector("#youtubeSignalFilters")?.addEventListener("change",(event)=>{
-      if(event.target?.id==="youtubeExcludeLiving") excludeLiving=event.target.checked;
-      else return;
-      immediatelyApplyVisibleFilters();
-      refreshSignalsOnly();
-    });
-    root.querySelector("#youtubeSignalThresholds")?.addEventListener("click",(event)=>{
-      const button=event.target.closest("[data-min-channels]");
-      if (!button) return;
-      const next=Number(button.dataset.minChannels);
-      if (!Number.isInteger(next) || next < 3 || next === minChannels) return;
-      minChannels=next;
-      refreshSignalsOnly();
-    });
-    refresh({ forcePersons:true });
-    window.addEventListener("focus",()=>refresh({ forcePersons:true }),{ passive:true });
+    refresh({forcePersons:true});
+    if (!focusListenerRegistered) {
+      window.addEventListener("focus",()=>refresh({ forcePersons:true }),{passive:true});
+      focusListenerRegistered=true;
+    }
     refreshTimer=setInterval(()=>{
       if (!activeRoot?.isConnected) {
         clearInterval(refreshTimer);
         refreshTimer=null;
         return;
       }
-      // A live evidence request may outlast 10 seconds; never invalidate it
-      // with an automatic refresh while the filter is still resolving.
+      // No user can observe a background tab's queue changes. Avoid idle
+      // reads (and preserve the regular cadence as soon as it is visible).
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      if (quotaSuspended) return;
       if (activeRoot.querySelector("#registrationReviewStatus")?.dataset.state==="loading") return;
-      refresh({ forcePersons:true });
+      refresh({forcePersons:false});
     },REFRESH_INTERVAL_MS);
   }
 
-  window.ATLAS_REGISTRATION_REVIEW=Object.freeze({ mount,refresh:()=>refresh({ forcePersons:true }) });
+  window.ATLAS_REGISTRATION_REVIEW=Object.freeze({mount,refresh:()=>refresh({forcePersons:true})});
 })();

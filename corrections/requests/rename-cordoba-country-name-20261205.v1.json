@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:cordoba-country-name:2026-12-05:v1",
+  "release_order": 3025,
+  "evidence": {
+    "user_direction": "Current country-first #1895",
+    "retirement_pr": 3023,
+    "retirement_production_run": 47489662799,
+    "artifact": 15919807325,
+    "baseline_digest": "sha256:b4da1cafd6f68f8c68678e6e516ed7f9b1dcb5dc12f0ee93efba647581e93b3f",
+    "readback": "Protected #3023 run 47489662799 successful, artifact 15919807325, baseline sha256:b4da1cafd6f68f8c68678e6e516ed7f9b1dcb5dc12f0ee93efba647581e93b3f. Actual downloaded 15919463901→15919807325 exact comparison: all 2837 Activity rows identical, 4517 Activity-source links, 1154 Polities. Old reintroduced Caliphate UUID public 404; survivor retains 4 original Activities, 2 Emirate/2 Caliphate historical labels, and redirects. Choose neutral 'Umayyad state of Cordoba' / '코르도바 우마이야국' to distinguish the independent Iberian state from Damascus and the later taifa/city. Preferred name only, canonical key unchanged. Remove only exact obsolete static binding, retaining survivor Europe/Iberia. No geometry or new historical data."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "cordoba-country-name-en",
+      "polity_id": "dd89dd8d-f816-4a07-b5a3-a2556da90296",
+      "locale": "en",
+      "expected_name": "Emirate of Cordoba",
+      "replacement_name": "Umayyad state of Cordoba"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "cordoba-country-name-ko",
+      "polity_id": "dd89dd8d-f816-4a07-b5a3-a2556da90296",
+      "locale": "ko",
+      "expected_name": "코르도바 토후국",
+      "replacement_name": "코르도바 우마이야국"
+    }
+  ]
+}

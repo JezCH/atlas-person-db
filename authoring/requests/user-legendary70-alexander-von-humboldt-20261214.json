@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-alexander-von-humboldt-20261214:v1",
+  "person": {
+    "canonical_name_en": "Alexander von Humboldt",
+    "display_name_ko": "알렉산더 폰 훔볼트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+    "canonical_name_en": "New Spain",
+    "display_name_ko": "누에바에스파냐",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Scientific explorer and geographer in New Spain",
+    "role_display_name_ko": "과학 탐험가·누에바에스파냐 지리 연구",
+    "start_year": 1803,
+    "end_year": 1804,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Alexander von Humboldt (1769–1859), a Prussian naturalist and geographer, carried out scientific research in New Spain during 1803–1804 with Aimé Bonpland as part of their wider 1799–1804 American journey. His research included geography, geology and botany. The polity is the contemporary location of this documented portion of the expedition, not his nationality or the entire expedition route. The representative domain is exploration, reflecting his scientific field expeditions."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Oxford Research Encyclopedia of Latin American History — Humboldt in Mexico, 1803–1804",
+      "canonical_url": "https://doi.org/10.1093/acrefore/9780199366439.013.378",
+      "citation_text": "Dates, contemporary polity and documented scientific research in New Spain."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Berlin State Library — Alexander von Humboldt Portal: Life",
+      "canonical_url": "https://humboldt.staatsbibliothek-berlin.de/life/?lang=en",
+      "citation_text": "Prussian origin, biographical chronology and the 1799–1804 journey with Aimé Bonpland."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Library of Congress — Before Lewis & Clark",
+      "canonical_url": "https://www.loc.gov/exhibits/lewisandclark/lewis-before.html",
+      "citation_text": "Corroborates Humboldt's geographical research visit to Mexico in 1803."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "알렉산더 폰 훔볼트",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94%20%ED%8F%B0%20%ED%9B%94%EB%B3%BC%ED%8A%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog. Activity location, not nationality; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 05; individually reviewed identity, activity and historical geography.",
+    "production_screen": "2026-12-14 canonical live identity projection (2503 persons) screened against English and Korean name variants; existing polity UUID verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94%20%ED%8F%B0%20%ED%9B%94%EB%B3%BC%ED%8A%B8",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

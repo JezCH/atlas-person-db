@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-patton-20261018:world-war-i-tank-brigade-1918:v2",
+  "request_id": "authoring:user-selected-patton-20261018:world-war-i-tank-brigade-1918:v3",
   "person": {
     "canonical_name_en": "George S. Patton",
     "display_name_ko": "조지 S. 패튼",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
     "canonical_name_en": "United States",
     "display_name_ko": "미국",
     "polity_type": "historical_polity",
@@ -61,7 +62,12 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Person-specific US military unit/office is not a sovereign Polity. Reuse existing US historical Polity on exact live Production preflight after 402 quota pause, no invented unit-as-Polity, German occupation state or personal place-function UUID. Distinguish father George Smith Patton (1856–1927), Patton IV, and fictional alternate-history derivative."
+    "state": "existing_polity",
+    "evidence": "Current Production polity query verified United States 7d09bc56-1ea0-515e-a3e7-9863361b6f15; existing approved context United States preserved. No new polity identity or spatial coordinates."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-patton-20261018:world-war-i-tank-brigade-1918:v2",
+    "production_screen": "2026-12-21 English/Korean and short-form name search of current Production identity projection shows no same-person match; verified current polity IDs. Original historical activity, domain, NamuWiki and sources preserved.",
+    "apply_gate": "Explicit user-requested recovery only; protected preflight and item-isolated Apply required, no duplicate creation. For Patton LOC bibliography reuse one exact assertion and activity-specific locator. No PHFC completion claim."
   }
 }

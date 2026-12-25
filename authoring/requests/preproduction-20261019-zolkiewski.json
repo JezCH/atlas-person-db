@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:preproduction-20261019:zolkiewski:representative:v1",
+  "request_id": "authoring:preproduction-20261019:zolkiewski:representative:v2",
   "person": {
     "canonical_name_en": "Stanisław Żółkiewski",
     "display_name_ko": "스타니스와프 주키에프스키",
@@ -14,7 +14,8 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "Polish-Lithuanian Commonwealth",
+    "existing_id": "899e344e-0e3a-4041-b84f-5c8e912b1ca3",
+    "canonical_name_en": "Polish–Lithuanian Commonwealth",
     "display_name_ko": "폴란드-리투아니아 연방",
     "polity_type": "historical_polity",
     "historicity": "historical"
@@ -55,15 +56,17 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Polish–Lithuanian Commonwealth UUID 899e344e-0e3a-4041-b84f-5c8e912b1ca3; historical context of prior Polish-Lithuanian Commonwealth is preserved, no new polity or coordinate."
   },
   "review_context": {
     "registration_state": "NEEDS_PREFLIGHT",
-    "production_access": false,
-    "source_review_only": true,
+    "production_access": true,
+    "source_review_only": false,
     "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%8A%A4%ED%83%80%EB%8B%88%EC%8A%A4%EC%99%80%ED%94%84%20%EC%A3%BC%ED%82%A4%EC%97%90%ED%94%84%EC%8A%A4%ED%82%A4",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim."
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:zolkiewski:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
   }
 }

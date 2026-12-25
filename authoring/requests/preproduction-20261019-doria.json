@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:preproduction-20261019:doria:representative:v1",
+  "request_id": "authoring:preproduction-20261019:doria:representative:v2",
   "person": {
     "canonical_name_en": "Andrea Doria",
     "display_name_ko": "안드레아 도리아",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "4895425d-17de-4353-a36f-53e9d7f34a9a",
     "canonical_name_en": "Republic of Genoa",
     "display_name_ko": "제노바 공화국",
     "polity_type": "historical_polity",
@@ -55,15 +56,17 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Republic of Genoa UUID 4895425d-17de-4353-a36f-53e9d7f34a9a; historical context of prior Republic of Genoa is preserved, no new polity or coordinate."
   },
   "review_context": {
     "registration_state": "NEEDS_PREFLIGHT",
-    "production_access": false,
-    "source_review_only": true,
+    "production_access": true,
+    "source_review_only": false,
     "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%88%EB%93%9C%EB%A0%88%EC%95%84%20%EB%8F%84%EB%A6%AC%EC%95%84",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim."
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:doria:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
   }
 }

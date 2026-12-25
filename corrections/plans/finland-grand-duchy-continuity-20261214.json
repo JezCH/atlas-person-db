@@ -1,0 +1,149 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "finland_grand_duchy_continuity_20261214_v1",
+  "as_of": "2026-12-14",
+  "status": "REVIEWED_POLITY_IDENTITY_MERGE_WITH_TEMPORAL_DESIGNATIONS",
+  "release_order": 3114,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly approved Finland continuity correction after review of DATA_MODEL.md; #3113 original registration. Finnish Government history documents institutional continuity from 1809 to independent government in 1918. Existing state-form precedents #1226 and #1931.",
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "temporal_designation_must_precede_or_commit_with_activity_relink": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "finland-relink-nordenstam-to-continuous-finland",
+      "type": "rewrite_activity",
+      "activity_id": "96fea127-24b7-45ab-8717-e6699d2e52c6",
+      "baseline_before": {
+        "person_id": "91e83aba-c4dc-40c9-9964-993c72d36b94",
+        "polity_id": "b0df04c1-c1ae-41bc-9d01-3809ae0ed58e",
+        "role_id": "9450737a-a1a0-46eb-8f75-676ecaef79f2",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1858,
+        "activity_end": 1882,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "96fea127-24b7-45ab-8717-e6699d2e52c6",
+        "person_id": "91e83aba-c4dc-40c9-9964-993c72d36b94",
+        "polity_id": "2481a11e-8ff7-445d-a669-bc8f728d4316",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "9450737a-a1a0-46eb-8f75-676ecaef79f2",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1858,
+        "activity_end": 1882,
+        "activity_start_detail": {
+          "year": 1858,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1882,
+          "month": 6,
+          "day": 8,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "finland-official-government-history-continuity",
+      "exact_before": {
+        "source_absent_id": "c04df695-6d2c-4bbb-9883-56e9a4c685ca"
+      },
+      "exact_after": {
+        "source": {
+          "id": "c04df695-6d2c-4bbb-9883-56e9a4c685ca",
+          "source_key": "bibliographic:valtioneuvosto:finland-government-history-1809-1918",
+          "source_type": "official_government_historical_reference",
+          "title": "History and buildings — History of the Finnish Government",
+          "sha256": null,
+          "bytes": null,
+          "canonical_url": "https://valtioneuvosto.fi/en/history-and-buildings",
+          "citation_text": "Finnish Government: autonomous Grand Duchy with central administration in 1809; Imperial Finnish Senate from 1816; Senate Economic Division became Government of independent Finland in 1918."
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "finland-grand-duchy-state-form-1809-1917",
+      "exact_before": {
+        "designation_absent_id": "45683eb5-aee4-478c-b911-14971fdde941"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "45683eb5-aee4-478c-b911-14971fdde941",
+          "polity_id": "2481a11e-8ff7-445d-a669-bc8f728d4316",
+          "designation_type": "state_form",
+          "valid_from_year": 1809,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1917,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Grand Duchy of Finland is preserved at year precision as the autonomous state-form of the continuous Finland polity. Finnish Government documents the central administration established in 1809 and its institutional continuation into independent Finland. Independence in 1917 changed sovereignty, not the Finnish political community. No territorial geometry or Russian sovereignty fact is asserted by this designation."
+        },
+        "names": [
+          {
+            "id": "d49f25d8-099a-4e57-b2f7-8a8d4dd118b6",
+            "polity_designation_id": "45683eb5-aee4-478c-b911-14971fdde941",
+            "locale": "en",
+            "name": "Grand Duchy of Finland",
+            "is_preferred": true
+          },
+          {
+            "id": "a5717ea8-35df-47e8-a1bb-ebbe7319cfc4",
+            "polity_designation_id": "45683eb5-aee4-478c-b911-14971fdde941",
+            "locale": "ko",
+            "name": "핀란드 대공국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "45683eb5-aee4-478c-b911-14971fdde941",
+            "source_id": "c04df695-6d2c-4bbb-9883-56e9a4c685ca",
+            "source_locator_key": "https://valtioneuvosto.fi/en/history-and-buildings"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "activity_targets": 1,
+    "activity_relinks": 1,
+    "polity_designation_assertions": 1,
+    "asserted_source_count": 1,
+    "production_mutation_authorized": false
+  }
+}

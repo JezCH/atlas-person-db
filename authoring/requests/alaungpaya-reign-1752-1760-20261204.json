@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Alaungpaya",
+    "display_name_ko": "알라웅파야",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-04",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Konbaung Kingdom",
+    "display_name_ko": "꼰바웅 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": 1752,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1760,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Alaungpaya (born Aung Zeya; also Alaungphaya/Alaungmintaya) founded the Konbaung kingdom in 1752 after the collapse of Toungoo authority, restored Burmese royal rule, and died in 1760. This Activity records the reign at year precision, not a disputed precise accession date or death cause. Konbaung is the historical kingdom established after the 1752 collapse, not a claim of uninterrupted state continuity across the subsequent colonial annexation into modern Myanmar. Live searches for Konbaung and Burma found no matching historical kingdom; existing Myanmar has no linked Activity, and modern Union of Burma and wartime State of Burma are not the appropriate reign identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Yi Yi — Burmese Sources for the History of the Konbaung Period 1752–1885",
+      "canonical_url": "https://www.cambridge.org/core/journals/journal-of-southeast-asian-history/article/abs/burmese-sources-for-the-history-of-the-konbaung-period-17521885/7D086F4B750FBBD52BA7F870E5E22E98",
+      "citation_text": "Identifies U Aungzeya as Alaungpaya (1752–60), the resistance at Shwebo/Konbaung following the collapse of Toungoo and Mon occupation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UNESCO Memory of the World — The Golden Letter of the Burmese King Alaungphaya to King George II of Great Britain",
+      "canonical_url": "https://www.unesco.org/en/memory-world/golden-letter-burmese-king-alaungphaya-king-george-ii-great-britain",
+      "citation_text": "UNESCO identifies the 1756 royal letter of Burmese King Alaungphaya to George II, contemporary evidence of the monarch and his diplomatic activity."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "EBSCO Research Starters — Alaungpaya Unites Burma",
+      "canonical_url": "https://www.ebsco.com/research-starters/history/alaungpaya-unites-burma/",
+      "citation_text": "Identifies Alaungpaya (c.1714–1760), king of Burma, founder of the Konbaung dynasty and leader of the campaigns starting in 1752."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-04",
+      "document_title": "알라웅파야",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%9D%BC%EC%9B%85%ED%8C%8C%EC%95%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Ma Yi Yi, Burmese Sources for the History of the Konbaung Period 1752–1885 (https://www.cambridge.org/core/journals/journal-of-southeast-asian-history/article/abs/burmese-sources-for-the-history-of-the-konbaung-period-17521885/7D086F4B750FBBD52BA7F870E5E22E98), documents Alaungpaya's 1752 base at Shwebo (Konbaung) and subsequent unification of Burma proper. Live bounded polity searches on 2026-12-04 for Konbaung, Burma and Myanmar showed no existing exact Konbaung Kingdom. No canonical historical display placement or Place-function binding for this new polity has been independently established; explicit reviewed hold preserves registration without inventing coordinates, geometry or historical Place functions."
+  }
+}

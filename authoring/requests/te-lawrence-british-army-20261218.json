@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:te-lawrence-british-army-20261218:v1",
+  "person": {
+    "canonical_name_en": "Thomas Edward Lawrence",
+    "display_name_ko": "토머스 에드워드 로렌스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-18",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "general_activity",
+    "role": "Army officer",
+    "role_display_name_ko": "육군 장교",
+    "start_year": 1914,
+    "start_month": 10,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1918,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "British Army wartime service only, from enlistment in October 1914 through the First World War in 1918; military intelligence in Cairo followed by liaison work with the Hashemite Arab forces. Not asserted as the whole lifetime military service or exact discharge date. Thomas Edward Lawrence (1888–1935), also known as T. E. Lawrence and Lawrence of Arabia."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Army Museum — Lawrence of Arabia: The man behind the robes",
+      "canonical_url": "https://www.nam.ac.uk/explore/lawrence-arabia-man-behind-robes",
+      "citation_text": "Biography: British Army enlistment October 1914, intelligence staff service, Hejaz liaison with Hashemite forces in 1916–1918, postwar diplomacy and death in 1935."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "T. E. Lawrence Society — Timeline",
+      "canonical_url": "https://telsociety.co.uk/about-lawrence/timeline/",
+      "citation_text": "Chronology: military intelligence 1914–1916; liaison to Emir Feisal October 1916–October 1918; adviser on Arab affairs at the Colonial Office 1921–1922."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Portrait Gallery — T. E. Lawrence",
+      "canonical_url": "https://www.npg.org.uk/collections/search/person/mp02655/thomas-edward-te-lawrence",
+      "citation_text": "Biographical identity Thomas Edward Lawrence (1888–1935), British soldier and author; adviser to Faisal during the war."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-18",
+      "document_title": "토머스 에드워드 로렌스",
+      "url": "https://namu.wiki/w/%ED%86%A0%EB%A8%B8%EC%8A%A4%20%EC%97%90%EB%93%9C%EC%9B%8C%EB%93%9C%20%EB%A1%9C%EB%A0%8C%EC%8A%A4"
+    }
+  },
+  "review_context": {
+    "task": "User explicitly approved registration and completion of Thomas Edward Lawrence on 2026-12-18",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2026-12-18 bounded Person q=Lawrence HTTP 200 no matches; canonical United Kingdom and Kingdom of Hejaz existing UUIDs confirmed via catalog",
+    "namuwiki_evidence_method": "User supplied exact original URL; indexed mirror confirms person title/identity; original direct retrieval blocked",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%86%A0%EB%A8%B8%EC%8A%A4%20%EC%97%90%EB%93%9C%EC%9B%8C%EB%93%9C%20%EB%A1%9C%EB%A0%8C%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-12-18",
+    "source_revalidation": "National Army Museum and T. E. Lawrence Society timeline opened and checked; NPG indexed biography corroborates identity and death."
+  }
+}

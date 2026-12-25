@@ -1,0 +1,136 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_german_kingdom_oman_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_COUNTRY_FIRST_RELINKS",
+  "release_order": 2979,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved whole-population country-first normalization, #1895. No deletion of Activities in this operation.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47318471491/artifacts/15831667775",
+    "baseline_digest": "sha256:13ca186cf1f7a27ed5c026efc8d4ab181645c2563fcbde6a0d4de7ec893a95bb",
+    "sources": [
+      "https://www.deutsche-biographie.de/gnd119334224.html",
+      "https://www.biolex.ios-regensburg.de/BioLexViewview.php?ID=511",
+      "https://www.cambridge.org/core/books/abs/history-of-modern-oman/oman-and-the-al-bu-said/883ADF91B35D6E7ABD74B6F5C0F2F2AA",
+      "https://www.cambridge.org/core/books/abs/history-of-modern-oman/oman-zanzibar-and-empire/1593B4DC97F85ECC97177DFA5F0417F9",
+      "https://www.omaninfo.om/en/pages/161/show/572"
+    ],
+    "decision": "German Kingdom composite is redundant for Barbara's documented German/Roman queen consort title 1414–1433, not a separate state. Reuse existing Kingdom of Germany identity where Rudolf's King of Romans reign is recorded. Keep her later imperial consort Activity and separate medieval imperial polity, Hungary and Bohemia offices; do not imply sovereign consort rule or modern German state continuity. Oman Saif's Ya'rubid reign belongs to Oman; preserve date uncertainty, role, source pairs and imperial maritime expansion in notes. Existing legacy Said duplicate remains on Omani Empire, not relinked to create a same-state collision; preserve it pending separate approved duplicate Activity disposition, and do not delete Omani Empire until all dependencies are resolved. No Zanzibar change."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "german-kingdom-composite-barbara",
+      "activity_id": "ceb96629-0117-4731-a9cf-4f74d9a36af4",
+      "baseline_before": {
+        "person_id": "df2259fb-ad7c-4bfc-a907-cd330d9c5988",
+        "role_id": "cea7ec41-d19f-4001-9054-228e79772d46",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1414,
+        "activity_end": 1433,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "30efce91-95bb-483a-871d-7b4b4c98ab14",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "ceb96629-0117-4731-a9cf-4f74d9a36af4",
+        "person_id": "df2259fb-ad7c-4bfc-a907-cd330d9c5988",
+        "role_id": "cea7ec41-d19f-4001-9054-228e79772d46",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1414,
+        "activity_end": 1433,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "665c8579-8e59-4787-bd80-1f208045927a",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1414,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1433,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "oman-saif-reuse-state",
+      "activity_id": "747c2472-b051-4412-8f7b-51f551a1ec17",
+      "baseline_before": {
+        "person_id": "40801d66-965d-42cc-b24c-41e1f484220c",
+        "role_id": "da11cfbf-0f06-47be-a10d-0079bff755bd",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1692,
+        "activity_end": 1711,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "68c83ef6-0023-5af9-a6e8-26ccf5b8e116",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "747c2472-b051-4412-8f7b-51f551a1ec17",
+        "person_id": "40801d66-965d-42cc-b24c-41e1f484220c",
+        "role_id": "da11cfbf-0f06-47be-a10d-0079bff755bd",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1692,
+        "activity_end": 1711,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ac7279b2-da5c-42df-a217-ac60f16106ff",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1692,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1711,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Saif bin Sultan was a Ya'rubid Imam of Oman during the expansion of Omani maritime power in East Africa. Sources place his accession around 1692, with some accounts tying it to his brother Bil'arab's death in 1692/93, so ATLAS marks the start year approximate. His reign ended in 1711. Oman is the state identity; the maritime imperial phase is historical context, not a separate parallel sovereign office.",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "original_normalized_activity_source_pairs_preserved": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

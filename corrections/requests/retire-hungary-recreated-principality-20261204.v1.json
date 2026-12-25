@@ -1,0 +1,43 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:hungary-recreated-principality:2026-12-04:v1",
+  "release_order": 2996,
+  "evidence": {
+    "user_direction": "Country-first normalization #1895, physical deletion only of current redundant IDs.",
+    "prior_same_identity_review": 1223,
+    "relink_pr": 2995,
+    "production_apply": 47361416050,
+    "artifact": 15855222775,
+    "baseline_digest": "sha256:c0e508de0859f60c8cd93bda3f3bffbd884514c2116e706f6f7a8e799d8f05a7",
+    "readback": "Protected committed=true; old recreated d6a72e99… zero Activities, direct sources and governance; established b07ef629… seven original Activities, Árpád and Stephen princely activities display Principality of Hungary; two original source pairs preserved. Require exact names and zero external dependencies; if any reference remains fail closed, preserve original registration evidence before further action. No speculative spatial archive or mutation of old 09ff1776… retirement record. No 1920 restoration, Croatia, Austria-Hungary or geometry change."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "hungary-recreated-principality-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "d6a72e99-f1f2-42c0-bba3-b8d3207a5f35",
+        "canonical_key": "Principality of Hungary",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Principality of Hungary",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "헝가리 대공국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

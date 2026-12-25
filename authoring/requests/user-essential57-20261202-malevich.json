@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:malevich:representative:v1",
+  "person": {
+    "canonical_name_en": "Kazimir Malevich",
+    "display_name_ko": "카지미르 말레비치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Russian Empire",
+    "display_name_ko": "러시아 제국",
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Painter and Suprematist art theorist",
+    "role_display_name_ko": "화가·절대주의 미술 이론가",
+    "start_year": 1915,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1915,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1878/1879–1935 (birth year varies); exhibited Suprematist works including Black Square at the 0.10 exhibition in Petrograd in December 1915. Representative exhibition event."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Art Museum of Estonia — Metamorphoses of the Black Square",
+      "canonical_url": "https://kunstimuuseum.ekm.ee/en/syndmus/musta-ruudu-metamorfoosid-malevitsi-tolgendused-eesti-kunstis/",
+      "citation_text": "Identifies 1915 first display of Suprematist works and Black Square in Petrograd."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Russian Museum — Black Square",
+      "canonical_url": "https://rusmuseumvrm.ru/data/collections/painting/19_20/zh_9484/?lang=en",
+      "citation_text": "Describes the 1915 exhibition and Suprematism."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "카지미르 말레비치",
+      "url": "https://namu.wiki/w/%EC%B9%B4%EC%A7%80%EB%AF%B8%EB%A5%B4%20%EB%A7%90%EB%A0%88%EB%B9%84%EC%B9%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%B9%B4%EC%A7%80%EB%AF%B8%EB%A5%B4%20%EB%A7%90%EB%A0%88%EB%B9%84%EC%B9%98",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

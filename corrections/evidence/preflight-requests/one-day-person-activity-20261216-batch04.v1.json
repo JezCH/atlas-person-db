@@ -1,0 +1,34 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3146,
+  "head_sha": "2dd25466b6956351c3c16f9ea550a07d5d27445c",
+  "plan_path": "corrections/plans/one-day-person-activity-20261216-batch04.v1.json",
+  "batch_id": "one_day_person_activity_20261216_batch04_v1",
+  "activity_ids": [
+    "c4fbee24-4dff-4cee-987d-1cbc40b87ed5",
+    "b232fcc7-681c-44a7-be7a-74bd765b846e",
+    "03d8565a-64ac-492b-a6da-d8bbb4855f70",
+    "b8caa165-69cb-442e-9cd9-a98176e25eb4",
+    "1e019b69-02ac-483d-a855-872215bbd0af"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 7,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 7,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

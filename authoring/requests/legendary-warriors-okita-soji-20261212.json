@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-okita-soji-20261212:v1",
+  "person": {
+    "canonical_name_en": "Okita Sōji",
+    "display_name_ko": "오키타 소지",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Tokugawa Shogunate",
+    "display_name_ko": "도쿠가와 막부",
+    "existing_id": "46534f7e-9247-5644-b5ad-9525c3d4f5d6",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Shinsengumi first-unit captain",
+    "role_display_name_ko": "신센구미 1번대 조장",
+    "start_year": 1863,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1868,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Shinsengumi career from the group's formation in 1863 to terminal illness and death in 1868; no assertion of uninterrupted first-unit command or participation in the Toba-Fushimi battle."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gakken — 沖田総司",
+      "canonical_url": "https://kids.gakken.co.jp/jiten/dictionary01500326/",
+      "citation_text": "Identifies him as a swordsman and first-unit captain, and death in 1868."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hino City Tourism Association — 日野から始まる新選組",
+      "canonical_url": "https://shinsenhino.com/%E6%96%B0%E9%81%B8%E7%B5%84%E3%81%AE%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E6%97%A5%E9%87%8E/%E6%97%A5%E9%87%8E%E3%81%8B%E3%82%89%E5%A7%8B%E3%81%BE%E3%82%8B%E6%96%B0%E9%81%B8%E7%B5%84",
+      "citation_text": "Documents Shinsengumi and the Hino martial arts network."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-12",
+      "document_title": "오키타 소지",
+      "url": "https://namu.wiki/w/%EC%98%A4%ED%82%A4%ED%83%80%20%EC%86%8C%EC%A7%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical-person document.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%98%A4%ED%82%A4%ED%83%80%20%EC%86%8C%EC%A7%80",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:country-first-carthage-gwynedd:2026-12-03:v1",
+  "release_order": 2961,
+  "evidence": {
+    "user_direction": "2026-12-03 국가 중심 전수 정규화 및 그 결과 불필요해진 무참조 중복 정치체 삭제 승인.",
+    "relink_pr": 2960,
+    "production_apply": 47067457192,
+    "artifact": 15700775641,
+    "readback": "Both old UUIDs zero Activities, direct Sources and governance periods; Carthage 3, Gwynedd 2 with original Activity UUID and date precision preserved. All 2835 Activities and 4509 Activity Source links unchanged. Prior Carthage direct Source preserved. Existing source-backed roles and notes distinguish republican general and Welsh king. Protected retirement dry-run must verify exact names/owned count 2 and all external refs 0; preserve historical search names through redirects."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-carthage-gwynedd-1",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "98543488-2ea6-419a-b650-386daf11c444",
+        "canonical_key": "Carthaginian Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "b67c7d6e-7175-5fbe-ad0e-e4cb482dfee4",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Carthaginian Republic",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "카르타고 공화국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    },
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "country-first-carthage-gwynedd-2",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "645bd693-a323-4a2c-a5c0-71d72cc0b4e8",
+        "canonical_key": "Kingdom of Gwynedd",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "6df1530a-9e5c-4b6a-91c9-a5891e953f89",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of Gwynedd",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "귀네드 왕국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

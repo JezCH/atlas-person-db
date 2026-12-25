@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:lorentz:representative:v1",
+  "person": {
+    "canonical_name_en": "Hendrik Lorentz",
+    "display_name_ko": "헨드릭 로런츠",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of the Netherlands",
+    "display_name_ko": "네덜란드 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "cde8c7d2-c0bd-5e43-9d2a-ebfdcb7e9b1e"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1904,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1904,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1853–1928; Leiden; 1904 electron theory and Lorentz transformations, mathematical precursor of special relativity, not its sole author."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Hendrik Lorentz",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lorentz/",
+      "citation_text": "1853–1928; Leiden; 1904 electron theory and Lorentz transformations, mathematical precursor of special relativity, not its sole author."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "헨드릭 로런츠",
+      "url": "https://namu.wiki/w/%ED%97%A8%EB%93%9C%EB%A6%AD%20%EB%A1%9C%EB%9F%B0%EC%B8%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%97%A8%EB%93%9C%EB%A6%AD%20%EB%A1%9C%EB%9F%B0%EC%B8%A0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

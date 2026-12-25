@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-civ11-20261016:carl-august-saxe-weimar-eisenach-1809-1815:v1",
+  "request_id": "authoring:user-selected-civ11-20261016:carl-august-saxe-weimar-eisenach-1809-1815:v2",
   "person": {
     "canonical_name_en": "Carl August, Grand Duke of Saxe-Weimar-Eisenach",
     "display_name_ko": "카를 아우구스트",
@@ -14,8 +14,8 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "Duchy of Saxe-Weimar-Eisenach",
-    "display_name_ko": "작센바이마르아이제나흐 공국",
+    "canonical_name_en": "Saxe-Weimar-Eisenach",
+    "display_name_ko": "작센바이마르아이제나흐",
     "polity_type": "historical_polity",
     "historicity": "historical"
   },
@@ -36,7 +36,7 @@
     "end_calendar": "unspecified_historical",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Formally united Duchy of Saxe-Weimar-Eisenach created in September 1809 from the separate personal-union duchies, prior to grand-ducal elevation in April 1815. Not the same political office as 1758–1809 or 1815–1828."
+    "notes": "Formally united Duchy of Saxe-Weimar-Eisenach created in September 1809 from the separate personal-union duchies, prior to grand-ducal elevation in April 1815. Not the same political office as 1758–1809 or 1815–1828. The 1809 union and 1815 elevation are separate office phases on the same continuous united polity identity; the rank change alone does not create a new polity. Do not treat pre-1809 personal-union duchies as the already unified state."
   },
   "sources": [
     {
@@ -61,6 +61,11 @@
   },
   "spatial_disposition": {
     "state": "reviewed_hold",
-    "evidence": "Historically distinct pre-1815 ducal office of Duchy of Saxe-Weimar-Eisenach in 1809–1815, source reviewed. Exact Production Polity identity, continuity, and PlaceFunction UUIDs are unavailable during 402; do not create duplicate state or invent spatial UUID."
+    "evidence": "Current live Saxe/Weimar/Eisenach/Saxony and Korean queries found only distinct Albertine Saxony and Weimar-era Germany; no matching Ernestine duchy. Rulers.org and original historical source establish the separate personal-union duchies until 1809, then united Saxe-Weimar-Eisenach, elevated 1815 without new polity. Three historically distinct polity identities, four office Activities; no guessed coordinates or Place UUID. Protected duplicate checks remain mandatory."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-civ11-20261016:carl-august-saxe-weimar-eisenach-1809-1815:v1",
+    "production_screen": "2026-12-21 live identity name/alias screen no match; current canonical polity name/alias screen completed.",
+    "apply_gate": "User-requested recovery of these two explicitly selected historical people only. Original historical activities and NamuWiki retained; current polity continuity principle applied to the 1809 unified polity. Protected preflight and readback required. No PHFC completion claim."
   }
 }

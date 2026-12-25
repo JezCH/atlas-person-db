@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:tarski:representative:v1",
+  "person": {
+    "canonical_name_en": "Alfred Tarski",
+    "display_name_ko": "알프레트 타르스키",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Second Polish Republic",
+    "display_name_ko": "폴란드 제2공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "d196f9f5-059c-411c-af45-af44a53838ff"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician and logician",
+    "role_display_name_ko": "수학자·논리학자",
+    "start_year": 1933,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1933,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1901–1983; Warsaw; The Concept of Truth in Formalized Languages (1933), formal semantics and model theory; later US career separate."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Alfred Tarski",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Tarski/",
+      "citation_text": "1901–1983; Warsaw; The Concept of Truth in Formalized Languages (1933), formal semantics and model theory; later US career separate."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "알프레트 타르스키",
+      "url": "https://namu.wiki/w/%EC%95%8C%ED%94%84%EB%A0%88%ED%8A%B8%20%ED%83%80%EB%A5%B4%EC%8A%A4%ED%82%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://dark.namu.moe/w/%EC%95%8C%ED%94%84%EB%A0%88%ED%8A%B8%20%ED%83%80%EB%A5%B4%EC%8A%A4%ED%82%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

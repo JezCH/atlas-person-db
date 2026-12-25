@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:preproduction-20261019:faberge:representative:v1",
+  "request_id": "authoring:preproduction-20261019:faberge:representative:v2",
   "person": {
     "canonical_name_en": "Peter Carl Fabergé",
     "display_name_ko": "카를 파베르제",
@@ -14,8 +14,9 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "Russian Empire",
-    "display_name_ko": "러시아 제국",
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
     "polity_type": "historical_polity",
     "historicity": "historical"
   },
@@ -55,15 +56,17 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Russia (1547–1917) UUID dd07fc4c-b3ac-59ac-bdf2-9cc190893327; historical context of prior Russian Empire is preserved, no new polity or coordinate."
   },
   "review_context": {
     "registration_state": "NEEDS_PREFLIGHT",
-    "production_access": false,
-    "source_review_only": true,
+    "production_access": true,
+    "source_review_only": false,
     "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%ED%8E%98%ED%85%8C%EB%A5%B4%20%EC%B9%B4%EB%A5%BC%20%ED%8C%8C%EB%B2%A0%EB%A5%B4%EC%A0%9C",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim."
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:faberge:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
   }
 }

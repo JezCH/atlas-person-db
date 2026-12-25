@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:preproduction-20261019:shibusawa:representative:v1",
+  "request_id": "authoring:preproduction-20261019:shibusawa:representative:v3",
   "person": {
     "canonical_name_en": "Shibusawa Eiichi",
     "display_name_ko": "시부사와 에이이치",
@@ -14,8 +14,9 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6",
     "canonical_name_en": "Empire of Japan",
-    "display_name_ko": "일본 제국",
+    "display_name_ko": "대일본제국",
     "polity_type": "historical_polity",
     "historicity": "historical"
   },
@@ -55,15 +56,18 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Source-reviewed context only. No current canonical Person/alias/Activity/Polity/Place preflight permitted before Production. Resolve/reuse exact IDs and current reviewed external reference; no fabricated coordinates or new political entities."
+    "state": "existing_polity",
+    "evidence": "2026-12-22 public Production polity read confirms exact existing Empire of Japan UUID 7f146e58-c3e9-5af7-8cb8-346f03cd7cf6; no new polity or coordinate. Corrects one-character transcription error 7f146e58-c3e9-5af5-8cb8-346f03cd7cf6 in blocked v2."
   },
   "review_context": {
     "registration_state": "NEEDS_PREFLIGHT",
-    "production_access": false,
-    "source_review_only": true,
+    "production_access": true,
+    "source_review_only": false,
     "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%8B%9C%EB%B6%80%EC%82%AC%EC%99%80%20%EC%97%90%EC%9D%B4%EC%9D%B4%EC%B9%98",
-    "apply_gate": "DRAFT DO NOT APPLY OR MERGE; fresh canonical duplicate/Polity preflight after recovery. Importance is not identity/chronology proof. No PHFC /36 completeness claim."
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:shibusawa:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory.",
+    "recovery_20261222": "Both v2 attempts failed before commit because of one-character UUID transcription error. Exact current polity ID read programmatically from live response: 7f146e58-c3e9-5af7-8cb8-346f03cd7cf6. Preserve all historical fields, prior approval and source. v3 fixes only existing polity ID and associated audit metadata."
   }
 }

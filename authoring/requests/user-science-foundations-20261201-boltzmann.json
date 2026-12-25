@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-science-foundations-20261201:boltzmann:representative:v1",
+  "person": {
+    "canonical_name_en": "Ludwig Boltzmann",
+    "display_name_ko": "루트비히 볼츠만",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Austria-Hungary",
+    "display_name_ko": "오스트리아-헝가리",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "2dc72079-950c-49b7-bf95-1107f0990c66"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1877,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1877,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1844–1906; 1877 combinatorial statistical analysis of entropy and equilibrium; later engraved formula notation is not his original notation."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Ludwig Boltzmann",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Boltzmann/",
+      "citation_text": "1844–1906; 1877 combinatorial statistical analysis of entropy and equilibrium; later engraved formula notation is not his original notation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanford Encyclopedia of Philosophy — Boltzmann’s Work in Statistical Physics",
+      "canonical_url": "https://plato.stanford.edu/entries/statphys-boltzmann/",
+      "citation_text": "1844–1906; 1877 combinatorial statistical analysis of entropy and equilibrium; later engraved formula notation is not his original notation."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-01",
+      "document_title": "루트비히 볼츠만",
+      "url": "https://namu.wiki/w/%EB%A3%A8%ED%8A%B8%EB%B9%84%ED%9E%88%20%EB%B3%BC%EC%B8%A0%EB%A7%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing historical polity verified; representative documented activity; no invented coordinates or Place."
+  },
+  "review_context": {
+    "task": "User authorized strict existing-person consistency selection, 19 of 25; 2026-12-01.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2302 canonical identities screened; no matching candidate names.",
+    "namuwiki_evidence_method": "Indexed independent mirror article matched, not direct origin fetch.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A3%A8%ED%8A%B8%EB%B9%84%ED%9E%88%20%EB%B3%BC%EC%B8%A0%EB%A7%8C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-01"
+  }
+}

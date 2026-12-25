@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected-giraud-20261018:cfln-copresident-1943:v1",
+  "request_id": "authoring:user-selected-giraud-20261018:cfln-copresident-1943:v2",
   "person": {
     "canonical_name_en": "Henri Giraud",
     "display_name_ko": "앙리 지로",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
     "canonical_name_en": "French Republic",
     "display_name_ko": "프랑스 공화국",
     "polity_type": "historical_polity",
@@ -67,7 +68,12 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "Historic normalized France/France Republic Polity and governance_context identity requires canonical Production confirmation. Last verified Vercel 402 quota gate prohibits live Person/Activity or PlaceFunction screen. Never invent geographic identity, de facto sovereign Free France/Algeria or PlaceFunction UUID."
+    "state": "existing_polity",
+    "evidence": "Current Production polity query verified French Republic b138f5e4-ff83-40f6-bdb1-83b08c0256cb; existing approved context French Republic preserved. No new polity identity or spatial coordinates."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-giraud-20261018:cfln-copresident-1943:v1",
+    "production_screen": "2026-12-21 English/Korean and short-form name search of current Production identity projection shows no same-person match; verified current polity IDs. Original historical activity, domain, NamuWiki and sources preserved.",
+    "apply_gate": "Explicit user-requested recovery only; protected preflight and item-isolated Apply required, no duplicate creation. For Patton LOC bibliography reuse one exact assertion and activity-specific locator. No PHFC completion claim."
   }
 }

@@ -1,0 +1,94 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_hungary_kingdom_designation_20261204_v1",
+  "as_of": "2026-12-04",
+  "status": "REVIEWED_HISTORICAL_KINGDOM_DESIGNATION_BEFORE_COUNTRY_NAME",
+  "release_order": 2997,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Current country-first normalization #1895; preserve earlier #1223 and #2118/#2119 historical identity decisions.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47368196710/artifacts/15857858395",
+    "baseline_digest": "sha256:9a3a7f987dedf872d0f74797d20bb770f042385dd6c133d09b78cb1d5ef29588",
+    "retirement_pr": 2996,
+    "sources": [
+      "https://mek.oszk.hu/02000/02085/02085.pdf",
+      "https://mnl.gov.hu/mnl/ol/hirek/az_1918_as_forradalmi_atalakulas_napjai?theme=mnl"
+    ],
+    "decision": "Protected retirement committed=true; independent old UUID public 404 verified after transient Vercel error. Survivor seven Activities, two principality labels and five royal-period Activities currently using generic Kingdom preferred name. Preserve historical royal label with state_form designation from c1000 to 1918 before changing preferred names. National Széchényi Library source places Stephen's coronation transition around 1000; Hungarian National Archives records proclamation of republic 16 Nov 1918. Use year granularity across uncertain coronation boundary; not a claim of uninterrupted sovereign independence throughout Habsburg rule. The 1000 boundary shared with previous 997–c1000 principality designation is intentional; complete-interval matching safely distinguishes existing princely and royal Activities. Preserve the 1920 restoration as separately adjudicated, and do not change Croatia or Austria-Hungary. No Activity, geometry, source or governance mutation. After protected readback of five royal labels, preferred names can be changed separately."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "hungary-royal-state-form-before-country-name",
+      "exact_before": {
+        "designation_absent_id": "0a72df32-4d7a-4f3e-ae68-d22a1a2141e7"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "0a72df32-4d7a-4f3e-ae68-d22a1a2141e7",
+          "polity_id": "b07ef629-2fd6-59f9-bac8-ec685b371aac",
+          "designation_type": "state_form",
+          "valid_from_year": 1000,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1918,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Historical Kingdom of Hungary state-form designation within previously adjudicated pre-1918 identity; approximate coronation c1000 and 1918 republican rupture. Year granularity does not assert uninterrupted sovereignty or precise legal day boundaries. The 1920 restored kingdom remains distinct."
+        },
+        "names": [
+          {
+            "id": "620f7728-8ebc-4cb9-bec1-7cf89cf5f758",
+            "polity_designation_id": "0a72df32-4d7a-4f3e-ae68-d22a1a2141e7",
+            "locale": "en",
+            "name": "Kingdom of Hungary",
+            "is_preferred": true
+          },
+          {
+            "id": "57276555-fb7f-4766-a97d-bf6a013e6914",
+            "polity_designation_id": "0a72df32-4d7a-4f3e-ae68-d22a1a2141e7",
+            "locale": "ko",
+            "name": "헝가리 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "0a72df32-4d7a-4f3e-ae68-d22a1a2141e7",
+            "source_id": "4268ba5e-d68b-439d-ae7a-fb43ee66e13f",
+            "source_locator_key": "https://mek.oszk.hu/02000/02085/02085.pdf"
+          },
+          {
+            "polity_designation_id": "0a72df32-4d7a-4f3e-ae68-d22a1a2141e7",
+            "source_id": "6c96813d-0a1f-45da-b874-c81b454a39d1",
+            "source_locator_key": "https://mnl.gov.hu/mnl/ol/hirek/az_1918_as_forradalmi_atalakulas_napjai?theme=mnl"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 1,
+    "designation_source_links": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

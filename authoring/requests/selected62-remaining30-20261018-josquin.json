@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:selected62-remaining30-20261018:josquin:representative:v1",
+  "request_id": "authoring:selected62-remaining30-20261018:josquin:representative:v2",
   "person": {
     "canonical_name_en": "Josquin des Prez",
     "display_name_ko": "조스캥 데프레",
@@ -14,6 +14,7 @@
     "representative_domain_reviewed": true
   },
   "polity": {
+    "existing_id": "4bce4e5c-5f62-448a-abd1-e169e03c7002",
     "canonical_name_en": "Duchy of Ferrara",
     "display_name_ko": "페라라 공국",
     "polity_type": "historical_polity",
@@ -55,18 +56,21 @@
     }
   },
   "spatial_disposition": {
-    "state": "reviewed_hold",
-    "evidence": "NEEDS_PREFLIGHT. Source-reviewed historical location/context only; exact canonical Person/alias/Polity/Activity/Place state is unknown. No live requests permitted during quota suspension. Reuse exact existing identities; no invented UUIDs, coordinates or surrogate cultural Polities."
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical Duchy of Ferrara UUID 4bce4e5c-5f62-448a-abd1-e169e03c7002; historical context of prior Duchy of Ferrara is preserved, no new polity or coordinate."
   },
   "review_context": {
     "task": "#2545 approved 62, remaining 30 after #2543/#2544/#2546",
     "registration_state": "NEEDS_PREFLIGHT",
     "draft_only": true,
-    "production_screen": "NOT_PERFORMED_USER_PROHIBITED",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory.",
     "identity_review": "Josquin Desprez/des Prez, not similarly named early court musicians used in older biographical conflations.",
     "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
     "namuwiki_evidence_url": "https://namu.moe/w/%EC%A1%B0%EC%8A%A4%EC%BA%A5%20%EB%8D%B0%20%ED%94%84%EB%A0%88",
     "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
-    "apply_gate": "DRAFT / DO NOT MERGE OR APPLY. Fresh semantic duplicate and exact historical Polity preflight required; source review is not proof of DB absence. No PHFC /36 factual coverage score claimed."
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:selected62-remaining30-20261018:josquin:representative:v1",
+    "production_access": true,
+    "source_review_only": false
   }
 }

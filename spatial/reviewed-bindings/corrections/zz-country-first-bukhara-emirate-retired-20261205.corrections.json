@@ -1,0 +1,18 @@
+{
+  "schema": "atlas-reviewed-spatial-corrections/v1",
+  "correction_id": "zz-country-first-bukhara-emirate-retired-20261205",
+  "baseline": "a3707ac4c67c451e76a22f4758f5c43d9fd82186",
+  "reviewed_at": "2026-12-05T07:05:37.000Z",
+  "changes": [
+    {
+      "polity_id": "5403c578-0c9e-4ddf-9ba9-61e5efecd06d",
+      "disposition": "remove_relinked_source",
+      "reason": "Protected #3026 physical retirement succeeded; old UUID public 404 and survivor retains two original Activities with correct state-form labels. Exact static western-central-asia placement preserved. Remove only obsolete mapping.",
+      "expected": {
+        "kind": "static",
+        "region_code": "central-asia",
+        "subregion_code": "western-central-asia"
+      }
+    }
+  ]
+}

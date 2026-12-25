@@ -1,0 +1,631 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_myanmar_continuity_20261206_v1",
+  "as_of": "2026-12-06",
+  "status": "REVIEWED_SAME_COUNTRY_NAME_CONTINUITY",
+  "release_order": 3044,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first #1895; preserve sources and genuinely distinct wartime polity",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47541342992/artifacts/15941417592",
+    "baseline_digest": "sha256:93c7aafa379b1e3eeaf8ace7b4d502cb044f4d0b2860441981ccda83a40d12a1",
+    "decision": "Actual protected baseline and current exact public details: Union of Burma owns 4 activities (U Nu 3, Ne Win 1), Myanmar owns zero primary activities but has a direct repository dataset source pending-records-supplement-11.json, so preserve Myanmar as survivor rather than deleting it or moving that source. Both static southeast-asia/mainland-southeast-asia, no place functions/overrides; no geometry changes. 1948 independent state continues through constitutional/name changes, 1974 constitution explicitly transfers obligations and preserves sovereignty. State of Burma 1943–1945 (Aung San activity) separately modeled wartime Japanese-sponsored state, not merged. Preserve all existing dates, notes, IDs and 7 source pairs. Ne Win end is intentionally year-only per original notes; 1974 constitutional change does not establish end of Revolutionary Council chairmanship, Article 196 provides transitional continuity; leave fallback Myanmar for cross-boundary activity, no invented date or split. English names 1948–1974, 1974–1988, 1988–1989, 1989–2011, 2011 onward. 1988 use retroactive legal effect 18 Sep; 2011 use domestic constitutional commencement 31 Jan as documented by Archontology and distinguish UN notification/usage 30 Mar. Source-backed 1989 law and UN notification on 18 Jun. Before merge check protected exact designation and source absence/count contract, review; old Union of Burma physical retirement only after relink and protected all dependency checks. No execution of old historical authoring."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "myanmar-country-continuity-6888c985-27b5-481a-9e25-b0a729b960c6",
+      "activity_id": "6888c985-27b5-481a-9e25-b0a729b960c6",
+      "baseline_before": {
+        "person_id": "da1cdf8d-7df1-4640-a41c-55c1e710b373",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1948,
+        "activity_end": 1956,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "da1cdf8d-7df1-4640-a41c-55c1e710b373",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1948,
+        "activity_end": 1956,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "6888c985-27b5-481a-9e25-b0a729b960c6",
+        "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1948,
+          "month": 1,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1956,
+          "month": 6,
+          "day": 12,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "myanmar-country-continuity-4680d356-81bd-4715-8cf1-34ca8fc67f62",
+      "activity_id": "4680d356-81bd-4715-8cf1-34ca8fc67f62",
+      "baseline_before": {
+        "person_id": "da1cdf8d-7df1-4640-a41c-55c1e710b373",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1957,
+        "activity_end": 1958,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "da1cdf8d-7df1-4640-a41c-55c1e710b373",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1957,
+        "activity_end": 1958,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "4680d356-81bd-4715-8cf1-34ca8fc67f62",
+        "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1957,
+          "month": 3,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1958,
+          "month": 10,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "myanmar-country-continuity-befa5dde-e99b-4ec6-8c48-50ae3d429222",
+      "activity_id": "befa5dde-e99b-4ec6-8c48-50ae3d429222",
+      "baseline_before": {
+        "person_id": "da1cdf8d-7df1-4640-a41c-55c1e710b373",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1960,
+        "activity_end": 1962,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "da1cdf8d-7df1-4640-a41c-55c1e710b373",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1960,
+        "activity_end": 1962,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "befa5dde-e99b-4ec6-8c48-50ae3d429222",
+        "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1960,
+          "month": 4,
+          "day": 4,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1962,
+          "month": 3,
+          "day": 2,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "myanmar-country-continuity-26004b06-a569-4e3e-8060-8aabf9acdc02",
+      "activity_id": "26004b06-a569-4e3e-8060-8aabf9acdc02",
+      "baseline_before": {
+        "person_id": "2d6e495c-11ab-4439-9f88-fda4c4e844aa",
+        "role_id": "8ae2cce0-0ad2-4b81-b0ad-7c10b513f83a",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1962,
+        "activity_end": 1974,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+        "source_count": 4
+      },
+      "after": {
+        "person_id": "2d6e495c-11ab-4439-9f88-fda4c4e844aa",
+        "role_id": "8ae2cce0-0ad2-4b81-b0ad-7c10b513f83a",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1962,
+        "activity_end": 1974,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "26004b06-a569-4e3e-8060-8aabf9acdc02",
+        "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1962,
+          "month": 3,
+          "day": 2,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1974,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "myanmar-source-1",
+      "exact_before": {
+        "source_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0001",
+          "source_key": "bibliographic:myanmar-gad:history",
+          "source_type": "government_archive",
+          "title": "Myanmar General Administration Department — History",
+          "canonical_url": "https://gad.gov.mm/history",
+          "citation_text": "The administrative history identifies 4 January 1948 as independence and establishment of the Union of Burma.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "myanmar-source-2",
+      "exact_before": {
+        "source_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0002",
+          "source_key": "bibliographic:refworld:burma-constitution-1974",
+          "source_type": "government_archive",
+          "title": "Constitution of the Socialist Republic of the Union of Burma, 3 January 1974",
+          "canonical_url": "https://www.refworld.org/legal/legislation/natlegbod/1974/en/19863",
+          "citation_text": "Articles 1, 196 and 199 establish the socialist state name and continuity of the existing council's sovereignty and legal obligations during the institutional transition.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "myanmar-source-3",
+      "exact_before": {
+        "source_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003",
+          "source_key": "bibliographic:archontology:myanmar-polity-style",
+          "source_type": "academic_reference",
+          "title": "Myanmar: Polity Style — Archontology",
+          "canonical_url": "https://www.archontology.org/nations/myanmar/01_polity.php",
+          "citation_text": "Cites Burma Gazette and subsequent laws for independence, the 1974 constitution, the October 1988 law retroactive to 18 September, and the 2011 constitutional effective date of 31 January.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "myanmar-source-4",
+      "exact_before": {
+        "source_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004",
+          "source_key": "bibliographic:anu:interpreting-myanmar:protocols-politics",
+          "source_type": "academic_reference",
+          "title": "Andrew Selth — Interpreting Myanmar, Protocols and Politics",
+          "canonical_url": "https://press-files.anu.edu.au/downloads/press/n7424/html/protocols_politics.xhtml",
+          "citation_text": "Explains successive English-language state names and the distinction between English and Burmese forms; the socialist name reverted to Union of Burma in 1988 and Myanmar became the official English form in 1989.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "myanmar-source-5",
+      "exact_before": {
+        "source_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0005"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0005",
+          "source_key": "bibliographic:un:myanmar-membership-name-history",
+          "source_type": "government_archive",
+          "title": "United Nations — Myanmar member state",
+          "canonical_url": "https://www.un.org/en/about-us/member-states/myanmar",
+          "citation_text": "Records the 18 June 1989 notification of the Union of Myanmar name and the 30 March 2011 change to the Republic of the Union of Myanmar in UN usage.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "myanmar-name-10",
+      "exact_before": {
+        "designation_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+          "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+          "designation_type": "official_name",
+          "valid_from_year": 1948,
+          "valid_from_month": 1,
+          "valid_from_day": 4,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1974,
+          "valid_to_month": 1,
+          "valid_to_day": 2,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Independent state official English name, not the 1943–1945 wartime State of Burma."
+        },
+        "names": [
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0011",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+            "locale": "en",
+            "name": "Union of Burma",
+            "is_preferred": true
+          },
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0012",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+            "locale": "ko",
+            "name": "버마 연방",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0001",
+            "source_locator_key": "https://gad.gov.mm/history"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0002",
+            "source_locator_key": "https://www.refworld.org/legal/legislation/natlegbod/1974/en/19863"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003",
+            "source_locator_key": "https://www.archontology.org/nations/myanmar/01_polity.php"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0010",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004",
+            "source_locator_key": "https://press-files.anu.edu.au/downloads/press/n7424/html/protocols_politics.xhtml"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "myanmar-name-20",
+      "exact_before": {
+        "designation_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020",
+          "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+          "designation_type": "official_name",
+          "valid_from_year": 1974,
+          "valid_from_month": 1,
+          "valid_from_day": 3,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1988,
+          "valid_to_month": 9,
+          "valid_to_day": 17,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "1974 constitutional name through the day before the retroactive effective date of the 1988 law."
+        },
+        "names": [
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0021",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020",
+            "locale": "en",
+            "name": "Socialist Republic of the Union of Burma",
+            "is_preferred": true
+          },
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0022",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020",
+            "locale": "ko",
+            "name": "버마 연방 사회주의 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0002",
+            "source_locator_key": "https://www.refworld.org/legal/legislation/natlegbod/1974/en/19863"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003",
+            "source_locator_key": "https://www.archontology.org/nations/myanmar/01_polity.php"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0020",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004",
+            "source_locator_key": "https://press-files.anu.edu.au/downloads/press/n7424/html/protocols_politics.xhtml"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "myanmar-name-30",
+      "exact_before": {
+        "designation_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030",
+          "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+          "designation_type": "official_name",
+          "valid_from_year": 1988,
+          "valid_from_month": 9,
+          "valid_from_day": 18,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1989,
+          "valid_to_month": 6,
+          "valid_to_day": 17,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Reverted state name under law of 19 October 1988 retroactive to 18 September; English name until 17 June 1989."
+        },
+        "names": [
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0031",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030",
+            "locale": "en",
+            "name": "Union of Burma",
+            "is_preferred": true
+          },
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0032",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030",
+            "locale": "ko",
+            "name": "버마 연방",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003",
+            "source_locator_key": "https://www.archontology.org/nations/myanmar/01_polity.php"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004",
+            "source_locator_key": "https://press-files.anu.edu.au/downloads/press/n7424/html/protocols_politics.xhtml"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0030",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0005",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/myanmar"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "myanmar-name-40",
+      "exact_before": {
+        "designation_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040",
+          "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+          "designation_type": "official_name",
+          "valid_from_year": 1989,
+          "valid_from_month": 6,
+          "valid_from_day": 18,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 2011,
+          "valid_to_month": 1,
+          "valid_to_day": 30,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "English state name from 18 June 1989. Ends immediately before the domestic constitution came into operation, not the later UN notification."
+        },
+        "names": [
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0041",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040",
+            "locale": "en",
+            "name": "Union of Myanmar",
+            "is_preferred": true
+          },
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0042",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040",
+            "locale": "ko",
+            "name": "미얀마 연방",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003",
+            "source_locator_key": "https://www.archontology.org/nations/myanmar/01_polity.php"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004",
+            "source_locator_key": "https://press-files.anu.edu.au/downloads/press/n7424/html/protocols_politics.xhtml"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0040",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0005",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/myanmar"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "myanmar-name-50",
+      "exact_before": {
+        "designation_absent_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050",
+          "polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+          "designation_type": "official_name",
+          "valid_from_year": 2011,
+          "valid_from_month": 1,
+          "valid_from_day": 31,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Domestic constitutional name effective when first Assembly convened 31 January 2011; UN usage changed 30 March 2011. Open ended, no invented termination."
+        },
+        "names": [
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0051",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050",
+            "locale": "en",
+            "name": "Republic of the Union of Myanmar",
+            "is_preferred": true
+          },
+          {
+            "id": "b4165c49-1f9c-4c34-b113-1e9aab4f0052",
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050",
+            "locale": "ko",
+            "name": "미얀마 연방 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0003",
+            "source_locator_key": "https://www.archontology.org/nations/myanmar/01_polity.php"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0004",
+            "source_locator_key": "https://press-files.anu.edu.au/downloads/press/n7424/html/protocols_politics.xhtml"
+          },
+          {
+            "polity_designation_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0050",
+            "source_id": "b4165c49-1f9c-4c34-b113-1e9aab4f0005",
+            "source_locator_key": "https://www.un.org/en/about-us/member-states/myanmar"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 4,
+    "existing_activity_source_pairs_preserved": 7,
+    "designation_additions": 5,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

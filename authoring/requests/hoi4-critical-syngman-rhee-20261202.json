@@ -1,0 +1,90 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hoi4-critical-syngman-rhee-20261202:v1",
+  "person": {
+    "canonical_name_en": "Syngman Rhee",
+    "display_name_ko": "이승만",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "South Korea",
+    "display_name_ko": "대한민국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "d455198a-9d4a-5443-99da-2949d905ea66"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1948,
+    "start_month": 7,
+    "start_day": 24,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1960,
+    "end_month": 4,
+    "end_day": 27,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Syngman Rhee (1875–1965), first President of the Republic of Korea. Inaugurated 24 July 1948 after election by the National Assembly; the government was inaugurated on 15 August. His continuous presidency ended with the formal resignation dated 27 April 1960 following the April Revolution. The record includes the authoritarian constitutional changes and contested election context, and does not conflate this tenure with earlier provisional-government offices."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Archives — 이승만 대통령",
+      "canonical_url": "https://www.pa.go.kr/online_contents/president/history01.jsp",
+      "citation_text": "Official presidential career record; presidency 1948–1960."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Archives — 제1대 대통령 취임식",
+      "canonical_url": "https://www.pa.go.kr/online_contents/inauguration/president01.jsp",
+      "citation_text": "Documents inauguration on 24 July 1948."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Archives — 이승만 대통령 사임서",
+      "canonical_url": "https://www.pa.go.kr/portal/online_contents/instant_record/instantRecordDetail.do?seq=4",
+      "citation_text": "Records resignation dated 27 April 1960 and death on 19 July 1965."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Institute of Korean History — 우리역사넷",
+      "canonical_url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_n500700",
+      "citation_text": "Historical account of the constitutional changes, 1960 election and April Revolution."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "이승만",
+      "url": "https://namu.wiki/w/%EC%9D%B4%EC%8A%B9%EB%A7%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse verified existing polity identity and its established placement; no newly inferred coordinates. Protected preflight required."
+  },
+  "review_context": {
+    "task": "User requested strict HOI4 historical coverage gap review and registration; selected after comparison with currently registered peers.",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Production identity projection 2321 Persons; canonical names and Korean names reviewed, no matching identity.",
+    "namuwiki_evidence_method": "Indexed independent mirror title and matching historical identity",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9D%B4%EC%8A%B9%EB%A7%8C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

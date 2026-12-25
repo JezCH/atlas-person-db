@@ -14,10 +14,11 @@
     "representative_domain_reviewed": true
   },
   "polity": {
-    "canonical_name_en": "France",
-    "display_name_ko": "프랑스",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
     "polity_type": "historical_polity",
-    "historicity": "historical"
+    "historicity": "historical",
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb"
   },
   "activity": {
     "relation_type": "active_in",
@@ -49,7 +50,7 @@
   "external_references": {
     "namuwiki": {
       "status": "linked",
-      "checked_at": "2026-10-18",
+      "checked_at": "2026-12-11",
       "document_title": "르 코르뷔지에",
       "url": "https://namu.wiki/w/%EB%A5%B4%20%EC%BD%94%EB%A5%B4%EB%B7%94%EC%A7%80%EC%97%90"
     }
@@ -60,13 +61,14 @@
   },
   "review_context": {
     "task": "#2545 approved 62, remaining 30 after #2543/#2544/#2546",
-    "registration_state": "NEEDS_PREFLIGHT",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
     "draft_only": true,
     "production_screen": "NOT_PERFORMED_USER_PROHIBITED",
     "identity_review": "Charles-Édouard Jeanneret-Gris, known as Le Corbusier; not cousin Pierre Jeanneret. Domain technology includes architecture under v2 taxonomy.",
     "namuwiki_evidence_method": "external-index independent Person mirror/title review; direct origin fetch not claimed",
     "namuwiki_evidence_url": "https://namu.moe/w/%EB%A5%B4%20%EC%BD%94%EB%A5%B4%EB%B7%94%EC%A7%80%EC%97%90",
     "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
-    "apply_gate": "DRAFT / DO NOT MERGE OR APPLY. Fresh semantic duplicate and exact historical Polity preflight required; source review is not proof of DB absence. No PHFC /36 factual coverage score claimed."
+    "apply_gate": "DRAFT / DO NOT MERGE OR APPLY. Fresh semantic duplicate and exact historical Polity preflight required; source review is not proof of DB absence. No PHFC /36 factual coverage score claimed.",
+    "reconciliation_20261225": "Existing Person 84211246-4481-4817-b897-51557f961092; preserve existing representative domain and reviewed NamuWiki; distinct non-overlapping source-backed activity. Exact existing polity UUID. No new Person/Polity or existing activity rewrite."
   }
 }

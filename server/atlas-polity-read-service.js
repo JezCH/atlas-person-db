@@ -1,6 +1,7 @@
 "use strict";
 
 const { TEMPORAL_POLITY_DESIGNATION_JOIN_SQL } = require("./atlas-polity-temporal-designation-read.js");
+const { projectSource } = require("./atlas-person-read-service.js");
 
 function preferredName(names, locale) {
   return (names || []).find((row) => row.locale === locale && row.is_preferred)?.name || null;
@@ -31,7 +32,17 @@ function normalizeActivities(value) {
     polity_designation_name_en: row.polity_designation_name_en == null ? null : String(row.polity_designation_name_en),
     polity_designation_name_ko: row.polity_designation_name_ko == null ? null : String(row.polity_designation_name_ko),
     activity_start: row.activity_start == null ? null : Number(row.activity_start),
+    activity_start_month: row.activity_start_month == null ? null : Number(row.activity_start_month),
+    activity_start_day: row.activity_start_day == null ? null : Number(row.activity_start_day),
+    activity_start_granularity: row.activity_start_granularity == null ? null : String(row.activity_start_granularity),
+    activity_start_certainty: row.activity_start_certainty == null ? null : String(row.activity_start_certainty),
+    activity_start_calendar: row.activity_start_calendar == null ? null : String(row.activity_start_calendar),
     activity_end: row.activity_end == null ? null : Number(row.activity_end),
+    activity_end_month: row.activity_end_month == null ? null : Number(row.activity_end_month),
+    activity_end_day: row.activity_end_day == null ? null : Number(row.activity_end_day),
+    activity_end_granularity: row.activity_end_granularity == null ? null : String(row.activity_end_granularity),
+    activity_end_certainty: row.activity_end_certainty == null ? null : String(row.activity_end_certainty),
+    activity_end_calendar: row.activity_end_calendar == null ? null : String(row.activity_end_calendar),
     chronology_status: row.chronology_status == null ? null : String(row.chronology_status),
     relation_code: row.relation_code == null ? null : String(row.relation_code),
     relation_category: row.relation_category == null ? null : String(row.relation_category),
@@ -42,9 +53,16 @@ function normalizeActivities(value) {
   })));
 }
 
-function projectPolity(row) {
+function projectPolity(row, { includeTemporal = true } = {}) {
   const names = normalizeNames(row.names);
-  const activities = normalizeActivities(row.activities);
+  const fullActivities = normalizeActivities(row.activities);
+  const activities = includeTemporal ? fullActivities : Object.freeze(fullActivities.map((activity) => {
+    const summary = { ...activity };
+    for (const side of ["start", "end"]) for (const field of ["month", "day", "granularity", "certainty", "calendar"]) {
+      delete summary[`activity_${side}_${field}`];
+    }
+    return Object.freeze(summary);
+  }));
   const canonicalNameEn = row.canonical_name_en == null ? preferredName(names, "en") : String(row.canonical_name_en);
   const preferredNameKo = row.preferred_name_ko == null ? preferredName(names, "ko") : String(row.preferred_name_ko);
   const displayName = preferredNameKo || canonicalNameEn || firstUsableName(names) || String(row.id);
@@ -162,7 +180,17 @@ select
       'polity_designation_name_en', td_en.name,
       'polity_designation_name_ko', td_ko.name,
       'activity_start', pp.activity_start,
+      'activity_start_month', pp.activity_start_month,
+      'activity_start_day', pp.activity_start_day,
+      'activity_start_granularity', pp.activity_start_granularity,
+      'activity_start_certainty', pp.activity_start_certainty,
+      'activity_start_calendar', pp.activity_start_calendar,
       'activity_end', pp.activity_end,
+      'activity_end_month', pp.activity_end_month,
+      'activity_end_day', pp.activity_end_day,
+      'activity_end_granularity', pp.activity_end_granularity,
+      'activity_end_certainty', pp.activity_end_certainty,
+      'activity_end_calendar', pp.activity_end_calendar,
       'chronology_status', pp.chronology_status,
       'relation_code', rt.code,
       'relation_category', rt.category,
@@ -230,20 +258,102 @@ order by gp.valid_from_year nulls last,
          gp.id::text
 `;
 
-const POLITY_LIST_SQL = `${POLITY_SELECT_SQL}
-order by coalesce(ko.name, en.name, p.canonical_key, p.id::text), p.id
+// Search-only corpus. No new identity, no restored-live tombstone redirect,
+// and no extra public names/rows. A current live survivor is required.
+const POLITY_LIST_SQL = `
+select base.*, coalesce((
+  select jsonb_agg(distinct search_name)
+  from (
+    select rn.name as search_name
+    from atlas_v2.polity_identity_retirements r
+    join atlas_v2.polity_identity_retirement_names rn
+      on rn.retired_polity_id = r.retired_polity_id
+    where r.survivor_polity_id = base.id::uuid
+      and not exists (select 1 from atlas_v2.polities restored where restored.id = r.retired_polity_id)
+    union
+    select dn.name
+    from atlas_v2.polity_designations pd
+    join atlas_v2.polity_designation_names dn on dn.polity_designation_id = pd.id
+    where pd.polity_id = base.id::uuid
+    union
+    select gn.name
+    from atlas_v2.polity_governance_periods gp
+    join atlas_v2.governance_context_names gn on gn.governance_context_id = gp.governance_context_id
+    where gp.polity_id = base.id::uuid
+  ) historical_names
+), '[]'::jsonb) as historical_search_names
+from (
+${POLITY_SELECT_SQL}
+) base
+order by coalesce(base.preferred_name_ko, base.canonical_name_en, base.canonical_key, base.id), base.id
 `;
 
-const POLITY_DETAIL_SQL = `${POLITY_SELECT_SQL}
+// Direct Polity bibliography is deliberately detail-only. The list query
+// must not multiply source rows or expose identifiers/artifact/private metadata.
+// Use the same public Source projection as the Person detail contract.
+const POLITY_DETAIL_SQL = `
+select detail.*, coalesce((
+  select jsonb_agg(jsonb_build_object(
+    'source_type', s.source_type,
+    'title', s.title,
+    'canonical_url', s.canonical_url,
+    'citation_text', s.citation_text,
+    'author_creator', s.author_creator,
+    'institution', s.institution,
+    'publisher', s.publisher,
+    'publication_date', s.publication_date::text,
+    'publication_year', s.publication_year,
+    'external_identifier', s.external_identifier
+  ) order by s.title, s.source_type, s.id)
+  from atlas_v2.polity_sources ps
+  join atlas_v2.sources s on s.id = ps.source_id
+  where ps.polity_id = $1::uuid
+), '[]'::jsonb) as direct_sources
+from (
+${POLITY_SELECT_SQL}
 where p.id = $1::uuid
 limit 1
+) detail
 `;
 
-async function readPolities({ client } = {}) {
+function filterPolities(polities, query = "", historicalNames = new Map()) {
+  const normalize = value => String(value || "").normalize("NFKC").trim().toLocaleLowerCase("und").replace(/\s+/gu, " ");
+  const needle = normalize(query);
+  if (!needle) return polities;
+  return polities.filter(polity => normalize([
+    polity.display_name, polity.canonical_name_en, polity.preferred_name_ko,
+    polity.canonical_key, polity.polity_type, polity.historicity,
+    ...(polity.names || []).map(row => row?.name),
+    ...(polity.activities || []).flatMap(activity => [
+      activity.person_display_name, activity.person_name_en, activity.person_name_ko,
+      activity.polity_designation_name_en, activity.polity_designation_name_ko,
+      activity.relation_code, activity.role_name, activity.role_code, activity.period_basis
+    ])
+  ].filter(Boolean).join(" ")).includes(needle) || (historicalNames.get(polity.id) || []).some(name => normalize(name).includes(needle)));
+}
+
+// A bounded navigation pilot, not a canonical identity, territory or succession edge.
+const KOREAN_HISTORY_PILOT = Object.freeze({
+  key: "korean-history-pilot", kind: "nonexclusive_navigation",
+  label: "한국사 시범 · 조선·대한제국",
+  description: "조선·대한제국만 포함한 탐색 시범입니다. 역사권은 비배타적 탐색 범위이며 국가 승계나 현대 영토 소유를 뜻하지 않습니다.",
+  polity_ids: Object.freeze(["5fb816f2-2d44-55f9-a9c4-35e31625df38", "e76162a0-8a7e-4d81-8a76-3a068f4194e0"]),
+  evidence: Object.freeze({ source_snapshot: "2026-10-11", url: "https://sillok.history.go.kr/id/kza_13410013_002", label: "고종실록 · 국호와 황제 칭호 선포",
+    source_ids: Object.freeze(["6f738239-35e7-42d4-a0cb-d178a176e6fa", "7a2be5f0-b7e2-4541-bb02-d7ad61bae45b"]) })
+});
+function navigationCollections(polities) {
+  const present = new Set(polities.map(polity => polity.id));
+  const ids = KOREAN_HISTORY_PILOT.polity_ids.filter(id => present.has(id));
+  return Object.freeze(ids.length ? [Object.freeze({ ...KOREAN_HISTORY_PILOT, polity_ids: Object.freeze(ids) })] : []);
+}
+
+async function readPolities({ client, query = "" } = {}) {
   if (!client || typeof client.query !== "function") throw new Error("PostgreSQL client is required");
   const result = await client.query(POLITY_LIST_SQL);
-  const polities = Object.freeze((result.rows || []).map(projectPolity).sort(comparePolities));
-  return Object.freeze({ polities, summary: buildSummary(polities) });
+  const rows = result.rows || [];
+  const historicalNames = new Map(rows.map(row => [String(row.id), Array.isArray(row.historical_search_names) ? row.historical_search_names : []]));
+  const polities = Object.freeze(filterPolities(rows.map(row => projectPolity(row, { includeTemporal: false })), query, historicalNames).sort(comparePolities));
+  return Object.freeze({ polities, summary: buildSummary(polities), navigation_collections: navigationCollections(polities) });
 }
 
 async function readPolityDetail({ client, polityId } = {}) {
@@ -254,6 +364,8 @@ async function readPolityDetail({ client, polityId } = {}) {
   const periods = await client.query(POLITY_GOVERNANCE_PERIODS_SQL, [polityId]);
   return Object.freeze({
     ...existing,
+    direct_sources: Object.freeze((Array.isArray(result.rows[0].direct_sources)
+      ? result.rows[0].direct_sources : []).map(row => projectSource(row))),
     governance_periods: normalizeGovernancePeriods(periods.rows || [])
   });
 }

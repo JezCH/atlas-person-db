@@ -33,7 +33,7 @@ test('mobile-ui owns only the shell drawer', () => {
 test('mobile appbar is localized shell identity rather than a second search or tools surface', () => {
   assert.match(html, /mobile-appbar-title/);
   assert.match(html, /<strong>인물<\/strong>/);
-  assert.match(html, /<small>ATLAS 편집<\/small>/);
+  assert.match(html, /<small>문명 역사 아틀라스<\/small>/);
   assert.match(compactCss, /\.mobile-appbar-title/);
   assert.doesNotMatch(compactCss, /#dataBody|mobile-expanded|\.mobile-search\b|\.mobile-search-count\b|\.mobile-tools-menu\b/);
 });

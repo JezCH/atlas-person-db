@@ -340,36 +340,64 @@ async function verifyDrilldowns(client, modelState) {
   assert(kpi.code === "persons" || kpiFilter, "KPI click did not produce expected Person drill-down state", results.kpi);
 
   await showDashboard(client);
-  const attention = await evaluate(client, `(() => {
-    const button=[...document.querySelectorAll("[data-dashboard-attention]:not(:disabled)")][0];
-    if (!button) return null;
-    const code=button.dataset.dashboardAttention;
-    const label=(button.querySelector("span")?.textContent||"").trim();
-    button.click();
-    return {code,label};
-  })()`);
-  assert(attention, "No actionable Needs Attention drill-down button found");
-  await waitFor(client, "window.ATLAS_MAIN_AUTHORITY_NAV.getDomain() === 'persons'", 15000);
-  const attentionFilter = await evaluate(client, "window.ATLAS_PERSON_MAIN?.getDashboardFilter?.() || null");
-  results.attention = { ...attention, filter:attentionFilter };
-  assert(attentionFilter && attentionFilter.person_ids?.length > 0, "Needs Attention click did not set a Person filter", results.attention);
+  const attentionItems=(modelState.attention?.items || []).filter(item=>item.unit === "person");
+  assert(attentionItems.length > 0, "Canonical Person Attention categories missing");
+  const attentionControls=await evaluate(client, `(() => [...document.querySelectorAll("[data-dashboard-attention],[data-dashboard-attention-diagnostic]")].map(el=>({
+    code:el.dataset.dashboardAttention || el.dataset.dashboardAttentionDiagnostic,
+    disabled:el.disabled === true,
+    diagnostic:el.hasAttribute("data-dashboard-attention-diagnostic"),
+    href:el.getAttribute("href")
+  })))()`);
+  for(const item of attentionItems){
+    const controls=attentionControls.filter(control=>control.code===item.code);
+    assert(controls.length===1, "Person Attention control missing or duplicated", {item,controls});
+    const control=controls[0];
+    if(!item.available && item.action_href){
+      assert(control.diagnostic && control.href===item.action_href, "Attention diagnostic link differs from canonical source", {item,control});
+    }else{
+      assert(!control.diagnostic && control.disabled===(!item.available || Number(item.count || 0)<=0), "Person Attention actionability differs from canonical state", {item,control});
+    }
+  }
+  const expectedAttention=attentionItems.find(item=>item.available && Number(item.count)>0);
+  if(expectedAttention){
+    assert(Array.isArray(expectedAttention.person_ids) && expectedAttention.person_ids.length>0, "Canonical Attention target IDs missing", expectedAttention);
+    const attention=await evaluate(client, `(() => {
+      const button=[...document.querySelectorAll("[data-dashboard-attention]:not(:disabled)")].find(b=>b.dataset.dashboardAttention===${JSON.stringify(expectedAttention.code)});
+      if(!button) return null;
+      button.click();
+      return {code:button.dataset.dashboardAttention};
+    })()`);
+    assert(attention, "No actionable Needs Attention drill-down button found", expectedAttention);
+    await waitFor(client, "window.ATLAS_MAIN_AUTHORITY_NAV.getDomain() === 'persons'", 15000);
+    const attentionFilter=await evaluate(client, "window.ATLAS_PERSON_MAIN?.getDashboardFilter?.() || null");
+    assert(JSON.stringify(attentionFilter?.person_ids || [])===JSON.stringify(expectedAttention.person_ids), "Needs Attention Person filter differs from canonical exact targets", {attentionFilter,expectedAttention});
+    results.attention={...attention,filter:attentionFilter};
+  }else{
+    results.attention={disabled:true,count:0,unavailable_codes:attentionItems.filter(item=>!item.available).map(item=>item.code)};
+  }
 
   await showDashboard(client);
-  const completeness = await evaluate(client, `(() => {
-    const button=document.querySelector("[data-dashboard-completeness]");
-    if (!button) return null;
-    const code=button.dataset.dashboardCompleteness;
-    const row=button.closest("tr");
-    const unit=row?.dataset.completenessUnit || null;
-    button.click();
-    return {code,unit};
-  })()`);
-  assert(completeness, "No actionable Completeness Matrix Person drill-down button found");
-  assert(completeness.unit === "person", "Completeness drill-down was not a Person-unit row", completeness);
-  await waitFor(client, "window.ATLAS_MAIN_AUTHORITY_NAV.getDomain() === 'persons'", 15000);
-  const completenessFilter = await evaluate(client, "window.ATLAS_PERSON_MAIN?.getDashboardFilter?.() || null");
-  results.completeness = { ...completeness, filter:completenessFilter };
-  assert(completenessFilter && completenessFilter.person_ids?.length > 0, "Completeness Person click did not set a Person filter", results.completeness);
+  const personCompletenessRows=(modelState.completeness?.rows || []).filter(row=>row.unit==="person");
+  assert(personCompletenessRows.length>0, "Canonical Person completeness rows missing");
+  const expectedCompleteness=personCompletenessRows.filter(row=>row.drilldown_available===true && Array.isArray(row.person_ids) && row.person_ids.length>0);
+  const completenessCodes=await evaluate(client, `[...document.querySelectorAll('[data-completeness-unit="person"] [data-dashboard-completeness]:not(:disabled)')].map(button=>button.dataset.dashboardCompleteness)`);
+  assert(JSON.stringify([...completenessCodes].sort())===JSON.stringify(expectedCompleteness.map(row=>row.code).sort()), "Person completeness controls differ from canonical target sets", {completenessCodes,expectedCompleteness});
+  if(expectedCompleteness.length){
+    const expected=expectedCompleteness[0];
+    const completeness=await evaluate(client, `(() => {
+      const button=[...document.querySelectorAll('[data-completeness-unit="person"] [data-dashboard-completeness]:not(:disabled)')].find(b=>b.dataset.dashboardCompleteness===${JSON.stringify(expected.code)});
+      if(!button) return null;
+      button.click();
+      return {code:button.dataset.dashboardCompleteness,unit:"person"};
+    })()`);
+    assert(completeness, "No actionable Completeness Matrix Person drill-down button found", expected);
+    await waitFor(client, "window.ATLAS_MAIN_AUTHORITY_NAV.getDomain() === 'persons'", 15000);
+    const completenessFilter=await evaluate(client, "window.ATLAS_PERSON_MAIN?.getDashboardFilter?.() || null");
+    assert(JSON.stringify(completenessFilter?.person_ids || [])===JSON.stringify(expected.person_ids), "Completeness Person filter differs from canonical exact targets", {completenessFilter,expected});
+    results.completeness={...completeness,filter:completenessFilter};
+  }else{
+    results.completeness={disabled:true,count:0};
+  }
 
   await showDashboard(client);
   const actionableActivityRows=(modelState.completeness?.rows || []).filter((row)=>row.unit === "activity" && row.drilldown_available === true);
@@ -531,11 +559,17 @@ async function collectMobileDom(client) {
       el.scrollTop=Math.min(120,Math.max(0,el.scrollHeight-el.clientHeight));
       const after=el.scrollTop;
       el.scrollTop=before;
+      const beforeX=el.scrollLeft;
+      el.scrollLeft=Math.min(120,Math.max(0,el.scrollWidth-el.clientWidth));
+      const afterX=el.scrollLeft;
+      el.scrollLeft=beforeX;
       return {
         client_width:el.clientWidth,scroll_width:el.scrollWidth,
         client_height:el.clientHeight,scroll_height:el.scrollHeight,
         overflow_x:style.overflowX,overflow_y:style.overflowY,max_height:style.maxHeight,
-        scroll_probe:after
+        scroll_probe:after,scroll_probe_x:afterX,
+        keyboard_focusable:el.tabIndex===0,
+        aria_label:el.getAttribute("aria-label")
       };
     };
     const visible=(el)=>{const r=el.getBoundingClientRect();const st=getComputedStyle(el);return r.width>0&&r.height>0&&st.display!=="none"&&st.visibility!=="hidden";};
@@ -544,12 +578,19 @@ async function collectMobileDom(client) {
       .map((el)=>{const r=el.getBoundingClientRect();return {tag:el.tagName,text:(el.textContent||"").trim().replace(/\\s+/g," ").slice(0,80),width:r.width,height:r.height};});
     const progressMeta=qa("#atlasDashboardMount .dashboard-progress-meta").map((el)=>{const st=getComputedStyle(el);return {flex_wrap:st.flexWrap,client_width:el.clientWidth,scroll_width:el.scrollWidth,height:el.getBoundingClientRect().height};});
     const panelHeads=qa("#atlasDashboardMount .dashboard-panel-head").map((el)=>({client_width:el.clientWidth,scroll_width:el.scrollWidth,height:el.getBoundingClientRect().height}));
+    const fontPx=(selector)=>{const el=q(selector);return el?Number.parseFloat(getComputedStyle(el).fontSize)||0:0;};
     return {
       viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
       global_scroll:{client_width:doc.clientWidth,scroll_width:doc.scrollWidth,overflow_x:doc.scrollWidth-doc.clientWidth},
       kpi_columns:getComputedStyle(q(".dashboard-kpi-grid")).gridTemplateColumns,
       heatmap_wrap:scrollProbe(heat),
       completeness_wrap:scrollProbe(complete),
+      matrix_type:{
+        heatmap_header_px:fontPx(".dashboard-heatmap .dashboard-heatmap-region-head"),
+        heatmap_number_px:fontPx(".dashboard-heatmap tbody td>strong"),
+        completeness_header_px:fontPx(".dashboard-completeness thead th"),
+        completeness_number_px:fontPx(".dashboard-completeness tbody td")
+      },
       timeline:scrollProbe(timeline),
       timeline_entry_count:qa(".dashboard-timeline-entry").length,
       touch_targets:touchTargets,
@@ -672,11 +713,11 @@ function verifyCanonicalContracts(modelState, desktopDom) {
   const runtimeDom=desktopDom.runtime_delta;
   assert(runtimeDom?.present === true, "Runtime Delta/Drift panel did not render", runtimeDom);
   const cards=Object.fromEntries((runtimeDom.cards || []).map((row)=>[row.label,row]));
-  assert(renderedInteger(cards["최신 Runtime"]?.value) === runtimeDelta.latest.row_count, "Rendered latest Runtime count differs from model", { dom:runtimeDom,model:runtimeDelta });
-  assert(renderedInteger(cards["직전 Runtime"]?.value) === runtimeDelta.previous.row_count, "Rendered previous Runtime count differs from model", { dom:runtimeDom,model:runtimeDelta });
-  assert(renderedInteger(cards["Runtime Activity 증감"]?.value) === runtimeDelta.runtime_activity_delta, "Rendered Runtime Activity delta differs from model", { dom:runtimeDom,model:runtimeDelta });
-  assert(renderedInteger(cards["Runtime 제외 증감"]?.value) === runtimeDelta.excluded_activity_delta, "Rendered Runtime excluded delta differs from model", { dom:runtimeDom,model:runtimeDelta });
-  assert(cards["최신 Runtime"]?.state === "ready", "Rendered Runtime Delta/Drift card is not in ready state", cards["최신 Runtime"]);
+  assert(renderedInteger(cards["최신 런타임"]?.value) === runtimeDelta.latest.row_count, "Rendered latest Runtime count differs from model", { dom:runtimeDom,model:runtimeDelta });
+  assert(renderedInteger(cards["직전 런타임"]?.value) === runtimeDelta.previous.row_count, "Rendered previous Runtime count differs from model", { dom:runtimeDom,model:runtimeDelta });
+  assert(renderedInteger(cards["런타임 활동 증감"]?.value) === runtimeDelta.runtime_activity_delta, "Rendered Runtime Activity delta differs from model", { dom:runtimeDom,model:runtimeDelta });
+  assert(renderedInteger(cards["런타임 제외 증감"]?.value) === runtimeDelta.excluded_activity_delta, "Rendered Runtime excluded delta differs from model", { dom:runtimeDom,model:runtimeDelta });
+  assert(cards["최신 런타임"]?.state === "ready", "Rendered Runtime Delta/Drift card is not in ready state", cards["최신 런타임"]);
 
   const comparisonLabel=runtimeDelta.compile_key_changed ? "직전과 다른 Compile 활성화" : "같은 Compile 재활성화";
   assert((runtimeDom.meta || []).includes(comparisonLabel), "Rendered Runtime activation comparison label differs from model", { dom:runtimeDom,model:runtimeDelta });
@@ -777,10 +818,18 @@ async function main() {
     await sleep(500);
     const mobileDom=await collectMobileDom(client);
     assert(mobileDom.global_scroll.overflow_x <= 1, "Mobile Dashboard causes page-level horizontal overflow", mobileDom.global_scroll);
-    assert(mobileDom.heatmap_wrap && mobileDom.heatmap_wrap.overflow_x === "hidden", "Mobile Heatmap wrapper does not use viewport-fit overflow", mobileDom.heatmap_wrap);
-    assert(mobileDom.heatmap_wrap.scroll_width - mobileDom.heatmap_wrap.client_width <= 1, "Mobile Heatmap still requires horizontal scrolling", mobileDom.heatmap_wrap);
-    assert(mobileDom.completeness_wrap && mobileDom.completeness_wrap.overflow_x === "hidden", "Mobile Completeness wrapper does not use viewport-fit overflow", mobileDom.completeness_wrap);
-    assert(mobileDom.completeness_wrap.scroll_width - mobileDom.completeness_wrap.client_width <= 1, "Mobile Completeness still requires horizontal scrolling", mobileDom.completeness_wrap);
+    // 390px cannot legibly display 6+ historic facts in fixed 7px columns.
+    // The actual matrix scrolls inside its panel: never the entire document.
+    for(const [label,matrix] of [["Heatmap",mobileDom.heatmap_wrap],["Completeness",mobileDom.completeness_wrap]]){
+      assert(matrix&&["auto","scroll"].includes(matrix.overflow_x),label+" matrix must allow horizontal scrolling",matrix);
+      assert(matrix.scroll_width>matrix.client_width+50&&matrix.scroll_probe_x>0,label+" did not actually scroll inside its panel",matrix);
+      assert(matrix.keyboard_focusable&&matrix.aria_label?.includes("스크롤"),label+" table must be keyboard-accessible and described",matrix);
+    }
+    assert(mobileDom.matrix_type?.heatmap_header_px>=11
+      &&mobileDom.matrix_type?.heatmap_number_px>=12
+      &&mobileDom.matrix_type?.completeness_header_px>=11
+      &&mobileDom.matrix_type?.completeness_number_px>=12,
+      "Mobile Dashboard factual matrix text remains too small",mobileDom.matrix_type);
     assert(mobileDom.timeline && mobileDom.timeline.overflow_y === "auto", "Mobile timeline scroll contract is not active", mobileDom.timeline);
     if (mobileDom.timeline.scroll_height > mobileDom.timeline.client_height) {
       assert(mobileDom.timeline.scroll_probe > 0, "Mobile timeline had overflow but did not actually scroll", mobileDom.timeline);

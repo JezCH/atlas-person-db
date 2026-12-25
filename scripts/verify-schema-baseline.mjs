@@ -48,10 +48,7 @@ const expectedAuthoringMigrations = [
   '20261003_shah_abbas_registration_queue_binding.sql',
   '20261004_person_representative_domain_standard_v2_replay_safe.sql',
   '20261006_user_selected_person_registration_queue_07.sql',
-  '20261007_youtube_person_signal_read_model.sql',
-  '20261008_youtube_discovery_channel_registry.sql',
-  '20261008_youtube_history_reconciliation.sql',
-  '20261008_youtube_retire_legacy_batches.sql'
+  '20261026_user_selected_great_writers_a_waitlist.sql',
 ];
 
 const expectedAuthoringReplayMigrations = [
@@ -81,10 +78,7 @@ const expectedAuthoringReplayMigrations = [
   '20261003_person_registration_queue_authority.sql',
   '20261003_shah_abbas_registration_queue_binding.sql',
   '20261006_user_selected_person_registration_queue_07.sql',
-  '20261007_youtube_person_signal_read_model.sql',
-  '20261008_youtube_discovery_channel_registry.sql',
-  '20261008_youtube_history_reconciliation.sql',
-  '20261008_youtube_retire_legacy_batches.sql'
+  '20261026_user_selected_great_writers_a_waitlist.sql',
 ];
 
 const expectedCorrectionMigrations = [
@@ -350,30 +344,10 @@ try {
   const secondAuthoringReplay = await applyCurrentAuthoringSchema(client);
   assertAuthoringMigrationRegistry(firstAuthoringReplay, 'first authoring replay');
   assertAuthoringMigrationRegistry(secondAuthoringReplay, 'second authoring replay');
-
-  const youtubeSignalTables = await client.query(`
-    select table_name
-      from information_schema.tables
-     where table_schema='atlas_v2'
-       and table_name in ('youtube_person_signal_snapshots','youtube_person_signals')
-     order by table_name`);
-  same(
-    youtubeSignalTables.rows.map((row) => row.table_name),
-    ['youtube_person_signal_snapshots','youtube_person_signals'],
-    'YouTube person signal read-model tables'
-  );
-
-  const youtubeSignalIndexes = await client.query(`
-    select indexname
-      from pg_indexes
-     where schemaname='atlas_v2'
-       and indexname in ('youtube_person_signal_snapshots_generated_idx','youtube_person_signals_channel_rank_idx')
-     order by indexname`);
-  same(
-    youtubeSignalIndexes.rows.map((row) => row.indexname),
-    ['youtube_person_signal_snapshots_generated_idx','youtube_person_signals_channel_rank_idx'],
-    'YouTube person signal read-model indexes'
-  );
+  const writerWaitlist = await client.query("select candidate_id, priority, representative_domain, person_id, review_metadata from atlas_v2.person_registration_candidates where candidate_id like 'user-writers-a-20261026-%' order by candidate_id");
+  if (writerWaitlist.rows.length !== 15 || new Set(writerWaitlist.rows.map(row => row.candidate_id)).size !== 15 || writerWaitlist.rows.some(row => row.priority !== 'A' || row.representative_domain !== 'culture' || row.person_id !== null || row.review_metadata?.review_state !== 'WAITLIST_USER_SELECTED' || row.review_metadata?.user_authorized_for_registration !== false)) {
+    throw new Error('A-writer waitlist replay violated queue-only authorization or cardinality');
+  }
 
   const p9Readback = await inspectP9Cutover(client);
   if (p9Readback.old_index_present || !p9Readback.new_index_present || p9Readback.duplicate_groups !== 0 || p9Readback.ready !== true) {
@@ -593,7 +567,6 @@ try {
     maintenance_indexes: expectedIndexes.length,
     authoring_migrations: firstAuthoringReplay.applied.length,
     authoring_migration_replay: true,
-    youtube_person_signal_read_model_tables: youtubeSignalTables.rows.length,
     person_profile_authoring_tables: profileTables.rows.length,
     reviewed_candidate_boundary_tables: candidateTables.rows.length,
     person_timeline_disposition_table: timelineTables.rows.length,

@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Teki Odulok",
+    "display_name_ko": "테키 오둘로크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-04",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Soviet Union",
+    "display_name_ko": "소련",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "c7ddf754-0faa-576f-af97-9d322cf64f01"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Writer",
+    "role_display_name_ko": "작가",
+    "start_year": 1927,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1937,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Teki (also Tekki) Odulok (Тэки Одулок), the literary name of Nikolai Ivanovich Spiridonov (Николай Иванович Спиридонов, 1906–1938), was a Yukaghir writer, ethnographer, economist and public activist. The interval starts with his 1927 research expedition and documented beginning of public scholarly/literary work, and ends with his arrest in 1937, not his death in 1938. His works include Na Krainem Severe (1933) and Zhizn Imteurgina-starshego (1934; later editions followed). He earned a Candidate of Economic Sciences degree in 1934. He was executed in 1938 and rehabilitated in 1955. The activity is attributed to the existing Soviet Union, not an independent Yukaghir state or a purported reign. Culture is the representative domain because he is documented as the founder of Yukaghir literature; ethnographic work is preserved in this note. No exact death day is asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopedia of Modern Ukraine — Одулок Текі",
+      "canonical_url": "https://esu.com.ua/article-75094",
+      "citation_text": "Identifies the writer, economist and public activist Odulok Teki as Nikolai Ivanovich Spiridonov (1906–1938), and states that his scientific and literary publications began in 1927."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Herzen State Pedagogical University — Тэки Одулок в Институте народов Севера как символ торжества справедливости исторической памяти",
+      "canonical_url": "https://ru.hspu.org/about/struct-uni/inst/i-north/news/64875/",
+      "citation_text": "Identifies Spiridonov as the founder of Yukaghir literature, author of the 1933 and 1934 works, researcher of Yukaghir language and ethnography, recipient of the 1934 economics degree and victim of repression rehabilitated in 1955."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Association of Indigenous Small-Numbered Peoples of the North, Sakha Republic — 22 мая 1906 г. родился Николай Иванович Спиридонов – Тэки Одулок",
+      "canonical_url": "https://yakutiakmns.org/archives/17997",
+      "citation_text": "Biographical account of the founder of Yukaghir literature, including his 1927 expedition, 1933 book and research on Indigenous peoples."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bibliographical Dictionary of Orientalists — Victims of Political Terror: Одулок Текки",
+      "canonical_url": "https://bessmertnybarak.com/books/person/513847/",
+      "citation_text": "Identifies Tekki Odulok as Spiridonov Nikolai Ivanovich, a writer and northern studies scholar (1906–1938), and documents political repression and the January 1938 death sentence."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Atlas of Indigenous Small-Numbered Peoples — Николай Иванович Спиридонов",
+      "canonical_url": "https://www.atlaskmns.ru/page/ru/people_yukagiry_persona_1.html",
+      "citation_text": "Identifies the writer and scholar Spiridonov (Teki Odulok) and places the beginning of his public creative work in 1927."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-04",
+      "review_reason": "no_exact_document"
+    }
+  }
+}

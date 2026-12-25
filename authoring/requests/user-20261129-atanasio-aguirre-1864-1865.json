@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-20261129:atanasio-aguirre-1864-1865:v1",
+  "person": {
+    "canonical_name_en": "Atanasio Aguirre",
+    "display_name_ko": "아타나시오 크루스 아기레",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-11-29",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Uruguay",
+    "display_name_ko": "우루과이",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "6c530241-e104-4fe8-8320-8fad5a34f5cc"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Acting President",
+    "role_display_name_ko": "대통령 권한대행",
+    "start_year": 1864,
+    "start_month": 3,
+    "start_day": 1,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1865,
+    "end_month": 2,
+    "end_day": 15,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Atanasio de la Cruz Aguirre (1801–1875), president of the Senate exercising the executive office, 1 March 1864 to 15 February 1865. The embassy chronology gives the dates; some lists use 16 February for the transition. No separate Blanco state."
+  },
+  "sources": [
+    {
+      "title": "Embajada de Uruguay — Sistema de Gobierno",
+      "canonical_url": "https://www.embajadadeuruguay.org/pages/acerca-de-uruguay/sistema-de-gobierno.php",
+      "citation_text": "Official diplomatic chronology gives 1 March 1864 to 15 February 1865.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Royal Academy of History — Atanasio Cruz Aguirre",
+      "canonical_url": "https://historia-hispanica.rah.es/biografias/812-atanasio-cruz-aguirre",
+      "citation_text": "Biographical identification and death in 1875.",
+      "source_type": "web_bibliographic_reference"
+    },
+    {
+      "title": "Diccionario Uruguayo de Biografías — Aguirre",
+      "canonical_url": "https://es.wikisource.org/wiki/P%C3%A1gina%3AFern%C3%A1ndez_Salda%C3%B1a_-_Diccionario_Uruguayo_de_Biograf%C3%ADas_%281810-1940%29.djvu/39",
+      "citation_text": "Senate president exercising executive power from 1 March 1864 to 15 February 1865.",
+      "source_type": "web_bibliographic_reference"
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-11-29",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing polity reused, no new spatial assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved 2026-11-29 batch following historical review",
+    "production_screen": "Exact names/aliases rechecked against Production, zero matching target identities.",
+    "namuwiki_index_evidence": "Public index search on English and Korean names, including aliases, returned no independent exact person document."
+  }
+}

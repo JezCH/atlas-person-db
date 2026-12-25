@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3034,
+  "head_sha": "ddb729febcd5485d39110c7fd8fd7e321790e445",
+  "plan_path": "corrections/plans/polity-lithuania-urbino-state-form-backfill-20261206.v1.json",
+  "batch_id": "country_first_lithuania_urbino_state_forms_20261206_v1",
+  "activity_ids": [],
+  "polity_ids": [
+    "09d99219-3553-480d-bb56-30a21e535b88",
+    "1f771de0-a4f9-440c-94c0-1a9bb8f83ae0"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 3,
+    "designation_names": 6,
+    "designation_sources": 6,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:brazil-state-form-duplicate:2026-12-04:v1",
+  "release_order": 2992,
+  "evidence": {
+    "user_direction": "2026-12-03 country-first normalization and physical retirement of redundancies resulting from this normalization, #1895.",
+    "relink_pr": 2991,
+    "production_apply": 47353905078,
+    "artifact": 15852115607,
+    "baseline_digest": "sha256:f86f38cafc4a0465d29d195e171eadc7f78129157221e174015cd0049e4a7b31",
+    "historical_sources": [
+      "https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-1-15-novembro-1889-532625-publicacaooriginal-14906-pe.html",
+      "https://history.state.gov/historicaldocuments/frus1889/d39"
+    ],
+    "readback": "Protected committed=true; 8 original republican activities/14 source pairs moved to Empire survivor; 10 original activities, both temporal state form labels and original direct repository source retained. Generic Brazil duplicate now zero public Activities, direct sources and governance. Exact 2 preferred names and external references zero mandatory at rollback dry-run and actual transaction. Any dependency, including old redirect or spatial disposition, blocks deletion. Earlier separately gated United States of Brazil zero-Activity row untouched. Colonial identities and geography untouched."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "brazil-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "a8b27d54-b180-4d51-a664-dd40b3eed08f",
+        "canonical_key": "Brazil",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Brazil",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "브라질",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}
