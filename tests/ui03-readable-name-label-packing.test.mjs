@@ -236,7 +236,7 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   const end = view.indexOf("  function renderActivityGlyphs(",begin);
   const select = new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
   const rect = (left,top,width=48,height=20) => ({left,top,right:left+width,bottom:top+height});
-  const row = (id,area,priority=2,personId=id,activityId=id) => ({personId,activityId,labelText:"polity",bandCode:"europe",selected:priority<2,priority,rect:area,html:id});
+  const row = (id,area,priority=2,personId=id,activityId=id) => ({personId,activityId,polityKey:activityId,labelText:"polity",bandCode:"europe",selected:priority<2,priority,rect:area,html:id});
   const rows = [
     row("name collision",rect(20,10)),
     row("selected",rect(90,50),0),
@@ -247,7 +247,27 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
     row("selected duplicate slice",rect(20,130),0,"selected","selected")
   ];
   const selected = select(rows,[rect(10,10,70,22)],{visible_left:0,visible_top:0,visible_width:200,visible_height:160},engine);
-  assert.deepEqual(selected.map(x=>x.html),["selected","free"]);
+  assert.deepEqual(selected.map(x=>x.html),["selected","free","repeated ordinary person"]);
   assert.match(view,/renderActivityGlyphs\(segmentTracks, state\.projection, state\.contentWidth, state\.lodWeights\.activities, state\.presentation, state\.meanwhileOrdinal, labelPack, cullRect\)/);
   assert.match(view,/renderRails\(segmentTracks, state\.projection, state\.contentWidth/);
+ });
+
+ test("Viewport polity coverage is identity-based and independent of caption or Person capacity", () => {
+  const begin=view.indexOf("  function polityViewportKey(");
+  const end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const api=new Function("text","polityLabel",view.slice(begin,end)+"\nreturn {visiblePolitySegments,groupVisiblePolities,selectActivityCaptions};")(v=>String(v??""),a=>a.polity.display_name);
+  const segment=(id,polityId,x,start,end)=>({activity_id:id,x_anchor:x,start_ordinal:start,end_ordinal:end,activity:{polity:{id:polityId,display_name:"동명 정치체"}}});
+  const tracks=[
+   {person_id:"a",primary_segments:[segment("a1","p1",.2,-50,150),segment("a2","p2",.4,10,30),segment("a3","p1",.2,20,30)]},
+   {person_id:"b",primary_segments:[segment("b1","p1",.3,40,60),segment("b2","p3",.9,10,30),segment("b3","p4",.3,150,180)]}
+  ];
+  const visible=api.visiblePolitySegments(tracks,{yForOrdinal:n=>n},100,{}, {visible_left:0,visible_top:0,visible_width:70,visible_height:100},{geometryForSegment:()=>null});
+  const groups=api.groupVisiblePolities(visible,new Set(["polity:p1"]),"a","a2");
+  assert.deepEqual(groups.map(g=>g.key),["polity:p2","polity:p1"]);
+  assert.equal(groups[0].representative.segment.activity_id,"a2");
+  assert.equal(groups[1].persons.size,2);
+  assert.equal(groups[1].activities.size,3);
+  assert.equal(groups.filter(g=>!g.shown).length,1);
+  const make=(key,left)=>({polityKey:key,activityId:key+left,personId:"a",priority:2,rect:{left,right:left+20,top:0,bottom:20}});
+  assert.deepEqual(api.selectActivityCaptions([make("p1",0),make("p1",30),make("p2",60)],[],null,engine).map(x=>x.polityKey),["p1","p2"]);
  });

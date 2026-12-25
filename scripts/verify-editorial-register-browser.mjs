@@ -213,6 +213,9 @@ try{
    assert.ok(reading.labels.length>0 && reading.labels.every(l=>l.size>=14&&l.height>=21&&l.scroll<=l.width+1),'Full readable label geometry '+width+' '+JSON.stringify(reading));
    if(width<=412)assert.ok(reading.overflowOrder<reading.miniOrder&&parseFloat(reading.overflowSummary)>=44,'Dense names must precede minimap');
    const captionProbe='(()=>{const m=document.querySelector("#personSpacetimeMount"),names=[...m.querySelectorAll(".spacetime-track-label")],polities=[...m.querySelectorAll(".spacetime-activity-glyph")],overlap=(a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top};return {cross:polities.reduce((n,p)=>n+names.filter(a=>overlap(a,p)).length,0),within:polities.reduce((n,p,i)=>n+polities.slice(i+1).filter(q=>overlap(p,q)).length,0)}})()';
+   const coverageProbe='(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),c=s.querySelector(".spacetime-canvas"),a=s.getBoundingClientRect(),left=a.left+c.offsetLeft,top=a.top+c.offsetTop,right=a.left+s.clientWidth,bottom=a.top+s.clientHeight,rails=[...c.querySelectorAll(".spacetime-track-rail")].filter(r=>{const q=r.getBoundingClientRect();return Math.min(q.right,right)-Math.max(q.left,left)>.5&&Math.min(q.bottom,bottom)-Math.max(q.top,top)>.5}),expected=[...new Set(rails.map(r=>r.dataset.spacetimePolityKey))].sort(),rows=[...m.querySelectorAll("[data-spacetime-index-polity]")].map(r=>r.dataset.spacetimeIndexPolity).sort(),captions=[...m.querySelectorAll(".spacetime-activity-glyph")].map(r=>r.dataset.spacetimePolityKey);return {expected,rows,captions,count:Number(m.querySelector("#spacetimeViewportPolityCount").textContent),missing:Number(m.querySelector("#spacetimeViewportPolityUnlabelled").textContent)}})()';
+   const verifyCoverage=async()=>{const a=await ev(coverageProbe);assert.deepEqual(a.rows,a.expected,"Every visible rail polity indexed "+width);assert.equal(a.count,a.rows.length);assert.equal(new Set(a.captions).size,a.captions.length,"No duplicate polity captions");assert.ok(a.captions.every(k=>a.rows.includes(k)));assert.equal(a.missing,a.rows.length-a.captions.length);};
+   await verifyCoverage();
    const captions=await ev(captionProbe);
    assert.equal(captions.cross,0,'Political captions must not cover names '+width);
    assert.equal(captions.within,0,'Political captions must not cover each other '+width);
@@ -241,6 +244,7 @@ try{
     assert.equal(await ev('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)'),1500);
     await ev('document.querySelector("#spacetimeFocusPerson").click()');
     await wait('!!document.querySelector(".spacetime-track-label.is-selected")');
+    await verifyCoverage();
     const dense=await ev(captionProbe);
     assert.equal(dense.cross+dense.within,0,'No caption collision at 1500% on '+width);
     const maxImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});

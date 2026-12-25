@@ -541,3 +541,24 @@
     min-height: 180px; max-height: none;
   }
 }
+
+/* Shared viewport polity index, independent of caption capacity. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities {
+  order: 0; grid-column: 1 / -1; min-width: 0; border-block: 1px solid var(--atlas-material-hairline-soft);
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities[hidden] { display: none !important; }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities > summary {
+  cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 10px 6px; font-size: 14px;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-polities > p { margin: 0 6px 6px; font-size: 12px; color: var(--atlas-text-secondary); }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeViewportPolityList {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr)); gap: 3px; padding: 0; margin: 0 0 6px;
+  list-style: none; max-height: 150px; overflow: auto; overscroll-behavior: contain;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item {
+  display: grid; gap: 3px; width: 100%; min-height: 44px; padding: 5px 7px; text-align: left;
+  border: 1px solid var(--atlas-material-hairline-soft); background: transparent; color: var(--atlas-text-secondary); cursor: pointer;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item strong { font-size: 13px; overflow-wrap: anywhere; }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item small { font-size: 11px; }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-polity-index-item:focus-visible { outline: 2px solid var(--atlas-focus-ring); outline-offset: -2px; }
