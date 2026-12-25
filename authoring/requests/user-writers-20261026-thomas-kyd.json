@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:thomas-kyd:representative:v1",
+  "person": {
+    "canonical_name_en": "Thomas Kyd",
+    "display_name_ko": "토머스 키드",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d",
+    "canonical_name_en": "Kingdom of England",
+    "display_name_ko": "잉글랜드 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Playwright — earliest extant printing of The Spanish Tragedy",
+    "role_display_name_ko": "극작가·스페인 비극 현존 초기 판본 간행",
+    "start_year": 1592,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1592,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Elizabethan dramatist (1558–1594, death date not used as Activity boundary). Folger catalogues the 1592 earliest extant printing, with a possible earlier lost edition. This is publication, not an exact first-performance date or fictional Spanish setting."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Folger Shakespeare Library — The Spanish Tragedy (Hieronimo is Mad Again)",
+      "canonical_url": "https://www.earlymodernenglishdrama.folger.edu/st",
+      "citation_text": "Catalogues the 1592 printing and the possibility of an earlier lost edition; identifies Kyd's play."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Poetry Foundation — Christopher Marlowe",
+      "canonical_url": "https://www.poetryfoundation.org/poets/christopher-marlowe",
+      "citation_text": "Documents the historical dramatist Kyd's association with London writers in the late 1580s and early 1590s."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d extracted from live response; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2653 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B0%9C%ED%83%80%EC%9E%90%EB%A5%B4",
+    "namuwiki_review": "Indexed English name and Korean 토머스 키드/토마스 키드/극작가 variants. Only related character article 발타자르 references Thomas Kyd; no independently indexed exact person document. Do not link a fictional character.",
+    "source_review": "Institutional sources and indexed NamuWiki evidence reviewed 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}
