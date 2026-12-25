@@ -61,6 +61,7 @@
   },
   "review_context": {
     "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
-    "reconciliation_20261225": "Existing Person adca3072-010b-4dc5-ba2d-40d28b851bff; preserve existing representative domain and reviewed NamuWiki; distinct non-overlapping source-backed activity. Exact existing polity UUID. No new Person/Polity or existing activity rewrite."
+    "reconciliation_20261225": "Existing Person adca3072-010b-4dc5-ba2d-40d28b851bff; preserve existing representative domain and reviewed NamuWiki; distinct non-overlapping source-backed activity. Exact existing polity UUID. No new Person/Polity or existing activity rewrite.",
+    "transport_recovery_20261225": "Original #2549 Apply 51796463625 failed before writer: deployed runtime advanced beyond authoring SHA; no writes. Retry only these four unchanged immutable request identities using current main and standard protected authoring. No semantic fields changed."
   }
 }

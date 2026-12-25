@@ -69,6 +69,7 @@
     "namuwiki_evidence_url": "https://namu.moe/w/%EB%A5%B4%20%EC%BD%94%EB%A5%B4%EB%B7%94%EC%A7%80%EC%97%90",
     "domain_review": "Explicit v2 taxonomy review; architecture=technology, social thought/philosophy=culture, mathematics/medicine=science. Not inferred from office.",
     "apply_gate": "DRAFT / DO NOT MERGE OR APPLY. Fresh semantic duplicate and exact historical Polity preflight required; source review is not proof of DB absence. No PHFC /36 factual coverage score claimed.",
-    "reconciliation_20261225": "Existing Person 84211246-4481-4817-b897-51557f961092; preserve existing representative domain and reviewed NamuWiki; distinct non-overlapping source-backed activity. Exact existing polity UUID. No new Person/Polity or existing activity rewrite."
+    "reconciliation_20261225": "Existing Person 84211246-4481-4817-b897-51557f961092; preserve existing representative domain and reviewed NamuWiki; distinct non-overlapping source-backed activity. Exact existing polity UUID. No new Person/Polity or existing activity rewrite.",
+    "transport_recovery_20261225": "Original #2549 Apply 51796463625 failed before writer: deployed runtime advanced beyond authoring SHA; no writes. Retry only these four unchanged immutable request identities using current main and standard protected authoring. No semantic fields changed."
   }
 }
