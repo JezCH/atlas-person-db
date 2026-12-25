@@ -1,0 +1,289 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_02_20261225_v1",
+  "as_of": "2026-12-25",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved historical representative parent-polity rule merged #3169. Existing #3176 is separately fixed at ten operations; do not change its head while protected request #3195 exists.",
+  "baseline": {
+    "source": "Protected archive 17135295976 run 50094134949 baseline-a.json directly opened 2026-12-25; archive date 2026-12-17",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "101e606a1db0840fa2866ca7b4932ecac1243c94"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "rijkuomaja-swedish-context",
+      "type": "rewrite_activity",
+      "activity_id": "b1a29af0-ca64-4c15-8190-a57100131509",
+      "baseline_before": {
+        "person_id": "2846a3ce-8c07-4fa2-8196-e83eadd9199e",
+        "role_id": "7ba99681-68c4-4c98-969a-bf7ff2f8f291",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1730,
+        "activity_end": 1741,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5b393728-e9da-4f60-9550-3d386e12dab5",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1730,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1741,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b1a29af0-ca64-4c15-8190-a57100131509",
+        "person_id": "2846a3ce-8c07-4fa2-8196-e83eadd9199e",
+        "role_id": "7ba99681-68c4-4c98-969a-bf7ff2f8f291",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1730,
+        "activity_end": 1741,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "93613017-b4c4-5f82-8e96-3ce6b2d3a61e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1730,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1741,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Rijkuo-Maja (Rika Maja, 1661–1757) was a historically attested Sámi noaidi and wealthy reindeer owner from Mausjaur in the Arvidsjaur forest-Sámi area. Documentary tax records place her at Mausjaur in 1730 and 1741; ATLAS uses that bounded documentary interval as representative activity rather than inventing a full leadership term. The Civilization mod's 'Ume Sámi ruler' framing is normalized: sources describe her as an influential noaidi and community figure, not a formal sovereign. Mausjaur lies in the southeastern Ume Sámi dialect area, close to the Ume–Pite Sámi boundary. The tax records and Lundmark's discussion support this as a religious and community Activity in Sweden, not a formal sovereign office or necessarily a representative commissioned by a Sámi community. Sweden is the overarching contemporary historical representative; preserve the Forest Sámi identity, the Mausjaur fiscal area, religious traditions and approximate interval. This is not a claim of equal status under Swedish rule.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "camarao-portuguese-royal-service",
+      "type": "rewrite_activity",
+      "activity_id": "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+      "baseline_before": {
+        "person_id": "fd373bb6-2bc9-4026-8399-89610b8359e4",
+        "role_id": "7289fb25-3757-4d8f-a678-c7f44382d626",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1630,
+        "activity_end": 1648,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a1179341-adfc-47dc-8ea5-75b83b048da2",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1630,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1648,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+        "person_id": "fd373bb6-2bc9-4026-8399-89610b8359e4",
+        "role_id": "7289fb25-3757-4d8f-a678-c7f44382d626",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1630,
+        "activity_end": 1648,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1630,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1648,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Potiguara leader commanding Indigenous forces against the Dutch in Portuguese Brazil, rather than sovereign of Brazil. The recorded interval covers documented military leadership. The Joaquim Nabuco Foundation and peer-reviewed Topoi research document his participation alongside Portuguese forces from 1630 and military commissions and honors from the Portuguese crown. Portugal is the overarching representative polity for this documented military activity: Portuguese Brazil remained a Portuguese crown possession in the Iberian personal union and after the Portuguese Restoration. Preserve the Potiguara leadership and colonial Brazilian military context, not an assertion that the Potiguara people as a whole shared his allegiance or that he was an independent ruler. No relation or office-period precision change.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "van-eyck-burgundian-composite-court",
+      "type": "rewrite_activity",
+      "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+      "baseline_before": {
+        "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
+        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1432,
+        "activity_end": 1432,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "7cfc86c6-d386-4b5b-b099-b2647cd69b4a",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1432,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1432,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+        "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
+        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1432,
+        "activity_end": 1432,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "03251aab-6b3b-4889-af00-7733e96926eb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1432,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1432,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "ATLAS uses 1432 as van Eyck's representative Burgundian artistic milestone year. He was in the service of Philip the Good, Duke of Burgundy, and by May 1432 had completed the Ghent Altarpiece left unfinished by his brother Hubert. The artistic milestone occurred in Ghent and his court career spanned Bruges and Lille under the same Burgundian ruler. The wider Burgundian composite polity, rather than the Duchy of Burgundy proper, is the proposed representative owner. The territories retained distinct institutions; this is not a claim of a centralized unitary sovereign state or official contemporary name. Preserve the duke's title, Flemish artistic locality and date. Before release, verify that the existing Burgundian State identity covers Philip's composite possessions as well as Charles's reign; if its intended scope is restricted to a later distinct political entity, STOP and revise this candidate. Do not move Philip's existing ducal office automatically.",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archived_activities": [
+      {
+        "activity_id": "b1a29af0-ca64-4c15-8190-a57100131509",
+        "content_hash": "0496d253643cf18089c3796ba8eadb1275b73b3804a822aae6900ef0ec9f6e5f",
+        "source_links": [
+          {
+            "source_id": "a2bf619a-0289-4155-b4e1-e3b03a1f68cb",
+            "source_locator_key": "https://libris.kb.se/bib/3327778"
+          },
+          {
+            "source_id": "fc42ecf6-83a0-46c8-a1b7-07ba54cb0c8d",
+            "source_locator_key": "https://doi.org/10.30674/scripta.67160"
+          }
+        ],
+        "review_sources": [
+          "https://paperity.org/p/243612764/rijkuo-maja-and-silbo-gammoe-towards-the-question-of-female-shamanism-in-the-saami-area"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+        "content_hash": "645c4976366463fce811241401dbd442b5250e49d44a13c53686a965edd1268f",
+        "source_links": [
+          {
+            "source_id": "d376adb1-e7f3-49a9-bccd-22db6aa72e48",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Filipe_Camar%C3%A3o"
+          },
+          {
+            "source_id": "f7a175ab-adfc-4ec8-b699-f04b03d40a5d",
+            "source_locator_key": "https://sevenpubl.com.br/editora/article/view/5995"
+          }
+        ],
+        "review_sources": [
+          "https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/felipe-camarao/",
+          "https://www.scielo.br/j/topoi/a/3GrZb9QNK9HPd5FJkmXTsZz/?format=html"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+        "content_hash": "3993f32c583a92c7dca4eb23fd8f9b07c5e490080640b92809582af1713850a0",
+        "source_links": [
+          {
+            "source_id": "c94bc2f7-ab5e-4e37-b44b-159da80dffd0",
+            "source_locator_key": "https://www.nationalgallery.org.uk/paintings/catalogues/campbell-1998/jan-van-eyck"
+          }
+        ],
+        "review_sources": [
+          "https://www.metmuseum.org/essays/jan-van-eyck-ca-1390-1441",
+          "https://www.metmuseum.org/fr/essays/burgundian-netherlands-court-life-and-patronage",
+          "https://www.cambridge.org/core/books/abs/charles-the-bold-in-italy-14671477/introduction/9C185AE648F4F2486CC9A47A404F6EAC",
+          "https://www.jstor.org/stable/j.ctt3fhv47"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "archived_semantic_tuple_collision_count": 0,
+    "scope": "Three proposed owner-only rewrites plus appended contextual notes. Five existing normalized Activity-source links. No new identity, retirement, geometry, source changes, or release authorization. Van Eyck additionally requires historical target scope confirmation; no automated apply based on parser pass. Preserve original exact notes as prefix."
+  }
+}
