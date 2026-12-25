@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:vue-pa-chay-hmong-resistance-1918-1921-20261225:v1",
+  "person": {
+    "canonical_name_en": "Vue Pa Chay",
+    "display_name_ko": "파 차이 뷰",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Hmong Resistance",
+    "display_name_ko": "몽족 저항 세력",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Resistance leader",
+    "role_display_name_ko": "저항 지도자",
+    "start_year": 1918,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1921,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Vue Pa Chay (Pa Chay Vue, Pa Chai, Batchai, Paj Cai Vwj) led a Hmong rebellion against French colonial rule and allied local Tai authorities in northern Tonkin and Laos from 1918 to his death in 1921. Hmong Resistance is a descriptive identity for his organized insurgent movement, not a sovereign kingdom, all Hmong people, or an official historical state name. Michaud's 2026 study dates the broader rebellion 1918–1922; the person's activity ends in 1921. Sources differ on the precise death date, so only years are asserted. Religious and messianic leadership is acknowledged but military is the representative domain for his documented resistance leadership. Korean display name follows the attested Korean press spelling 파 차이 뷰 rather than the provisional 뷰 파차이."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Jean Michaud — Is This Pa Chay Vue? A Study in Three Frames, Journal of the Royal Asiatic Society",
+      "canonical_url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/is-this-pa-chay-vue-a-study-in-three-frames/6249A1D5507E3823D1F5C0E7AA88A1F5",
+      "citation_text": "Contemporary colonial documents substantiate the identity of Batchai (Pa Chay Vue), his 1918 negotiations and revolt in Tonkin and Laos in 1918–1921."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cultivating Subjects: Opium and rule in post-colonial Vietnam, Modern Asian Studies",
+      "canonical_url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/cultivating-subjects-opium-and-rule-in-postcolonial-vietnam/6179DD3E7F977B76868617CBB2155984",
+      "citation_text": "Independent scholarly synthesis describes Pa Chai's organized revolt against colonial taxation, 1918–1921, and its extension from northwestern Vietnam to Laos; documents violence against local populations as well as resistance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gary Yia Lee — Ethnic Minorities and National Building in Laos: The Hmong in the Lao State",
+      "canonical_url": "https://www.garyyialee.com/history-ethnic-minorities",
+      "citation_text": "Documents Pa Chay Vue's rebellion beginning in 1918 and death in 1921, citing Le Boulanger; precise month/day not asserted in ATLAS because other accounts differ."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "F. M. Savina’s secret report (1920) in the historiography of Pa Chay Vue’s rebellion (Tonkin and Laos), Journal of the Royal Asiatic Society",
+      "canonical_url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/f-m-savinas-secret-report-1920-in-the-historiography-of-pa-chay-vues-rebellion-tonkin-and-laos/BAF3D8C48A4783F6CD95CA9CD3FD1B57",
+      "citation_text": "Historical study of the contemporary report identifies the Vue clan leader and 1918 meetings, distinguishes the broader rebellion chronology 1918–1922 from his personal tenure."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "매일신문 — [역사 속의 인물] 몽족 지도자 파 차이 뷰",
+      "canonical_url": "https://www.imaeil.com/page/view/2011111707041447047",
+      "citation_text": "Attests Korean-language name spelling 파 차이 뷰; corroborates historical identity, not used to infer exact chronology."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical literature identifies northwestern Tonkin and northern Laos as areas of operation of the organized rebellion. No verified canonical Place UUID or historical controlled territory boundary available. Do not equate insurgent operational range with stable sovereign borders. Prior Production polity/name screen showed no Hmong resistance polity or Person."
+  }
+}
