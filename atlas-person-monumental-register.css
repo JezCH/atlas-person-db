@@ -1483,3 +1483,22 @@
   background: var(--atlas-material-wash-selected);
   color: var(--atlas-text-strong);
 }
+
+/* EDITORIAL-ENGRAVING-II — a decorative cartographer's engraved margin.
+ * Reuse the existing era separator, never a new chronological axis.
+ * Uniform marks are not years, intervals or encoded historical values.
+ * Paint fits inside the existing era band and never participates in layout. */
+@media (min-width:761px) and (forced-colors:none) {
+  .person-monumental-register .person-era-band::after,
+  .person-monumental-register .person-register-era-band::after {
+    width: 5px;
+    background-image:
+      linear-gradient(to bottom, transparent, var(--atlas-material-rail-soft) 12%, var(--atlas-material-rail-soft) 88%, transparent),
+      repeating-linear-gradient(to bottom, var(--atlas-material-hairline-strong) 0 1px, transparent 1px 9px);
+    background-size: 1px 100%, 5px 100%;
+    background-position: right top, right top;
+    background-repeat: no-repeat;
+    opacity: var(--atlas-o-ornament-presence, 1);
+    pointer-events: none;
+  }
+}

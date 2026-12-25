@@ -156,3 +156,17 @@ test("phase II material harmony uses established neutral roles without changing 
  assert.match(browser,/assert.equal\(material.nav,material.expectedNav/);
  assert.match(browser,/assert.equal\(material.register,material.expectedRegister/);
 });
+
+test("phase II engraving reuses the noninteractive chapter margin and keeps the factual timeline separate",()=>{
+ const reg=read("atlas-person-monumental-register.css"), detail=read("atlas-person-chronicle-detail.css"), html=read("index.html"), browser=read("scripts/verify-editorial-register-browser.mjs");
+ const block=reg.slice(reg.indexOf("/* EDITORIAL-ENGRAVING-II"));
+ assert.match(block,/@media \(min-width:761px\) and \(forced-colors:none\)/);
+ assert.match(block,/\.person-era-band::after/);
+ assert.match(block,/repeating-linear-gradient/);
+ assert.match(block,/pointer-events: none/);
+ assert.doesNotMatch(block,/\.spacetime-|--atlas-person-domain-|grid-template/);
+ assert.match(detail,/EDITORIAL-ENGRAVING-II[\s\S]*?\.person-detail-section-index/);
+ assert.equal((html.match(/engraving=20261225-v1/g)||[]).length,2);
+ assert.match(browser,/engraving\.pointerEvents==="none"/);
+ assert.doesNotMatch(browser,/i\.src="\/assets\/ui-ornaments\/atlas-identity-seal\.svg";\}\)\(\)/);
+});

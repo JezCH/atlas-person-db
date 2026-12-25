@@ -85,7 +85,7 @@ try{
  let id=0;const pending=new Map();
  ws.addEventListener('message',e=>{const msg=JSON.parse(e.data);const p=pending.get(msg.id);if(p){pending.delete(msg.id);msg.error?p.reject(Error(msg.error.message)):p.resolve(msg.result);}});
  const call=(method,params={})=>new Promise((resolve,reject)=>{const key=++id;pending.set(key,{resolve,reject});ws.send(JSON.stringify({id:key,method,params}));});
- const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
+ const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error((r.exceptionDetails.exception?.description||r.exceptionDetails.text)+"\nExpression: "+expression.slice(0,240));return r.result.value;};
  const wait=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timeout: '+expression);};
  await call('Page.enable');
  for(const width of [1600,1440,1240,1101,1100,768,390]){
@@ -100,7 +100,7 @@ try{
   evidence.push({width,measured});
   const identity=await ev('(()=>{const marks=[...document.querySelectorAll(".atlas-o-shell-signet")];return marks.map(m=>{const s=getComputedStyle(m),p=getComputedStyle(m,"::before"),t=getComputedStyle(m.querySelector("span"));return {w:parseFloat(s.width),h:parseFloat(s.height),vector:p.backgroundImage.includes("atlas-identity-seal.svg"),fallbackOpacity:Number(t.opacity),ariaHidden:m.getAttribute("aria-hidden")}})})()');
   assert.equal(identity.length,2);
-  assert.ok(await ev('new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src="/assets/ui-ornaments/atlas-identity-seal.svg";})()'),"Packaged brand vector failed to load");
+  assert.ok(await ev('new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>0);i.onerror=()=>resolve(false);i.src="/assets/ui-ornaments/atlas-identity-seal.svg";})'),"Packaged brand vector failed to load");
   assert.ok(identity.every(m=>m.vector&&m.fallbackOpacity===0&&m.ariaHidden==="true"&&m.w===34&&m.h===34),"Identity geometry "+JSON.stringify(identity));
   evidence.push({width,identity});
   const typography=await ev('(()=>{const n=document.querySelector(".person-monumental-register .person-table-identity > strong"),d=document.querySelector(".person-monumental-register .person-register-range, .person-monumental-register .person-table-range"),h=document.querySelector(".topbar h1");return {nameKerning:getComputedStyle(n).fontKerning,dateNumerals:getComputedStyle(d).fontVariantNumeric,headingKerning:getComputedStyle(h).fontKerning}})()');
@@ -110,6 +110,11 @@ try{
   assert.equal(material.nav,material.expectedNav,"Neutral nav ink "+width);
   assert.equal(material.register,material.expectedRegister,"Register depth "+width);
   evidence.push({width,material});
+  if(width>760){
+    const engraving=await ev('(()=>{const band=document.querySelector(".person-monumental-register .person-era-band, .person-monumental-register .person-register-era-band"),p=getComputedStyle(band,"::after");return {width:parseFloat(p.width),pointerEvents:p.pointerEvents,ticks:p.backgroundImage.includes("repeating-linear-gradient")}})()');
+    assert.ok(engraving.width===5&&engraving.pointerEvents==="none"&&engraving.ticks,"Decorative era engraving "+JSON.stringify(engraving));
+    evidence.push({width,engraving});
+  }
   console.log('LOCAL_EDITORIAL_MEASUREMENT', JSON.stringify({width,measured}));
   const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));

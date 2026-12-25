@@ -1302,3 +1302,17 @@
   font-family: var(--atlas-font-sans, sans-serif);
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+/* EDITORIAL-ENGRAVING-II — catalogue folio mark beneath the existing
+ * chapter numeral, not a box, duplicated label or ornament over the title. */
+@media (forced-colors:none) {
+  #personMainDetail .person-detail-section-index {
+    background-image: linear-gradient(90deg, var(--atlas-material-rail-soft), transparent);
+    background-size: 16px 1px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+  }
+}
+.workspace-shell[data-atlas-ornament="off"] #personMainDetail .person-detail-section-index {
+  background-image: none;
+}
