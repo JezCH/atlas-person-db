@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:shyaam-ambul-angoong-kuba-20261225:v1",
+  "person": {
+    "canonical_name_en": "Shyaam aMbul aNgoong",
+    "display_name_ko": "샴 아물 아눙",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Kuba",
+    "display_name_ko": "쿠바 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "국왕",
+    "start_year": 1625,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1640,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Shyaam aMbul aNgoong (Shamba Bolongongo) is remembered as the founder-reformer of the Kuba kingdom and its Nyim. Encyclopaedia Africana gives reign c.1625–1640; Metropolitan Museum dates consolidation around 1625. Oral traditions and subsequent historical reconstruction contain legendary elements and alternative dates; no exact birth/death or calendar days are asserted. The approximate reign is a person-specific scholarly estimate, not the entire kingdom's lifespan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Africana — Shyaam aMbul aNgoong",
+      "canonical_url": "https://encyclopaediaafricana.com/shyaam-ambul-angoong/",
+      "citation_text": "Specifically gives reign circa 1625–1640 and describes his accession, consolidation and reform of Kuba."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Metropolitan Museum of Art — Kingdoms of the Savanna: The Kuba Kingdom",
+      "canonical_url": "https://www.metmuseum.org/essays/kingdoms-of-the-savanna-the-kuba-kingdom",
+      "citation_text": "Dates consolidation of chiefdoms under Shyaam around 1625, identifies oral historical basis and political and economic reforms."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "EBSCO Research Starters — Formation of the Kuba Kingdom",
+      "canonical_url": "https://www.ebsco.com/research-starters/history/formation-kuba-kingdom/",
+      "citation_text": "Historical synthesis identifies Shyaam as founder and ruler and cautions about absence of early written documentation."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Metropolitan Museum locates Kuba between Kasai, Sankuru and Lulua river regions in present-day Democratic Republic of the Congo; historical extent and verified Place UUID not resolved. Explicit reviewed spatial hold."
+  }
+}
