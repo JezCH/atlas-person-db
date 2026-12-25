@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:hermann-hesse:representative:v1",
+  "person": {
+    "canonical_name_en": "Hermann Hesse",
+    "display_name_ko": "헤르만 헤세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+    "canonical_name_en": "Switzerland",
+    "display_name_ko": "스위스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing Siddhartha while resident in Ticino",
+    "role_display_name_ko": "소설가·티치노 거주 중 싯다르타 출간",
+    "start_year": 1922,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1922,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1877–1962. Hesse's Montagnola residence began in 1919; the museum locates literary work in Ticino and dates Siddhartha to 1922. Activity affiliation, not Swiss citizenship at this date or Indian fictional setting."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museum Hermann Hesse Montagnola — Bibliography",
+      "canonical_url": "https://www.en.hessemontagnola.ch/bibliography",
+      "citation_text": "Museum connects the Ticino literary phase with Siddhartha (1922) and confirms death in 1962."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Museum Hermann Hesse Montagnola — 1919–1930",
+      "canonical_url": "https://www.en.hessemontagnola.ch/1919-1930",
+      "citation_text": "Museum chronology establishes residence in Casa Camuzzi and Siddhartha's publication."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "헤르만 헤세",
+      "url": "https://namu.wiki/w/%ED%97%A4%EB%A5%B4%EB%A7%8C%20%ED%97%A4%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity 240d846f-049d-4b86-8f7e-4666d456e35e directly extracted from current live response; no new polity or geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SS/S registration, not waitlist",
+    "production_screen": "Current 2632 identity projection checked English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%97%A4%EB%A5%B4%EB%A7%8C%20%ED%97%A4%EC%84%B8",
+    "namuwiki_review": "Exact indexed person document title, not fictional or homonymous article.",
+    "source_review": "Institutional, archival or academic sources returned in web search on 2026-12-25; protected preflight and exact public readback required. No full PHFC or visual acceptance claim."
+  }
+}

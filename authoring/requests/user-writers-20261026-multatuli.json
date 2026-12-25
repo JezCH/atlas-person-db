@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:multatuli:representative:v1",
+  "person": {
+    "canonical_name_en": "Multatuli",
+    "display_name_ko": "물타툴리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ff5f5bfa-2f12-442c-9621-d2d71c94382f",
+    "canonical_name_en": "Belgium",
+    "display_name_ko": "벨기에",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist writing Max Havelaar in Brussels",
+    "role_display_name_ko": "소설가·브뤼셀에서 막스 하벨라르 집필",
+    "start_year": 1859,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1859,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1820–1887. Eduard Douwes Dekker, pen name Multatuli. In Brussels in September 1859, completed manuscript by October 13 as his dated letter records. The 1860 publication in the Netherlands and earlier colonial service are distinct; no assertion that he served Belgium. Existing #2619 SS approval."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nationaal Archief — 200e geboortedag Multatuli",
+      "canonical_url": "https://www.nationaalarchief.nl/beleven/nieuws/200e-geboortedag-multatuli",
+      "citation_text": "Dutch National Archives confirms 1820–1887 and Brussels lodging in September 1859 during the writing of Max Havelaar."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "DBNL — Max Havelaar, Apparaat en commentaar",
+      "canonical_url": "https://www.dbnl.org/tekst/mult001maxh16_01/mult001maxh16_01_0025.php",
+      "citation_text": "Scholarly commentary quotes his letter of 13 October 1859 announcing completion of the book."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "물타툴리(작가)",
+      "url": "https://namu.wiki/w/%EB%AC%BC%ED%83%80%ED%88%B4%EB%A6%AC(%EC%9E%91%EA%B0%80)"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity ff5f5bfa-2f12-442c-9621-d2d71c94382f directly extracted from current live response; no new polity or geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SS/S registration, not waitlist",
+    "production_screen": "Current 2632 identity projection checked English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%84%EC%96%80%20%ED%9E%88%EB%A5%B4%EC%8B%9C%20%EC%95%8C%EB%A6%AC",
+    "namuwiki_review": "Prior #2619 comment 8055222420 records exact indexed title 물타툴리(작가); current indexed Dutch writers navigation independently contains exact target [[물타툴리(작가)|물타툴리]].",
+    "source_review": "Institutional, archival or academic sources returned in web search on 2026-12-25; protected preflight and exact public readback required. No full PHFC or visual acceptance claim."
+  }
+}
