@@ -130,12 +130,12 @@ try{
    for(const chapter of chapters)assert.ok(chapter.height<=chapter.line+2&&chapter.scrollWidth<=chapter.width+2,'Wrapped or clipped chapter '+width+' '+JSON.stringify(chapter));
   }
   if(width>=1240){assert.ok(Math.abs(measured.sidebar.w-measured.clientWidth)<=2,'Wide masthead did not span viewport');assert.ok(measured.main.y>=measured.sidebar.bottom-1,'Main content overlaps masthead');assert.ok(measured.sidebar.h<=96,'Wide masthead wraps or consumes excessive height '+width);}
-  if(width===390){
+  if(width<=412){
    assert.ok(await ev('getComputedStyle(document.querySelector(".person-era-polity-filter")).display==="none"'));
    await ev('document.querySelector(".person-era-filter-toggle").click()');
    assert.ok(await ev('document.querySelector(".person-era-filter-toggle").getAttribute("aria-expanded")==="true" && getComputedStyle(document.querySelector(".person-era-polity-filter")).display!=="none"'));
    const expanded=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-   fs.writeFileSync(path.join(out,'register-390-filters.png'),Buffer.from(expanded.data,'base64'));
+   fs.writeFileSync(path.join(out,'register-'+width+'-filters.png'),Buffer.from(expanded.data,'base64'));
    const polityValue=await ev('Array.from(document.querySelector(".person-era-polity-filter").options).find(o=>o.textContent.includes("조선"))?.value');
    assert.ok(polityValue,'Expected fixture polity option');
    await ev('(()=>{const s=document.querySelector(".person-era-polity-filter");s.value='+JSON.stringify(polityValue)+';s.dispatchEvent(new Event("change",{bubbles:true}));})()');
