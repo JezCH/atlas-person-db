@@ -12,11 +12,11 @@ test("UI V10 keeps Person operational surfaces dark on desktop", () => {
   assert.match(status, /\.registration-summary-link\{[^\n]*background:#171c20/);
   assert.match(status, /\.registration-summary-link:hover\{[^\n]*background:#1b2024/);
 
-  assert.match(era, /\.person-era-navigator\{[^\n]*background:rgba\(18,21,24,\.96\)/);
-  assert.match(era, /\.person-era-search\{[^\n]*background:#111518/);
-  assert.match(era, /\.person-era-jump\{[^\n]*background:#15191c/);
-  assert.match(era, /\.person-domain-filter\{[^\n]*background:#15191c/);
-  assert.match(era, /\.person-domain-filter\.is-active\{[^\n]*background:#1a1f22/);
+  assert.match(era, /\.person-era-navigator\{[^\n]*background:rgba\(20,35,44,\.96\)/);
+  assert.match(era, /\.person-era-search\{[^\n]*background:#10212b/);
+  assert.match(era, /\.person-era-jump\{[^\n]*background:#172a35/);
+  assert.match(era, /\.person-domain-filter\{[^\n]*background:#172a35/);
+  assert.match(era, /\.person-domain-filter\.is-active\{[^\n]*background:#1d323e/);
 });
 
 test("UI V10 cache-busts the final dark-surface assets", () => {

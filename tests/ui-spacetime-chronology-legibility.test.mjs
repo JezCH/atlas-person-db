@@ -27,7 +27,7 @@ test("UI-03A chronology uses readable major year, era and world-region labels wi
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-era-axis > div span")), /font-size: 12px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-year-axis span")), /font-size: 11px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-year-axis span.is-major")), /font-size: 13px/);
-  assert.match(canvas, /--spacetime-label-muted: #a9b2b6/);
+  assert.match(canvas, /--spacetime-label-muted: var\(--atlas-text-secondary\)/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-track-label")), /height: 22px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-track-label")), /font-size: 14px/);
 });
@@ -41,9 +41,9 @@ test("UI-03A inspector keeps selected activity legible with six navigation actio
 });
 
 test("UI-03A responsive hierarchy and deployed lazy stylesheet versions stay attached", () => {
-  assert.match(mobile, /\.spacetime-region-head-layer\.is-macro \.spacetime-region-head-band strong \{\s*font-size: 9\.5px/);
+  assert.match(mobile, /\.spacetime-region-head-layer\.is-macro \.spacetime-region-head-band strong \{\s*font-size: 11px/);
   assert.match(mobile, /\.spacetime-year-axis span\.is-major \{\s*font-size: 10px/);
-  assert.match(mobile, /\.spacetime-inspector-actions button \{\s*min-width: 0;\s*height: 30px;\s*font-size: 9px/);
+  assert.match(mobile, /\.spacetime-inspector-actions button \{\s*min-width: 0;\s*min-height: 44px;\s*height: auto;\s*font-size: 12px/);
   for (const name of [
     "atlas-person-spacetime-monumental-canvas.css",
     "atlas-person-spacetime-instrument-tools.css",
