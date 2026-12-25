@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:nguyen-du:representative:v1",
+  "person": {
+    "canonical_name_en": "Nguyễn Du",
+    "display_name_ko": "응우옌주",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Vietnam (Nguyễn dynasty)",
+    "display_name_ko": "베트남(응우옌 왕조)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet and Nguyễn court chief envoy to Qing China composing Bắc hành tạp lục",
+    "role_display_name_ko": "시인·청나라 사행 및 북행잡록 집필",
+    "start_year": 1813,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1814,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1765–1820. Chief envoy of Gia Long's Vietnamese court to Qing China, 1813–1814; poems in Bắc hành tạp lục record the mission. Political affiliation is the sending state rather than host Qing territory. Vietnam formally adopted Việt Nam in 1804; use dynastic qualified state identity, not later Democratic Republic or a separate state per subsequent name change. No claim of continuous domestic residence."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Đại biểu Nhân dân — Nguyễn Du và những vần thơ bang giao",
+      "canonical_url": "https://daibieunhandan.vn/nguyen-du-va-nhung-van-tho-bang-giao-10251071.html",
+      "citation_text": "Documents life dates, chief envoy role in 1813–1814 and the diplomatic poetry collection."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Social Sciences and Humanities — Study of Nguyễn Du's diplomatic route and poems in Bắc hành tạp lục",
+      "canonical_url": "https://khoavanhoc-ngonngu.edu.vn/nghien-cuu/v%C4%83n-h%E1%BB%8Dc-vi%E1%BB%87t-nam/8393-kh%E1%BA%A3o-s%C3%A1t-l%E1%BA%A1i-l%E1%BB%99-tr%C3%ACnh-%C4%91i-s%E1%BB%A9-c%E1%BB%A7a-nguy%E1%BB%85n-du-v%C3%A0-th%E1%BB%A9-t%E1%BB%B1-c%C3%A1c-th%C6%A1-b%C3%A0i-ch%E1%BB%AF-h%C3%A1n-trong-b%E1%BA%AFc-h%C3%A0nh-t%E1%BA%A1p-l%E1%BB%A5c-%E5%8C%97%E8%A1%8C%E9%9B%91%E9%8C%B2.html",
+      "citation_text": "Discusses scholarly reconstruction of the 1813–1814 mission and chronology of the poems."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "K. W. Taylor — A History of the Vietnamese, The Nguyen Dynasty",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/history-of-the-vietnamese/nguyen-dynasty/13C3DDEAF77081354795EB92475981A4",
+      "citation_text": "Explains emergence of unified Nguyễn state and Qing recognition under Việt Nam."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Trần Thị Xuân — From Regional Identity to National Designation: Gia Long and the Naming of Việt Nam",
+      "canonical_url": "https://science.thanglong.edu.vn/index.php/volb/article/view/210",
+      "citation_text": "Historical research confirms state designation Việt Nam in 1804."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Full current public polity catalogue screened for exact and alternative names. Historical political actor supported by sources. Resolve canonical duplicate/retirement gate; no invented coordinates. Spatial binding requires separate review."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SSS/SS/S approved registration cohort, not A waitlist",
+    "production_screen": "Fresh 2661 live identity records, English/Korean aliases no exact match.",
+    "source_review": "Scholarly and institutional web sources directly checked on 2026-12-25; no invented personal dates.",
+    "namuwiki_review": "Indexed NamuWiki and mirror searches for Nguyễn Du, Nguyen Du, 응우옌주, 응우옌 두, 완유; no independently indexed exact-person article found."
+  }
+}
