@@ -77,9 +77,9 @@ test("UI V8 loads Spacetime mobile CSS after V7 and keeps the toolbar two-tier",
   assert.ok(nav.includes(v7));
   assert.ok(nav.includes(v8));
   assert.ok(nav.indexOf(v7) < nav.indexOf(v8));
-  assert.match(css, /Two-tier toolbar: search first, camera second/);
-  assert.match(css, /\.spacetime-controls \{[\s\S]*?grid-template-columns: minmax\(0,1fr\)/);
-  assert.match(css, /\.spacetime-camera \{[\s\S]*?grid-template-columns: 34px 44px minmax\(52px,1fr\) 44px minmax\(48px,auto\)/);
+  assert.match(css, /Two-tier toolbar: search \+ region, then camera \+ year/);
+  assert.match(css, /\.spacetime-controls \{[\s\S]*?grid-template-columns: minmax\(174px,1\.1fr\) minmax\(0,1fr\)/);
+  assert.match(css, /\.spacetime-camera \{[\s\S]*?grid-template-columns: 44px minmax\(38px,1fr\) 44px 44px/);
   assert.match(css, /\.spacetime-precision-legend \{\n    display: block;/);
   assert.match(css, /\.spacetime-precision-legend\[open\] \.spacetime-precision-content \{\s*position: static;/);
 });

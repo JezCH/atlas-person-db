@@ -859,7 +859,7 @@
     return { year, error: "" };
   }
 
-  async function setMeanwhileYear(mount, year) {
+  async function setMeanwhileYear(mount, year, { focusCamera = false } = {}) {
     const ordinal = model.historicalYearToOrdinal(Number(year));
     if (ordinal == null) return false;
 
@@ -876,6 +876,8 @@
     meanwhileSelectionSource = "manual";
     meanwhileRegionCode = "";
     meanwhilePolityId = "";
+    // Explicit year entry moves the camera; selecting the axis does not.
+    if (focusCamera) pendingViewportCameraOrdinal = ordinal;
     renderInto(mount);
     return true;
   }
@@ -1588,8 +1590,12 @@
     if (!surface || !scroll) return;
     const { exploration } = runtime();
     const minimap = minimapRuntime();
-    drawMinimap(mount, allProjectedTracks, activePersonIds, regions, eras, contentWidth, timelineHeight);
-    updateMinimapViewport(mount, scroll, contentWidth, timelineHeight);
+    const redraw = () => {
+      drawMinimap(mount, allProjectedTracks, activePersonIds, regions, eras, contentWidth, timelineHeight);
+      updateMinimapViewport(mount, scroll, contentWidth, timelineHeight);
+    };
+    redraw();
+    surface.closest("details")?.addEventListener("toggle", () => { if (surface.clientWidth > 0) redraw(); });
     scroll.addEventListener("scroll", () => updateMinimapViewport(mount, scroll, contentWidth, timelineHeight), { passive: true });
     let dragging = false;
     const moveCamera = (event) => {
@@ -2079,6 +2085,9 @@
     const timeline = timelineRange();
     const viewportWidth = Number(mount.clientWidth) || window.innerWidth || 1280;
     const responsive = responsivePresentationMetrics(viewportWidth);
+    const previousMinimap = mount.querySelector("#spacetimeMinimapPanel");
+    const previousPresentation = mount.querySelector(".spacetime-frame")?.dataset.spacetimePresentation;
+    const minimapOpen = previousMinimap && previousPresentation === (responsive.mobile ? "mobile" : "desktop") ? previousMinimap.open : !responsive.mobile;
     const projection = timeProjection.createUniformTimeProjection(timeline.start_year, timeline.end_year, DEFAULT_TIMELINE_HEIGHT * cameraZoom * GLOBAL_EXTENT_COMPRESSION * responsive.extentScale, cameraZoom);
     currentTimelineProjection = projection;
     const timelineHeight = projection.height;
@@ -2131,7 +2140,8 @@
     mount.innerHTML = `<section class="spacetime-toolbar card">
       ${explorationOrigin ? '<button type="button" id="spacetimeReturnToActivity" class="spacetime-return-activity" title="처음 선택한 활동과 동시대 시점·카메라·검색으로 복귀">↶ 시작 활동 시점으로</button>' : ""}
       <div class="spacetime-controls">
-        <label>검색<input id="spacetimeSearch" type="search" value="${escapeHtml(query)}" placeholder="인물·정치체·역할 검색" /></label>
+        <label class="spacetime-search-control"><span>검색</span><input id="spacetimeSearch" type="search" value="${escapeHtml(query)}" aria-label="인물·정치체·역할 검색" placeholder="인물·정치체·역할 검색" /></label>
+        <select id="spacetimeRegionJump" aria-label="권역 이동"><option value="">권역 이동</option>${spaceHeader.macroregions.map((macro) => `<optgroup label="${escapeHtml(macro.label)}"><option value="${escapeHtml(macro.code)}">${escapeHtml(macro.label)} 전체</option>${spaceHeader.subregions.filter((sub) => sub.parent_code === macro.code).map((sub) => `<option value="${escapeHtml(sub.code)}">${escapeHtml(sub.label)}</option>`).join("")}</optgroup>`).join("")}</select>
         <div class="spacetime-camera" role="group" aria-label="시공간 확대"><span>줌</span><button id="spacetimeCameraZoomOut" type="button" aria-label="시공간 축소">−</button><output id="spacetimeCameraZoomValue">${escapeHtml(cameraZoomLabel())}</output><button id="spacetimeCameraZoomIn" type="button" aria-label="시공간 확대">+</button><button id="spacetimeCameraZoomReset" type="button" aria-label="500% 기본 배율로 복귀">기본</button></div>
         <form id="spacetimeMeanwhileYearForm" class="spacetime-year-jump" novalidate>
           <label for="spacetimeMeanwhileYearInput">연도</label>
@@ -2179,7 +2189,7 @@
     </section>
     <aside class="spacetime-sidecar">
       <nav class="spacetime-panel-links" aria-label="시공간 탐색 도구"><button type="button" data-spacetime-panel-target="canvas">표로</button><button type="button" data-spacetime-panel-target="minimap">전체 위치</button><button type="button" data-spacetime-panel-target="inspector">인물 정보</button><button type="button" data-spacetime-panel-target="meanwhile">동시대</button></nav>
-      ${renderMinimap()}
+      <details id="spacetimeMinimapPanel" class="spacetime-minimap-panel"${minimapOpen ? " open" : ""}><summary>전체 시공간 지도</summary>${renderMinimap()}</details>
       <details id="spacetimeNameOverflow" class="spacetime-name-overflow"${overflowDisclosureWasOpen ? " open" : ""} hidden>
         <summary>표에 다 담지 못한 인물 <b id="spacetimeNameOverflowCount">0</b>명 · 전체 이름 보기</summary>
         <p>활동선은 지도에 있습니다. 이름을 선택하면 현재 화면의 해당 활동선과 인물 상세 정보가 강조됩니다.</p>
@@ -2213,10 +2223,26 @@
     mount.querySelectorAll("[data-spacetime-panel-target]").forEach((button) => button.addEventListener("click", () => {
       const target = mount.querySelector(panelTargets[button.dataset.spacetimePanelTarget]);
       if (!target) return;
+      if (button.dataset.spacetimePanelTarget === "minimap") {
+        const disclosure = target.closest("details");
+        if (disclosure) disclosure.open = true;
+      }
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
       target.focus({ preventScroll: true });
     }));
+    // Use existing world bands and camera geometry, without filtering or moving history.
+    mount.querySelector("#spacetimeRegionJump")?.addEventListener("change", (event) => {
+      const select = event.currentTarget;
+      const band = [...spaceHeader.macroregions, ...spaceHeader.subregions].find((item) => item.code === select.value);
+      if (!band || !scroll) return;
+      const left = scrollLeftForHorizontalCameraRatio(scroll, band.center_x / contentWidth);
+      if (left == null) return;
+      scroll.scrollLeft = left;
+      updateCameraPosition(scroll, projection);
+      scheduleExplorationSnapshot();
+      select.value = "";
+    });
     if (pendingActivityFocus) {
       const requested = pendingActivityFocus;
       pendingActivityFocus = null;
@@ -2317,7 +2343,7 @@
       }
       error.textContent = "";
       input.removeAttribute("aria-invalid");
-      const applied = await setMeanwhileYear(mount, parsed.year);
+      const applied = await setMeanwhileYear(mount, parsed.year, { focusCamera: true });
       if (applied) {
         requestAnimationFrame(() => mount.querySelector("#spacetimeMeanwhileYearInput")?.focus({ preventScroll: true }));
       } else if (input.isConnected) {

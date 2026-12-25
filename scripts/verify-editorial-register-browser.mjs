@@ -206,6 +206,16 @@ try{
    assert.ok(await ev('document.querySelector(".spacetime-precision-legend").open && document.querySelector(".spacetime-precision-content").textContent.includes("실제 이동 경로가 아닙니다")'));
    const legendImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'spacetime-legend-'+width+'.png'),Buffer.from(legendImage.data,'base64'));
+   const jump=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),r=m.querySelector("#spacetimeRegionJump"),top=s.scrollTop,zoom=m.querySelector(".spacetime-frame").dataset.spacetimeZoom;r.value="americas";r.dispatchEvent(new Event("change",{bubbles:true}));const band=m.querySelector(".is-macro [data-spacetime-band=americas]"),canvas=s.querySelector(".spacetime-canvas"),expected=Math.max(0,Math.min(s.scrollWidth-s.clientWidth,parseFloat(band.style.left)+parseFloat(band.style.width)/2-(s.clientWidth-canvas.offsetLeft)/2));return {topPreserved:s.scrollTop===top,zoomPreserved:m.querySelector(".spacetime-frame").dataset.spacetimeZoom===zoom,offsetError:Math.abs(expected-s.scrollLeft),optionCount:r.options.length}})()');
+   assert.ok(jump.topPreserved&&jump.zoomPreserved&&jump.offsetError<=2&&jump.optionCount>40,'Geographic jump must pan existing camera '+JSON.stringify(jump));
+   if(width===390){
+    await ev('document.querySelector("[data-spacetime-panel-target=minimap]").click()');
+    await wait('document.querySelector("#spacetimeMinimapPanel").open && document.querySelector("#spacetimeMinimapCanvas").width>0');
+    await ev('document.querySelector("#spacetimeMinimapPanel").open=false');
+    assert.ok(await ev('document.querySelector("#spacetimeMinimapSurface").clientHeight===0'),'Closed minimap should not occupy mobile space');
+   }
+   await ev('(()=>{document.querySelector("#spacetimeMeanwhileYearInput").value="-500";document.querySelector("#spacetimeMeanwhileYearForm").requestSubmit()})()');
+   await wait('(()=>{const s=document.querySelector(".spacetime-scroll"),l=s.querySelector(".spacetime-meanwhile-line");if(!l)return false;const a=s.getBoundingClientRect(),b=l.getBoundingClientRect();return b.top>=a.top&&b.top<=a.bottom})()');
    await ev('window.ATLAS_MAIN_AUTHORITY_NAV.showDomain("polities")');
    await wait('document.querySelectorAll(".polity-browser-card[data-polity-id]").length===12');
    // Verify actual composited foreground/background contrast, not just a CSS token.

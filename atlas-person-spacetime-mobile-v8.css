@@ -12,7 +12,7 @@
     overflow-x: clip;
   }
 
-  /* Two-tier toolbar: search first, camera second. */
+  /* Two-tier toolbar: search + region, then camera + year. */
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-toolbar {
     display: block;
     padding: 4px 0 5px;
@@ -21,8 +21,8 @@
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls {
     display: grid;
-    grid-template-columns: minmax(0,1fr);
-    gap: 3px;
+    grid-template-columns: minmax(174px,1.1fr) minmax(0,1fr);
+    gap: 4px;
     width: 100%;
   }
 
@@ -45,18 +45,14 @@
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera {
     display: grid;
-    grid-template-columns: 34px 44px minmax(52px,1fr) 44px minmax(48px,auto);
+    grid-template-columns: 44px minmax(38px,1fr) 44px 44px;
     width: 100%;
     padding-left: 0;
     border-left: 0;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera > span {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    color: var(--atlas-text-secondary);
-    font-size: 11px;
+    display: none;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera button,
@@ -316,6 +312,7 @@
     top: auto;
     max-height: none;
     overflow: visible;
+    grid-template-columns: minmax(0,1fr);
     gap: 5px;
   }
 
@@ -409,7 +406,7 @@
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-camera {
-    grid-template-columns: 30px 44px minmax(48px,1fr) 44px minmax(44px,auto);
+    grid-template-columns: 44px minmax(38px,1fr) 44px 44px;
   }
 
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-surface {
@@ -488,5 +485,50 @@
   }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-precision-legend {
     flex: 1 0 100%;
+  }
+}
+
+/* Shared navigation and native disclosure; no duplicate responsive DOM. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeRegionJump {
+  min-width: 0; max-width: 100%; min-height: 32px; padding: 0 6px;
+  font: inherit; font-size: 14px; color: var(--atlas-text-secondary);
+  background: var(--spacetime-tools-ink); border: 1px solid var(--atlas-material-hairline-soft);
+  color-scheme: dark;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-panel {
+  min-width: 0; order: 1; border-bottom: 1px solid var(--atlas-material-hairline-soft);
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-minimap-panel > summary {
+  min-height: 44px; padding: 12px 6px; box-sizing: border-box;
+  cursor: pointer; font-size: 13px; color: var(--atlas-text-secondary);
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] :is(#spacetimeRegionJump,.spacetime-minimap-panel > summary):focus-visible {
+  outline: 2px solid var(--atlas-focus-ring); outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeRegionJump {
+    width: 100%; min-height: 44px; font-size: 16px;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls .spacetime-search-control {
+    grid-template-columns: minmax(0,1fr); min-width: 0;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-search-control > span { display: none; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-jump {
+    grid-template-columns: minmax(0,1fr) auto; gap: 2px; align-self: start; margin: 0;
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls .spacetime-year-jump label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-jump:not(:focus-within) .spacetime-year-jump-help { display: none; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-year-jump button { padding: 4px; }
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-name-overflow { order: 3; }
+}
+@media (max-width: 340px) {
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-controls { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-scroll {
+    height: max(180px, calc(100vh - 145px)); height: max(180px, calc(100dvh - 145px));
+    min-height: 180px; max-height: none;
   }
 }
