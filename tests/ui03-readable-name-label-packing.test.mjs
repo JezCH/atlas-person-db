@@ -232,11 +232,11 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
  });
 
  test("Shared caption allocation never obscures a Person name or another political caption", () => {
-  const begin = view.indexOf("  function selectActivityCaptions(");
+  const begin = view.indexOf("  function fitPolityCaption(");
   const end = view.indexOf("  function renderActivityGlyphs(",begin);
   const select = new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
   const rect = (left,top,width=48,height=20) => ({left,top,right:left+width,bottom:top+height});
-  const row = (id,area,priority=2,personId=id,activityId=id) => ({personId,activityId,labelText:"polity",bandCode:"europe",selected:priority<2,priority,rect:area,html:id});
+  const row = (id,area,priority=2,personId=id,activityId=id) => ({personId,activityId,polityKey:activityId,labelText:"polity",bandCode:"europe",selected:priority<2,priority,rect:area,html:id});
   const rows = [
     row("name collision",rect(20,10)),
     row("selected",rect(90,50),0),
@@ -247,7 +247,60 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
     row("selected duplicate slice",rect(20,130),0,"selected","selected")
   ];
   const selected = select(rows,[rect(10,10,70,22)],{visible_left:0,visible_top:0,visible_width:200,visible_height:160},engine);
-  assert.deepEqual(selected.map(x=>x.html),["selected","free"]);
+  assert.deepEqual(selected.map(x=>x.html),["selected","free","repeated ordinary person"]);
   assert.match(view,/renderActivityGlyphs\(segmentTracks, state\.projection, state\.contentWidth, state\.lodWeights\.activities, state\.presentation, state\.meanwhileOrdinal, labelPack, cullRect\)/);
   assert.match(view,/renderRails\(segmentTracks, state\.projection, state\.contentWidth/);
+ });
+
+ test("Viewport polity coverage is identity-based and independent of caption or Person capacity", () => {
+  const begin=view.indexOf("  function polityViewportKey(");
+  const end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const api=new Function("text","polityLabel",view.slice(begin,end)+"\nreturn {visiblePolitySegments,groupVisiblePolities,selectActivityCaptions};")(v=>String(v??""),a=>a.polity.display_name);
+  const segment=(id,polityId,x,start,end)=>({activity_id:id,x_anchor:x,start_ordinal:start,end_ordinal:end,activity:{polity:{id:polityId,display_name:"동명 정치체"}}});
+  const tracks=[
+   {person_id:"a",primary_segments:[segment("a1","p1",.2,-50,150),segment("a2","p2",.4,10,30),segment("a3","p1",.2,20,30)]},
+   {person_id:"b",primary_segments:[segment("b1","p1",.3,40,60),segment("b2","p3",.9,10,30),segment("b3","p4",.3,150,180)]}
+  ];
+  const visible=api.visiblePolitySegments(tracks,{yForOrdinal:n=>n},100,{}, {visible_left:0,visible_top:0,visible_width:70,visible_height:100},{geometryForSegment:()=>null});
+  const groups=api.groupVisiblePolities(visible,new Set(["polity:p1"]),"a","a2");
+  assert.deepEqual(groups.map(g=>g.key),["polity:p2","polity:p1"]);
+  assert.equal(groups[0].representative.segment.activity_id,"a2");
+  assert.equal(groups[1].persons.size,2);
+  assert.equal(groups[1].activities.size,3);
+  assert.equal(groups.filter(g=>!g.shown).length,1);
+  const make=(key,left)=>({polityKey:key,activityId:key+left,personId:"a",priority:2,rect:{left,right:left+20,top:0,bottom:20}});
+  assert.deepEqual(api.selectActivityCaptions([make("p1",0),make("p1",30),make("p2",60)],[],null,engine).map(x=>x.polityKey).sort(),["p1","p2"]);
+ });
+
+ test("Polity caption tries unused space on the actual Activity span before deferring", () => {
+  const begin=view.indexOf("  function fitPolityCaption(");
+  const end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const select=new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const item={polityKey:"p1",activityId:"a1",priority:2,rect:{left:70,right:110,top:40,bottom:60},placement:{bandLeft:0,bandRight:120,railX:60,preferredSide:"right",visibleTop:20,visibleBottom:80}};
+  const result=select([item],[{left:64,right:118,top:10,bottom:90}],{visible_left:0,visible_top:0,visible_width:120,visible_height:100},engine);
+  assert.equal(result.length,1);
+  assert.ok(result[0].rect.right<=56&&result[0].rect.top>=10&&result[0].rect.bottom<=90);
+  const blocked=select([item],[{left:0,right:120,top:0,bottom:100}],{visible_left:0,visible_top:0,visible_width:120,visible_height:100},engine);
+  assert.equal(blocked.length,0);
+ });
+
+ test("Constrained distinct polity takes priority over duplicate alternative anchors", () => {
+  const begin=view.indexOf("  function fitPolityCaption("),end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const select=new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const row=(key,id,left,top)=>({polityKey:key,activityId:id,priority:2,rect:{left,right:left+40,top,bottom:top+20}});
+  const rows=[row("repeat","a1",10,10),row("repeat","a2",80,40),row("unique","b1",10,10)];
+  assert.deepEqual(select(rows,[],{visible_left:0,visible_top:0,visible_width:160,visible_height:100},engine).map(x=>x.activityId),["b1","a2"]);
+ });
+ test("Long polity caption can recover nearby annotation space without displacing an identity", () => {
+  const begin=view.indexOf("  function fitPolityCaption("),end=view.indexOf("  function renderActivityGlyphs(",begin);
+  const select=new Function(view.slice(begin,end)+"\nreturn selectActivityCaptions;")();
+  const long={polityKey:"long",activityId:"a",priority:2,rect:{left:55,right:145,top:40,bottom:60},placement:{bandLeft:0,bandRight:80,railX:45,preferredSide:"right",visibleTop:30,visibleBottom:70}};
+  const home={polityKey:"home",activityId:"b",priority:2,rect:{left:90,right:140,top:40,bottom:60},placement:{bandLeft:80,bandRight:160,railX:85,preferredSide:"right",visibleTop:40,visibleBottom:60}};
+  const result=select([long,home],[],{visible_left:0,visible_top:0,visible_width:220,visible_height:100},engine);
+  assert.equal(result.length,2);
+  assert.equal(result[0].polityKey,"home");
+  assert.equal(result[1].polityKey,"long");
+  assert.ok(result[1].rect.right>80);
+  assert.equal(engine.rectanglesOverlap(result[0].rect,result[1].rect,3),false);
+  assert.ok(result[1].rect.top+10>=long.placement.visibleTop&&result[1].rect.top+10<=long.placement.visibleBottom);
  });

@@ -146,5 +146,8 @@ test("label packing keeps each label zone as a preference while borrowing visibl
   assert.match(view, /borrowHorizontalSpace:true/);
   assert.match(view, /preserveFullTextWidth:true/);
   assert.match(view, /maxHorizontalShift:packingWidth/);
-  assert.doesNotMatch(view, /const groups = new Map\(\)/);
+  // This guard is about Person-name packing, not canonical polity identity indexing.
+  const packing = view.slice(view.indexOf("  function packTrackLabels("),view.indexOf("  function reasonLabel("));
+  assert.ok(packing.startsWith("  function packTrackLabels("));
+  assert.doesNotMatch(packing, /const groups = new Map\(\)/);
 });
