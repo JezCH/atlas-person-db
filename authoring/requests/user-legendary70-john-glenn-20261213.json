@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-john-glenn-20261213:v1",
+  "person": {
+    "canonical_name_en": "John Glenn",
+    "display_name_ko": "존 글렌",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Astronaut and first American to orbit Earth",
+    "role_display_name_ko": "우주비행사·미국 최초 지구 궤도비행",
+    "start_year": 1962,
+    "end_year": 1962,
+    "start_month": 2,
+    "end_month": 2,
+    "start_day": 20,
+    "end_day": 20,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "John Herschel Glenn Jr. (1921–2016) became the first American to orbit Earth aboard Friendship 7 on 20 February 1962, not the first human in orbit or first American in space. The point records his NASA mission and associated polity, not territorial ownership of space. Exploration is selected as his representative historical identity; later senatorial service and 1998 flight are not asserted to share this interval."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "NASA — John H. Glenn",
+      "canonical_url": "https://www.nasa.gov/people/john-glenn/",
+      "citation_text": "Confirms death in 2016 and first American Earth orbit on 20 February 1962."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian — A Smithsonian Curator Remembers Astronaut and U.S. Senator John Glenn",
+      "canonical_url": "https://www.smithsonianmag.com/science-nature/remembering-astronaut-and-us-senator-john-glenn-180961364/",
+      "citation_text": "Independent museum-curator account and artifact evidence of the Friendship 7 flight."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "존 글렌",
+      "url": "https://namu.wiki/w/%EC%A1%B4%20%EA%B8%80%EB%A0%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no invented territorial assertion or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 03; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 compact live canonical Person identity projection checked against English/Korean names and polity catalog confirmed existing UUIDs.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A1%B4%20%EA%B8%80%EB%A0%8C",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

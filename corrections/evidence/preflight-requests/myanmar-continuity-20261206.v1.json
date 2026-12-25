@@ -1,0 +1,33 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3044,
+  "head_sha": "4a12bec7b50986e34ca2f31db48d3f18738c37c4",
+  "plan_path": "corrections/plans/polity-myanmar-continuity-20261206.v1.json",
+  "batch_id": "country_first_myanmar_continuity_20261206_v1",
+  "activity_ids": [
+    "6888c985-27b5-481a-9e25-b0a729b960c6",
+    "4680d356-81bd-4715-8cf1-34ca8fc67f62",
+    "befa5dde-e99b-4ec6-8c48-50ae3d429222",
+    "26004b06-a569-4e3e-8060-8aabf9acdc02"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 5,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 5,
+    "designation_names": 10,
+    "designation_sources": 16,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

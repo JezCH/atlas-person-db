@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:preproduction-20261019:howard:representative:v2",
+  "person": {
+    "canonical_name_en": "Robert E. Howard",
+    "display_name_ko": "로버트 E. 하워드",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-19",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Writer",
+    "role_display_name_ko": "작가",
+    "start_year": 1932,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1932,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1932 creation/publication-era debut of Conan as attested by the Texas Historical Commission. The historical author is separate from Conan, Solomon Kane and other fictional creations. One representative literary milestone, not each story."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Texas Historical Commission — Robert E. Howard marker",
+      "canonical_url": "https://atlas.thc.texas.gov/Details/5049004294",
+      "citation_text": "1932 creation/publication-era debut of Conan as attested by the Texas Historical Commission."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-19",
+      "document_title": "로버트 E. 하워드",
+      "url": "https://namu.wiki/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20E.%20%ED%95%98%EC%9B%8C%EB%93%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical United States UUID 7d09bc56-1ea0-515e-a3e7-9863361b6f15; historical context of prior United States is preserved, no new polity or coordinate."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PREFLIGHT",
+    "production_access": true,
+    "source_review_only": false,
+    "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20E.%20%ED%95%98%EC%9B%8C%EB%93%9C",
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:howard:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
+  }
+}

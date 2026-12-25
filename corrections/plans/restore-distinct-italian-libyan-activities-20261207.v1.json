@@ -1,0 +1,540 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "restore_distinct_italian_libyan_activities_20261207_v1",
+  "as_of": "2026-12-07",
+  "status": "REVIEWED_USER_CONFIRMED_DISTINCT_NATIONAL_NAMES",
+  "release_order": 3090,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "2026-12-07 user correction #1895; distinct historical national-name identities",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47675395447/artifacts/15998298845",
+    "baseline_digest": "sha256:c70c20f54aaf731ddfc935c65ef06ef88a83c0df7b443008f8bc39c8f8bdfa63",
+    "original_artifact": 15696568287,
+    "retirement_artifacts": [
+      15917114784,
+      15918752844
+    ],
+    "decision": "Reverse mistaken historical official-name merger: all five republican Italian Activities (Togliatti, De Gasperi, three Andreotti terms) belong to restored Italian Republic, including two previously on generic Italy; Idris belongs to restored Kingdom of Libya. Relink exact original designation bundles. Retain all Activity UUIDs, source pairs, roles, dates, notes and designation evidence. #3089 actual original UUID restoration prerequisite; protected rollback-only preflight must prove exact scope and zero count deltas. Other Libyan formal-name phases and earlier retired identities remain open; no fabricated dates or national names."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-national-name-italy-togliatti-same-country",
+      "activity_id": "2ecda4fa-2dd8-4f46-afa8-76904aa5b913",
+      "baseline_before": {
+        "person_id": "d6cb27c2-e219-4805-9a03-1eabb7ce5a3d",
+        "role_id": "e267f6f9-4f3f-4843-8596-5f55742617d7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "2ecda4fa-2dd8-4f46-afa8-76904aa5b913",
+        "person_id": "d6cb27c2-e219-4805-9a03-1eabb7ce5a3d",
+        "role_id": "e267f6f9-4f3f-4843-8596-5f55742617d7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start_detail": {
+          "year": 1946,
+          "month": 7,
+          "day": 19,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1948,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-national-name-italy-de-gasperi-same-country",
+      "activity_id": "0eeaa84c-a07a-402d-bd88-22aefd1be3af",
+      "baseline_before": {
+        "person_id": "af27db83-7da7-4778-b7d3-b7ccd1352888",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1953,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "source_count": 3
+      },
+      "after": {
+        "activity_id": "0eeaa84c-a07a-402d-bd88-22aefd1be3af",
+        "person_id": "af27db83-7da7-4778-b7d3-b7ccd1352888",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1946,
+        "activity_end": 1953,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1946,
+          "month": 7,
+          "day": 13,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1953,
+          "month": 8,
+          "day": 17,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-national-name-italy-andreotti-1972",
+      "activity_id": "11f6ca88-7473-4349-9074-f1dc16570abe",
+      "baseline_before": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1972,
+        "activity_end": 1973,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1972,
+        "activity_end": 1973,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "activity_id": "11f6ca88-7473-4349-9074-f1dc16570abe",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1972,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1973,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-national-name-italy-andreotti-1976",
+      "activity_id": "d606e7c9-10bc-451e-a509-4b84fcae6810",
+      "baseline_before": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1976,
+        "activity_end": 1979,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1976,
+        "activity_end": 1979,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "activity_id": "d606e7c9-10bc-451e-a509-4b84fcae6810",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1976,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1979,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-national-name-italy-andreotti-1989",
+      "activity_id": "ebb29421-13e5-4d28-99b4-156633591d24",
+      "baseline_before": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1989,
+        "activity_end": 1992,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "source_count": 2
+      },
+      "after": {
+        "person_id": "99128261-dfd2-4b05-8f77-43c829e8d1ec",
+        "role_id": "2b09d0ae-3176-56b7-a2b5-64f611f4edd7",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1989,
+        "activity_end": 1992,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "activity_id": "ebb29421-13e5-4d28-99b4-156633591d24",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1989,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1992,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "restore-national-name-libya-idris-same-country",
+      "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+      "baseline_before": {
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1951,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1969,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-national-name-italy-state-form-8fa98a22-2477-4b8f-88e5-76ab261ac001",
+      "exact_before": {
+        "designation": {
+          "id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+          "polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+          "designation_type": "state_form",
+          "valid_from_year": 1946,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Republican state form established following the June 1946 referendum; constitution effective January 1948. Ongoing state form, no invented end date."
+        },
+        "names": [
+          {
+            "id": "2fa55662-675d-41ec-afc2-e1247c00b7bb",
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "locale": "en",
+            "name": "Italian Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "9b44fb12-259b-458a-807c-e7cff62b5915",
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "locale": "ko",
+            "name": "이탈리아 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "source_id": "d62d7c95-faf7-411d-a1a6-4ecf7970cf50",
+            "source_locator_key": "https://archivio.quirinale.it/aspr/presidente/biografia/alcide-de-gasperi"
+          },
+          {
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "source_id": "95054ea7-67f6-4b65-81d9-ff68777c5c82",
+            "source_locator_key": "https://storia.camera.it/organi/prima-sottocommissione-costituente"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+          "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+          "designation_type": "state_form",
+          "valid_from_year": 1946,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": null,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": null,
+          "valid_to_certainty": null,
+          "valid_to_calendar": null,
+          "confidence": "reviewed",
+          "notes": "Republican state form established following the June 1946 referendum; constitution effective January 1948. Ongoing state form, no invented end date."
+        },
+        "names": [
+          {
+            "id": "2fa55662-675d-41ec-afc2-e1247c00b7bb",
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "locale": "en",
+            "name": "Italian Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "9b44fb12-259b-458a-807c-e7cff62b5915",
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "locale": "ko",
+            "name": "이탈리아 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "source_id": "d62d7c95-faf7-411d-a1a6-4ecf7970cf50",
+            "source_locator_key": "https://archivio.quirinale.it/aspr/presidente/biografia/alcide-de-gasperi"
+          },
+          {
+            "polity_designation_id": "8fa98a22-2477-4b8f-88e5-76ab261ac001",
+            "source_id": "95054ea7-67f6-4b65-81d9-ff68777c5c82",
+            "source_locator_key": "https://storia.camera.it/organi/prima-sottocommissione-costituente"
+          }
+        ]
+      }
+    },
+    {
+      "type": "relink_polity_designation",
+      "decision_id": "restore-national-name-libya-state-form-a96f77d3-0881-4c7b-9839-7462a4812201",
+      "exact_before": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "designation_type": "state_form",
+          "valid_from_year": 1951,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1969,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity state-form display spanning independent monarchy, including 1963 name/constitutional change. Independence 24 December 1951, monarchy overthrown 1 September 1969; not exact official-name dates."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812201",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "locale": "en",
+            "name": "Kingdom of Libya",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812202",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "locale": "ko",
+            "name": "리비아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269701",
+            "source_locator_key": "https://constitutionnet.org/ar/country/libya"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          }
+        ]
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+          "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+          "designation_type": "state_form",
+          "valid_from_year": 1951,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1969,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity state-form display spanning independent monarchy, including 1963 name/constitutional change. Independence 24 December 1951, monarchy overthrown 1 September 1969; not exact official-name dates."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812201",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "locale": "en",
+            "name": "Kingdom of Libya",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812202",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "locale": "ko",
+            "name": "리비아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269701",
+            "source_locator_key": "https://constitutionnet.org/ar/country/libya"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 6,
+    "designation_relinks": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

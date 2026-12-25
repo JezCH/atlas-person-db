@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-limbu-phalgunanda-lingden-20261219:v1",
+  "person": {
+    "canonical_name_en": "Phalgunanda Lingden",
+    "display_name_ko": "팔구난다 링덴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-19",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7518462f-9769-413f-a245-cc3825b45d17",
+    "canonical_name_en": "Kingdom of Nepal",
+    "display_name_ko": "네팔 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Kirati religious founder and reformer",
+    "role_display_name_ko": "키라트 종교 창시자·개혁가",
+    "start_year": 1929,
+    "end_year": 1949,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Phalgunanda Lingden (1885–1949), also called Mahaguru Phalgunanda, founded the Satyahangma religious movement in eastern Nepal. The University of Vienna archive dates his first god-house to 1929 on biographical evidence; this records the documented phase from that foundation to his death in 1949, not the beginning of all spiritual activity. He promoted religious and social reform and Limbu literacy. The historical polity is Kingdom of Nepal; Limbuwan is his ethnocultural context, not an independent twentieth-century kingdom."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Vienna — Satyahangma Phidim and Panchthar",
+      "canonical_url": "https://hav.univie.ac.at/collections/limbu/node/628/",
+      "citation_text": "Identifies founder, 1885–1949, main activity in eastern Nepal and first god-house built in 1929 according to his biography."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Vienna — Ritual and Border Dynamics",
+      "canonical_url": "https://cirdis-archive.univie.ac.at/limbu-rituals/ritual-and-border-dynamics/index.html",
+      "citation_text": "Identifies Phalgunanda Lingden (1885–1949) as initiator of the Satyahangma reform movement and describes temple construction and ritual reforms."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Public Service Broadcasting Radio Nepal — 141st birth anniversary of Mahaguru Phalgunanda",
+      "canonical_url": "https://radionepalonline.com/en/2025/11/11/419661.html",
+      "citation_text": "Corroborates identity as Kirat religious teacher and Nepal's recognition of him as a national luminary."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-19",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing Kingdom of Nepal reused, historical activity in eastern Nepal; no new spatial claim."
+  },
+  "review_context": {
+    "task": "User explicitly approved continuation of the two reviewed Limbu historical-person registrations on 2026-12-19. Do not conflate eighteenth-century Sirijanga with the legendary ninth-century ruler.",
+    "production_screen": "2026-12-19 live person search for Sirijanga, Sirijunga, Rupihang, Phalgunanda and Phalgunand returned no matches; live polity search for Sikkim returned zero; Kingdom of Nepal exact canonical UUID verified.",
+    "namuwiki_evidence_method": "2026-12-19 indexed searches for Phalgunanda/Phalgunand and Korean variants on namu.wiki and namu.moe returned no independent exact document.",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

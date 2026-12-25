@@ -1,0 +1,71 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:carnot:representative:v1",
+  "person": {
+    "canonical_name_en": "Nicolas Léonard Sadi Carnot",
+    "display_name_ko": "사디 카르노",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of France",
+    "display_name_ko": "프랑스 왕국",
+    "existing_id": "7e090994-f196-4957-8295-dcfa08c53fba",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist and thermodynamics pioneer",
+    "role_display_name_ko": "물리학자·열역학 선구자",
+    "start_year": 1824,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1824,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1796–1832; Paris publication of Reflections on the Motive Power of Fire in 1824 during the restored Bourbon monarchy. Distinct from nephew and French president Marie François Sadi Carnot."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor — Sadi Carnot",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Carnot_Sadi/",
+      "citation_text": "Records lifespan, Paris work and 1824 publication introducing Carnot cycle."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed 사디 카르노 page is his nephew, the president; 니콜라 레오나르 사디 카르노 and thermal physics searches produced related Carnot cycle/list references without an independent verified physicist page.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

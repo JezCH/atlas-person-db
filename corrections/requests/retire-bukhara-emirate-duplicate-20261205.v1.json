@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:bukhara-emirate-duplicate:2026-12-05:v1",
+  "release_order": 3026,
+  "evidence": {
+    "user_direction": "Current country-first #1895; redundant identities made unreferenced by current normalization only.",
+    "relink_pr": 3024,
+    "production_apply": 47491587096,
+    "artifact": 15920543451,
+    "baseline_digest": "sha256:8659ae6e97d7971718a2f08f60a5e5fb5cec82f57c5873e1f747af02ec06b880",
+    "readback": "Protected #3024 run 47491587096 committed=true/replay=false. Actual downloaded Baseline A 15919807325→15920543451→15920896415, latest digest sha256:443149d74e6338ed0cf25023a3f41fc0e3c7690e4c90defc1c54640af9b583fb. Python exact comparison: 2837 Activity UUIDs and each normalized_sources array identical; only Shah Murad row owner/catalog names changed by #3024, and four Cordoba display names by independent #3025. Public old Emirate UUID 200, zero Activities/direct sources/governance and two preferred names; survivor 200 with both original activities and correct Khanate/Emirate historical labels. Identical static central-asia/western-central-asia; no place functions or activity overrides. Require exact two owned refs and zero external refs in protected dry-run. No other deletions, dates, source or geometry changes."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "bukhara-emirate-state-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "5403c578-0c9e-4ddf-9ba9-61e5efecd06d",
+        "canonical_key": "Emirate of Bukhara",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "d3a7c1ef-e3bd-4a11-9cce-4c3e7bb7c6b0",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Emirate of Bukhara",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "부하라 토후국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

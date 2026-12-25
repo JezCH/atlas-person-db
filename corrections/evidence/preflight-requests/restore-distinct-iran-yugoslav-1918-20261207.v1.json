@@ -1,0 +1,31 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3086,
+  "head_sha": "af6ebdf46118cce4f92ee951eb13630eb0ea60e9",
+  "plan_path": "corrections/plans/restore-distinct-iran-yugoslav-1918-activities-20261207.v1.json",
+  "batch_id": "restore_distinct_iran_yugoslav_1918_activities_20261207_v1",
+  "activity_ids": [
+    "ea4cdea8-fd25-4038-9b6d-fa74d4f71d72",
+    "7d66ba41-23aa-43dc-a6d0-bea168b9fdb9"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

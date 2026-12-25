@@ -1,0 +1,498 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "one_day_person_activity_20261216_batch01_v1",
+  "as_of": "2026-12-16",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User requested correction of all one-day registered Person activity periods on 2026-12-16. First six individually source-reviewed candidates only. Exact protected live before-state, source reuse/absence and chronology-child checks required before release; no automatic merge or apply from draft.",
+  "baseline": {
+    "source": "Production public Person list and exact Person detail reads, 2026-12-16 KST",
+    "public_person_count": 2542,
+    "public_activity_count": 2966,
+    "exact_one_day_activity_count": 31,
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING",
+    "public_persons_only_one_day_count": 30,
+    "public_activity_count_note": "William Marshal has a distinct longer regency 1216–1219; preserve exact 1217 battle activity."
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "mabo-legal-campaign",
+      "type": "rewrite_activity",
+      "activity_id": "fd7df06e-900f-42ce-b671-84c477f696a1",
+      "baseline_before": {
+        "person_id": "06dc46e0-e984-4c83-9daf-64f91c1f00e9",
+        "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+        "role_id": "d6b59cbf-90e0-4795-aaec-9f8dd59f0f05",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1982,
+        "activity_end": 1982,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1982,
+          "month": 5,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1982,
+          "month": 5,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "fd7df06e-900f-42ce-b671-84c477f696a1",
+        "person_id": "06dc46e0-e984-4c83-9daf-64f91c1f00e9",
+        "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "role_id": "d6b59cbf-90e0-4795-aaec-9f8dd59f0f05",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1982,
+        "activity_end": 1992,
+        "activity_start_detail": {
+          "year": 1982,
+          "month": 5,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1992,
+          "month": 1,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Mabo and four other plaintiffs initiated the High Court proceedings on 20 May 1982. His individual land claim ended after the Queensland Supreme Court findings in 1990, but the community native title case continued. This representative interval covers his land-rights campaign from the filing until his death on 21 January 1992, not continuous individual plaintiff status through the later judgment of 3 June 1992. The Australian Dictionary of Biography documents these milestones.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "liszt-academy-presidency",
+      "type": "rewrite_activity",
+      "activity_id": "18320ce6-74e0-431b-b64b-9e6a09d2428d",
+      "baseline_before": {
+        "person_id": "5ed0665c-80e2-41e5-9135-0ca98a764f87",
+        "polity_id": "2dc72079-950c-49b7-bf95-1107f0990c66",
+        "role_id": "ad549d10-36ce-4584-a1ac-6d9c739d5807",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1875,
+        "activity_end": 1875,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1875,
+          "month": 5,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1875,
+          "month": 5,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "18320ce6-74e0-431b-b64b-9e6a09d2428d",
+        "person_id": "5ed0665c-80e2-41e5-9135-0ca98a764f87",
+        "polity_id": "2dc72079-950c-49b7-bf95-1107f0990c66",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "role_id": "ad549d10-36ce-4584-a1ac-6d9c739d5807",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1875,
+        "activity_end": 1886,
+        "activity_start_detail": {
+          "year": 1875,
+          "month": 5,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1886,
+          "month": 7,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The Liszt Academy's institutional history records his appointment as president on 21 May 1875 and his death on 31 July 1886; its memorial museum records recurring Budapest teaching until his death. This interval is his founding presidency, not his entire European career or continuous presence in Budapest.",
+        "add_source_links": [
+          {
+            "source_id": "5c97a2eb-7619-4a38-9b7a-a80c123af61d",
+            "source_locator_key": "https://uni.lisztacademy.hu/about-us/the-liszt-ferenc-memorial-museum-114423"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "faustina-divine-mercy-mission",
+      "type": "rewrite_activity",
+      "activity_id": "a1f10ca3-adc7-4991-af2a-b5262a36ba89",
+      "baseline_before": {
+        "person_id": "2f31a191-e410-450e-acf2-f170830d6f6b",
+        "polity_id": "d196f9f5-059c-411c-af45-af44a53838ff",
+        "role_id": "26ee4a1b-5d46-484d-b01b-b624488cf734",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1931,
+        "activity_end": 1931,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1931,
+          "month": 2,
+          "day": 22,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1931,
+          "month": 2,
+          "day": 22,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "a1f10ca3-adc7-4991-af2a-b5262a36ba89",
+        "person_id": "2f31a191-e410-450e-acf2-f170830d6f6b",
+        "polity_id": "d196f9f5-059c-411c-af45-af44a53838ff",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "role_id": "26ee4a1b-5d46-484d-b01b-b624488cf734",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1931,
+        "activity_end": 1938,
+        "activity_start_detail": {
+          "year": 1931,
+          "month": 2,
+          "day": 22,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1938,
+          "month": 10,
+          "day": 5,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The existing 22 February 1931 reported vision anchors the Divine Mercy mission; the Congregation's chronology documents subsequent revelations and devotional work and her death at the Kraków convent on 5 October 1938. This is her documented religious mission period, not a claim of supernatural historicity or an assertion that she entered the convent in 1931.",
+        "add_source_links": [
+          {
+            "source_id": "2f12e856-f5dc-4962-9b65-c76ed04b9f13",
+            "source_locator_key": "https://www.saint-faustina.org/biographical-chronology/"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ruth-major-league-career",
+      "type": "rewrite_activity",
+      "activity_id": "4ff72e69-04ec-46a1-b7a5-5918d3feb44c",
+      "baseline_before": {
+        "person_id": "3059d9dd-66e4-49c0-b4b7-9b0e60b87053",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "role_id": "efe3da9b-fc4a-4847-91d5-29684d16dca1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1927,
+        "activity_end": 1927,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1927,
+          "month": 9,
+          "day": 30,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1927,
+          "month": 9,
+          "day": 30,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "4ff72e69-04ec-46a1-b7a5-5918d3feb44c",
+        "person_id": "3059d9dd-66e4-49c0-b4b7-9b0e60b87053",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "role_id": "efe3da9b-fc4a-4847-91d5-29684d16dca1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1914,
+        "activity_end": 1935,
+        "activity_start_detail": {
+          "year": 1914,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1935,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The existing National Baseball Hall of Fame source documents Ruth's major-league seasons with Boston Red Sox (1914–1919), New York Yankees (1920–1934) and Boston Braves (1935). His 60th home run on 30 September 1927 remains a discrete milestone within that playing career; the historical record-setter description does not assert that the record was set throughout the interval.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "robinson-al-nl-career",
+      "type": "rewrite_activity",
+      "activity_id": "a001ac6b-6674-4874-9576-3c3127f65390",
+      "baseline_before": {
+        "person_id": "62977abe-892f-468e-aa6e-d03f90594278",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "role_id": "809ac269-6afd-4b9a-841d-92009f6b1f14",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1947,
+        "activity_end": 1947,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1947,
+          "month": 4,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1947,
+          "month": 4,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "a001ac6b-6674-4874-9576-3c3127f65390",
+        "person_id": "62977abe-892f-468e-aa6e-d03f90594278",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "role_id": "809ac269-6afd-4b9a-841d-92009f6b1f14",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1947,
+        "activity_end": 1956,
+        "activity_start_detail": {
+          "year": 1947,
+          "month": 4,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1956,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The existing National Baseball Hall of Fame source documents Brooklyn Dodgers seasons 1947–1956. The start is his documented 15 April 1947 National League debut and color-barrier breakthrough. This is the AL/NL career interval, not his earlier Negro League or minor league career and not the entire span of his civil-rights advocacy.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "mercury-queen-career",
+      "type": "rewrite_activity",
+      "activity_id": "07d48c87-e39a-4ccd-9705-4fbeb676b465",
+      "baseline_before": {
+        "person_id": "98b7a0bc-358a-4217-88da-a87513201d31",
+        "polity_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+        "role_id": "3002e771-de0b-4569-b675-d44a9bc15f4f",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1985,
+        "activity_end": 1985,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1985,
+          "month": 7,
+          "day": 13,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1985,
+          "month": 7,
+          "day": 13,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "07d48c87-e39a-4ccd-9705-4fbeb676b465",
+        "person_id": "98b7a0bc-358a-4217-88da-a87513201d31",
+        "polity_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "role_id": "3002e771-de0b-4569-b675-d44a9bc15f4f",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1970,
+        "activity_end": 1991,
+        "activity_start_detail": {
+          "year": 1970,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1991,
+          "month": 11,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Queen was formed in 1970 with Mercury as lead vocalist, and the original line-up ended with his death on 24 November 1991. The 13 July 1985 Live Aid performance at Wembley is retained as a milestone within his UK-based Queen career; the role does not imply that the concert lasted for the entire period or that all touring occurred in the United Kingdom.",
+        "add_source_links": [
+          {
+            "source_id": "ba684d1d-956e-44b3-8ef0-77dfe33f9f24",
+            "source_locator_key": "https://www.queenonline.com/queen"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:liszt-academy-founding-president",
+      "exact_before": {
+        "source_absent_id": "5c97a2eb-7619-4a38-9b7a-a80c123af61d"
+      },
+      "exact_after": {
+        "source": {
+          "id": "5c97a2eb-7619-4a38-9b7a-a80c123af61d",
+          "source_key": "source-claim:date-correction:20261216:liszt-academy-founding-president",
+          "source_type": "web_bibliographic_reference",
+          "title": "Liszt Ferenc Academy of Music — The Liszt Ferenc Memorial Museum",
+          "canonical_url": "https://uni.lisztacademy.hu/about-us/the-liszt-ferenc-memorial-museum-114423",
+          "citation_text": "Identifies Liszt as founding president of the Academy founded in 1875 and documents his recurring teaching in Budapest through his death in 1886.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:faustina-congregation-chronology",
+      "exact_before": {
+        "source_absent_id": "2f12e856-f5dc-4962-9b65-c76ed04b9f13"
+      },
+      "exact_after": {
+        "source": {
+          "id": "2f12e856-f5dc-4962-9b65-c76ed04b9f13",
+          "source_key": "source-claim:date-correction:20261216:faustina-congregation-chronology",
+          "source_type": "web_bibliographic_reference",
+          "title": "Congregation of the Sisters of Our Lady of Mercy — Biographical Chronology",
+          "canonical_url": "https://www.saint-faustina.org/biographical-chronology/",
+          "citation_text": "Records the beginning of Faustina's Divine Mercy mission on 22 February 1931, subsequent documented devotional activity, and death on 5 October 1938.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:freddie-queen-career",
+      "exact_before": {
+        "source_absent_id": "ba684d1d-956e-44b3-8ef0-77dfe33f9f24"
+      },
+      "exact_after": {
+        "source": {
+          "id": "ba684d1d-956e-44b3-8ef0-77dfe33f9f24",
+          "source_key": "source-claim:date-correction:20261216:freddie-queen-career",
+          "source_type": "web_bibliographic_reference",
+          "title": "Queen official site — About Queen",
+          "canonical_url": "https://www.queenonline.com/queen",
+          "citation_text": "Documents the formation of Queen in 1970 and Mercury's death on 24 November 1991.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 6,
+    "production_mutation_authorized": false
+  }
+}

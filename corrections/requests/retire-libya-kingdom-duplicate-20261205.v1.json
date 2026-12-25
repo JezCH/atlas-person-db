@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:libya-kingdom-duplicate:2026-12-05:v1",
+  "release_order": 3014,
+  "evidence": {
+    "user_direction": "Country-first #1895 explicit authorization for redundant identity retirement with exact dependency guards.",
+    "relink_pr": 3013,
+    "production_apply": 47486589815,
+    "artifact": 15918523586,
+    "baseline_digest": "sha256:c6642f4004910c5dc90a60a0e299e1b9eb849aba74d5e1daee76622230963e2b",
+    "readback": "Protected #3013 run 47486589815 committed=true/replay=false. Downloaded Baseline A artifacts 15917114784 and 15918523586 independently compared: exactly 1 Activity owner changed (Idris), all other 2836 rows unchanged, all 2837 IDs and 4517 source/locator links unchanged. Old Kingdom UUID public 200 with zero activities/direct sources/governance; exact two preferred names. Survivor public 200 with 4 original Activities and correct Kingdom, Republic, Jamahiriya historical labels. Both have same africa/maghreb-north-africa static placement, no temporal functions or overrides. Require two owned references and zero external references in protected dry-run; keep retired redirect and historical designations. No other historical polity, geometry or sources deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "libya-kingdom-constitutional-form-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "canonical_key": "Kingdom of Libya",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Kingdom of Libya",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "리비아 왕국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

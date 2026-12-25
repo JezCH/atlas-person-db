@@ -1,0 +1,225 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "lopez_pedro_ii_reign_dates_20261129_v1",
+  "as_of": "2026-11-29",
+  "status": "REVIEWED_EXACT_ACTIVITY_CHRONOLOGY_CORRECTION",
+  "release_order": 2800,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User approved both date refinements. Existing Person, Polity, Activity, Role and relation UUIDs preserved. Official national sources reviewed; old source links retained. Exact live Production dry-run required before mutation.",
+  "baseline": {
+    "deployment_sha": "52f12ba386eecaf414831199b4f487a24b0d9b6e",
+    "baseline_digest": "sha256:0eb2b716fd9ecba0425c862dc367037bd7d2b4601128b6922564788de905c05e",
+    "artifact_id": 15195930184,
+    "workflow_run_id": 45994667046
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "lopez-formal-presidency",
+      "type": "rewrite_activity",
+      "activity_id": "327ffcb4-a918-46fb-b851-1bc667dd38b3",
+      "baseline_before": {
+        "person_id": "204aeffd-650b-4209-a494-6e13b0ea0280",
+        "polity_id": "fc7fd185-6801-4e16-a13e-6a5983318345",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1862,
+        "activity_end": 1870,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "327ffcb4-a918-46fb-b851-1bc667dd38b3",
+        "person_id": "204aeffd-650b-4209-a494-6e13b0ea0280",
+        "polity_id": "fc7fd185-6801-4e16-a13e-6a5983318345",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1862,
+        "activity_end": 1870,
+        "activity_start_detail": {
+          "year": 1862,
+          "month": 10,
+          "day": 16,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1870,
+          "month": 3,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Francisco Solano López was elected effective constitutional president by Congress on 16 October 1862 and remained president until his death on 1 March 1870. Earlier interim exercise of the presidency is distinct and is not included in this formal term. República del Paraguay is the formal name of the same continuous Paraguayan state proclaimed in 1813; preserve the existing Paraguay identity.",
+        "add_source_links": [
+          {
+            "source_id": "af5f42b2-7e41-5e79-80f3-34b32c6bdc81",
+            "source_locator_key": "https://vicepresidencia.gov.py/resena-historica-vicepresidencia/"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pedro-ii-legal-reign",
+      "type": "rewrite_activity",
+      "activity_id": "ae9b7ba9-4c62-508b-b019-2ded901413bc",
+      "baseline_before": {
+        "person_id": "916808d0-5551-5616-9c04-246e31ca381e",
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1840,
+        "activity_end": 1889,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement-2.json:11:47c10417ee542770",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "ae9b7ba9-4c62-508b-b019-2ded901413bc",
+        "person_id": "916808d0-5551-5616-9c04-246e31ca381e",
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1831,
+        "activity_end": 1889,
+        "activity_start_detail": {
+          "year": 1831,
+          "month": 4,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1889,
+          "month": 11,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": "pending-records-supplement-2.json:11:47c10417ee542770",
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Pedro II succeeded Pedro I on 7 April 1831. The imperial regency exercised governing authority until declaration of majority on 23 July 1840, after which Pedro II personally governed. The 1889 republic proclamation on 15 November is the conventional end of the imperial reign; formal removal/notification is also dated 16 November in some chronologies. The recorded interval is legal reign, not continuous personal exercise of authority. Preserve Empire of Brazil identity.",
+        "add_source_links": [
+          {
+            "source_id": "a871b36e-9a24-51c3-9b6a-102e8c10d561",
+            "source_locator_key": "https://atom.itamaraty.gov.br/index.php/informationobject/browse?collection=465&languages=pt&media=print&page=122&repos=448&sf_culture=es&sort=startDate&sortDir=asc&topLod=0&view=table"
+          },
+          {
+            "source_id": "2f8d52fb-c845-56a6-8b0e-789edb4a9e13",
+            "source_locator_key": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm"
+          },
+          {
+            "source_id": "d2da9c5f-9977-5b08-80d1-e5fcb7491a31",
+            "source_locator_key": "https://archontology.org/nations/braz/braz_emp/pedro_ii.php"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-date-correction:lopez-formal-election",
+      "exact_before": {
+        "source_absent_id": "af5f42b2-7e41-5e79-80f3-34b32c6bdc81"
+      },
+      "exact_after": {
+        "source": {
+          "id": "af5f42b2-7e41-5e79-80f3-34b32c6bdc81",
+          "source_key": "source-claim:date-correction:20261129:lopez-formal-election",
+          "source_type": "web_bibliographic_reference",
+          "title": "Vicepresidencia de la República del Paraguay — Reseña Histórica",
+          "canonical_url": "https://vicepresidencia.gov.py/resena-historica-vicepresidencia/",
+          "citation_text": "Official Paraguayan account distinguishes the interim presidency from election as effective president on 16 October 1862, and records López's death on 1 March 1870.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-date-correction:pedro-accession-regency",
+      "exact_before": {
+        "source_absent_id": "a871b36e-9a24-51c3-9b6a-102e8c10d561"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a871b36e-9a24-51c3-9b6a-102e8c10d561",
+          "source_key": "source-claim:date-correction:20261129:pedro-accession-regency",
+          "source_type": "web_bibliographic_reference",
+          "title": "Itamaraty Digital — Pedro II and imperial regency",
+          "canonical_url": "https://atom.itamaraty.gov.br/index.php/informationobject/browse?collection=465&languages=pt&media=print&page=122&repos=448&sf_culture=es&sort=startDate&sortDir=asc&topLod=0&view=table",
+          "citation_text": "Official archival description dates Pedro II's constitutional accession to 7 April 1831 following his father's abdication and declaration of majority to 23 July 1840.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-date-correction:pedro-monarchy-end",
+      "exact_before": {
+        "source_absent_id": "2f8d52fb-c845-56a6-8b0e-789edb4a9e13"
+      },
+      "exact_after": {
+        "source": {
+          "id": "2f8d52fb-c845-56a6-8b0e-789edb4a9e13",
+          "source_key": "source-claim:date-correction:20261129:pedro-monarchy-end",
+          "source_type": "web_bibliographic_reference",
+          "title": "Presidência da República — Constituição de 1891",
+          "canonical_url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+          "citation_text": "Article 1 identifies the proclamation of the republic as 15 November 1889, the conventional end of the imperial reign.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-date-correction:pedro-reign-distinction",
+      "exact_before": {
+        "source_absent_id": "d2da9c5f-9977-5b08-80d1-e5fcb7491a31"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d2da9c5f-9977-5b08-80d1-e5fcb7491a31",
+          "source_key": "source-claim:date-correction:20261129:pedro-reign-distinction",
+          "source_type": "web_bibliographic_reference",
+          "title": "Archontology — Biography of Pedro II",
+          "canonical_url": "https://archontology.org/nations/braz/braz_emp/pedro_ii.php",
+          "citation_text": "Dates accession to 7 April 1831 and distinguishes formal removal on 16 November 1889 from proclamation of the republic on 15 November. Record conventional monarchy end, not exile date.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 2,
+    "production_mutation_authorized": false
+  }
+}

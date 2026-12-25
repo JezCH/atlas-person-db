@@ -27,7 +27,7 @@ test("P7 keeps factual text more visible while preserving compact geometry", () 
   const mobile = register.slice(register.indexOf("@media (max-width: 760px)"));
   assert.match(mobile, /person-table-identity > strong \{[\s\S]*?color: #ddd9d0;[\s\S]*?font-size: 15px/s);
   assert.match(mobile, /person-register-range \{[\s\S]*?color: #c8c3ba;[\s\S]*?font-size: 9\.2px/s);
-  assert.match(mobile, /person-card-activity-role \{[\s\S]*?color: #aaada9;[\s\S]*?font-size: 8\.4px/s);
+  assert.match(mobile, /person-card-activity-role \{[\s\S]*?color: #aaada9;[\s\S]*?font-size: 9\.5px/s);
   assert.match(mobile, /person-card-activity-head b \{[\s\S]*?color: #d4d1ca;[\s\S]*?font-size: 10\.2px/s);
 });
 
@@ -53,5 +53,13 @@ test("P7 keeps genuinely different Activity periods visible and protects very na
 test("P7 publishes the new assets and tightens Production density acceptance", () => {
   assert.match(html, /atlas-person-monumental-register\.css\?v=20261004-ui-p13-column-balance-polity-height-v1/);
   assert.match(html, /atlas-person-table-view\.js\?v=20261004-ui-p13-column-balance-polity-height-v1/);
-  assert.equal((verifier.match(/ordinaryMedianHeight<=56/g) || []).length, 2);
+  assert.equal((verifier.match(/ordinaryMedianHeight<=56/g) || []).length, 1);
+  assert.match(verifier,/ordinaryMedianHeight>=52&&mobileMain\.ordinaryMedianHeight<=128/);
+  assert.match(verifier,/mobileTypographySamples/);
+});
+
+
+test("desktop density reduction is limited to ordinary register entries", () => {
+  assert.match(register, /@media \(min-width: 1101px\) \{\s*\.person-monumental-register \.person-register-entry:not\(\.has-multiple-activities\) \{\s*padding-block: 2px;/);
+  assert.match(html, /ui=20261120-desktop-density-v1/);
 });

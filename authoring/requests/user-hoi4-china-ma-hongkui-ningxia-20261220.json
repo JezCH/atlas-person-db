@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-ma-hongkui-ningxia-20261220:v1",
+  "person": {
+    "canonical_name_en": "Ma Hongkui",
+    "display_name_ko": "마훙쿠이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Ningxia Ma Clique",
+    "display_name_ko": "닝샤 마가군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Chairman of Ningxia Provincial Government",
+    "role_display_name_ko": "닝샤성 정부주석",
+    "start_year": 1933,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1948,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Boorman's formal governor dates adopted; broader regional influence and alternative 1932–1949 chronology noted, not asserted as exact formal term. Identity variants: 馬鴻逵; 马鸿逵; 마홍규; Ma Hung-k'uei."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biographical Dictionary of Republican China — Ma Hongkui (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/ma-hongkui/",
+      "citation_text": "Dates his service as governor of Ningxia to 1933–1948."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Generals of World War II — Ma Hongkui",
+      "canonical_url": "https://generals.dk/general/Ma_Hongkui/_/China.html",
+      "citation_text": "Records life dates 1892–1970 and a broader 1932–1949 chairmanship chronology; boundaries differ from Boorman."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "마훙쿠이",
+      "url": "https://namu.wiki/w/%EB%A7%88%ED%9B%99%EC%BF%A0%EC%9D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A7%88%ED%9B%99%EC%BF%A0%EC%9D%B4",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

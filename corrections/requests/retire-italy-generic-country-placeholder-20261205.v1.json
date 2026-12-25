@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:italy-generic-country-placeholder:2026-12-05:v1",
+  "release_order": 3018,
+  "evidence": {
+    "user_direction": "Current country-first #1895 explicit authorization for redundant identities rendered unreferenced by current normalization; no previously orphaned rows.",
+    "relink_pr": 3015,
+    "production_apply": 47487256773,
+    "artifact": 15918896643,
+    "baseline_digest": "sha256:7f06a82fc1a7dea5d4275665d3da4a5eaccc19340e44e7463010eb3d0b19b427",
+    "readback": "Protected #3015 run 47487256773 committed=true; downloaded artifact 15918896643 vs 15918752844: all 2837 original Activity UUIDs and 4517 source/locator links exactly preserved, only Garibaldi 1848–1867 owner changed to existing Risorgimento movement, preserving role/relation/notes/interval and separate 1860 expedition. Public generic Italy UUID now 200 with zero activities, direct sources or governance, exactly two preferred names; modern Italy survivor retains 13 original Activities and 8 kingdom/5 republic historical labels; movement retains both original Activities. This is retirement of a redundant generic country placeholder after historical context repair, not an assertion that the Risorgimento or pre-1861 geography was a sovereign state. Redirect the retired generic country name/UUID to the actual modern country identity, while historical Activity ownership stays explicitly on the movement. Require exact owned refs=2/external refs=0 in protected transaction, fail closed on any additional reference or collision. All three identical Europe/Italy static placement; no functions or overrides. No earlier Italian states or movement retirement. Preferred name and obsolete spatial binding only after verified physical retirement."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "italy-generic-country-placeholder-after-context-repair",
+      "review_reason": "REVIEWED_UNREFERENCED_ORPHAN_CLEANUP",
+      "expected_polity": {
+        "id": "f7564dcc-b9b8-4826-b5a2-761d9c1461f7",
+        "canonical_key": "Italy",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Italy",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "이탈리아",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

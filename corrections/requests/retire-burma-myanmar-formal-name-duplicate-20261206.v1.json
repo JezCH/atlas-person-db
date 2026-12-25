@@ -1,0 +1,42 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:burma-myanmar-formal-name-duplicate:2026-12-06:v1",
+  "release_order": 3046,
+  "evidence": {
+    "user_direction": "Country-first #1895, approved physical removal of genuinely redundant state-form/name identities after preservation and exact dependency checks.",
+    "designation_pr": 3044,
+    "production_apply": 47586522208,
+    "artifact": 15960941958,
+    "baseline_digest": "sha256:7e266458af701e38fa118b86188aa75086b6db60f6ee1a457713441d6b3a0469",
+    "readback": "Protected preflight 47543430822 artifact 15941724810 exact head 4a12bec: dry_run=true, committed=false, five source/designation additions, 10 designation names/16 designation-source links. Actual committed apply 47586522208 artifact 15960941958; downloaded Python comparison to 15941417592 confirms all 2837 original Activity IDs and 4519 source links retained, precisely four Activity rows differ only polity_id/canonical_key/name_en/name_ko. Catalogs unchanged except five new bibliographic sources. Public old Union of Burma UUID 200 zero Activities/direct sources; Myanmar 200 four original Activities, U Nu three Union of Burma labels, Ne Win year-only 1974 crossing constitutional change uses neutral fallback; retained direct repository source pending-records-supplement-11.json. Separately modeled wartime State of Burma 200 original Aung San activity unchanged. Five official-name phases preserved under Myanmar UUID. Both static southeast-asia/mainland-southeast-asia; old binding cleanup only after committed retirement. Existing resolver matches historical name against temporal designation and retirement redirect. Exact owned names count two and zero external references mandatory at canonical transaction, abort on drift. No geometry, person or activity deletion."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "burma-myanmar-formal-name-duplicate",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "8c257788-322f-4c32-ab9d-f628e090ea96",
+        "canonical_key": "Union of Burma",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "aca31394-486c-55b7-aa9e-5351d229948d",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Union of Burma",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "버마 연방",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:israel-qualified-identities:2026-12-06:v1",
+  "release_order": 3077,
+  "evidence": {
+    "user_direction": "Country-first #1895; qualified names for distinct historical identities, preserve official name as temporal designation.",
+    "baseline_digest": "sha256:0c6517ea40fed86869f29ba36a58ee5d7cefaf2d1252c284553d8743fbde7096",
+    "artifact": 15990341917,
+    "readback": "Actual #3071 commit success, 2840 original Activity rows identical, +2 Sources and +1 modern official designation. Public four modern Activities have State of Israel label; separate premonarchic Israel four uncertain point Activities are Deborah, Barak, Jael and Gideon. Qualifier describes their existing Judges-tradition context, not a claim that a centralized state or exact chronology has been historically verified. Existing Kingdom of Israel and Northern Kingdom of Israel untouched. Keep canonical keys and UUIDs; the short English Israel remains deliberately ambiguous between old canonical key and modern nonpreferred designation alias; explicit qualified names resolve distinct IDs. No source, Activity, chronology, geometry, or historicity change."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-qualified-name-0",
+      "polity_id": "7c1bc8d0-03bb-49bb-8d58-f339e1543553",
+      "locale": "en",
+      "expected_name": "Israel",
+      "replacement_name": "Premonarchic Israel"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-qualified-name-1",
+      "polity_id": "7c1bc8d0-03bb-49bb-8d58-f339e1543553",
+      "locale": "ko",
+      "expected_name": "이스라엘",
+      "replacement_name": "왕정 이전 이스라엘"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-qualified-name-2",
+      "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+      "locale": "en",
+      "expected_name": "State of Israel",
+      "replacement_name": "Israel (modern state)"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "israel-qualified-name-3",
+      "polity_id": "8785538e-ec07-4eba-bd05-5c7b3c7903c4",
+      "locale": "ko",
+      "expected_name": "이스라엘국",
+      "replacement_name": "이스라엘(현대 국가)"
+    }
+  ]
+}

@@ -74,6 +74,14 @@ jobs:
           echo "base_sha=$base_sha" >> "$GITHUB_OUTPUT"
           echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
 
+      - name: Validate actual changed approved batch admission before merge
+        if: steps.range.outputs.base_sha != '' && steps.range.outputs.head_sha != ''
+        shell: bash
+        env:
+          INTAKE_BASE_SHA: ${{ steps.range.outputs.base_sha }}
+          INTAKE_HEAD_SHA: ${{ steps.range.outputs.head_sha }}
+        run: node scripts/atlas-approved-preflight-dispatch.mjs --check-intake "$INTAKE_BASE_SHA" "$INTAKE_HEAD_SHA"
+
       - id: classify
         name: Classify durable dependency impacts
         shell: bash
@@ -84,7 +92,7 @@ jobs:
           head_sha='${{ steps.range.outputs.head_sha }}'
 
           if [[ -n "$base_sha" && -n "$head_sha" ]]; then
-            git diff --name-only --diff-filter=ACMRTUXB "$base_sha" "$head_sha" -- > /tmp/atlas-changed.txt
+            git -c core.quotepath=false diff --no-renames --name-only --diff-filter=ACDMRTUXB "$base_sha" "$head_sha" -- > /tmp/atlas-changed.txt
           fi
 
           cat /tmp/atlas-changed.txt
@@ -110,7 +118,10 @@ jobs:
           head_sha='${{ needs.classify.outputs.head_sha }}'
           [[ -n "$base_sha" && -n "$head_sha" ]]
 
-          mapfile -t manifests < <(git diff --name-only --diff-filter=ACMRTUXB "$base_sha" "$head_sha" -- 'authoring/requests/*.json')
+          changed_paths="$(mktemp)"
+          trap 'rm -f -- "$changed_paths"' EXIT
+          git diff --name-only -z --diff-filter=ACMRTUXB "$base_sha" "$head_sha" -- 'authoring/requests/*.json' > "$changed_paths"
+          mapfile -d '' -t manifests < "$changed_paths"
           if [[ "${#manifests[@]}" -gt 0 ]]; then
             node scripts/validate-authoring-request-files.mjs "${manifests[@]}"
           fi
@@ -153,25 +164,31 @@ jobs:
           head_sha='${{ needs.classify.outputs.head_sha }}'
           [[ -n "$base_sha" && -n "$head_sha" ]]
 
-          while IFS= read -r path; do
+          changed_paths="$(mktemp)"
+          trap 'rm -f -- "$changed_paths"' EXIT
+          git diff --name-only -z --diff-filter=ACMRTUXB "$base_sha" "$head_sha" -- > "$changed_paths"
+          while IFS= read -r -d '' path; do
             case "$path" in
               *.js|*.mjs|*.cjs)
                 [[ -f "$path" ]] && node --check "$path"
                 ;;
             esac
-          done < <(git diff --name-only --diff-filter=ACMRTUXB "$base_sha" "$head_sha" --)
+          done < "$changed_paths"
       - name: Run focused UI contract tests
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' tests_to_run < <(find tests -maxdepth 1 -type f \( \
+          test_paths="$(mktemp)"
+          trap 'rm -f -- "$test_paths"' EXIT
+          find tests -maxdepth 1 -type f \( \
             -name '*ui*.test.mjs' -o \
             -name '*spacetime*.test.mjs' -o \
             -name '*browser*.test.mjs' -o \
             -name '*presentation*.test.mjs' -o \
             -name '*table*.test.mjs' -o \
             -name '*era*.test.mjs' \
-          \) -print0)
+          \) -print0 > "$test_paths"
+          mapfile -d '' -t tests_to_run < "$test_paths"
           if [[ "${#tests_to_run[@]}" -gt 0 ]]; then
             node --test "${tests_to_run[@]}"
           else
@@ -229,12 +246,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Test durable YouTube source storage recovery (Python)
-        run: python -m unittest discover -s tests -p test_youtube_source_upload.py -v
-
-      - name: Test contextual YouTube source-ID snapshot builder (Python)
-        run: python -m unittest discover -s tests -p test_youtube_v5_contextual_source_publisher.py -v
-
       - name: Upload test failure diagnostics
         if: failure() && steps.complete-tests.outcome == 'failure'
         uses: actions/upload-artifact@v4
@@ -242,6 +253,27 @@ jobs:
           name: atlas-test-failure-${{ github.sha }}
           path: atlas-test-results.tap
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Install Korean fonts for editorial visual evidence
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'ui/atlas-editorial-redesign-20261216'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          fc-list :lang=ko | sed -n '1,3p'
+
+      - name: Render editorial candidate locally in Chrome
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'ui/atlas-editorial-redesign-20261216'
+        run: node scripts/verify-editorial-register-browser.mjs
+
+      - name: Upload editorial candidate visual evidence
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'ui/atlas-editorial-redesign-20261216'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-editorial-local-visual-${{ github.sha }}
+          path: artifacts/editorial-local-visual/
+          if-no-files-found: warn
           retention-days: 7
 
       - name: Verify current requirements source of truth

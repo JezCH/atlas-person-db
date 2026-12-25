@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-thutmose-iii-20261211:v1",
+  "person": {
+    "canonical_name_en": "Thutmose III",
+    "display_name_ko": "투트모세 3세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "0200ceec-534a-5604-88a8-e0520a3259a0",
+    "canonical_name_en": "New Kingdom of Egypt",
+    "display_name_ko": "이집트 신왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "reign",
+    "role": "Pharaoh",
+    "role_display_name_ko": "파라오",
+    "start_year": -1479,
+    "end_year": -1425,
+    "notes": "Conventional approximate reign 1479–1425 BCE, overlapping Hatshepsut's kingship; not exclusive rule throughout.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Thutmose III — www.metmuseum.org",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/544475",
+      "citation_text": "Conventional approximate reign 1479–1425 BCE, overlapping Hatshepsut's kingship; not exclusive rule throughout."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Thutmose III — www.metmuseum.org",
+      "canonical_url": "https://www.metmuseum.org/art/collection/search/544476",
+      "citation_text": "Conventional approximate reign 1479–1425 BCE, overlapping Hatshepsut's kingship; not exclusive rule throughout."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "투트모세 3세",
+      "url": "https://namu.wiki/w/%ED%88%AC%ED%8A%B8%EB%AA%A8%EC%84%B8%203%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity New Kingdom of Egypt; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%88%AC%ED%8A%B8%EB%AA%A8%EC%84%B8%203%EC%84%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

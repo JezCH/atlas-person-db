@@ -14,6 +14,7 @@ on:
       - 'db/migrations/20260920_runtime_projection_activation_history_v1.sql'
       - 'db/migrations/20260920_runtime_compile_exclusion_targets_v1.sql'
       - 'contracts/runtime-projection-contract.v1.json'
+      - '.github/workflows/atlas-runtime-compile.yml'
   workflow_run:
     workflows:
       - ATLAS Authoring Apply
@@ -21,9 +22,16 @@ on:
     types:
       - completed
   workflow_dispatch:
+    inputs:
+      authoring_run_id:
+        description: 'Optional protected Authoring run ID for verified Person readback'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
+  actions: read
   id-token: write
 
 concurrency:
@@ -38,7 +46,11 @@ jobs:
     # A terminal run triggers publication even when the producer workflow
     # reports failure because isolated earlier operations may already have
     # committed. workflow_dispatch is recovery-only, never a semantic trigger.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+       !(github.event.workflow_run.name == 'ATLAS Authoring Apply' &&
+         github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
@@ -66,13 +78,80 @@ jobs:
             echo "Recovery publication requested at workflow SHA ${GITHUB_SHA}."
           fi
 
+      # A main push that explicitly requests Authoring preflight-only is not
+      # a canonical mutation. Skip the downstream Runtime re-publication for
+      # that exact producer commit; failed/mutating producers remain eligible.
+      - name: Detect read-only Authoring preflight producer
+        id: readonly_preflight
+        shell: bash
+        env:
+          ATLAS_TRIGGER_EVENT: ${{ github.event_name }}
+          ATLAS_PRODUCER_NAME: ${{ github.event.workflow_run.name }}
+          ATLAS_PRODUCER_EVENT: ${{ github.event.workflow_run.event }}
+          ATLAS_PRODUCER_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          skip=false
+          sha="${ATLAS_PRODUCER_SHA:-}"
+          if [[ "${ATLAS_TRIGGER_EVENT}" == "workflow_run" \
+             && "${ATLAS_PRODUCER_NAME}" == "ATLAS Authoring Apply" \
+             && "${ATLAS_PRODUCER_EVENT}" == "push" \
+             && "$sha" =~ ^[0-9a-f]{40}$ ]] \
+             && git cat-file -e "${sha}^{commit}" \
+             && git diff-tree --no-commit-id --name-only -r "$sha" -- .github/atlas-authoring-preflight.txt | grep -Fxq '.github/atlas-authoring-preflight.txt'; then
+            if control="$(git show "${sha}:.github/atlas-authoring-preflight.txt" 2>/dev/null)"; then
+              # The Writer accepts 1-5 distinct read-only selector lines.
+              # Never flatten multi-line controls or suppress a genuine apply.
+              mapfile -t selectors <<< "$control"
+              valid=true
+              declare -A seen=()
+              if (( ${#selectors[@]} < 1 || ${#selectors[@]} > 5 )); then valid=false; fi
+              for line in "${selectors[@]}"; do
+                if [[ "$line" =~ ^preflight[[:space:]]+(authoring/requests/[A-Za-z0-9._-]+\.json)$ ]]; then
+                  path="${BASH_REMATCH[1]}"
+                  if [[ -n "${seen[$path]:-}" ]]; then valid=false; fi
+                  seen[$path]=1
+                else
+                  valid=false
+                fi
+              done
+              if [[ "$valid" == "true" ]]; then
+                skip=true
+                echo "Authoring producer ${sha} was preflight-only; no Runtime mutation needed."
+              fi
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
       - name: Resolve compatible deployed Runtime
+        if: steps.readonly_preflight.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
           require_exact_runtime=false
           if [[ "${{ github.event_name }}" == "push" ]]; then
-            require_exact_runtime=true
+            before="${{ github.event.before }}"
+            if [[ "$before" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "${before}^{commit}" 2>/dev/null; then
+              git diff --name-only --diff-filter=ACMRTUXB "$before" "$GITHUB_SHA" -- > /tmp/atlas-runtime-trigger-paths.txt
+              # Use the canonical Vercel build-impact classifier: pure workflows,
+              # docs and tests do NOT require a new Production app deploy.
+              if node --input-type=module -e '
+                import fs from "node:fs";
+                import { shouldBuildForChangedPaths } from "./scripts/vercel-ignore-build.mjs";
+                const paths = fs.readFileSync("/tmp/atlas-runtime-trigger-paths.txt", "utf8").split(/\r?\n/).filter(Boolean);
+                // This exact script runs only in GitHub Actions and cannot
+                // change the deployed Vercel Runtime/Authoring API contract.
+                const deployablePaths = paths.filter(p => p !== "scripts/atlas-authoring-runtime-readback.mjs");
+                const needsDeploy = shouldBuildForChangedPaths(deployablePaths);
+                console.log("Runtime source requires fresh Production build:", needsDeploy);
+                process.exit(needsDeploy ? 0 : 1);
+              '; then
+                require_exact_runtime=true
+              fi
+            else
+              echo 'Unverified push base; require exact Runtime deployment.' >&2
+              require_exact_runtime=true
+            fi
           fi
 
           for attempt in $(seq 1 60); do
@@ -106,6 +185,7 @@ jobs:
           exit 1
 
       - name: Compile and atomically publish Runtime projection
+        if: steps.readonly_preflight.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -135,6 +215,7 @@ jobs:
           jq . /tmp/atlas-runtime-compile.json
 
       - name: Verify active publication and explicit dispositions
+        if: steps.readonly_preflight.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -164,3 +245,18 @@ jobs:
               and .activation_history.latest_recorded.authoring_sha==$authoring
             ' /tmp/atlas-runtime-publication.json >/dev/null
           jq . /tmp/atlas-runtime-publication.json
+
+
+      # Completion is the actual changed Person on Production, not CI or a
+      # canonical transaction alone. One bounded request per newly committed
+      # Person, using only the protected producer's immutable evidence.
+      - name: Verify committed Person and Activity in Production after Runtime publication
+        if: >-
+          steps.readonly_preflight.outputs.skip != 'true' &&
+          github.event_name == 'workflow_dispatch' &&
+          inputs.authoring_run_id != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ATLAS_AUTHORING_PRODUCER_RUN_ID: ${{ inputs.authoring_run_id }}
+          ATLAS_RUNTIME_READBACK_RUN: '1'
+        run: node scripts/atlas-authoring-runtime-readback.mjs

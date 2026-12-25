@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:preproduction-20261019:hugues:representative:v2",
+  "person": {
+    "canonical_name_en": "Hugues de Payens",
+    "display_name_ko": "위그 드 파앵",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-19",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Religious military-order founder",
+    "role_display_name_ko": "종교 기사단 창립자",
+    "start_year": 1129,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1129,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Presented the Templar rule at the Council of Troyes in 1129. A source-attested representative organizational event, not a guessed 1118/1119/1120 foundation date or a reign. Hugo de Paganis is the same individual; disputed birthplace and 1136/1137 death date are not asserted."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "TU Dresden-hosted Templerlexikon — Hugues de Payens",
+      "canonical_url": "https://templerlexikon.webspace.tu-dresden.de/TDF-P2.html",
+      "citation_text": "Presented the Templar rule at the Council of Troyes in 1129."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-19",
+      "document_title": "위그 드 파앵",
+      "url": "https://namu.wiki/w/%EC%9C%84%EA%B7%B8%20%EB%93%9C%20%ED%8C%8C%EC%95%B5"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical France UUID 1eaa48b6-dc60-49d6-91c4-49db556f4ddf; historical context of prior Kingdom of France is preserved, no new polity or coordinate."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PREFLIGHT",
+    "production_access": true,
+    "source_review_only": false,
+    "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9C%84%EA%B7%B8%20%EB%93%9C%20%ED%8C%8C%EC%95%B5",
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:hugues:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
+  }
+}

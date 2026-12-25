@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-john-amos-comenius-20261216:v1",
+  "person": {
+    "canonical_name_en": "John Amos Comenius",
+    "display_name_ko": "요한 아모스 코메니우스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ca23bccc-7651-4ced-8f1a-8cb0d3fc629f",
+    "canonical_name_en": "Dutch Republic",
+    "display_name_ko": "네덜란드 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Educational reformer and author of Opera didactica omnia",
+    "role_display_name_ko": "교육 개혁가·교육학 저술가",
+    "start_year": 1657,
+    "end_year": 1657,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Jan Amos Komenský (1592–1670) published Opera didactica omnia in Amsterdam in 1657. Dutch Republic identifies the site of publication and activity, not nationality. His representative contribution is pedagogical and humanistic rather than natural science; he was also a religious figure."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Oxford — Opera didactica omnia, 1657",
+      "canonical_url": "https://www.cabinet.ox.ac.uk/opera-didactica-omnia-1657",
+      "citation_text": "Title page and Amsterdam 1657 publication; universal education and reform."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Amsterdam — Cunradus bibliography 1657-01",
+      "canonical_url": "https://www.bookmaster.humanities.uva.nl/cunradus/165701.htm",
+      "citation_text": "Bibliographic identity, Amsterdam printing and 1657 date."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Comenius Museum — ODO",
+      "canonical_url": "https://komensky.mjakub.cz/odo--idc781",
+      "citation_text": "Amsterdam residence and collected pedagogical works published in 1657."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "요한 아모스 코메니우스",
+      "url": "https://namu.wiki/w/%EC%9A%94%ED%95%9C%20%EC%95%84%EB%AA%A8%EC%8A%A4%20%EC%BD%94%EB%A9%94%EB%8B%88%EC%9A%B0%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified via live catalog; no fabricated geography."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70, individually reviewed.",
+    "production_screen": "Live 2531-person identity projection checked, no matching English/Korean variants or known birth name; Humabon unrelated.",
+    "domain_basis": "Education/humanistic scholarship, represented in current culture domain, not retired knowledge.",
+    "namuwiki_evidence_method": "Exact indexed mirror historical-person document identity confirmed; direct original access not claimed.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%9A%94%ED%95%9C%20%EC%95%84%EB%AA%A8%EC%8A%A4%20%EC%BD%94%EB%A9%94%EB%8B%88%EC%9A%B0%EC%8A%A4?from=%EC%96%80+%EC%95%84%EB%AA%A8%EC%8A%A4+%EC%BD%94%EB%A9%98%EC%8A%A4%ED%82%A4",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

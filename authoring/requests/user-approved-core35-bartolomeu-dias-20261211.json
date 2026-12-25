@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-bartolomeu-dias-20261211:v1",
+  "person": {
+    "canonical_name_en": "Bartolomeu Dias",
+    "display_name_ko": "바르톨로메우 디아스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+    "canonical_name_en": "Portugal",
+    "display_name_ko": "포르투갈",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Explorer and navigator",
+    "role_display_name_ko": "탐험가·항해가",
+    "start_year": 1487,
+    "end_year": 1488,
+    "notes": "Portuguese-sponsored voyage around southern Africa in 1487–1488; not first human passage.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bartolomeu Dias — cultura.marinha.pt",
+      "canonical_url": "https://cultura.marinha.pt/pt/museumarinha_web/multimedia_web/Paginas/Ha-531-anos-bartolomeu-dias.aspx",
+      "citation_text": "Portuguese-sponsored voyage around southern Africa in 1487–1488; not first human passage."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bartolomeu Dias — www.newadvent.org",
+      "canonical_url": "https://www.newadvent.org/cathen/04775b.htm",
+      "citation_text": "Portuguese-sponsored voyage around southern Africa in 1487–1488; not first human passage."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "바르톨로메우 디아스",
+      "url": "https://namu.wiki/w/%EB%B0%94%EB%A5%B4%ED%86%A8%EB%A1%9C%EB%A9%94%EC%9A%B0%20%EB%94%94%EC%95%84%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Portugal; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B0%94%EB%A5%B4%ED%86%A8%EB%A1%9C%EB%A9%94%EC%9A%B0%20%EB%94%94%EC%95%84%EC%8A%A4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_aztec_triple_alliance_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_SAME_IMPERIAL_POLITY_RELINK",
+  "release_order": 2972,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "Country-first user approval #1895; same alliance empire identity, no individual city-state merger.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47074528471/artifacts/15703416430",
+    "baseline_digest": "sha256:934a7eec43b128cc27eaaf200d9f256e22a76a85e03517a49a1e92a25a637b37",
+    "sources": [
+      "https://onlinelibrary.wiley.com/doi/10.1002/9781118455074.wbeoe025",
+      "https://www.cambridge.org/core/books/abs/factional-competition-and-political-development-in-the-new-world/alliance-and-intervention-in-aztec-imperial-expansion/54D4B7B707D65CD216A79711F93DA7D0",
+      "https://www.tandfonline.com/doi/full/10.1080/21500894.2025.2459848",
+      "https://educacionbasica.sep.gob.mx/tecuichpo-ixcaxochitzin-precursora-de-la-emancipacion-de-los-indigenas/"
+    ],
+    "decision": "Aztec Empire and Aztec Triple Alliance denote the same encompassing conquest polity built by three city-states, not two parallel sovereign entities. Keep actual member city-state identities and pre-alliance Tenoch/Itzcoatl distinct pending specific scope review. Retain evidence-bearing Aztec Empire UUID with five original Activities and one direct repository Source. Transfer Isabel's active_in activity with original Mexica princess/royal consort role, dates, note explicitly denying sovereignty, and one Source/locator. Preserve old alliance name by retirement redirect after zero-ref proof. Do not assert a temporal name interval for two synonymous historical labels."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "aztec-triple-alliance-isabel-relink",
+      "activity_id": "f916b023-e16f-44ac-b015-bb248340c10e",
+      "baseline_before": {
+        "person_id": "88e7d380-b76d-41be-acd5-ce1469a9c48a",
+        "role_id": "db570903-08ee-4bdc-aefc-2347a9b0f49e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1520,
+        "activity_end": 1521,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "fba20f6b-31f3-48e4-ae8f-7f3c34298737",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "f916b023-e16f-44ac-b015-bb248340c10e",
+        "person_id": "88e7d380-b76d-41be-acd5-ce1469a9c48a",
+        "role_id": "db570903-08ee-4bdc-aefc-2347a9b0f49e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1520,
+        "activity_end": 1521,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "86c66d1b-41bc-5e77-8d6a-dd569014a6ad",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1520,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1521,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "original_normalized_activity_source_pairs_preserved": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

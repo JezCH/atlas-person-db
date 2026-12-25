@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:otto:representative:v1",
+  "person": {
+    "canonical_name_en": "Nikolaus Otto",
+    "display_name_ko": "니콜라우스 오토",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "German Empire",
+    "display_name_ko": "독일 제국",
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Inventor and engine engineer",
+    "role_display_name_ko": "발명가·내연기관 공학자",
+    "start_year": 1876,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1876,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1832–1891; 1876 practical four-stroke compressed-charge gas engine developed at Deutz, Germany; not claim of first theoretical four-stroke cycle."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. Energy Information Administration — Otto",
+      "canonical_url": "https://www.eia.gov/kids/history-of-energy/famous-people/otto.php",
+      "citation_text": "Identifies Otto's successful four-stroke engine."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "니콜라우스 오토",
+      "url": "https://namu.wiki/w/%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%9A%B0%EC%8A%A4%20%EC%98%A4%ED%86%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity identity verified; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; no target match; protected live preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person article verified; direct origin not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%8B%88%EC%BD%9C%EB%9D%BC%EC%9A%B0%EC%8A%A4%20%EC%98%A4%ED%86%A0",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}

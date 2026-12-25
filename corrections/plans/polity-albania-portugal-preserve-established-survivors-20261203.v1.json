@@ -1,0 +1,350 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_albania_portugal_preserve_established_survivors_20261203_v1",
+  "as_of": "2026-12-03",
+  "status": "REVIEWED_TWO_RELINKS_AND_HISTORICAL_STATE_FORM_PRESERVATION",
+  "release_order": 2966,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User approved whole population country-first normalization #1895. Preserve established canonical UUIDs where previous evidence/retirement links already reside, rather than moving 18 Activities and all dependencies merely for display name.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "polity_deletion_forbidden": true
+  },
+  "evidence": {
+    "authenticated_baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47068742705/artifacts/15703170835",
+    "baseline_digest": "sha256:ed8a525379c2494e239c89ad6295b2b1597747bcef6af7415f8543070bc20d45",
+    "existing_survivors": "Previous #2020 and #1991 preserved Albanian Republic and County of Portugal temporal designations. Prior authenticated Oct11 audit records retirement redirects to the Kingdom UUIDs and four direct repository sources on Portugal; current direct-source public detail confirms those four. Keep these established IDs, prior designations, all current Activities and evidence; only relink Hoxha and Salazar from later duplicate country rows. After verified relink, retire redundant generic-name rows with protected guard, then change survivor preferred names in EN/KO to Albania/Portugal using existing governed preferred-name writer. Internal canonical keys and UUIDs remain stable. Do not complete until public modern names and historic labels read back.",
+    "historical_sources": [
+      "https://president.al/the-history-of-the-institution/?lang=en",
+      "https://ambasadat.gov.al/france/en/about-albania/",
+      "https://history.state.gov/countries/albania",
+      "https://www.parlamento.pt/Parlamento/Paginas/PercursosConstituicao.aspx",
+      "https://history.state.gov/historicaldocuments/frus1911/d1004",
+      "https://legis.senado.leg.br/norma/579480/publicacao/15633597"
+    ],
+    "decision": "Same Albanian sovereign country across constitutional forms and occupation/restoration; occupation is not automatically state extinction, and the retained historical label is bounded to effective Zog reign. Same Portuguese country through monarchy/republic; leave distinct 1815 united polity and Brazil untouched. Do not move 18 existing royal-period Activities or their original direct sources, earlier state-form designations or predecessor retirement redirects. Preserve original two modern Activity UUIDs, precision/roles/notes and three normalized source pairs."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "country-first-preserve-established-survivor-1",
+      "activity_id": "178755b6-8c77-4598-8d62-c9e06891b2e8",
+      "baseline_before": {
+        "person_id": "da8e5b1f-61aa-4d01-84bf-08c47b350c43",
+        "role_id": "30698255-ba99-465c-9795-c9c2724cd3e2",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1932,
+        "activity_end": 1968,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "15dc2169-3792-4290-8112-31b65bc7677e",
+        "source_count": 1
+      },
+      "after": {
+        "activity_id": "178755b6-8c77-4598-8d62-c9e06891b2e8",
+        "person_id": "da8e5b1f-61aa-4d01-84bf-08c47b350c43",
+        "role_id": "30698255-ba99-465c-9795-c9c2724cd3e2",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1932,
+        "activity_end": 1968,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1932,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1968,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    },
+    {
+      "type": "rewrite_activity",
+      "case_id": "country-first-preserve-established-survivor-2",
+      "activity_id": "756d1738-d54f-49c5-8db3-e5e76aedf5b2",
+      "baseline_before": {
+        "person_id": "34e97dc0-aa5a-47d9-adc4-6e53ac032c95",
+        "role_id": "bfdb10f8-fe15-45f8-85b7-67a4f5747509",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": 1944,
+        "activity_end": 1985,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "3effbb4f-e8f8-412e-9c94-231e070d019e",
+        "source_count": 2
+      },
+      "after": {
+        "activity_id": "756d1738-d54f-49c5-8db3-e5e76aedf5b2",
+        "person_id": "34e97dc0-aa5a-47d9-adc4-6e53ac032c95",
+        "role_id": "bfdb10f8-fe15-45f8-85b7-67a4f5747509",
+        "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+        "activity_start": 1944,
+        "activity_end": 1985,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "d8ff4c80-e0a5-4257-aa94-ce27f3e6a9ab",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1944,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1985,
+          "month": 4,
+          "day": 11,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "country-first-portugal-state-form-source-1",
+      "exact_before": {
+        "source_absent_id": "b66b8698-2155-5c19-88c4-8a244e9f6d18"
+      },
+      "exact_after": {
+        "source": {
+          "id": "b66b8698-2155-5c19-88c4-8a244e9f6d18",
+          "source_key": "bibliographic:country-first:portugal-state-form:1:20261203",
+          "source_type": "primary_document",
+          "title": "Carta de Lei de 16 de Dezembro de 1815 — Senado Federal",
+          "canonical_url": "https://legis.senado.leg.br/norma/579480/publicacao/15633597",
+          "citation_text": "The royal law elevates Brazil to a kingdom and unites Portugal, Brazil and the Algarves into one political body under the United Kingdom title.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "country-first-portugal-state-form-source-2",
+      "exact_before": {
+        "source_absent_id": "1d20ebdf-faff-56de-9374-c8dda4cc0ad7"
+      },
+      "exact_after": {
+        "source": {
+          "id": "1d20ebdf-faff-56de-9374-c8dda4cc0ad7",
+          "source_key": "bibliographic:country-first:portugal-state-form:2:20261203",
+          "source_type": "official_government_reference",
+          "title": "As Constituições — Assembleia da República",
+          "canonical_url": "https://www.parlamento.pt/Parlamento/Paginas/PercursosConstituicao.aspx",
+          "citation_text": "The Portuguese parliamentary history traces the 1826 Constitutional Charter and the proclamation of the Republic on 5 October 1910, distinguishing the constitutional and regime changes.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-first-preserve-historical-name-9f982180-cdfb-5f87-88f1-c2c4f15ec982",
+      "exact_before": {
+        "designation_absent_id": "9f982180-cdfb-5f87-88f1-c2c4f15ec982"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "9f982180-cdfb-5f87-88f1-c2c4f15ec982",
+          "polity_id": "d8ff4c80-e0a5-4257-aa94-ce27f3e6a9ab",
+          "designation_type": "state_form",
+          "valid_from_year": 1928,
+          "valid_from_month": 9,
+          "valid_from_day": 1,
+          "valid_from_granularity": "day",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1939,
+          "valid_to_month": 4,
+          "valid_to_day": 7,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Reviewed bounded display label for Zog I's effective sovereign royal reign. The constitutional change is 1 September 1928; the Italian invasion ended Zog's effective rule on 7 April 1939. This is not a claim that the formal monarchy ended on that day or that the occupation is a continuous sovereign reign. The transition date shared with the prior republican designation is intentional; full-interval display falls back safely on ambiguity."
+        },
+        "names": [
+          {
+            "id": "201757f8-7197-535e-8ae0-b05f05f2450d",
+            "polity_designation_id": "9f982180-cdfb-5f87-88f1-c2c4f15ec982",
+            "locale": "en",
+            "name": "Kingdom of Albania",
+            "is_preferred": true
+          },
+          {
+            "id": "d6b76452-3a3d-5ca2-9042-ce52d2623e2c",
+            "polity_designation_id": "9f982180-cdfb-5f87-88f1-c2c4f15ec982",
+            "locale": "ko",
+            "name": "알바니아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "9f982180-cdfb-5f87-88f1-c2c4f15ec982",
+            "source_id": "fd4588ab-7128-4504-baec-10f74f3e93fd",
+            "source_locator_key": "https://president.al/the-history-of-the-institution/?lang=en"
+          },
+          {
+            "polity_designation_id": "9f982180-cdfb-5f87-88f1-c2c4f15ec982",
+            "source_id": "63824e87-ac9a-4411-87b0-fa6190425689",
+            "source_locator_key": "https://history.state.gov/historicaldocuments/frus1928v01/d709"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-first-preserve-historical-name-97e43b05-2a91-597f-97a8-e9560833afcd",
+      "exact_before": {
+        "designation_absent_id": "97e43b05-2a91-597f-97a8-e9560833afcd"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "97e43b05-2a91-597f-97a8-e9560833afcd",
+          "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+          "designation_type": "state_form",
+          "valid_from_year": 1140,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "approximate",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1815,
+          "valid_to_month": 12,
+          "valid_to_day": 16,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Conservative historical state-form display interval after the existing 1128–c.1139 County of Portugal designation; the first surviving royal charter is 1140, not a fabricated exact founding date. The 1815 law creates a separate united transatlantic political body; the existing United Kingdom of Portugal, Brazil and the Algarves remains distinct. Coarse Activities crossing the uncertain boundary use the stable country name. No territorial extent is inferred."
+        },
+        "names": [
+          {
+            "id": "a24b4159-c210-5cfb-90b9-533cd085b931",
+            "polity_designation_id": "97e43b05-2a91-597f-97a8-e9560833afcd",
+            "locale": "en",
+            "name": "Kingdom of Portugal",
+            "is_preferred": true
+          },
+          {
+            "id": "26a4ca3c-82eb-574d-a72a-70ccfd66883a",
+            "polity_designation_id": "97e43b05-2a91-597f-97a8-e9560833afcd",
+            "locale": "ko",
+            "name": "포르투갈 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "97e43b05-2a91-597f-97a8-e9560833afcd",
+            "source_id": "db61ae65-2836-4419-b5a5-5372df2321eb",
+            "source_locator_key": "https://www.cambridge.org/core/journals/journal-of-ecclesiastical-history/article/papacy-and-the-establishment-of-the-kingdoms-of-jerusalem-sicily-and-portugal-twelfthcentury-papal-political-thought-on-incipient-kingship/C1C5F8F8DF68F33F0DF642133085379F"
+          },
+          {
+            "polity_designation_id": "97e43b05-2a91-597f-97a8-e9560833afcd",
+            "source_id": "b66b8698-2155-5c19-88c4-8a244e9f6d18",
+            "source_locator_key": "https://legis.senado.leg.br/norma/579480/publicacao/15633597"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "country-first-preserve-historical-name-8d5e0e33-4071-549e-915b-3dc77e9ea23f",
+      "exact_before": {
+        "designation_absent_id": "8d5e0e33-4071-549e-915b-3dc77e9ea23f"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "8d5e0e33-4071-549e-915b-3dc77e9ea23f",
+          "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+          "designation_type": "state_form",
+          "valid_from_year": 1826,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1910,
+          "valid_to_month": 10,
+          "valid_to_day": 5,
+          "valid_to_granularity": "day",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Bounded supported display interval beginning with the modeled 1826 reign of Pedro IV and constitutional charter, after Brazil's independent statehood. The year 1826 is a conservative modeled coverage boundary, not a claim that the Portuguese monarchy was newly established then. Republic proclaimed 5 October 1910; no implication of sovereign identity discontinuity. The 1815 united polity remains separate."
+        },
+        "names": [
+          {
+            "id": "57bb7139-7c7c-50cd-b3a1-5c105d191933",
+            "polity_designation_id": "8d5e0e33-4071-549e-915b-3dc77e9ea23f",
+            "locale": "en",
+            "name": "Kingdom of Portugal",
+            "is_preferred": true
+          },
+          {
+            "id": "a2aa1230-468f-51e2-aca9-af8fc11046a5",
+            "polity_designation_id": "8d5e0e33-4071-549e-915b-3dc77e9ea23f",
+            "locale": "ko",
+            "name": "포르투갈 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "8d5e0e33-4071-549e-915b-3dc77e9ea23f",
+            "source_id": "e81ec75c-7df6-4e6f-83c6-fd8403647ef2",
+            "source_locator_key": "https://dicionario-biografico.caravelas.fcsh.unl.pt/node/20"
+          },
+          {
+            "polity_designation_id": "8d5e0e33-4071-549e-915b-3dc77e9ea23f",
+            "source_id": "1d20ebdf-faff-56de-9374-c8dda4cc0ad7",
+            "source_locator_key": "https://www.parlamento.pt/Parlamento/Paginas/PercursosConstituicao.aspx"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 2,
+    "existing_activities_unchanged": 18,
+    "original_normalized_activity_source_pairs_preserved": 3,
+    "new_designations": 3,
+    "new_designation_names": 6,
+    "new_designation_sources": 6,
+    "new_sources": 2,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

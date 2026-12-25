@@ -4,7 +4,7 @@ const { PUBLIC_ACTIVITY_SOURCE, readPersons, readPersonDetail } = require("./atl
 const { readPersonListSemantics } = require("./atlas-person-list-semantic-service.js");
 const { requireDatabaseUrl, sendJson } = require("./atlas-read-http.js");
 
-// Compact, read-only projection for YouTube person identity matching.
+// Compact, read-only canonical Person identity and registered-name projection.
 // This avoids downloading person descriptions, Activities and source evidence.
 const PERSON_IDENTITY_SQL = `
 select p.id,
@@ -24,17 +24,31 @@ const MAX_LIST_LIMIT = 50;
 const NAMUWIKI_STATUS_VALUES = Object.freeze(["missing", "linked", "not_found"]);
 
 function requestQueryValue(req, key) {
-  const direct = req?.query?.[key];
-  if (Array.isArray(direct)) return direct.length === 1 ? String(direct[0] || "").trim() : "__INVALID_MULTI__";
-  if (direct != null) return String(direct).trim();
+  // Do not allow framework-parsed query parameters to silently override a
+  // different value still present in the original URL (including rewrites).
   const rawUrl = String(req?.url || "").trim();
-  if (!rawUrl) return null;
-  try {
-    const parsed = new URL(rawUrl, "http://atlas.local");
-    return parsed.searchParams.has(key) ? String(parsed.searchParams.get(key) || "").trim() : null;
-  } catch {
-    return null;
+  let values = [];
+  if (rawUrl) {
+    try {
+      values = new URL(rawUrl, "http://atlas.local").searchParams.getAll(key);
+    } catch { /* Framework-only rewritten routes remain supported. */ }
   }
+  if (values.length > 1) return "__INVALID_MULTI__";
+  const direct = req?.query?.[key];
+  if (Array.isArray(direct) && direct.length !== 1) return "__INVALID_MULTI__";
+  if (direct != null) {
+    const value = String(Array.isArray(direct) ? direct[0] || "" : direct).trim();
+    if (values.length) {
+      const urlValue = String(values[0] || "").trim();
+      // UUID spellings are case-insensitive; search/filter values are not.
+      const equivalent = key === "person_id"
+        ? urlValue.toLowerCase() === value.toLowerCase()
+        : urlValue === value;
+      if (!equivalent) return "__INVALID_MULTI__";
+    }
+    return value;
+  }
+  return values.length ? String(values[0] || "").trim() : null;
 }
 
 function personIdFromRequest(req) {
@@ -51,6 +65,21 @@ function namuwikiStatusFromRequest(req) {
 
 function listLimitFromRequest(req) {
   return requestQueryValue(req, "limit");
+}
+
+function listProjectionFromRequest(req) {
+  return requestQueryValue(req, "projection");
+}
+
+// Facets in the full Person list are computed solely from activity_summaries.
+// The browser can derive them without a second SQL query. Preserve the default
+// public API unchanged and opt in only for the ATLAS browser's compact view.
+function compactListPayload(payload) {
+  return {
+    ...payload,
+    projection: "compact-facets-v1",
+    persons: payload.persons.map(({ facets: _facets, ...person }) => person)
+  };
 }
 
 function normalizeSearchText(value) {
@@ -95,6 +124,31 @@ function filteredSummary(persons) {
   });
 }
 
+// Person list summary and its detailed Runtime facets are two SQL statements.
+// Compile/Authoring can change between them; one stable read-only snapshot
+// avoids a transient 500 without suppressing true same-snapshot mismatches.
+const PERSON_LIST_SNAPSHOT_BEGIN_SQL = "BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY";
+
+async function withConsistentPersonListSnapshot(client, read) {
+  if (!client || typeof client.query !== "function" || typeof read !== "function") {
+    throw new Error("Person list read requires a connected PostgreSQL client");
+  }
+  await client.query(PERSON_LIST_SNAPSHOT_BEGIN_SQL);
+  try {
+    const value = await read();
+    await client.query("COMMIT");
+    return value;
+  } catch (error) {
+    try {
+      await client.query("ROLLBACK");
+    } catch (rollbackError) {
+      // Preserve the actual read failure while recording only a safe code.
+      console.error("ATLAS Person list snapshot rollback failed", String(rollbackError?.code || "UNKNOWN"));
+    }
+    throw error;
+  }
+}
+
 function createPersonReadHandler({ clientFactory, env = process.env, readListSemantics = readPersonListSemantics } = {}) {
   if (typeof clientFactory !== "function") throw new Error("clientFactory is required");
   if (typeof readListSemantics !== "function") throw new Error("readListSemantics is required");
@@ -103,6 +157,12 @@ function createPersonReadHandler({ clientFactory, env = process.env, readListSem
     const method = String(req?.method || "GET").toUpperCase();
     if (method !== "GET") {
       sendJson(res, 405, { ok: false, error: "method not allowed" });
+      return;
+    }
+
+    const requestedProjection = listProjectionFromRequest(req);
+    if (requestedProjection != null && requestedProjection !== "compact") {
+      sendJson(res, 400, { ok:false, code:"INVALID_PERSON_PROJECTION" });
       return;
     }
 
@@ -151,6 +211,11 @@ function createPersonReadHandler({ clientFactory, env = process.env, readListSem
         code: "INVALID_LIST_LIMIT",
         error: `limit must be an integer from 1 to ${MAX_LIST_LIMIT}`
       });
+      return;
+    }
+
+    if (requestedProjection && (requestedView || requestedPersonId || requestedQuery || requestedNamuWikiStatus || requestedLimitValue != null)) {
+      sendJson(res, 400, { ok:false, code:"PERSON_READ_MODE_CONFLICT" });
       return;
     }
 
@@ -209,45 +274,47 @@ function createPersonReadHandler({ clientFactory, env = process.env, readListSem
         return;
       }
 
-      const data = await readPersons({ client });
-      const hasListFilter = Boolean(requestedQuery || requestedNamuWikiStatus || requestedLimit != null);
-      if (hasListFilter) {
-        let filteredPersons = data.persons;
-        if (requestedQuery) filteredPersons = filteredPersons.filter((person) => personMatchesQuery(person, requestedQuery));
-        if (requestedNamuWikiStatus) {
-          filteredPersons = filteredPersons.filter((person) => personMatchesNamuWikiStatus(person, requestedNamuWikiStatus));
+      const payload = await withConsistentPersonListSnapshot(client, async () => {
+        const data = await readPersons({ client });
+        const hasListFilter = Boolean(requestedQuery || requestedNamuWikiStatus || requestedLimit != null);
+        if (hasListFilter) {
+          let filteredPersons = data.persons;
+          if (requestedQuery) filteredPersons = filteredPersons.filter((person) => personMatchesQuery(person, requestedQuery));
+          if (requestedNamuWikiStatus) {
+            filteredPersons = filteredPersons.filter((person) => personMatchesNamuWikiStatus(person, requestedNamuWikiStatus));
+          }
+          const matchedTotal = filteredPersons.length;
+          if (requestedLimit != null) filteredPersons = filteredPersons.slice(0, requestedLimit);
+          const persons = await readListSemantics({ client, persons: filteredPersons });
+          return {
+            ok: true,
+            source: "v2-person-read",
+            activity_source: PUBLIC_ACTIVITY_SOURCE,
+            schema: "atlas-person-read/v1",
+            mode: "list",
+            ...data,
+            summary: filteredSummary(persons),
+            query: requestedQuery || null,
+            ...(requestedNamuWikiStatus ? { namuwiki_status: requestedNamuWikiStatus } : {}),
+            ...(requestedLimit != null ? { limit: requestedLimit, matched_total: matchedTotal } : {}),
+            persons
+          };
         }
-        const matchedTotal = filteredPersons.length;
-        if (requestedLimit != null) filteredPersons = filteredPersons.slice(0, requestedLimit);
-        const persons = await readListSemantics({ client, persons: filteredPersons });
-        sendJson(res, 200, {
+        const persons = await readListSemantics({ client, persons: data.persons });
+        return {
           ok: true,
           source: "v2-person-read",
           activity_source: PUBLIC_ACTIVITY_SOURCE,
           schema: "atlas-person-read/v1",
           mode: "list",
           ...data,
-          summary: filteredSummary(persons),
-          query: requestedQuery || null,
-          ...(requestedNamuWikiStatus ? { namuwiki_status: requestedNamuWikiStatus } : {}),
-          ...(requestedLimit != null ? { limit: requestedLimit, matched_total: matchedTotal } : {}),
+          summary: data.summary,
+          query: null,
           persons
-        });
-        return;
-      }
-
-      const persons = await readListSemantics({ client, persons: data.persons });
-      sendJson(res, 200, {
-        ok: true,
-        source: "v2-person-read",
-        activity_source: PUBLIC_ACTIVITY_SOURCE,
-        schema: "atlas-person-read/v1",
-        mode: "list",
-        ...data,
-        summary: data.summary,
-        query: null,
-        persons
+        };
       });
+      // Do not hold the read snapshot open across HTTP serialization.
+      sendJson(res, 200, requestedProjection === "compact" ? compactListPayload(payload) : payload);
     } catch (error) {
       console.error("ATLAS Person read failed", error);
       sendJson(res, client ? 500 : 503, {
@@ -271,9 +338,13 @@ module.exports = Object.freeze({
   personQueryFromRequest,
   namuwikiStatusFromRequest,
   listLimitFromRequest,
+  listProjectionFromRequest,
+  compactListPayload,
   normalizeSearchText,
   personMatchesQuery,
   personMatchesNamuWikiStatus,
   parseListLimit,
+  PERSON_LIST_SNAPSHOT_BEGIN_SQL,
+  withConsistentPersonListSnapshot,
   createPersonReadHandler
 });

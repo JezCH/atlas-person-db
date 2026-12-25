@@ -1,0 +1,46 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:croatia-russia-neutral-names:2026-12-06:v1",
+  "release_order": 3068,
+  "evidence": {
+    "user_direction": "Country-first #1895; neutral historical identity preferred names preserve real historical distinctions",
+    "baseline_digest": "sha256:6a7e843200546903abfc4c6c7136495045034c026ac6ad2646424fd4853a6fd2",
+    "artifact": 15982588457,
+    "readback": "Croatia #3064 committed, 4/4 historical Activity labels verified and #3066 actual retirement committed, old 404. Direct artifact comparison all 2838 Activity row objects and 4523 links identical, only exact retired polity removed; 17 reference classes and external count zero. Medieval Croatia qualifies the existing historical identity (including the 1458–1490 Croatian kingship in Hungarian union), without conflating modern Croatia or asserting independent sovereignty during union. Russia previous committed corrections/plans/polity-russia-tsardom-empire-temporal-1721-20261010.v1.json preserved Tsardom 1547–1721 and Empire 1721–1917; exact public read shows 21/21 labels correct including new Mikhail I (Tsardom). Four direct Russia dataset sources remain. Russia (1547–1917) is a neutral period-qualified representative name based on existing designation coverage, not an exact adjudication of 1917 state dissolution. No merger with Russian Federation, Soviet Russia, Russian SFSR or provisional government. No collision of preferred names in full current catalog. All historical names, dates, roles, Activity IDs and source links preserved; no geometry change beyond removing old Croatia static reference."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "croatia-en",
+      "polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+      "locale": "en",
+      "expected_name": "Kingdom of Croatia",
+      "replacement_name": "Medieval Croatia"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "croatia-ko",
+      "polity_id": "d6f38022-db09-4a60-a7c8-18abb85965de",
+      "locale": "ko",
+      "expected_name": "크로아티아 왕국",
+      "replacement_name": "중세 크로아티아"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "russia-en",
+      "polity_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+      "locale": "en",
+      "expected_name": "Russian Empire",
+      "replacement_name": "Russia (1547–1917)"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "russia-ko",
+      "polity_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+      "locale": "ko",
+      "expected_name": "러시아 제국",
+      "replacement_name": "러시아(1547~1917년)"
+    }
+  ]
+}

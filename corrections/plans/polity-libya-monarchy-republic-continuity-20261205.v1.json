@@ -1,0 +1,314 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "country_first_libya_monarchy_republic_continuity_20261205_v1",
+  "as_of": "2026-12-05",
+  "status": "REVIEWED_LIBYA_MONARCHY_REPUBLIC_CONTINUITY_RELINK",
+  "release_order": 3013,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved country-first normalization #1895 and prior #2081/#2082",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "temporal_designation_must_commit_with_activity_relink": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "baseline": "https://github.com/JezCH/atlas-person-db/actions/runs/47483779790/artifacts/15916474789",
+    "baseline_digest": "sha256:9522bf81e2c410f6a35ef442fcc0b765fb2c213af1ebe9f8aadc4f06f1c7307c",
+    "sources": [
+      "https://constitutionnet.org/ar/country/libya",
+      "https://www.archontology.org/nations/libya/01_polity.php",
+      "https://www.un.org/en/about-us/member-states/libya"
+    ],
+    "decision": "Current #1895 country-first rule and prior #2081/#2082 constitutional continuity. ConstitutionNet and Archontology describe 1951 independent state, 1969 monarchy overthrow, 1977 constitutional name change. UN confirms 2011 change of name rather than a new member. Keep established Jamahiriya survivor with three Gaddafi roles and prior retired Republic redirect; relink only Idris kingship Activity, preserving original year precision, notes, and one normalized source link. Add three broad state_form display periods; retain prior exact official_name 1969-09-01–1977-03-01, never falsify transition-day chronology. Current public detail shows none of the three Gaddafi Activities has a historical designation label, so readback of all four correct labels is mandatory before retirement/rename. Both UUIDs identical static africa/maghreb-north-africa, no functions or overrides. Full actual production model+compile previously checked 2837 placed, zero unresolved; recheck after apply. Independent Cyrenaica emirate, anti-colonial resistance, other earlier and rival polities unchanged. No deletion/geometry in this unit."
+  },
+  "operations": [
+    {
+      "type": "rewrite_activity",
+      "case_id": "libya-idris-same-country",
+      "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+      "baseline_before": {
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1951,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1969,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "bibliographic:country-continuity-libya:constitutional-history:20261205",
+      "exact_before": {
+        "source_absent_id": "923018ae-dc8e-46db-8e36-3f9bf1269701"
+      },
+      "exact_after": {
+        "source": {
+          "id": "923018ae-dc8e-46db-8e36-3f9bf1269701",
+          "source_key": "bibliographic:country-continuity-libya:constitutional-history:20261205",
+          "source_type": "web_bibliographic_reference",
+          "title": "Constitutional history of Libya — ConstitutionNet",
+          "canonical_url": "https://constitutionnet.org/ar/country/libya",
+          "citation_text": "Describes independent Libya's 1951 constitution and establishment as a monarchy, the 1969 constitutional proclamation after the coup, and the subsequent constitutional declarations.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "bibliographic:country-continuity-libya:polity-style:20261205",
+      "exact_before": {
+        "source_absent_id": "923018ae-dc8e-46db-8e36-3f9bf1269702"
+      },
+      "exact_after": {
+        "source": {
+          "id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+          "source_key": "bibliographic:country-continuity-libya:polity-style:20261205",
+          "source_type": "web_bibliographic_reference",
+          "title": "Libya: Polity Style: 1951–2026 — Archontology",
+          "canonical_url": "https://www.archontology.org/nations/libya/01_polity.php",
+          "citation_text": "Chronology of state names from independence in 1951, the 1969 Libyan Arab Republic and 2 March 1977 declaration changing the state name; later Jamahiriya and post-2011 names.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "libya-state-form-a96f77d3-0881-4c7b-9839-7462a4812201",
+      "exact_before": {
+        "designation_absent_id": "a96f77d3-0881-4c7b-9839-7462a4812201"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "designation_type": "state_form",
+          "valid_from_year": 1951,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1969,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity state-form display spanning independent monarchy, including 1963 name/constitutional change. Independence 24 December 1951, monarchy overthrown 1 September 1969; not exact official-name dates."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812201",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "locale": "en",
+            "name": "Kingdom of Libya",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812202",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "locale": "ko",
+            "name": "리비아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269701",
+            "source_locator_key": "https://constitutionnet.org/ar/country/libya"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812201",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "libya-state-form-a96f77d3-0881-4c7b-9839-7462a4812202",
+      "exact_before": {
+        "designation_absent_id": "a96f77d3-0881-4c7b-9839-7462a4812202"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "designation_type": "state_form",
+          "valid_from_year": 1969,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 1977,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity state-form display of RCC regime; preserves inclusive activity transition day 2 March 1977 without changing the existing exact official_name designation ending 1 March 1977. Shared year is not concurrent regime claim."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812203",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "locale": "en",
+            "name": "Libyan Arab Republic",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812204",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "locale": "ko",
+            "name": "리비아 아랍 공화국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "394594ed-fd98-412b-88c1-1d52dcb11ab8",
+            "source_locator_key": "https://www.refworld.org/legal/decreees/natlegbod/1977/14592"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812202",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "libya-state-form-a96f77d3-0881-4c7b-9839-7462a4812203",
+      "exact_before": {
+        "designation_absent_id": "a96f77d3-0881-4c7b-9839-7462a4812203"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+          "polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+          "designation_type": "state_form",
+          "valid_from_year": 1977,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "gregorian",
+          "valid_to_year": 2011,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "gregorian",
+          "confidence": "reviewed",
+          "notes": "Year-granularity constitutional state-form label covers the 1977 people's-authority declaration and later name variants, ending with 2011 overthrow; not an assertion of one unchanged formal title."
+        },
+        "names": [
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812205",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+            "locale": "en",
+            "name": "Libyan Arab Jamahiriya",
+            "is_preferred": true
+          },
+          {
+            "id": "b96f77d3-0881-4c7b-9839-7462a4812206",
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+            "locale": "ko",
+            "name": "리비아 아랍 자마히리야",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+            "source_id": "923018ae-dc8e-46db-8e36-3f9bf1269702",
+            "source_locator_key": "https://www.archontology.org/nations/libya/01_polity.php"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+            "source_id": "8384182a-e49e-460a-8c64-9e669162e5f2",
+            "source_locator_key": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/li/libyacountrystud00metz_0/libyacountrystud00metz_0.pdf"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+            "source_id": "efa7f091-852a-44c9-867d-778ed21710de",
+            "source_locator_key": "https://www.loc.gov/item/2024739040/"
+          },
+          {
+            "polity_designation_id": "a96f77d3-0881-4c7b-9839-7462a4812203",
+            "source_id": "0c0effa0-6c1e-4bb5-9f88-036c9cefb833",
+            "source_locator_key": "https://www.un.org/ru/about-us/member-states/libya"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 1,
+    "existing_activity_source_pairs_preserved": 1,
+    "designation_additions": 3,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

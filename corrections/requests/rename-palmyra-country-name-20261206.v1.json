@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-preferred-name:palmyra:2026-12-06:v1",
+  "release_order": 3064,
+  "evidence": {
+    "user_direction": "Country-first #1895",
+    "designation_pr": 3060,
+    "production_apply": 47633775677,
+    "artifact": 15980323796,
+    "baseline_digest": "sha256:8f0c5600d4065b40ef612a5592e7e546fa2c1f9ac1ef8542afe36edf03bf0605",
+    "readback": "Actual committed apply artifact downloaded and compared to 15980618127: all 2837 Activity rows exactly equal, all 4519 Activity-source links unchanged, only one new Source catalog row. Public exact polity detail 200 with 2 Palmyrene Kingdom and 1 Palmyrene Empire designations. Full current catalog contains no Palmyra/팔미라 preferred-name collision. Preserve original dates, source links, designation intervals, state identity and spatial bindings; neutral name refers to this already modeled historical regime, not the entire ancient city's history. No merge or deletion."
+  },
+  "operations": [
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "palmyra-en",
+      "polity_id": "0b3a09b0-de70-471a-8d41-c24fa2ef0ca3",
+      "locale": "en",
+      "expected_name": "Palmyrene Empire",
+      "replacement_name": "Palmyra"
+    },
+    {
+      "type": "replace_polity_preferred_name",
+      "case_id": "palmyra-ko",
+      "polity_id": "0b3a09b0-de70-471a-8d41-c24fa2ef0ca3",
+      "locale": "ko",
+      "expected_name": "팔미라 제국",
+      "replacement_name": "팔미라"
+    }
+  ]
+}

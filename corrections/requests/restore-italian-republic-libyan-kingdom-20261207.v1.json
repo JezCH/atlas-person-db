@@ -1,0 +1,99 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-restore:italian-republic-libyan-kingdom-distinct-national-names:2026-12-07:v1",
+  "release_order": 3089,
+  "evidence": {
+    "user_direction": "2026-12-07 user correction #1895, distinct historical national names and no international-continuity-only mergers.",
+    "baseline_artifact": 15998023658,
+    "baseline_digest": "sha256:4d914ecd200c9024641a4d9cecc97c9409c22eda1c86b1832bdcd0758ec58634",
+    "original_catalog_artifact": 15696568287,
+    "retirement_artifacts": [
+      15917114784,
+      15918752844
+    ],
+    "sources": [
+      "https://www.difesa.it/eng/primo-piano/towards-2-june/32062.html",
+      "https://www.senato.it/CESUS/2026/2giugno/",
+      "https://www.wipo.int/wipolex/en/legislation/details/11249",
+      "https://security-legislation.ly/latest-laws/constitutional-declaration-of-1969/"
+    ],
+    "decision": "Downloaded exact original catalog names and committed retirement receipts prove both original UUIDs and two owned preferred names/zero external references, no archived spatial or context references. Italy's 1946 republic and Libya's 1951 monarchy were distinct historical state-name identities from their merged owners. Restore original UUIDs and name rows with existing verified direct polity provenance from their designation bundles. This is NOT final closure of either family: five republican Italian Activities (three Andreotti, De Gasperi and Togliatti), one Idris Activity and designation bundles need owner restoration; Libya's 1951 United Kingdom /1963 Kingdom and earlier Arab Republic vs Jamahiriya need additional source-backed national-name phase adjudication. Retain all original Activities and sources. Do not create invented state or split solely by regime description."
+  },
+  "operations": [
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-original-italian-republic-constitutional-form-duplicate",
+      "expected_retirement": {
+        "retired_polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+        "survivor_polity_id": "88921412-76c8-431c-a6e6-8c43d5a8b94a",
+        "canonical_key": "Italian Republic",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:italian-republic-duplicate:2026-12-05:v1",
+        "source_case_id": "italian-republic-constitutional-form-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "599357eb-bcb8-4461-8c33-14e0e39f3921",
+          "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+          "locale": "en",
+          "name": "Italian Republic",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "59459bd1-2b00-41a4-97e3-0ddd9f41e6b3",
+          "polity_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+          "locale": "ko",
+          "name": "이탈리아 공화국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "d62d7c95-faf7-411d-a1a6-4ecf7970cf50",
+        "95054ea7-67f6-4b65-81d9-ff68777c5c82"
+      ]
+    },
+    {
+      "type": "restore_retired_polity",
+      "case_id": "restore-original-libya-kingdom-constitutional-form-duplicate",
+      "expected_retirement": {
+        "retired_polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "survivor_polity_id": "7e1a3ced-d4fc-4eb0-b12f-2752e5255014",
+        "canonical_key": "Kingdom of Libya",
+        "polity_type": "historical_polity",
+        "historicity": "historical",
+        "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+        "source_request_id": "polity-retirement:libya-kingdom-duplicate:2026-12-05:v1",
+        "source_case_id": "libya-kingdom-constitutional-form-duplicate"
+      },
+      "redirect_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+      "restore_preferred_names": [
+        {
+          "id": "59a9c7dd-f287-4ab4-b51f-3b3503d2d2d9",
+          "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+          "locale": "en",
+          "name": "Kingdom of Libya",
+          "name_type": "canonical",
+          "is_preferred": true
+        },
+        {
+          "id": "5d328a9e-e311-4786-b726-de915b048c17",
+          "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+          "locale": "ko",
+          "name": "리비아 왕국",
+          "name_type": "display",
+          "is_preferred": true
+        }
+      ],
+      "restore_source_ids": [
+        "923018ae-dc8e-46db-8e36-3f9bf1269701",
+        "923018ae-dc8e-46db-8e36-3f9bf1269702"
+      ]
+    }
+  ]
+}

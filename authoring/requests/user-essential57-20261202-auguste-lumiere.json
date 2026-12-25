@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-essential57-20261202:auguste-lumiere:representative:v1",
+  "person": {
+    "canonical_name_en": "Auguste Lumière",
+    "display_name_ko": "오귀스트 뤼미에르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-02",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "French Third Republic",
+    "display_name_ko": "프랑스 제3공화국",
+    "existing_id": "3d72277f-c92e-476c-8174-804f700d10cc",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Film pioneer and cinematograph co-inventor",
+    "role_display_name_ko": "영화 선구자·시네마토그래프 공동 개발자",
+    "start_year": 1895,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1895,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1862–1954; 1895 shared development and patent of cinematograph and early film exhibition in France, distinct individual from brother Louis. No sole invention claim."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Science Museum Group — Lumière Cinématographe",
+      "canonical_url": "https://collection.sciencemuseumgroup.org.uk/objects/co8245397/lumiere-cinematographe",
+      "citation_text": "Identifies both brothers as designers and 1895 paying audience screening."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Catalan Museums — The Lumière brothers",
+      "canonical_url": "https://visitmuseum.gencat.cat/en/museum/museu-del-cinema-col-leccio-tomas-mallol/tour/els-germans-lumiere",
+      "citation_text": "Documents joint patent 13 February 1895 and December screening."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-02",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Existing canonical polity UUID confirmed in live catalog; no fabricated coordinates or geometry."
+  },
+  "review_context": {
+    "task": "USER-ESSENTIAL57-20261202 explicit selection, #1375 comment 7316407120",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "2324 canonical identities screened earlier today; protected live preflight remains authoritative.",
+    "namuwiki_search_evidence": "Indexed 오귀스트 뤼미에르, Auguste Lumière searches yielded joint article 뤼미에르 형제 and performance mentions, not independent exact Person page.",
+    "namuwiki_evidence_method": "Bounded external index Korean, alias and related-term review; absence is reviewed, not proof that an unindexed page cannot exist.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-02"
+  }
+}
