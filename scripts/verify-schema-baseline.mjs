@@ -48,6 +48,7 @@ const expectedAuthoringMigrations = [
   '20261003_shah_abbas_registration_queue_binding.sql',
   '20261004_person_representative_domain_standard_v2_replay_safe.sql',
   '20261006_user_selected_person_registration_queue_07.sql',
+  '20261026_user_selected_great_writers_a_waitlist.sql',
 ];
 
 const expectedAuthoringReplayMigrations = [
@@ -77,6 +78,7 @@ const expectedAuthoringReplayMigrations = [
   '20261003_person_registration_queue_authority.sql',
   '20261003_shah_abbas_registration_queue_binding.sql',
   '20261006_user_selected_person_registration_queue_07.sql',
+  '20261026_user_selected_great_writers_a_waitlist.sql',
 ];
 
 const expectedCorrectionMigrations = [
@@ -342,6 +344,10 @@ try {
   const secondAuthoringReplay = await applyCurrentAuthoringSchema(client);
   assertAuthoringMigrationRegistry(firstAuthoringReplay, 'first authoring replay');
   assertAuthoringMigrationRegistry(secondAuthoringReplay, 'second authoring replay');
+  const writerWaitlist = await client.query("select candidate_id, priority, representative_domain, person_id, review_metadata from atlas_v2.person_registration_candidates where candidate_id like 'user-writers-a-20261026-%' order by candidate_id");
+  if (writerWaitlist.rows.length !== 15 || new Set(writerWaitlist.rows.map(row => row.candidate_id)).size !== 15 || writerWaitlist.rows.some(row => row.priority !== 'A' || row.representative_domain !== 'culture' || row.person_id !== null || row.review_metadata?.review_state !== 'WAITLIST_USER_SELECTED' || row.review_metadata?.user_authorized_for_registration !== false)) {
+    throw new Error('A-writer waitlist replay violated queue-only authorization or cardinality');
+  }
 
   const p9Readback = await inspectP9Cutover(client);
   if (p9Readback.old_index_present || !p9Readback.new_index_present || p9Readback.duplicate_groups !== 0 || p9Readback.ready !== true) {
