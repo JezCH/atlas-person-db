@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-toghrul-khan-early-reign-20261221:v1",
+  "request_id": "authoring:user-toghrul-khan-early-reign-20261221:v2",
   "person": {
     "canonical_name_en": "Toghrul Khan",
     "display_name_ko": "토오릴 칸",
@@ -58,9 +58,10 @@
     },
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Lhamsuren Munkh-Erdene — The Rise of the Chinggisid Dynasty: Pre-Modern Eurasian Political Order and Culture at a Glance",
+      "title": "The Rise of the Chinggisid Dynasty — International Journal of Asian Studies",
       "canonical_url": "https://www.cambridge.org/core/journals/international-journal-of-asian-studies/article/rise-of-the-chinggisid-dynasty-premodern-eurasian-political-order-and-culture-at-a-glance/352DF0C8B1D1ACE0767EC0E27029A8AC",
-      "citation_text": "Peer-reviewed article identifies Toghril as the last ruler of the Zubu-Kereyid Kingdom, regional hegemony, and Jin recognition of his Wang title."
+      "citation_text": "The Cambridge article notes that in 1201 an assembly of major steppe rulers enthroned Jamuqha as Gür Khan and that his campaign against Ong Khan and Temüjin immediately failed.",
+      "locator": "Peer-reviewed article identifies Toghril as the last ruler of the Zubu-Kereyid Kingdom, regional hegemony, and Jin recognition of his Wang title."
     }
   ],
   "external_references": {
@@ -80,6 +81,7 @@
     "production_screen": "Bounded live Person searches for Toghrul/Toghril/Tooril/Toyoril/Ong Khan/Ong Qan/Wang Khan and Korean spellings returned no matches; Kereit/Kerait/Kereyid/Zubu polity searches returned no matches. Non-timeline static registry path returned 404; authoritative writer duplicate gates required.",
     "namuwiki_evidence_method": "Exact indexed mirror article inspected; direct canonical NamuWiki article identity verified through mirror.",
     "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%86%A0%EC%98%A4%EB%A6%B4%20%EC%B9%B8",
-    "phfc_status": "No completed PHFC-4.3 cell closure or inferred count asserted."
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred count asserted.",
+    "recovery_20261221": "Original v1 blocked before commit: canonical URL assertion collision. Same Cambridge article already linked to Jamukha (262f1219-391d-40cc-8df1-559d923b721a). Reuse exact live bibliographic assertion with Toghrul-specific locator, retain all four sources and original activity fields; no existing source rewrite."
   }
 }
