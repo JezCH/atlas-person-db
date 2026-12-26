@@ -248,7 +248,7 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   ];
   const selected = select(rows,[rect(10,10,70,22)],{visible_left:0,visible_top:0,visible_width:200,visible_height:160},engine);
   assert.deepEqual(selected.map(x=>x.html),["selected","free","repeated ordinary person"]);
-  assert.match(view,/renderActivityGlyphs\(segmentTracks, state\.projection, state\.contentWidth, state\.lodWeights\.activities, state\.presentation, state\.meanwhileOrdinal, labelPack, cullRect, previousCaptions\)/);
+  assert.match(view,/renderActivityGlyphs\(segmentTracks, state\.projection, state\.contentWidth, state\.lodWeights\.activities, state\.presentation, state\.meanwhileOrdinal, labelPack, cullRect\)/);
   assert.match(view,/renderRails\(segmentTracks, state\.projection, state\.contentWidth/);
  });
 
@@ -305,11 +305,87 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.ok(result[1].rect.top+10>=long.placement.visibleTop&&result[1].rect.top+10<=long.placement.visibleBottom);
  });
 
+test("Actual 98px mobile leaf retains full borrowed inscriptions in their true home band", () => {
+  const make=(id,name,x,y)=>({...item(id,name,x,y),presentation_band_code:"japan",
+    presentation_band_left:196,presentation_band_right:294,label_zone_left:210,label_zone_right:294});
+  const viewport={visible_left:0,visible_top:0,visible_width:378,visible_height:624};
+  const entries=[make("selected","시부사와 에이이치",220,100),make("other","이토 히로부미",230,100),make("later","히로히토",245,160)];
+  const result=pack(entries,624,940,false,viewport);
+  const selected=result.placed.find(l=>l.person_id==="selected");
+  assert.ok(selected && selected.width>98 && selected.borrowed_from_home_band);
+  assert.equal(selected.text,entries[0].track.display_name);
+  for(const label of result.placed){
+    const centre=(label.rect.left+label.rect.right)/2;
+    assert.ok(centre>=196-1e-6&&centre<=294+1e-6,"no name centred in neighbouring geography");
+    assert.equal(label.label_y,label.anchor_y);
+  }
+  assert.deepEqual([...result.placed,...result.deferred].map(l=>l.person_id).sort(),["later","other","selected"]);
+  assert.equal(result.deferred.length,1,"the colliding name must be accessible via the existing overflow rather than displaced");
+});
+
+test("Home band, not the narrow preferred inscription zone, defines geographic ownership", () => {
+  const entry={...item("selected","이토 히로부미",220,100),presentation_band_left:196,presentation_band_right:294,label_zone_left:245,label_zone_right:294};
+  const result=pack([entry],624,940,false,{visible_left:0,visible_top:0,visible_width:378,visible_height:624});
+  assert.equal(result.placed.length,1);
+  const p=result.placed[0];
+  assert.equal(p.home_left_world,196);assert.equal(p.home_right_world,294);
+  assert.ok((p.rect.left+p.rect.right)/2>=196);
+  assert.ok((p.rect.left+p.rect.right)/2<=294);
+});
+
+test("Political rectangles reserve shared capacity without moving Person chronology or erasing identities", () => {
+  const entries=[item("selected","고종",95,100),item("other","이토 히로부미",145,100),item("later","안중근",95,170)];
+  const viewport={visible_left:50,visible_top:30,visible_width:300,visible_height:220};
+  const blocked={left:50,right:350,top:85,bottom:115};
+  const result=pack(entries,624,940,false,viewport,[blocked]);
+  assert.deepEqual(result.placed.map(l=>l.person_id),["later"]);
+  assert.deepEqual(result.deferred.map(l=>l.person_id).sort(),["other","selected"]);
+  assert.equal(result.placed[0].label_y,170);
+  assert.equal(engine.rectanglesOverlap(result.placed[0].rect,blocked,2),false);
+});
+
+test("Political captions are eligible at default zoom even when Activity decoration opacity is zero", () => {
+  const begin=view.indexOf("  function polityViewportKey(");
+  const end=view.indexOf("  function renderLabels(",begin);
+  const api=new Function("text","polityLabel","runtime","selectedPersonId","selectedActivityId","escapeHtml","periodLabel",view.slice(begin,end)+"\nreturn renderActivityGlyphs;")(
+    v=>String(v??""),a=>a.polity.display_name,()=>({
+      uncertainty:{precisionClass:()=>"is-place"},
+      presentationLayout:{geometryForSegment:()=>({rail_x:100,band_left:0,band_right:300,label_left:105,band_code:"east_asia",label_side:"right"})},
+      labelEngine:engine
+    }),null,null,v=>String(v??""),()=>"period");
+  const tracks=[{person_id:"a",display_name:"고종",primary_segments:[{activity_id:"a1",x_anchor:0.2,start_ordinal:20,end_ordinal:100,activity:{polity:{id:"p1",display_name:"조선"}}}]}];
+  const result=api(tracks,{yForOrdinal:n=>n},300,0,{},null,{placed:[]},{visible_left:0,visible_top:0,visible_width:300,visible_height:150});
+  assert.equal(result.rows.length,1);
+  assert.equal(result.rows[0].shown,true);
+  assert.equal(result.rects.length,1);
+  assert.match(result.html,/조선/);
+});
+
+test("Joint allocation protects selected names and never trades an existing detail-scale identity for a polity", () => {
+  assert.match(view,/if \(keepsSelected && keepsAllNames\)/);
+  assert.doesNotMatch(view,/state\.lodWeights\.activities < 0\.5 \|\| keepsAllNames/);
+  assert.match(view,/alternatePolitical\.rects\.length > political\.rects\.length/);
+  assert.match(view,/const protectedNames = labelPack\.placed\.filter/);
+});
+
+test("Search selection collapses results without dropping the active filter or historical camera", () => {
+  const start=view.indexOf("  function renderSearchResults("),end=view.indexOf("  function ordinalLabel(",start);
+  const render=new Function("escapeHtml","polityLabel","periodLabel",view.slice(start,end)+"\nreturn renderSearchResults;")(String,()=>"",()=>"");
+  const items=[{person_id:"p1",display_name:"김구"}];
+  assert.match(render(items,"김구",false),/<details[^>]+ open>/);
+  assert.doesNotMatch(render(items,"김구",true),/<details[^>]+ open>/);
+  assert.match(render(items,"김구",true),/필터 적용 중/);
+  assert.match(render(items,"김구",true),/김구/);
+  assert.equal(render(items,"",true),"");
+  assert.match(view,/options\.fromSearch && selectedPersonId\) collapsedSearchQuery = query/);
+  assert.match(view,/button\.dataset\.spacetimeSearchResult, \{ focus: true, fromSearch: true \}/);
+});
+
  test("Small pan retains valid previous name X without changing historical Y",()=>{
   const r={visible_left:0,visible_top:0,visible_width:300,visible_height:200};
   const first=pack([item("a","인물",60,50)],200,300,false,r);
   const old=first.placed[0];
-  const next=pack([item("a","인물",60,50)],200,300,false,{...r,visible_left:4},new Map([["a",old.rect.left]]));
+  const next=pack([item("a","인물",60,50)],200,300,false,{...r,visible_left:4,previousLabels:new Map([["a",old.rect.left]])});
   assert.equal(next.placed[0].rect.left,old.rect.left);
   assert.equal(next.placed[0].label_y,old.label_y);
  });

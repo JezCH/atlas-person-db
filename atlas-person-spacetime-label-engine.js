@@ -123,11 +123,9 @@
     const hardRight = viewportWidth;
     const preferredLeft = clamp(Number.isFinite(label.min_left) ? label.min_left : hardLeft, hardLeft, hardRight);
     const preferredRight = clamp(Number.isFinite(label.max_right) ? label.max_right : hardRight, preferredLeft, hardRight);
-    const preferred = candidatePositionsForRange(label, preferredLeft, preferredRight, options);
-    if (!horizontalBorrowEnabled(label, viewportWidth, options)) return preferred;
-    const borrowed = candidatePositionsForRange(label, hardLeft, hardRight, options);
-    const seen = new Set(preferred);
-    return [...preferred, ...borrowed.filter((left) => !seen.has(left))];
+    const positions = placementRanges(label, viewportWidth, options)
+      .flatMap(range => candidatePositionsForRange(label, range.left, range.right, options));
+    return [...new Set(positions)];
   }
   function verticalRangeOverlaps(label, rect, gap = 0) {
     const safeGap = Math.max(0, Number(gap) || 0);
@@ -144,7 +142,21 @@
     if (preferredRight > preferredLeft + EPSILON) ranges.push(Object.freeze({ left: preferredLeft, right: preferredRight }));
     if (horizontalBorrowEnabled(label, viewportWidth, options)
       && (preferredLeft > hardLeft + EPSILON || preferredRight < hardRight - EPSILON)) {
-      ranges.push(Object.freeze({ left: hardLeft, right: hardRight }));
+      // Borrow only the space needed around the true home band. The centre of
+      // the complete inscription must remain inside that band, not a neighbour.
+      // This is a presentation constraint, not a change to the historical rail.
+      if (options.keepBorrowedCenterInHome === true) {
+        const homeLeft = clamp(Number.isFinite(label.home_min_left) ? label.home_min_left : preferredLeft, hardLeft, hardRight);
+        const homeRight = clamp(Number.isFinite(label.home_max_right) ? label.home_max_right : preferredRight, homeLeft, hardRight);
+        if (homeRight > homeLeft + EPSILON) {
+          ranges.push(Object.freeze({
+            left: Math.max(hardLeft, homeLeft - label.width / 2),
+            right: Math.min(hardRight, homeRight + label.width / 2)
+          }));
+        }
+      } else {
+        ranges.push(Object.freeze({ left: hardLeft, right: hardRight }));
+      }
     }
     return ranges;
   }
@@ -187,12 +199,13 @@
       // center borrowed space on the historical rail instead of placing the
       // entire long name in the neighboring region to its right.
       const borrowed = range.left < homeLeft - EPSILON || range.right > homeRight + EPSILON;
-      const previous = label.previous_left;
-      const keepPrevious = previous != null && Number.isFinite(previous) && previous >= range.left-EPSILON && previous+label.width<=range.right+EPSILON;
-      const preferredLeft = keepPrevious ? previous : borrowed ? label.anchor_x - label.width / 2 : label.anchor_x + anchorGap;
-      const preferredCenter = preferredLeft + label.width / 2;
+      const preferredLeft = borrowed ? label.anchor_x - label.width / 2 : label.anchor_x + anchorGap;
+      const preferredCenter = borrowed ? label.anchor_x : preferredLeft + label.width / 2;
       const intervals = freeIntervals(label, placed, range, gap);
       if (!intervals.length) continue;
+      // Retain previous geometry only when the full rectangle still fits a current free interval and geographic constraints.
+      const previous=label.previous_left;
+      if (previous!=null && Number.isFinite(previous) && intervals.some(i=>previous>=i.left-EPSILON && previous+label.width<=i.right+EPSILON)) return previous;
       let best = null;
       for (const interval of intervals) {
         const maxLeft = interval.right - label.width;
@@ -228,6 +241,7 @@
     const normalized = (Array.isArray(labels) ? labels : []).map((label) => normalizeLabel(label, options));
     normalized.sort((a, b) => (a.forced !== b.forced ? (a.forced ? -1 : 1) : a.anchor_y - b.anchor_y || a.anchor_x - b.anchor_x || a.person_id.localeCompare(b.person_id)));
     const placed = [], deferred = [];
+    const occupied = (options.reservedRects || []).filter(r=>r && [r.left,r.right,r.top,r.bottom].every(Number.isFinite) && r.right>r.left && r.bottom>r.top).map(rect=>({rect}));
     for (const label of normalized) {
       const preferredTop = label.anchor_y - label.height / 2;
       const preferredLeft = clamp(Number.isFinite(label.min_left) ? label.min_left : 0, 0, viewport.width);
@@ -236,12 +250,12 @@
       const horizontalCapacity = horizontalBorrowEnabled(label, viewport.width, options) ? viewport.width : preferredWidth;
       if (preferredTop < -EPSILON || preferredTop + label.height > viewport.height + EPSILON || label.width > horizontalCapacity + EPSILON) { deferred.push(Object.freeze({ ...label, reason: "viewport_capacity" })); continue; }
       let accepted = null;
-      const left = freeLeftPosition(label, placed, viewport.width, gap, options);
+      const left = freeLeftPosition(label, occupied, viewport.width, gap, options);
       if (left != null) {
         const rect = rectFor(label, left);
         accepted = Object.freeze({ ...label, label_x: left, label_y: label.anchor_y, rect, horizontal_shift: left + label.width / 2 - label.anchor_x, connector: connectorFor(label, rect, options) });
       }
-      if (accepted) placed.push(accepted); else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
+      if (accepted) { placed.push(accepted); occupied.push(accepted); } else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
     }
     return Object.freeze({ placed: Object.freeze(placed), deferred: Object.freeze(deferred), viewport });
   }

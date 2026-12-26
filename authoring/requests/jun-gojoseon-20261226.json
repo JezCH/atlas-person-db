@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:jun-gojoseon-attested-195-194bce-20261226:v1",
+  "person": {
+    "canonical_name_en": "Jun of Gojoseon",
+    "display_name_ko": "준왕",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Gojoseon",
+    "display_name_ko": "고조선",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "d16ef45f-9721-4eaf-809f-c2ccdc499fb4"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "general_activity",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": -195,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": -194,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Jun (準) was a historical king of Gojoseon. The National Institute of Korean History chronology places his appointment of Wiman in 195 BCE and overthrow in 194 BCE; the Academy of Korean Studies notes wider 195–180 BCE dating uncertainty. This is a documented representative royal-activity interval, NOT an asserted accession-to-death reign. Exact accession is unknown; no speculative c.210 BCE start. Later southern flight and self-designation as Han king are recorded but the polity identity, place and tenure are not sufficiently resolved for a separate Activity. Reuse unified Gojoseon, not a separate Gija Joseon polity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 — 준왕",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0053644",
+      "citation_text": "Records Jun's succession to his father, reception of refugees, appointment of Wiman, and expulsion during the Hui/Gao Hou period (195–180 BCE); precise accession and subsequent southern tenure unknown."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "국사편찬위원회 고대사연표 — 기원전 195년 준왕의 위만 임명",
+      "canonical_url": "https://db.history.go.kr/id/tcko_-0195_99_99_0010",
+      "citation_text": "Places appointment of Wiman as scholar and western frontier guardian in 195 BCE."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "국사편찬위원회 고대사연표 — 기원전 194년 위만의 정권 탈취",
+      "canonical_url": "https://db.history.go.kr/diachronic/level.do?levelId=tcko_-0194_99_99_0010",
+      "citation_text": "Places Wiman's overthrow of Jun and Jun's southern flight in 194 BCE."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-26",
+      "document_title": "준왕",
+      "url": "https://namu.wiki/w/%EC%A4%80%EC%99%95"
+    }
+  }
+}

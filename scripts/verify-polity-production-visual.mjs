@@ -75,11 +75,35 @@ const readState=`(()=>{
   const rect=card?.getBoundingClientRect();
   const style=card?getComputedStyle(card):null;
   const sstyle=summary?getComputedStyle(summary):null;
+  // Editorial catalogue entries intentionally have transparent cards. Resolve
+  // the base paint through their real ancestor stack, including alpha blends.
+  // Unknown color formats or a non-opaque stack fail closed.
+  const backgroundStack=[];
+  const basePaint=(node)=>{
+    let alpha=0, rgb=[0,0,0];
+    for(let e=node;e;e=e.parentElement){
+      const color=getComputedStyle(e).backgroundColor;
+      backgroundStack.push({tag:e.tagName,color});
+      if(!color.startsWith("rgb"))return null;
+      const a=color.match(/[0-9.]+/g)?.map(Number)||[];
+      if((a.length!==3&&a.length!==4)||a.some(v=>!Number.isFinite(v)))return null;
+      const opacity=a.length===4?a[3]:1;
+      if(opacity<0||opacity>1||a.slice(0,3).some(v=>v<0||v>255))return null;
+      const weight=(1-alpha)*opacity;
+      rgb=rgb.map((v,i)=>v+a[i]*weight);
+      alpha+=weight;
+      if(alpha>=.9999)return "rgb("+rgb.map(v=>Math.round(v/alpha)).join(", ")+")";
+    }
+    return null;
+  };
+  const effectiveSurface=basePaint(summary||card);
   return {
     width:innerWidth, document_width:document.documentElement.scrollWidth,
     cards:list.length, card_open:Boolean(card?.open),
     card_rect:rect?{left:rect.left,right:rect.right,width:rect.width}:null,
-    surface_color:style?.backgroundColor||null,
+    surface_color:effectiveSurface,
+    card_background_color:style?.backgroundColor||null,
+    background_stack:backgroundStack,
     summary_color:sstyle?.color||null,
     border_radius:style?.borderRadius||null,
     title_visible:Boolean(card?.querySelector('.polity-browser-title strong')),
@@ -108,6 +132,7 @@ async function main(){
     await sleep(180);
     const desktopOpen=await evaluate(client,readState);
     assert(desktopOpen.card_open,"Polity open disclosure failed",desktopOpen);
+    assert(deepGraphite(desktopOpen.surface_color),"Open polity escaped graphite base surface",desktopOpen);
     await screenshot(client,"polity-desktop-open.png");
     await openPolity(client,MOBILE);
     const mobile=await evaluate(client,readState);
@@ -120,6 +145,7 @@ async function main(){
     await sleep(180);
     const mobileOpen=await evaluate(client,readState);
     assert(mobileOpen.card_open,"Polity mobile disclosure cannot open",mobileOpen);
+    assert(deepGraphite(mobileOpen.surface_color),"Open mobile polity lost graphite base surface",mobileOpen);
     assert(mobileOpen.card_rect?.width<=MOBILE.width+1,"Polity mobile card exceeds screen",mobileOpen);
     await screenshot(client,"polity-mobile-open.png");
     report.desktop=desktop;report.desktop_open=desktopOpen;report.mobile=mobile;report.mobile_open=mobileOpen;

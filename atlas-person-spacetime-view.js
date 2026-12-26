@@ -35,7 +35,7 @@
     ["./atlas-person-spacetime-person-tracks.js?v=20260902-inspector-evidence", "ATLAS_PERSON_SPACETIME_PERSON_TRACKS"],
     ["./atlas-person-spacetime-political-placement.js?v=20260918-opposition-context", "ATLAS_PERSON_SPACETIME_POLITICAL_PLACEMENT"],
     ["./atlas-person-spacetime-lod.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_LOD"],
-    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1&coherence=20261226-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
+    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1&homecenter=20261226-v1&joint=20261226-v1&coherence=20261226-v2", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
   ]);
   const RUNTIME_OPTIONAL_ASSETS = Object.freeze({
     inspector: Object.freeze(["./atlas-person-spacetime-inspector.js?v=20260903-c8", "ATLAS_PERSON_SPACETIME_INSPECTOR"]),
@@ -66,6 +66,7 @@
   let timelineCache = null;
   let searchTextCache = new Map();
   let query = "";
+  let collapsedSearchQuery = null;
   let selectedPersonId = null;
   let externalFocusPersonId = null; // direct Person link stays visible while prior search remains intact
   let explorationOrigin = null; // transient evidence-backed Activity exploration scene
@@ -638,7 +639,7 @@
   function horizontalPointerRatio(scroll, viewportX) {
     const geometry = horizontalCameraGeometry(scroll);
     if (!geometry) return null;
-    const raw = Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
+    const raw = viewportX != null && Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
     const safe = Math.min(geometry.viewport_width, Math.max(geometry.axis_width, raw));
     const localX = Math.max(0, safe - geometry.axis_width);
     return Math.min(1, Math.max(0, (scroll.scrollLeft + localX) / geometry.world_width));
@@ -647,7 +648,7 @@
   function scrollLeftForHorizontalPointerRatio(scroll, ratio, viewportX) {
     const geometry = horizontalCameraGeometry(scroll);
     if (!geometry || ratio == null) return null;
-    const raw = Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
+    const raw = viewportX != null && Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
     const safe = Math.min(geometry.viewport_width, Math.max(geometry.axis_width, raw));
     const localX = Math.max(0, safe - geometry.axis_width);
     const usableWidth = Math.max(1, geometry.viewport_width - geometry.axis_width);
@@ -713,11 +714,13 @@
     externalFocusPersonId = nextPersonId; // explicit choice stays visible with existing search
     if (selectedPersonId) window.dispatchEvent(new CustomEvent("atlas-spacetime-person-selected", { detail: { personId:selectedPersonId } }));
     pendingFocusPersonId = options.focus === false ? null : selectedPersonId;
+    if (options.fromSearch && selectedPersonId) collapsedSearchQuery = query;
     if (selectedPersonId && options.detail) {
       cameraZoom = Math.max(cameraZoom, FOCUS_DETAIL_ZOOM);
       pendingCameraAnchor = null;
     }
     renderInto(mount);
+    if (options.fromSearch && selectedPersonId) mount.querySelector(".spacetime-scroll")?.focus({preventScroll:true});
     return true;
   }
 
@@ -1134,7 +1137,7 @@
     return Object.freeze(result);
   }
 
-  function packTrackLabels(projectedTracks, timelineHeight, contentWidth, forceAll, viewportRect = null, previousLabels = new Map()) {
+  function packTrackLabels(projectedTracks, timelineHeight, contentWidth, forceAll, viewportRect = null, reservedRects = []) {
     const { labelEngine } = runtime();
     const worldWidth = Number(contentWidth);
     const viewportLeft = viewportRect ? Math.max(0, Number(viewportRect.visible_left) || 0) : 0;
@@ -1177,17 +1180,27 @@
       const zoneLeft = viewportRect ? Math.max(0, Math.min(packingWidth, zoneLeftWorld - viewportLeft)) : zoneLeftWorld;
       const zoneRight = viewportRect ? Math.max(zoneLeft, Math.min(packingWidth, zoneRightWorld - viewportLeft)) : zoneRightWorld;
 
+      // The preferred inscription zone excludes the rail corridor; it is
+      // not the geographic home band. Keep both contracts independent.
+      const rawHomeLeft = Number(item?.presentation_band_left);
+      const rawHomeRight = Number(item?.presentation_band_right);
+      const hasHomeBand = Number.isFinite(rawHomeLeft) && Number.isFinite(rawHomeRight) && rawHomeRight > rawHomeLeft;
+      const homeLeftWorld = hasHomeBand ? Math.max(0, Math.min(worldWidth, rawHomeLeft)) : zoneLeftWorld;
+      const homeRightWorld = hasHomeBand ? Math.max(homeLeftWorld, Math.min(worldWidth, rawHomeRight)) : zoneRightWorld;
+
       labels.push({
         person_id:item.track.person_id,
         track_id:item.track.track_id,
         text:item.track.display_name,
         anchor_x:anchorX,
         anchor_y:anchorY,
-        previous_left:previousLabels.has(item.track.person_id) ? previousLabels.get(item.track.person_id)-viewportLeft : null,
+        previous_left:viewportRect?.previousLabels?.has(item.track.person_id) ? viewportRect.previousLabels.get(item.track.person_id)-viewportLeft : null,
         min_left:zoneLeft,
         max_right:zoneRight,
-        home_left_world:zoneLeftWorld,
-        home_right_world:zoneRightWorld,
+        home_left_world:homeLeftWorld,
+        home_right_world:homeRightWorld,
+        home_min_left:Math.max(0, Math.min(packingWidth, homeLeftWorld - viewportLeft)),
+        home_max_right:Math.max(0, Math.min(packingWidth, homeRightWorld - viewportLeft)),
         region_code:bandCode,
         forced:forceAll || selectedPersonId === item.track.person_id
       });
@@ -1206,6 +1219,8 @@
         labelWidthSafety:6,
         maxHorizontalShift:packingWidth,
         borrowHorizontalSpace:true,
+        keepBorrowedCenterInHome:true,
+        reservedRects:reservedRects.map(r=>({left:r.left-viewportLeft,right:r.right-viewportLeft,top:r.top-viewportTop,bottom:r.bottom-viewportTop})),
         preserveFullTextWidth:true,
         gap:labelEngine.DEFAULT_HORIZONTAL_GAP
       }
@@ -1265,10 +1280,10 @@
     return `<div class="spacetime-unresolved-list">${visible.map((entry) => `<div class="spacetime-unresolved-row"><strong>${escapeHtml(personLabel(entry.person))}</strong><span>${escapeHtml(polityLabel(entry.activity))}</span><span>${escapeHtml(periodLabel(entry.activity))}</span><small>${escapeHtml(reasonLabel(entry.reason))}</small></div>`).join("")}${rows.length > max ? `<p class="spacetime-more">외 ${rows.length - max}건</p>` : ""}</div>`;
   }
 
-  function renderSearchResults(items, needle) {
+  function renderSearchResults(items, needle, collapsed = false) {
     if (!needle) return "";
     const visible = items.slice(0, 8);
-    return `<section class="spacetime-search-results card" aria-label="검색 결과"><div class="spacetime-search-results-head"><strong>검색 결과</strong><span>${items.length}명${items.length > visible.length ? ` · 상위 ${visible.length}명 표시` : ""}</span></div>${visible.length ? `<div class="spacetime-search-result-list">${visible.map((item) => `<button id="spacetimeSearchResult-${escapeHtml(item.person_id)}" type="button" data-spacetime-search-result="${escapeHtml(item.person_id)}"><strong>${escapeHtml(item.display_name)}</strong><span>${escapeHtml(polityLabel(item.representative?.activity))}</span><small>${escapeHtml(periodLabel(item.representative?.activity))}</small></button>`).join("")}</div>` : '<p class="spacetime-empty-inline">일치하는 위치 확정 인물이 없습니다.</p>'}</section>`;
+    return `<details id="spacetimeSearchResults" class="spacetime-search-results card" aria-label="검색 결과"${collapsed ? "" : " open"}><summary class="spacetime-search-results-head"><strong>검색 결과 · 필터 적용 중</strong><span>${items.length}명${items.length > visible.length ? ` · 상위 ${visible.length}명 표시` : ""}</span></summary>${visible.length ? `<div class="spacetime-search-result-list">${visible.map((item) => `<button id="spacetimeSearchResult-${escapeHtml(item.person_id)}" type="button" data-spacetime-search-result="${escapeHtml(item.person_id)}"><strong>${escapeHtml(item.display_name)}</strong><span>${escapeHtml(polityLabel(item.representative?.activity))}</span><small>${escapeHtml(periodLabel(item.representative?.activity))}</small></button>`).join("")}</div>` : '<p class="spacetime-empty-inline">일치하는 위치 확정 인물이 없습니다.</p>'}</details>`;
   }
 
   function ordinalLabel(ordinal) {
@@ -1438,7 +1453,7 @@
     if (low > high || width > right-left) return null;
     const previous = item.previousRect;
     const previousY = previous ? (previous.top+previous.bottom)/2 : null;
-    if (targetY == null && previous && previous.right-previous.left === width && previous.left>=left && previous.right<=right && previousY>=low && previousY<=high && (previous.left>=p.railX+4 || previous.right<=p.railX-4) && !occupied.some(r=>labelEngine.rectanglesOverlap(previous,r,3))) return previous;
+    if (targetY == null && previous && previous.right-previous.left === width && previous.bottom-previous.top === half*2 && previous.left>=left && previous.right<=right && previousY>=low && previousY<=high && (previous.left>=p.railX+4 || previous.right<=p.railX-4) && !occupied.some(r=>labelEngine.rectanglesOverlap(previous,r,3))) return previous;
     const mid = targetY ?? (previousY != null && previousY>=low && previousY<=high ? previousY : (p.visibleTop+p.visibleBottom)/2);
     const clamp = y => Math.max(low,Math.min(high,y));
     // Search exact available gaps, not only a midpoint on one fixed side.
@@ -1538,20 +1553,19 @@
     return accepted;
   }
 
-  function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null, labelPack = { placed: [] }, viewportRect = null, previousCaptions = new Map()) {
+  function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null, labelPack = { placed: [] }, viewportRect = null) {
     const { uncertainty, presentationLayout, labelEngine } = runtime();
-    // Person names own the primary reading layer. Political captions can use
-    // only its remaining visible space; all underlying Activity rails survive.
+    // Political context is eligible at every zoom. The separate Activity
+    // LOD still controls uncertainty decoration, not polity identity.
     const visibleSegments = visiblePolitySegments(tracks, projection, contentWidth, presentation, viewportRect, presentationLayout);
     const candidates = visibleSegments.flatMap(({track, segment, key, visibleTop, visibleBottom}) => {
       const personSelected = selectedPersonId === track.person_id;
-      const segmentOpacity = personSelected ? 1 : opacity;
-      if (segmentOpacity <= 0.01) return [];
+      const segmentOpacity = 1;
       const y = (visibleTop + visibleBottom) / 2;
       const geometry = presentationLayout.geometryForSegment(presentation, segment);
       const labelText = polityLabel(segment.activity);
       const naturalWidth = labelEngine.naturalWidth(
-        { text:labelText }, { minLabelWidth:28, charWidth:7.2, cjkCharWidth:10, labelChromeWidth:12, labelWidthSafety:4 }
+        { text:labelText }, { minLabelWidth:28, charWidth:8.5, cjkCharWidth:12, labelChromeWidth:12, labelWidthSafety:6 }
       );
       // Use the full home band on either side of the true rail. Text must
       // fit fully; no fabricated polity identity or arbitrary geography.
@@ -1560,14 +1574,14 @@
       const rect = { left, right:left + naturalWidth, top:y - 10, bottom:y + 10 };
       const bandCode = text(geometry.band_code) || text(segment.subregion_code) || text(segment.macroregion_code);
       const placement = {bandLeft:geometry.band_left,bandRight:geometry.band_right,railX:geometry.rail_x,preferredSide:geometry.label_side,visibleTop,visibleBottom};
-      const previous = previousCaptions.get(key);
+      const previous = viewportRect?.previousCaptions?.get(key);
       const previousRect = previous?.personId===track.person_id && previous?.activityId===segment.activity_id && previous.placement?.railX===geometry.rail_x ? previous.rect : null;
       const meanwhileActive = meanwhileOrdinal != null && segment.start_ordinal <= meanwhileOrdinal && meanwhileOrdinal <= segment.end_ordinal;
       const render = (r) => `<i class="spacetime-polity-connector" aria-hidden="true" style="left:${Math.min(geometry.rail_x,r.left>geometry.rail_x?r.left:r.right)}px;top:${(r.top+r.bottom)/2}px;width:${Math.abs(geometry.rail_x-(r.left>geometry.rail_x?r.left:r.right))}px"></i><button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" data-spacetime-polity-key="${escapeHtml(key)}" data-spacetime-polity-borrowed="${r.left<geometry.band_left || r.right>geometry.band_right ? "true" : "false"}" style="left:${r.left}px;top:${(r.top+r.bottom)/2}px;width:${r.right-r.left}px;opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
       return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, placement, previousRect, render }];
     });
     const captions = selectActivityCaptions(candidates, labelPack.placed.map((label) => label.rect), viewportRect, labelEngine);
-    return { captions, html:captions.map((item) => item.render(item.rect)).join(""), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
+    return { captions, html:captions.map((item) => item.render(item.rect)).join(""), rects:captions.map(item=>item.rect), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
   }
 
   function renderLabels(projectedTracks, labelPack, lodWeights, needle, meanwhilePersonIds = new Set()) {
@@ -1874,20 +1888,20 @@
 
     const refresh = () => {
       frame = 0;
-      const cullRect = performance.viewportWorldRect(
+      const cullRect = {...performance.viewportWorldRect(
         { left: scroll.scrollLeft, top: scroll.scrollTop },
         { width: scroll.clientWidth, height: scroll.clientHeight },
         world,
         cameraInsets(scroll)
-      );
+      ),previousLabels,previousCaptions};
       const centerX = cullRect.visible_left+cullRect.visible_width/2;
       const centerY = cullRect.visible_top+cullRect.visible_height/2;
       const containsX = band => centerX>=band.left && centerX<band.left+band.width;
-      const macro = state.spaceHeader?.macroregions.find(containsX);
-      const sub = state.spaceHeader?.subregions.find(containsX);
+      const macro = state.spaceHeader?.macroregions?.find(containsX);
+      const sub = state.spaceHeader?.subregions?.find(containsX);
       const era = state.eras?.find(row=>centerY>=row.top && centerY<row.top+row.height);
-      const first = state.projection.historicalYearForScreenY(cullRect.visible_top);
-      const last = state.projection.historicalYearForScreenY(cullRect.visible_top+cullRect.visible_height);
+      const first = state.projection?.historicalYearForScreenY?.(cullRect.visible_top);
+      const last = state.projection?.historicalYearForScreenY?.(cullRect.visible_top+cullRect.visible_height);
       const context = [macro?.label,sub?.label,era?.label,first==null||last==null?"":model.yearLabel(first)+"–"+model.yearLabel(last)].filter(Boolean).join(" · ");
       const location = mount.querySelector("#spacetimeViewportContext");
       if (location && location.textContent!==context) { location.textContent=context; location.title=context; }
@@ -1914,26 +1928,41 @@
         const canvasFocus = snapshot?.canvasKind ? snapshot : null;
         const emptyHint = mount.querySelector("#spacetimeViewportEmptyHint");
         if (emptyHint) emptyHint.hidden = Boolean(state.needle) || personItems.length > 0;
-        const labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect, previousLabels);
+        let labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect);
+        let political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect);
+        // Allocate both annotation layers on the same historical canvas.
+        // At every scale preserve already visible Person identities. Political
+        // captions may use remaining space; the existing polity disclosure
+        // preserves every unplaced political identity.
+        if (!state.needle && political.rows.some(row=>!row.shown)) {
+          const protectedNames = labelPack.placed.filter(label=>label.person_id===selectedPersonId);
+          const alternatePolitical = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, {placed:protectedNames}, cullRect);
+          if (alternatePolitical.rects.length > political.rects.length) {
+            const alternateNames = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, false, cullRect, alternatePolitical.rects);
+            const alternateIds = new Set(alternateNames.placed.map(label=>label.person_id));
+            const keepsSelected = protectedNames.every(label=>alternateIds.has(label.person_id));
+            const keepsAllNames = labelPack.placed.every(label=>alternateIds.has(label.person_id));
+            if (keepsSelected && keepsAllNames) {
+              labelPack = alternateNames;
+              political = alternatePolitical;
+            }
+          }
+        }
         previousLabels = new Map(labelPack.placed.map(label=>[label.person_id,label.rect.left]));
+        previousCaptions = new Map((political.captions||[]).map(item=>[item.polityKey,item]));
         const overflowNames = renderOverflowNameList(personItems, labelPack.deferred);
         const railLayer = mount.querySelector("#spacetimeRailLayer");
         const uncertaintyLayer = mount.querySelector("#spacetimeUncertaintyLayer");
         const labelLayer = mount.querySelector("#spacetimeLabelLayer");
         const activityLayer = mount.querySelector("#spacetimeActivityLayer");
-        // Geometry is immutable within this render. Small pans need not recreate rails.
-        const segmentSignature = JSON.stringify([segmentIds,selectedPersonId,selectedActivityId,state.meanwhileOrdinal]);
-        if (segmentSignature!==lastSegmentSignature) {
+        const segmentSignature=JSON.stringify([segmentIds,selectedPersonId,selectedActivityId,state.meanwhileOrdinal]);
+        if(segmentSignature!==lastSegmentSignature) {
           if (railLayer) railLayer.innerHTML = renderRails(segmentTracks, state.projection, state.contentWidth, state.lodWeights.rails, state.presentation, state.meanwhileOrdinal);
           if (uncertaintyLayer) uncertaintyLayer.innerHTML = renderSpatialUncertainty(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities);
           lastSegmentSignature=segmentSignature;
         }
-        const updateMarkup = (node,markup) => {
-          if (node && node.__spacetimeMarkup!==markup) { node.innerHTML=markup; node.__spacetimeMarkup=markup; }
-        };
+        const updateMarkup=(node,markup)=>{if(node && node.__spacetimeMarkup!==markup){node.innerHTML=markup;node.__spacetimeMarkup=markup;}};
         updateMarkup(labelLayer,renderLabels(personItems, labelPack, state.lodWeights, state.needle, state.meanwhilePersonIds));
-        const political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect, previousCaptions);
-        previousCaptions = new Map(political.captions.map(item=>[item.polityKey,item]));
         updateMarkup(activityLayer,political.html);
         const polityPanel = mount.querySelector("#spacetimeViewportPolities");
         const polityList = mount.querySelector("#spacetimeViewportPolityList");
@@ -2395,7 +2424,7 @@
       </div>
       <div id="spacetimeViewportContext" class="spacetime-viewport-context" aria-label="현재 시공간표 중심 권역 및 보이는 연도 범위"></div>
     </section>
-    ${renderSearchResults(searchItems, needle)}
+    ${renderSearchResults(searchItems, needle, collapsedSearchQuery === query)}
     <div class="spacetime-workspace">
     <section class="spacetime-frame card${responsive.mobile ? " is-mobile-presentation" : ""}" data-spacetime-visual="chronology-v6" data-spacetime-presentation="${responsive.mobile ? "mobile" : "desktop"}" data-spacetime-space-stage="${escapeHtml(spaceHeader.stage)}" data-spacetime-zoom="${Math.round(cameraZoom * 100)}" data-spacetime-overview="${cameraZoom <= CAMERA_DEFAULT_ZOOM ? "true" : "false"}" style="--spacetime-axis-width:${responsive.axisWidth}px;--spacetime-header-height:${responsive.headerHeight}px;--spacetime-era-axis-width:${responsive.eraAxisWidth}px;--spacetime-year-axis-width:${responsive.axisWidth - responsive.eraAxisWidth}px"><div class="spacetime-scroll" tabindex="0" aria-label="역사 시간과 검토된 정치체 권역에 따른 인물 활동 궤적 및 등록 인물 밀도 분포">
       <div class="spacetime-sticky-corner"><span>시대</span><span>연도<small>${escapeHtml(timeAxis.stage_label)}</small></span></div>
@@ -2430,7 +2459,8 @@
         </div>
       </div>
       <details id="spacetimeViewportPolities" class="spacetime-viewport-polities"${polityDisclosureWasOpen ? " open" : ""} hidden>
-        <summary>표 안에 배치하지 못한 정치체 <b id="spacetimeViewportPolityUnlabelled">0</b>개 <small>· 전체 <b id="spacetimeViewportPolityCount">0</b>개 중</small></summary>
+        <summary>표 안에 이름을 표시하지 못한 정치체 <b id="spacetimeViewportPolityUnlabelled">0</b>개 <small>· 전체 <b id="spacetimeViewportPolityCount">0</b>개 중</small></summary>
+        <p>현재 화면의 공간이 부족한 정치체입니다. 관련 활동선과 역사적 위치는 그대로 유지됩니다.</p>
         <ul id="spacetimeViewportPolityList" aria-label="표 안 미배치 정치체"></ul>
       </details>
     </section>
@@ -2557,10 +2587,15 @@
       if (nearest?.person_id) selectPerson(mount, nearest.person_id, { focus: true });
     });
 
+    const searchResults = mount.querySelector("#spacetimeSearchResults");
+    searchResults?.addEventListener("toggle", () => {
+      if (mount.contains(searchResults)) collapsedSearchQuery = searchResults.open ? null : query;
+    });
     const searchInput = mount.querySelector("#spacetimeSearch");
     searchInput?.addEventListener("input", (event) => {
       externalFocusPersonId = null;
       query = event.target.value || "";
+      collapsedSearchQuery = null;
       if (event.isComposing) return;
       invalidateMeanwhileInteraction();
       renderInto(mount);
@@ -2572,10 +2607,11 @@
         const first = searchItems[0];
         if (!first) return;
         event.preventDefault();
-        selectPerson(mount, first.person_id, { focus: true });
+        selectPerson(mount, first.person_id, { focus: true, fromSearch: true });
       } else if (event.key === "Escape" && query) {
         event.preventDefault();
         query = "";
+        collapsedSearchQuery = null;
         invalidateMeanwhileInteraction();
         renderInto(mount);
         requestAnimationFrame(() => mount.querySelector("#spacetimeSearch")?.focus());
@@ -2668,7 +2704,7 @@
     mount.querySelector("#spacetimeCameraZoomOut")?.addEventListener("click", () => requestCameraZoom(mount, cameraZoom / CAMERA_ZOOM_STEP));
     mount.querySelector("#spacetimeCameraZoomIn")?.addEventListener("click", () => requestCameraZoom(mount, cameraZoom * CAMERA_ZOOM_STEP));
     mount.querySelector("#spacetimeCameraZoomReset")?.addEventListener("click", () => requestCameraZoom(mount, CAMERA_DEFAULT_ZOOM));
-    mount.querySelectorAll("[data-spacetime-search-result]").forEach((button) => button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeSearchResult, { focus: true })));
+    mount.querySelectorAll("[data-spacetime-search-result]").forEach((button) => button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeSearchResult, { focus: true, fromSearch: true })));
     mount.querySelectorAll("[data-spacetime-inspector-activity]").forEach((button) => button.addEventListener("click", () => void beginActivityExploration(mount, selectedPersonId, button.dataset.spacetimeInspectorActivity, { focus: false })));
     mount.querySelector("#spacetimePrevPerson")?.addEventListener("click", () => {
       const personId = exploration.adjacentPersonId(navigationItems, selectedPersonId, -1);
