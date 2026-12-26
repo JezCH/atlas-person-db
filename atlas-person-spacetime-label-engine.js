@@ -257,6 +257,27 @@
       }
       if (accepted) { placed.push(accepted); occupied.push(accepted); } else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
     }
+    // Only after trying every home-centred label, use remaining shared canvas
+    // capacity for deferred names. Preserve all accepted labels and historical
+    // Y, reserved rectangles, complete text, and real rail origin.
+    if (options.recoverDeferredWithConnectedBorrow === true && options.keepBorrowedCenterInHome === true) {
+      const remaining = [];
+      for (const label of deferred) {
+        if (label.reason !== "collision_capacity") { remaining.push(label); continue; }
+        const left = freeLeftPosition(label, occupied, viewport.width, gap, {
+          ...options, keepBorrowedCenterInHome:false, borrowHorizontalSpace:true
+        });
+        if (left == null) { remaining.push(label); continue; }
+        const rect = rectFor(label,left);
+        const connector = connectorFor(label,rect,{...options,connectorThreshold:0});
+        // A cross-band inscription without a real connector is not a valid
+        // recovery. Keep it accessible in the existing overflow instead.
+        if (!connector) { remaining.push(label); continue; }
+        const accepted=Object.freeze({...label,label_x:left,label_y:label.anchor_y,rect,horizontal_shift:left+label.width/2-label.anchor_x,connector,recovered_with_connected_borrow:true});
+        placed.push(accepted); occupied.push(accepted);
+      }
+      deferred.length=0; deferred.push(...remaining);
+    }
     return Object.freeze({ placed: Object.freeze(placed), deferred: Object.freeze(deferred), viewport });
   }
   return Object.freeze({ DEFAULT_LABEL_HEIGHT, DEFAULT_MIN_LABEL_WIDTH, DEFAULT_MAX_LABEL_WIDTH, DEFAULT_CHAR_WIDTH, DEFAULT_CJK_CHAR_WIDTH, DEFAULT_LABEL_CHROME_WIDTH, DEFAULT_LABEL_WIDTH_SAFETY, DEFAULT_HORIZONTAL_GAP, DEFAULT_MAX_HORIZONTAL_SHIFT, isWideCodePoint, estimatedTextWidth, naturalWidth, estimateWidth, hasPresentationZone, preservesFullText, horizontalBorrowEnabled, normalizeLabel, rectFor, rectanglesOverlap, candidateLeftPositions, verticalRangeOverlaps, placementRanges, freeIntervals, freeLeftPosition, connectorFor, packLabels });

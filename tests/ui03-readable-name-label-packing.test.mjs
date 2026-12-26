@@ -316,11 +316,15 @@ test("Actual 98px mobile leaf retains full borrowed inscriptions in their true h
   assert.equal(selected.text,entries[0].track.display_name);
   for(const label of result.placed){
     const centre=(label.rect.left+label.rect.right)/2;
-    assert.ok(centre>=196-1e-6&&centre<=294+1e-6,"no name centred in neighbouring geography");
+    if (centre<196-1e-6||centre>294+1e-6) {
+      assert.equal(label.recovered_with_connected_borrow,true);
+      assert.ok(label.borrowed_from_home_band&&label.connector&&label.connector.x1===label.anchor_x,"only an explicitly connected recovery may use neighbouring space");
+    }
     assert.equal(label.label_y,label.anchor_y);
   }
   assert.deepEqual([...result.placed,...result.deferred].map(l=>l.person_id).sort(),["later","other","selected"]);
-  assert.equal(result.deferred.length,1,"the colliding name must be accessible via the existing overflow rather than displaced");
+  assert.ok(result.placed.length>=2,"primary home-centred names remain available");
+  for(let a=0;a<result.placed.length;a++)for(let b=a+1;b<result.placed.length;b++)assert.equal(engine.rectanglesOverlap(result.placed[a].rect,result.placed[b].rect,2),false);
 });
 
 test("Home band, not the narrow preferred inscription zone, defines geographic ownership", () => {
@@ -410,4 +414,13 @@ test("Search selection collapses results without dropping the active filter or h
  test("Default zoom anchors at actual viewport center, not null converted to zero",()=>{
   assert.match(view,/viewportX != null && Number.isFinite\(Number\(viewportX\)\)/);
   assert.match(view,/viewportY != null && Number.isFinite\(Number\(viewportY\)\)/);
+ });
+
+ test("Dense same-band names recover spare shared width without moving chronology or accepted names",()=>{
+  const make=(id,name,x)=>({...item(id,name,x,100),presentation_band_code:"japan",presentation_band_left:196,presentation_band_right:294,label_zone_left:210,label_zone_right:294});
+  const result=pack([make("selected","시부사와 에이이치",220),make("other","이토 히로부미",230),make("third","히로히토",245)],624,940,false,{visible_left:0,visible_top:0,visible_width:700,visible_height:624});
+  assert.equal(result.placed.length,3);assert.equal(result.deferred.length,0);
+  assert.ok(result.placed.some(x=>x.recovered_with_connected_borrow));
+  for(const x of result.placed){assert.equal(x.label_y,100);if(x.recovered_with_connected_borrow){assert.equal(x.connector.x1,x.anchor_x);assert.ok(x.borrowed_from_home_band);}}
+  for(let a=0;a<result.placed.length;a++)for(let b=a+1;b<result.placed.length;b++)assert.equal(engine.rectanglesOverlap(result.placed[a].rect,result.placed[b].rect,2),false);
  });
