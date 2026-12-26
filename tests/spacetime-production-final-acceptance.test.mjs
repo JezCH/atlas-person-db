@@ -529,7 +529,7 @@ test("actual virtualized canvas refresh preserves keyboard focus when a focused 
     visibleRailLabelItems:()=>[{person_id:"p1"}],
     packTrackLabels:()=>({placed:[],deferred:[]}),
     renderOverflowNameList:()=>({count:0,person_ids:[],html:""}),
-    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>"",renderActivityGlyphs:()=>({html:"",rows:[],rects:[]}),
+    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>scroll.scrollLeft>=10?"moved-label":"initial-label",renderActivityGlyphs:()=>({html:"",rows:[],rects:[]}),
     cameraInsets:()=>({}),
     requestAnimationFrame:(fn)=>{queuedFrame=fn;return 1;}
   });
@@ -552,6 +552,13 @@ test("actual virtualized canvas refresh preserves keyboard focus when a focused 
   queuedFrame();
   assert.equal(replacementCount,2,"changed viewport causes actual DOM label replacement");
   assert.deepEqual(focused,[{person:"p1",preventScroll:true}]);
+  const retained=nodes[0];
+  document.activeElement=retained;
+  scroll.scrollLeft=12;
+  scrollHandler();
+  queuedFrame();
+  assert.equal(replacementCount,2,"unchanged markup must not recreate focused label");
+  assert.equal(nodes[0],retained);
   const loader=read("atlas-main-authority-nav.js");
   const shell=read("index.html");
   assert.match(loader,/canvasfocus=20261121-a11y-v1&virtualfocus=20261121-uncertainty-v1/);

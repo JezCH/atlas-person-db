@@ -570,3 +570,9 @@
   position: absolute; height: 1px; transform: translateY(-50%); pointer-events: none;
   background: currentColor; opacity: .38; color: var(--atlas-text-secondary); z-index: 4;
 }
+
+/* Compact viewport context belongs to the same toolbar on all screens. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-context {
+  min-width:0; padding:3px 6px; color:var(--atlas-text-secondary); font-size:12px; line-height:1.35;
+  overflow-wrap:anywhere; border-top:1px solid var(--atlas-material-hairline-soft);
+}

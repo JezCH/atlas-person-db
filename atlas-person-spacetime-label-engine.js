@@ -203,6 +203,9 @@
       const preferredCenter = borrowed ? label.anchor_x : preferredLeft + label.width / 2;
       const intervals = freeIntervals(label, placed, range, gap);
       if (!intervals.length) continue;
+      // Retain previous geometry only when the full rectangle still fits a current free interval and geographic constraints.
+      const previous=label.previous_left;
+      if (previous!=null && Number.isFinite(previous) && intervals.some(i=>previous>=i.left-EPSILON && previous+label.width<=i.right+EPSILON)) return previous;
       let best = null;
       for (const interval of intervals) {
         const maxLeft = interval.right - label.width;
