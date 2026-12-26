@@ -219,6 +219,22 @@ try{
    const coverageProbe='(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),c=s.querySelector(".spacetime-canvas"),a=s.getBoundingClientRect(),left=a.left+c.offsetLeft,top=a.top+c.offsetTop,right=a.left+s.clientWidth,bottom=a.top+s.clientHeight,rails=[...c.querySelectorAll(".spacetime-track-rail")].filter(r=>{const q=r.getBoundingClientRect();return Math.min(q.right,right)-Math.max(q.left,left)>.5&&Math.min(q.bottom,bottom)-Math.max(q.top,top)>.5}),expected=[...new Set(rails.map(r=>r.dataset.spacetimePolityKey))].sort(),rows=[...m.querySelectorAll("[data-spacetime-index-polity]")].map(r=>r.dataset.spacetimeIndexPolity).sort(),captions=[...m.querySelectorAll(".spacetime-activity-glyph")].map(r=>r.dataset.spacetimePolityKey);return {expected,rows,captions,count:Number(m.querySelector("#spacetimeViewportPolityCount").textContent),missing:Number(m.querySelector("#spacetimeViewportPolityUnlabelled").textContent)}})()';
    const verifyCoverage=async()=>{const a=await ev(coverageProbe);assert.deepEqual([...new Set([...a.rows,...a.captions])].sort(),a.expected,"Every visible rail polity on chart or in its fallback "+width);assert.equal(a.count,a.expected.length);assert.equal(new Set(a.captions).size,a.captions.length,"No duplicate polity captions");assert.ok(a.captions.every(k=>!a.rows.includes(k)));assert.equal(a.missing,a.rows.length);};
    await verifyCoverage();
+   if(width===390){
+    const original=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll");return {height:s.clientHeight,zoom:m.querySelector(".spacetime-frame").dataset.spacetimeZoom,person:m.querySelector(".spacetime-track-rail.is-selected")?.dataset.spacetimePerson}})()');
+    await ev('document.querySelector("#spacetimeFocusMode").click()');
+    await wait('document.querySelector("#personSpacetimeMount").dataset.spacetimeFocus==="true"');
+    const focused=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll");return {height:s.clientHeight,zoom:m.querySelector(".spacetime-frame").dataset.spacetimeZoom,person:m.querySelector(".spacetime-track-rail.is-selected")?.dataset.spacetimePerson,count:m.querySelectorAll(".spacetime-scroll").length}})()');
+    assert.ok(focused.height>=original.height&&focused.zoom===original.zoom&&focused.person===original.person&&focused.count===1,"Focus mode preserves common chart and selection");
+    await ev('document.querySelector("#spacetimeFocusMode").click()');
+    await wait('document.querySelector("#personSpacetimeMount").dataset.spacetimeFocus==="false"');
+    const before=await ev('(()=>{const o=document.querySelector("#spacetimeCameraZoomValue");o.scrollIntoView({block:"center"});const r=o.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,zoom:Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)}})()');
+    await call('Input.dispatchMouseEvent',{type:'mousePressed',x:before.x,y:before.y,button:'left',buttons:1,clickCount:1});
+    await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:before.x,y:before.y+30,button:'left',buttons:1});
+    await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:before.x,y:before.y+30,button:'left',buttons:0,clickCount:1});
+    await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+before.zoom);
+    await ev('document.querySelector("#spacetimeCameraZoomReset").click()');
+    await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)===500');
+   }
    const context=await ev('document.querySelector("#spacetimeViewportContext").textContent');
    assert.ok(context.includes("·")&&context.includes("–"),"Viewport context includes historical interval");
    const captions=await ev(captionProbe);

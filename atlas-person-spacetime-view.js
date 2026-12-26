@@ -2049,6 +2049,98 @@
     refresh();
   }
 
+  function oneHandZoomTarget(startZoom, deltaY) {
+    return startZoom * Math.pow(2, deltaY / 120);
+  }
+
+  function bindOneHandZoom(mount) {
+    if (mount.__spacetimeOneHandBound) return;
+    mount.__spacetimeOneHandBound = true;
+    let drag = null;
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      if (!drag) return;
+      const scroll = mount.querySelector(".spacetime-scroll");
+      if (!scroll) return;
+      requestCameraZoom(mount,oneHandZoomTarget(drag.zoom,drag.y-drag.startY));
+    };
+    mount.addEventListener("pointerdown", event=>{
+      if (event.button!==0 || !event.target.closest?.("#spacetimeCameraZoomValue")) return;
+      if (drag) return;
+      drag={id:event.pointerId,zoom:cameraZoom,startY:event.clientY,y:event.clientY};
+      try { mount.setPointerCapture(event.pointerId); } catch { drag=null; return; }
+      event.preventDefault();
+    });
+    mount.addEventListener("pointermove", event=>{
+      if (!drag || event.pointerId!==drag.id) return;
+      drag.y=event.clientY;
+      if (Math.abs(drag.y-drag.startY)<6 && !drag.moved) return;
+      drag.moved=true;
+      event.preventDefault();
+      if (!frame) frame=requestAnimationFrame(apply);
+    },{passive:false});
+    const finish = (event, commit)=>{
+      if (!drag || event.pointerId!==drag.id) return;
+      if (frame) cancelAnimationFrame(frame);
+      frame=0;
+      if (commit && drag.moved) apply();
+      drag=null;
+      try { if (mount.hasPointerCapture(event.pointerId)) mount.releasePointerCapture(event.pointerId); } catch {}
+    };
+    mount.addEventListener("pointerup",event=>finish(event,true));
+    mount.addEventListener("pointercancel",event=>finish(event,false));
+    mount.addEventListener("lostpointercapture",event=>finish(event,false));
+  }
+
+  // Expand the SAME mounted chart. Native fullscreen is an enhancement;
+  // in-page focus mode remains usable when the browser denies it.
+  function bindSpacetimeFocusMode(mount) {
+    const sync = (enabled)=>{
+      const scroll=mount.querySelector(".spacetime-scroll");
+      if (!scroll || !mount.isConnected || mount.hidden) return;
+      updateCameraPosition(scroll,currentTimelineProjection);
+      rememberHorizontalCameraGeometry(scroll);
+      pendingViewportHorizontalRatio=horizontalCameraRatioFromStoredGeometry();
+      pendingViewportCameraOrdinal=cameraCenterOrdinal;
+      mount.dataset.spacetimeFocus=enabled?"true":"false";
+      renderInto(mount);
+      if (enabled) mount.querySelector(".spacetime-toolbar")?.scrollIntoView({block:"start",inline:"nearest",behavior:"auto"});
+    };
+    if (!mount.__spacetimeFocusBound) {
+      mount.__spacetimeFocusBound=true;
+      mount.addEventListener("fullscreenchange",()=>{
+        if (document.fullscreenElement===mount) sync(true);
+        else if (mount.dataset.spacetimeNativeFocus==="true") {
+          delete mount.dataset.spacetimeNativeFocus;
+          sync(false);
+        }
+      });
+      const leave = event=>{
+        if (event.detail?.domain==="spacetime") return;
+        window.removeEventListener("atlas-authority-domain-changed",leave);
+        if (document.fullscreenElement===mount) void document.exitFullscreen().catch(()=>{});
+        mount.dataset.spacetimeFocus="false";
+      };
+      window.addEventListener("atlas-authority-domain-changed",leave);
+      mount.addEventListener("keydown",event=>{
+        if (event.key==="Escape" && mount.dataset.spacetimeFocus==="true" && document.fullscreenElement!==mount) {
+          event.preventDefault();
+          sync(false);
+          mount.querySelector("#spacetimeFocusMode")?.focus({preventScroll:true});
+        }
+      });
+    }
+    mount.querySelector("#spacetimeFocusMode")?.addEventListener("click",()=>{
+      if (document.fullscreenElement===mount) { void document.exitFullscreen().catch(()=>sync(false)); return; }
+      if (mount.dataset.spacetimeFocus==="true") { sync(false); return; }
+      if (document.fullscreenEnabled && typeof mount.requestFullscreen==="function") {
+        mount.dataset.spacetimeNativeFocus="true";
+        mount.requestFullscreen().catch(()=>{ delete mount.dataset.spacetimeNativeFocus; sync(true); });
+      } else sync(true);
+    });
+  }
+
   function bindPinchCameraZoom(mount) {
     if (!mount || mount.__spacetimePinchZoomBound) return;
     mount.__spacetimePinchZoomBound = true;
@@ -2275,6 +2367,8 @@
 
   function bindCameraViewport(mount, projection, navigationItems) {
     bindPinchCameraZoom(mount);
+    bindOneHandZoom(mount);
+    bindSpacetimeFocusMode(mount);
     const scroll = mount.querySelector(".spacetime-scroll");
     if (!scroll) return;
     bindMouseCameraPan(scroll);
@@ -2414,7 +2508,7 @@
       <div class="spacetime-controls">
         <label class="spacetime-search-control"><span>검색</span><input id="spacetimeSearch" type="search" value="${escapeHtml(query)}" aria-label="인물·정치체·역할 검색" placeholder="인물·정치체·역할 검색" /></label>
         <select id="spacetimeRegionJump" aria-label="권역 이동"><option value="">권역 이동</option>${spaceHeader.macroregions.map((macro) => `<optgroup label="${escapeHtml(macro.label)}"><option value="${escapeHtml(macro.code)}">${escapeHtml(macro.label)} 전체</option>${spaceHeader.subregions.filter((sub) => sub.parent_code === macro.code).map((sub) => `<option value="${escapeHtml(sub.code)}">${escapeHtml(sub.label)}</option>`).join("")}</optgroup>`).join("")}</select>
-        <div class="spacetime-camera" role="group" aria-label="시공간 확대"><span>줌</span><button id="spacetimeCameraZoomOut" type="button" aria-label="시공간 축소">−</button><output id="spacetimeCameraZoomValue">${escapeHtml(cameraZoomLabel())}</output><button id="spacetimeCameraZoomIn" type="button" aria-label="시공간 확대">+</button><button id="spacetimeCameraZoomReset" type="button" aria-label="500% 기본 배율로 복귀">기본</button></div>
+        <div class="spacetime-camera" role="group" aria-label="시공간 확대"><span>줌</span><button id="spacetimeCameraZoomOut" type="button" aria-label="시공간 축소">−</button><output id="spacetimeCameraZoomValue" title="한 손 확대: 배율 숫자를 아래로 끌면 확대, 위로 끌면 축소">${escapeHtml(cameraZoomLabel())}</output><button id="spacetimeCameraZoomIn" type="button" aria-label="시공간 확대">+</button><button id="spacetimeCameraZoomReset" type="button" aria-label="500% 기본 배율로 복귀">기본</button></div>
         <form id="spacetimeMeanwhileYearForm" class="spacetime-year-jump" novalidate>
           <label for="spacetimeMeanwhileYearInput">연도</label>
           <input id="spacetimeMeanwhileYearInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="spacetimeMeanwhileYearHelp spacetimeMeanwhileYearError" placeholder="-500 / 1592" value="${escapeHtml(Number.isInteger(meanwhileSelectedOrdinal) ? model.ordinalToHistoricalYear(meanwhileSelectedOrdinal) : "")}" />
@@ -2423,7 +2517,7 @@
           <span id="spacetimeMeanwhileYearError" class="spacetime-year-jump-error" role="alert"></span>
         </form>
       </div>
-      <div id="spacetimeViewportContext" class="spacetime-viewport-context" aria-label="현재 시공간표 중심 권역 및 보이는 연도 범위"></div>
+      <div class="spacetime-context-controls"><div id="spacetimeViewportContext" class="spacetime-viewport-context" aria-label="현재 시공간표 중심 권역 및 보이는 연도 범위"></div><button id="spacetimeFocusMode" type="button" aria-pressed="${mount.dataset.spacetimeFocus==="true"}" aria-label="${mount.dataset.spacetimeFocus==="true"?"집중 탐색 종료":"표 집중 탐색"}">${mount.dataset.spacetimeFocus==="true"?"종료":"집중"}</button></div>
     </section>
     ${renderSearchResults(searchItems, needle, collapsedSearchQuery === query)}
     <div class="spacetime-workspace">

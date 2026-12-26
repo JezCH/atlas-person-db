@@ -424,3 +424,15 @@ test("Search selection collapses results without dropping the active filter or h
   for(const x of result.placed){assert.equal(x.label_y,100);if(x.recovered_with_connected_borrow){assert.equal(x.connector.x1,x.anchor_x);assert.ok(x.borrowed_from_home_band);}}
   for(let a=0;a<result.placed.length;a++)for(let b=a+1;b<result.placed.length;b++)assert.equal(engine.rectanglesOverlap(result.placed[a].rect,result.placed[b].rect,2),false);
  });
+
+ test("One-hand zoom has a reversible scale and uses existing camera",()=>{
+  const begin=view.indexOf("  function oneHandZoomTarget("),end=view.indexOf("  function bindOneHandZoom(",begin);
+  const zoom=new Function(view.slice(begin,end)+"\nreturn oneHandZoomTarget;")();
+  assert.equal(zoom(5,120),10);
+  assert.equal(zoom(10,-120),5);
+  assert.equal(zoom(5,0),5);
+  assert.match(view,/requestCameraZoom\(mount,oneHandZoomTarget/);
+  assert.match(view,/setPointerCapture\(event.pointerId\)/);
+  assert.match(view,/mount\.requestFullscreen\(\)\.catch/);
+  assert.match(mobile,/data-spacetime-focus="true"/);
+ });
