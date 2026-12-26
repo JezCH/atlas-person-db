@@ -222,6 +222,336 @@
         "reviewed_notes": "ATLAS uses 1655 as a conservative representative English intellectual-activity year. Hobbes had returned to England in 1651 and published De Corpore in 1655, one of the major works of his Elements of Philosophy project. In 1655 the monarchy was abolished and the contemporary polity was the Commonwealth under the Protectorate. The existing Commonwealth identity already represents Oliver Cromwell's 1653–1658 Lord Protector office over England, Scotland and Ireland. The corrected owner reflects that historical political context, not Hobbes's personal political allegiance or the entire chronology of his career. Retain the original milestone, London/England context and year precision.",
         "add_source_links": []
       }
+    },
+    {
+      "case_id": "pena-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+      "baseline_before": {
+        "person_id": "070c0e51-946a-4378-b83c-c100c99e4084",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1906,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1906,
+          "month": 11,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1909,
+          "month": 6,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+        "person_id": "070c0e51-946a-4378-b83c-c100c99e4084",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1906,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1906,
+          "month": 11,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1909,
+          "month": 6,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "vargas-president-1934-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1934,
+        "activity_end": 1945,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1945,
+          "month": 10,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1934,
+        "activity_end": 1945,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1945,
+          "month": 10,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "goulart-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+      "baseline_before": {
+        "person_id": "58a8e97e-c6d9-4eab-b5d1-5190cd045fb1",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1961,
+        "activity_end": 1964,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1961,
+          "month": 9,
+          "day": 8,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1964,
+          "month": 4,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+        "person_id": "58a8e97e-c6d9-4eab-b5d1-5190cd045fb1",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1961,
+        "activity_end": 1964,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1961,
+          "month": 9,
+          "day": 8,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1964,
+          "month": 4,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "vargas-provisional-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "4cf709a4-6644-447f-a1a6-b1326518308e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1930,
+        "activity_end": 1934,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1930,
+          "month": 11,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "4cf709a4-6644-447f-a1a6-b1326518308e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1930,
+        "activity_end": 1934,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1930,
+          "month": 11,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "vargas-president-1951-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1951,
+        "activity_end": 1954,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1951,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1954,
+          "month": 8,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1951,
+        "activity_end": 1954,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1951,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1954,
+          "month": 8,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
     }
   ],
   "stage2_assertions": [
@@ -299,10 +629,103 @@
         ],
         "chronology_claim_count": 0,
         "description_count": 0
+      },
+      {
+        "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+        "content_hash": "e831854f4511bf8ab9405c7fb0ef91e33487081c28ac7c8df804e60ab655be45",
+        "source_links": [
+          {
+            "source_id": "e91990eb-2d4a-4e05-afc0-9a5d9f6b741a",
+            "source_locator_key": "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/affonso-penna/nome-do-presidente"
+          }
+        ],
+        "review_sources": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+        "content_hash": "e89c1cef7af8ec3851c650c55c7d74f0e0404947347e8a6f41a9467a44d6e2db",
+        "source_links": [
+          {
+            "source_id": "155e452e-37c2-467d-9109-ea00d02ac399",
+            "source_locator_key": "https://www.gov.br/secretariageral/pt-br/centrais-de-conteudo/biblioteca-da-pr/galeria-dos-ex-presidentes/Vargas/biografia-completa"
+          },
+          {
+            "source_id": "b437a64e-c8e8-46cf-9c5f-a54e1ff31802",
+            "source_locator_key": "https://www2.camara.leg.br/a-camara/conheca/historia/Ex_presidentesCD_Republica/republica1.html"
+          }
+        ],
+        "review_sources": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao34.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao37.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+        "content_hash": "2afdc61b175baf7993063f4227596278ea78ad1234fb06ac36fec4b059a827b2",
+        "source_links": [
+          {
+            "source_id": "210cf5c9-f24a-4c39-858d-f3defb655916",
+            "source_locator_key": "https://www.gov.br/secretariageral/pt-br/centrais-de-conteudo/biblioteca-da-pr/galeria-dos-ex-presidentes/goulart"
+          },
+          {
+            "source_id": "2c979032-b8a4-437c-b54d-7da810ca7066",
+            "source_locator_key": "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/joao-goulart/nome-do-presidente"
+          }
+        ],
+        "review_sources": [
+          "https://planalto.gov.br/ccivil_03/constituicao/constituicao46.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+        "content_hash": "b558e9bbd0615d769cbf1c191c3ffc8d7a894a66be62576996224e6860a724d3",
+        "source_links": [
+          {
+            "source_id": "0c46a9fd-bb62-4471-9097-dec28ca4cfe3",
+            "source_locator_key": "https://www2.camara.leg.br/a-camara/conheca/historia/a2republica.html"
+          },
+          {
+            "source_id": "7af312fd-c780-4b6d-aca2-d1d6b1b949e3",
+            "source_locator_key": "https://www.gov.br/secretariageral/pt-br/centrais-de-conteudo/biblioteca-da-pr/galeria-dos-ex-presidentes/Vargas/biografia-completa"
+          }
+        ],
+        "review_sources": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao34.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+        "content_hash": "adf07190ad7f85bd3c9f5f141f0d224819dd16385250dedc301d2931e3d26ff8",
+        "source_links": [
+          {
+            "source_id": "af4ce4c4-b1fd-455d-8206-c50129779984",
+            "source_locator_key": "https://cpdoc.fgv.br/pesquisa-conhecimento/getulio-vargas-1954"
+          },
+          {
+            "source_id": "d1c02b65-5707-470f-b95b-b125fc9ed11d",
+            "source_locator_key": "https://www2.camara.leg.br/a-camara/conheca/historia/Ex_presidentesCD_Republica/republica4.html"
+          }
+        ],
+        "review_sources": [
+          "https://planalto.gov.br/ccivil_03/constituicao/constituicao46.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
       }
     ],
     "archived_semantic_tuple_collision_count": 0,
-    "scope": "Three existing Activity UUIDs and three original source links retained. One candidate NPS source and link to Sacagawea only; expected delta sources +1/activity_sources +1, other counts zero. No retirement, geometry, new polity or change of dates/roles/relations. Exact current source absence and live before-state required. No Production release by draft.",
+    "scope": "Eight original Activities, twelve existing source links, proposed one NPS source/+1 link only. Existing UUIDs and original periods and relation/role preserved. No new polity, no retirement, no geometry. Five Brazil rows require current target identity and exact live preflight. No Production release by draft.",
     "counterexamples": [
       {
         "owner": "efd4c9de-ff9f-4cb2-9d71-a7240100be59",
@@ -340,6 +763,18 @@
       "archived_preferred_name": "Commonwealth of England",
       "supporting_existing_activity_id": "58934180-1837-5cdc-be91-de5cf183f60b",
       "decision": "1653–1658 existing Cromwell office explicitly covers Commonwealth of England, Scotland and Ireland. 1655 Hobbes belongs to that existing identity, not Kingdom of England. This owner correction does not merge 1649–1653 or decide whether a separate original national name was adopted in 1653; review name/scope separately."
+    },
+    "brazil_scope": {
+      "source_owner": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+      "source_canonical_key": "Empire of Brazil",
+      "target_owner": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+      "target_canonical_key": "United States of Brazil",
+      "prior_decision": "Reopen prior country-continuity merge only under the later actual historical national-name rule (#1895 comment 7471010692). Target existed live with zero archived Activities, not a new polity and not deletion authority. Verify current exact live identity, retirement status, source and designations before release; if missing or target identity scope changed, hold these five rows, not invent a replacement.",
+      "review": "1891 Article 1, 1934 Article 1, 1937 and 1946 constitutions explicitly name Estados Unidos do Brasil. The 1930 provisional government and the 1937 regime change are not changes of this national name. All five reviewed offices fall before 1967. Preserve exact notes, role, chronology and all nine original source pairs. No changes to Pedro I/II imperial offices. Exclude Pelé 1957–1971, Médici 1969–1974 and Itamar Franco 1992–1995 pending separate Federal Republic identity/name boundary. Chamber of Deputies dates official change to Law 5.389 of 22 February 1968 and Opinion H-733 of 14 September 1968; verify original legal text and effect before selecting exact split boundary.",
+      "refs": [
+        "https://www2.camara.leg.br/a-camara/conheca/historia/historia/a5republica.html",
+        "https://www2.camara.leg.br/legin/fed/consti/1960-1969/constituicao-1967-24-janeiro-1967-365194-publicacaooriginal-1-pl.html"
+      ]
     }
   }
 }
