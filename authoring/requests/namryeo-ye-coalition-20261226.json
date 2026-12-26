@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:namryeo-ye-coalition-128bce-20261226:v1",
+  "person": {
+    "canonical_name_en": "Namryeo",
+    "display_name_ko": "남려",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Ye coalition of Namryeo",
+    "display_name_ko": "남려의 예족 연합세력",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Ye coalition leader",
+    "role_display_name_ko": "예군(예족 연합세력 지도자)",
+    "start_year": -128,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": -128,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Namryeo (南閭), described as Ye lord (濊君/薉君), represented a coalition of Ye communities that broke with Ugeo and submitted to Han in 128 BCE. Hanshu and Hou Hanshu record the submission and establishment of Canghai Commandery. The recorded 280,000 people refer to the collective submission; not proof of Namryeo's personal rule over all of them. The polity label is a descriptive historically attested coalition, not a claimed sovereign state, all Ye/Yemaek, Dongye, Buyeo, or Canghai Commandery. His personal tenure beyond the event is unknown. 128 BCE is a representative event year, not a one-day tenure."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 — 남려",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0011883",
+      "citation_text": "Identifies Namryeo as Ye leader, with debated location and status; the 128 BCE submission was by a loose coalition of communities rather than a tightly unified kingdom."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "국사편찬위원회 — 위만조선 멸망 후 군현의 설치와 전개",
+      "canonical_url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080",
+      "citation_text": "Translates and contextualizes Hou Hanshu Dongyi Ye passage: Namryeo and others rebelled against Ugeo and submitted to Han in 128 BCE; Canghai Commandery established, abolished 126 BCE; Gojoseon fell in 108 BCE."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 — 창해군",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0055554",
+      "citation_text": "Dates collective submission and establishment to 128 BCE and abolition to 126 BCE."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "동북아역사재단 — 예맥계 소국 연맹체와 창해군",
+      "canonical_url": "https://contents.nahf.or.kr/item/level.do?levelId=gt.d_0001_0020_0010_0030",
+      "citation_text": "Identifies Namryeo as representative of local groups caught between Han and Gojoseon; locations broadly debated."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-26",
+      "document_title": "남려",
+      "url": "https://namu.wiki/w/%EB%82%A8%EB%A0%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "AKS Namryeo and NIKH source commentary identify an attested coalition of Ye communities, not a unified kingdom; conflicting geographic hypotheses include Liaodong, Yalu/Hun river and eastern coastal areas. No verified Place UUID or boundaries. No invented state capital or sovereign geometry. Existing Gojoseon is the opposing overlord, not a substitute for the particular community represented in the collective submission. Public Activity screen found no equivalent Ye coalition."
+  }
+}
