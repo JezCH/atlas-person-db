@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:huan-wen-eastern-jin-345-373-20261226:v1",
+  "person": {
+    "canonical_name_en": "Huan Wen",
+    "display_name_ko": "환온",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Eastern Jin Dynasty",
+    "display_name_ko": "동진",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "2ab00854-f6fa-458b-8482-e9d1379036ba"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Military commander and Grand Marshal",
+    "role_display_name_ko": "군사 지휘관·대사마",
+    "start_year": 345,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 373,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Huan Wen (桓溫, 312–373) was appointed General Pacifying the West and Jingzhou governor in 345 after Yu Yi's death. He conquered Cheng Han in 347, conducted northern expeditions in 354, 356 and 369, and briefly recovered Luoyang in 356. Later Grand Marshal and dominant court figure, he deposed Emperor Fei in 371 and installed Emperor Jianwen. The 345–373 interval denotes senior military leadership, not an assertion of Grand Marshal tenure throughout or sovereign reign. User explicitly chose military as representative domain; political actions preserved in notes."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "晉書 卷九十八 — 桓溫傳",
+      "canonical_url": "https://zh.wikisource.org/wiki/晉書/卷098",
+      "citation_text": "Primary dynastic biography records the succession to Yu Yi's regional military command, conquest of Shu, northern expeditions, senior appointments, imperial succession intervention, and death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Charles Holcombe — Eastern Jin, The Cambridge History of China, Volume 2 (2019), pp. 96–118",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/eastern-jin/26B36E30FF9DDF420EE4B53D3D3E1752",
+      "citation_text": "Chapter narrative places Huan Wen's appointment as General Pacifying the West in 345, conquest of Cheng Han in 347, northern campaigns and death in 373; contextualizes military power and court succession."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "동양고전종합DB — 자치통감강목, 환온의 군사 활동",
+      "canonical_url": "https://db.cyberseodang.or.kr/front/sabuList/BookMain.do?bnCode=jti_2b0214&titleId=C33",
+      "citation_text": "Korean annotated classical text confirms his appointment over regional military commands in Yonghe 1 (345) and later campaigns and tensions with Yin Hao."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-26",
+      "document_title": "환온",
+      "url": "https://namu.wiki/w/%ED%99%98%EC%98%A8"
+    }
+  }
+}
