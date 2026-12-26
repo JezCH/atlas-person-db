@@ -436,3 +436,20 @@ test("Search selection collapses results without dropping the active filter or h
   assert.match(view,/mount\.requestFullscreen\(\)\.catch/);
   assert.match(mobile,/data-spacetime-focus="true"/);
  });
+
+ test("Fragmented horizontal capacity recovers names without changing historical Y or losing accepted identities",()=>{
+  const opts={"labelHeight":22,"borrowHorizontalSpace":true,"preserveFullTextWidth":true,"keepBorrowedCenterInHome":true,"recoverDeferredWithConnectedBorrow":true,"gap":2};
+  const labs=[{"person_id":"a","text":"a","width":70,"anchor_x":100,"anchor_y":50,"min_left":80,"max_right":180,"home_min_left":80,"home_max_right":180},{"person_id":"b","text":"b","width":70,"anchor_x":130,"anchor_y":50,"min_left":90,"max_right":190,"home_min_left":90,"home_max_right":190},{"person_id":"c","text":"c","width":70,"anchor_x":160,"anchor_y":50,"min_left":100,"max_right":200,"home_min_left":100,"home_max_right":200}];
+  const before=engine.packLabels(labs,{width:220,height:100},opts);
+  const after=engine.packLabels(labs,{width:220,height:100},{...opts,recoverFragmentedNames:true});
+  assert.equal(before.placed.length,2); assert.equal(after.placed.length,3); assert.equal(after.deferred.length,0);
+  assert.ok(before.placed.every(a=>after.placed.some(b=>a.person_id===b.person_id)));
+  for(const label of after.placed){assert.equal(label.label_y,50);assert.equal(label.width,70);}
+  for(let i=0;i<after.placed.length;i++)for(let j=i+1;j<after.placed.length;j++)assert.equal(engine.rectanglesOverlap(after.placed[i].rect,after.placed[j].rect,2),false);
+  const selected=labs.map(l=>({...l,forced:l.person_id==="a"}));
+  const old=engine.packLabels(selected,{width:220,height:100},opts);
+  const fixed=engine.packLabels(selected,{width:220,height:100},{...opts,recoverFragmentedNames:true});
+  assert.deepEqual(fixed.placed.find(l=>l.person_id==="a").rect,old.placed.find(l=>l.person_id==="a").rect);
+  const impossible=engine.packLabels(labs,{width:140,height:100},{...opts,recoverFragmentedNames:true});
+  assert.ok(impossible.deferred.length>0);
+ });

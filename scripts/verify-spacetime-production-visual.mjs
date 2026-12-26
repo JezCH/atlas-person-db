@@ -478,6 +478,9 @@ async function collect500(client) {
     const extraVisibleLabelPersonIds=visibleLabelPersonIds.filter(id=>!visibleRailPersonIds.includes(id));
     return {
       viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
+      visibleRailGeometry:qa(".spacetime-track-rail").filter(el=>intersects(el.getBoundingClientRect(),dataViewport)).map(el=>({personId:el.dataset.spacetimePerson,activityId:el.dataset.spacetimeActivity,rect:rect(el),label:el.title||null})),
+      visibleNameGeometry:qa(".spacetime-track-label").map(el=>({personId:el.dataset.spacetimePerson,text:el.textContent,rect:rect(el)})),
+      dataViewport,
       zoom:(q("#spacetimeCameraZoomValue")?.textContent||"").trim(),
       spatialStage:qa(".spacetime-status-row span").map(x=>(x.textContent||"").trim()).find(x=>x.endsWith("공간축"))||null,
       placeOpacity:Number(style(placeLayer).opacity),
