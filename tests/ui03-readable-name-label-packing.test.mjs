@@ -366,3 +366,16 @@ test("Joint allocation protects selected names and never trades an existing deta
   assert.match(view,/alternatePolitical\.rects\.length > political\.rects\.length/);
   assert.match(view,/const protectedNames = labelPack\.placed\.filter/);
 });
+
+test("Search selection collapses results without dropping the active filter or historical camera", () => {
+  const start=view.indexOf("  function renderSearchResults("),end=view.indexOf("  function ordinalLabel(",start);
+  const render=new Function("escapeHtml","polityLabel","periodLabel",view.slice(start,end)+"\nreturn renderSearchResults;")(String,()=>"",()=>"");
+  const items=[{person_id:"p1",display_name:"김구"}];
+  assert.match(render(items,"김구",false),/<details[^>]+ open>/);
+  assert.doesNotMatch(render(items,"김구",true),/<details[^>]+ open>/);
+  assert.match(render(items,"김구",true),/필터 적용 중/);
+  assert.match(render(items,"김구",true),/김구/);
+  assert.equal(render(items,"",true),"");
+  assert.match(view,/options\.fromSearch && selectedPersonId\) collapsedSearchQuery = query/);
+  assert.match(view,/button\.dataset\.spacetimeSearchResult, \{ focus: true, fromSearch: true \}/);
+});
