@@ -35,7 +35,7 @@
     ["./atlas-person-spacetime-person-tracks.js?v=20260902-inspector-evidence", "ATLAS_PERSON_SPACETIME_PERSON_TRACKS"],
     ["./atlas-person-spacetime-political-placement.js?v=20260918-opposition-context", "ATLAS_PERSON_SPACETIME_POLITICAL_PLACEMENT"],
     ["./atlas-person-spacetime-lod.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_LOD"],
-    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1&homecenter=20261226-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
+    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1&homecenter=20261226-v1&joint=20261226-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
   ]);
   const RUNTIME_OPTIONAL_ASSETS = Object.freeze({
     inspector: Object.freeze(["./atlas-person-spacetime-inspector.js?v=20260903-c8", "ATLAS_PERSON_SPACETIME_INSPECTOR"]),
@@ -1134,7 +1134,7 @@
     return Object.freeze(result);
   }
 
-  function packTrackLabels(projectedTracks, timelineHeight, contentWidth, forceAll, viewportRect = null) {
+  function packTrackLabels(projectedTracks, timelineHeight, contentWidth, forceAll, viewportRect = null, reservedRects = []) {
     const { labelEngine } = runtime();
     const worldWidth = Number(contentWidth);
     const viewportLeft = viewportRect ? Math.max(0, Number(viewportRect.visible_left) || 0) : 0;
@@ -1216,6 +1216,7 @@
         maxHorizontalShift:packingWidth,
         borrowHorizontalSpace:true,
         keepBorrowedCenterInHome:true,
+        reservedRects:reservedRects.map(r=>({left:r.left-viewportLeft,right:r.right-viewportLeft,top:r.top-viewportTop,bottom:r.bottom-viewportTop})),
         preserveFullTextWidth:true,
         gap:labelEngine.DEFAULT_HORIZONTAL_GAP
       }
@@ -1547,18 +1548,17 @@
 
   function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null, labelPack = { placed: [] }, viewportRect = null) {
     const { uncertainty, presentationLayout, labelEngine } = runtime();
-    // Person names own the primary reading layer. Political captions can use
-    // only its remaining visible space; all underlying Activity rails survive.
+    // Political context is eligible at every zoom. The separate Activity
+    // LOD still controls uncertainty decoration, not polity identity.
     const visibleSegments = visiblePolitySegments(tracks, projection, contentWidth, presentation, viewportRect, presentationLayout);
     const candidates = visibleSegments.flatMap(({track, segment, key, visibleTop, visibleBottom}) => {
       const personSelected = selectedPersonId === track.person_id;
-      const segmentOpacity = personSelected ? 1 : opacity;
-      if (segmentOpacity <= 0.01) return [];
+      const segmentOpacity = 1;
       const y = (visibleTop + visibleBottom) / 2;
       const geometry = presentationLayout.geometryForSegment(presentation, segment);
       const labelText = polityLabel(segment.activity);
       const naturalWidth = labelEngine.naturalWidth(
-        { text:labelText }, { minLabelWidth:28, charWidth:7.2, cjkCharWidth:10, labelChromeWidth:12, labelWidthSafety:4 }
+        { text:labelText }, { minLabelWidth:28, charWidth:8.5, cjkCharWidth:12, labelChromeWidth:12, labelWidthSafety:6 }
       );
       // Use the full home band on either side of the true rail. Text must
       // fit fully; no fabricated polity identity or arbitrary geography.
@@ -1572,7 +1572,7 @@
       return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, placement, render }];
     });
     const captions = selectActivityCaptions(candidates, labelPack.placed.map((label) => label.rect), viewportRect, labelEngine);
-    return { html:captions.map((item) => item.render(item.rect)).join(""), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
+    return { html:captions.map((item) => item.render(item.rect)).join(""), rects:captions.map(item=>item.rect), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
   }
 
   function renderLabels(projectedTracks, labelPack, lodWeights, needle, meanwhilePersonIds = new Set()) {
@@ -1888,7 +1888,26 @@
         const canvasFocus = snapshot?.canvasKind ? snapshot : null;
         const emptyHint = mount.querySelector("#spacetimeViewportEmptyHint");
         if (emptyHint) emptyHint.hidden = Boolean(state.needle) || personItems.length > 0;
-        const labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect);
+        let labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect);
+        let political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect);
+        // Allocate both annotation layers on the same historical canvas.
+        // At overview scale, scarce space should reveal political context
+        // before ordinary full names; at detail scale, never lose an existing
+        // visible Person identity to gain a political caption.
+        if (!state.needle && political.rows.some(row=>!row.shown)) {
+          const protectedNames = labelPack.placed.filter(label=>label.person_id===selectedPersonId);
+          const alternatePolitical = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, {placed:protectedNames}, cullRect);
+          if (alternatePolitical.rects.length > political.rects.length) {
+            const alternateNames = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, false, cullRect, alternatePolitical.rects);
+            const alternateIds = new Set(alternateNames.placed.map(label=>label.person_id));
+            const keepsSelected = protectedNames.every(label=>alternateIds.has(label.person_id));
+            const keepsAllNames = labelPack.placed.every(label=>alternateIds.has(label.person_id));
+            if (keepsSelected && (state.lodWeights.activities < 0.5 || keepsAllNames)) {
+              labelPack = alternateNames;
+              political = alternatePolitical;
+            }
+          }
+        }
         const overflowNames = renderOverflowNameList(personItems, labelPack.deferred);
         const railLayer = mount.querySelector("#spacetimeRailLayer");
         const uncertaintyLayer = mount.querySelector("#spacetimeUncertaintyLayer");
@@ -1897,7 +1916,6 @@
         if (railLayer) railLayer.innerHTML = renderRails(segmentTracks, state.projection, state.contentWidth, state.lodWeights.rails, state.presentation, state.meanwhileOrdinal);
         if (uncertaintyLayer) uncertaintyLayer.innerHTML = renderSpatialUncertainty(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities);
         if (labelLayer) labelLayer.innerHTML = renderLabels(personItems, labelPack, state.lodWeights, state.needle, state.meanwhilePersonIds);
-        const political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect);
         if (activityLayer) activityLayer.innerHTML = political.html;
         const polityPanel = mount.querySelector("#spacetimeViewportPolities");
         const polityList = mount.querySelector("#spacetimeViewportPolityList");
@@ -2383,7 +2401,8 @@
         </div>
       </div>
       <details id="spacetimeViewportPolities" class="spacetime-viewport-polities"${polityDisclosureWasOpen ? " open" : ""} hidden>
-        <summary>표 안에 배치하지 못한 정치체 <b id="spacetimeViewportPolityUnlabelled">0</b>개 <small>· 전체 <b id="spacetimeViewportPolityCount">0</b>개 중</small></summary>
+        <summary>표 안에 이름을 표시하지 못한 정치체 <b id="spacetimeViewportPolityUnlabelled">0</b>개 <small>· 전체 <b id="spacetimeViewportPolityCount">0</b>개 중</small></summary>
+        <p>현재 화면의 공간이 부족한 정치체입니다. 관련 활동선과 역사적 위치는 그대로 유지됩니다.</p>
         <ul id="spacetimeViewportPolityList" aria-label="표 안 미배치 정치체"></ul>
       </details>
     </section>
