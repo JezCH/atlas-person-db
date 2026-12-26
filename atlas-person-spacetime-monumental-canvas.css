@@ -774,3 +774,10 @@
 
 /* Political context remains distinct from the Person domain palette. */
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-activity-glyph:not(.is-selected) { opacity: .85 !important; }
+
+/* Search remains a filter, but its results no longer occupy the chart after selection. */
+.spacetime-search-results > summary.spacetime-search-results-head {cursor:pointer;display:flex;min-height:32px;margin-bottom:0;}
+.spacetime-search-results > summary.spacetime-search-results-head::before {content:"▸";color:var(--atlas-text-secondary);flex:none;}
+.spacetime-search-results[open] > summary.spacetime-search-results-head::before {content:"▾";}
+.spacetime-search-results[open] > summary.spacetime-search-results-head {margin-bottom:6px;}
+.spacetime-search-results > summary.spacetime-search-results-head strong {margin-right:auto;}
