@@ -426,8 +426,7 @@
 /* The 390px first view previously showed an unexplained empty BCE grid.
  * This visible guide is only mounted when no actual rail intersects the viewport. */
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty[hidden] { display: none !important; }
-@media (min-width: 761px) { .spacetime-viewport-empty { display: none !important; } }
-@media (max-width: 760px) {
+/* Shared empty-canvas recovery on PC and mobile. */
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty {
     position: absolute; z-index: 34; top: 50%; left: 50%;
     transform: translate(-50%,-50%); display: grid; gap: 8px;
@@ -440,12 +439,11 @@
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty p { margin: 0; font-size: 12px; line-height: 1.5; color: #b8b4ab; }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions { display: grid; gap: 7px; }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions button {
-    min-height: 42px; padding: 6px 10px; border: 1px solid #7a6a4b;
+    min-height: 44px; padding: 6px 10px; border: 1px solid #7a6a4b;
     border-radius: 4px; background: rgba(192,174,136,.12);
     color: #eee4d0; font-size: 13px; font-weight: 720; cursor: pointer;
   }
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-empty-actions button:focus-visible { outline: 2px solid #e4c98b; outline-offset: 2px; }
-}
 
 /* Shared canvas-first shortcuts: one DOM and one set of handlers, responsive grid only. */
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-panel-links {
@@ -576,3 +574,36 @@
   min-width:0; padding:3px 6px; color:var(--atlas-text-secondary); font-size:12px; line-height:1.35;
   overflow-wrap:anywhere; border-top:1px solid var(--atlas-material-hairline-soft);
 }
+
+/* One common canvas, expanded on demand; no modal or duplicated view. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-context-controls {
+  display:flex; align-items:center; gap:4px; min-width:0;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-viewport-context { flex:1; }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeFocusMode {
+  flex:0 0 auto; min-width:44px; min-height:44px; padding:4px 7px;
+  color:var(--atlas-text-secondary); background:transparent; border:1px solid var(--atlas-material-hairline-soft);
+  cursor:pointer;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeFocusMode:focus-visible { outline:2px solid var(--atlas-focus-ring); }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeCameraZoomValue {
+  touch-action:none; cursor:ns-resize; user-select:none;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"][data-spacetime-focus="true"] .spacetime-scroll {
+  height:max(180px,calc(100vh - 155px)); height:max(180px,calc(100dvh - 155px)); min-height:180px; max-height:none;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"]:fullscreen {
+  box-sizing:border-box; width:100%; height:100%; max-width:none; padding:6px;
+  overflow:auto; background:var(--atlas-canvas-deep);
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .person-spacetime-mount[data-spacetime-tools="instrument-v7"][data-spacetime-focus="true"] .spacetime-scroll {
+    height:max(180px,calc(100vh - 110px)); height:max(180px,calc(100dvh - 110px));
+  }
+}
+
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeSelectedDirection[hidden] { display:none !important; }
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeSelectedDirection {
+  flex:0 0 auto; min-height:44px; min-width:44px; padding:4px 6px; background:transparent; border:1px solid var(--atlas-material-hairline-soft); color:var(--atlas-text-secondary); cursor:pointer;
+}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeSelectedDirection:focus-visible { outline:2px solid var(--atlas-focus-ring); }

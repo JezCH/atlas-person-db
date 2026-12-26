@@ -219,6 +219,22 @@ try{
    const coverageProbe='(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll"),c=s.querySelector(".spacetime-canvas"),a=s.getBoundingClientRect(),left=a.left+c.offsetLeft,top=a.top+c.offsetTop,right=a.left+s.clientWidth,bottom=a.top+s.clientHeight,rails=[...c.querySelectorAll(".spacetime-track-rail")].filter(r=>{const q=r.getBoundingClientRect();return Math.min(q.right,right)-Math.max(q.left,left)>.5&&Math.min(q.bottom,bottom)-Math.max(q.top,top)>.5}),expected=[...new Set(rails.map(r=>r.dataset.spacetimePolityKey))].sort(),rows=[...m.querySelectorAll("[data-spacetime-index-polity]")].map(r=>r.dataset.spacetimeIndexPolity).sort(),captions=[...m.querySelectorAll(".spacetime-activity-glyph")].map(r=>r.dataset.spacetimePolityKey);return {expected,rows,captions,count:Number(m.querySelector("#spacetimeViewportPolityCount").textContent),missing:Number(m.querySelector("#spacetimeViewportPolityUnlabelled").textContent)}})()';
    const verifyCoverage=async()=>{const a=await ev(coverageProbe);assert.deepEqual([...new Set([...a.rows,...a.captions])].sort(),a.expected,"Every visible rail polity on chart or in its fallback "+width);assert.equal(a.count,a.expected.length);assert.equal(new Set(a.captions).size,a.captions.length,"No duplicate polity captions");assert.ok(a.captions.every(k=>!a.rows.includes(k)));assert.equal(a.missing,a.rows.length);};
    await verifyCoverage();
+   if(width===390){
+    const original=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll");return {height:s.clientHeight,zoom:m.querySelector(".spacetime-frame").dataset.spacetimeZoom,person:m.querySelector(".spacetime-track-rail.is-selected")?.dataset.spacetimePerson}})()');
+    await ev('document.querySelector("#spacetimeFocusMode").click()');
+    await wait('document.querySelector("#personSpacetimeMount").dataset.spacetimeFocus==="true"');
+    const focused=await ev('(()=>{const m=document.querySelector("#personSpacetimeMount"),s=m.querySelector(".spacetime-scroll");return {height:s.clientHeight,zoom:m.querySelector(".spacetime-frame").dataset.spacetimeZoom,person:m.querySelector(".spacetime-track-rail.is-selected")?.dataset.spacetimePerson,count:m.querySelectorAll(".spacetime-scroll").length}})()');
+    assert.ok(focused.height>=original.height&&focused.zoom===original.zoom&&focused.person===original.person&&focused.count===1,"Focus mode preserves common chart and selection");
+    await ev('document.querySelector("#spacetimeFocusMode").click()');
+    await wait('document.querySelector("#personSpacetimeMount").dataset.spacetimeFocus==="false"');
+    const before=await ev('(()=>{const o=document.querySelector("#spacetimeCameraZoomValue");o.scrollIntoView({block:"center"});const r=o.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,zoom:Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)}})()');
+    await call('Input.dispatchMouseEvent',{type:'mousePressed',x:before.x,y:before.y,button:'left',buttons:1,clickCount:1});
+    await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:before.x,y:before.y+30,button:'left',buttons:1});
+    await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:before.x,y:before.y+30,button:'left',buttons:0,clickCount:1});
+    await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+before.zoom);
+    await ev('document.querySelector("#spacetimeCameraZoomReset").click()');
+    await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)===500');
+   }
    const context=await ev('document.querySelector("#spacetimeViewportContext").textContent');
    assert.ok(context.includes("·")&&context.includes("–"),"Viewport context includes historical interval");
    const captions=await ev(captionProbe);
@@ -275,6 +291,31 @@ try{
    }
    await ev('(()=>{document.querySelector("#spacetimeMeanwhileYearInput").value="-500";document.querySelector("#spacetimeMeanwhileYearForm").requestSubmit()})()');
    await wait('(()=>{const s=document.querySelector(".spacetime-scroll"),l=s.querySelector(".spacetime-meanwhile-line");if(!l)return false;const a=s.getBoundingClientRect(),b=l.getBoundingClientRect();return b.top>=a.top&&b.top<=a.bottom})()');
+   if(width===390||width===1440){
+    // Explicit pan to a truly empty fixture viewport, keeping the selected Person.
+    const seekEmpty=async()=>{
+     for(const [x,y] of [[0,0],[1,0],[0,1],[1,1]]){
+      await ev(`(()=>{const s=document.querySelector(".spacetime-scroll");s.scrollLeft=(s.scrollWidth-s.clientWidth)*${x};s.scrollTop=(s.scrollHeight-s.clientHeight)*${y};s.dispatchEvent(new Event("scroll"))})()`);
+      await sleep(160);
+      if(await ev('!document.querySelector("#spacetimeViewportEmptyHint").hidden'))return true;
+     }
+     return false;
+    };
+    assert.ok(await seekEmpty(),"Fixture has an intentionally empty viewport "+width);
+    const offscreen=await ev('(()=>{const b=document.querySelector("#spacetimeSelectedDirection");return !b.hidden&&b.getBoundingClientRect().height>=44&&!!b.getAttribute("aria-label")})()');
+    assert.ok(offscreen,"Selected offscreen direction available "+width);
+    await ev('document.querySelector("#spacetimeSelectedDirection").click()');
+    await wait('document.querySelector("#spacetimeSelectedDirection").hidden');
+    assert.ok(await ev('!!document.querySelector(".spacetime-track-rail.is-selected")'),"Selection survives return");
+    await ev('document.querySelector("#spacetimeClearPerson").click()');
+    assert.ok(await seekEmpty(),"Blank viewport remains intentionally navigable");
+    assert.ok(await ev('document.querySelector("#spacetimeFocusNearbyPerson").getBoundingClientRect().height>=44'),"Recovery accessible on PC and mobile");
+    const priorZoom=await ev('document.querySelector(".spacetime-frame").dataset.spacetimeZoom');
+    await ev('document.querySelector("#spacetimeFocusNearbyPerson").click()');
+    await wait('document.querySelector("#spacetimeViewportEmptyHint").hidden&&document.querySelectorAll(".spacetime-track-label").length>0');
+    assert.equal(await ev('document.querySelector(".spacetime-frame").dataset.spacetimeZoom'),priorZoom);
+    assert.ok(await ev('document.querySelector("#spacetimeInspector").classList.contains("is-empty")'),"Recovery does not force selection");
+   }
    await ev('window.ATLAS_MAIN_AUTHORITY_NAV.showDomain("polities")');
    await wait('document.querySelectorAll(".polity-browser-card[data-polity-id]").length===12');
    // Verify actual composited foreground/background contrast, not just a CSS token.
