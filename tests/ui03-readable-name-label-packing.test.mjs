@@ -304,3 +304,31 @@ test("UI-03 dense boundary labels require an actually visible rail rectangle", (
   assert.equal(engine.rectanglesOverlap(result[0].rect,result[1].rect,3),false);
   assert.ok(result[1].rect.top+10>=long.placement.visibleTop&&result[1].rect.top+10<=long.placement.visibleBottom);
  });
+
+test("Actual 98px mobile leaf retains full borrowed inscriptions in their true home band", () => {
+  const make=(id,name,x,y)=>({...item(id,name,x,y),presentation_band_code:"japan",
+    presentation_band_left:196,presentation_band_right:294,label_zone_left:210,label_zone_right:294});
+  const viewport={visible_left:0,visible_top:0,visible_width:378,visible_height:624};
+  const entries=[make("selected","시부사와 에이이치",220,100),make("other","이토 히로부미",230,100),make("later","히로히토",245,160)];
+  const result=pack(entries,624,940,false,viewport);
+  const selected=result.placed.find(l=>l.person_id==="selected");
+  assert.ok(selected && selected.width>98 && selected.borrowed_from_home_band);
+  assert.equal(selected.text,entries[0].track.display_name);
+  for(const label of result.placed){
+    const centre=(label.rect.left+label.rect.right)/2;
+    assert.ok(centre>=196-1e-6&&centre<=294+1e-6,"no name centred in neighbouring geography");
+    assert.equal(label.label_y,label.anchor_y);
+  }
+  assert.deepEqual([...result.placed,...result.deferred].map(l=>l.person_id).sort(),["later","other","selected"]);
+  assert.equal(result.deferred.length,1,"the colliding name must be accessible via the existing overflow rather than displaced");
+});
+
+test("Home band, not the narrow preferred inscription zone, defines geographic ownership", () => {
+  const entry={...item("selected","이토 히로부미",220,100),presentation_band_left:196,presentation_band_right:294,label_zone_left:245,label_zone_right:294};
+  const result=pack([entry],624,940,false,{visible_left:0,visible_top:0,visible_width:378,visible_height:624});
+  assert.equal(result.placed.length,1);
+  const p=result.placed[0];
+  assert.equal(p.home_left_world,196);assert.equal(p.home_right_world,294);
+  assert.ok((p.rect.left+p.rect.right)/2>=196);
+  assert.ok((p.rect.left+p.rect.right)/2<=294);
+});
