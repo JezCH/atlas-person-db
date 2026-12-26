@@ -1,0 +1,65 @@
+{
+  "schema": "atlas-human-person-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-70-20261213:ahmad-yasawi:chronology-unresolved:v1",
+  "person": {
+    "canonical_name_en": "Ahmad Yasawi",
+    "display_name_ko": "아흐마드 야사위",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "historical_certainty"
+  },
+  "representative_domain": "religion",
+  "timeline_disposition": {
+    "disposition": "chronology_unresolved",
+    "reason": "Historically attested Central Asian Sufi teacher and poet; biographical chronology is mixed with later hagiography. TDV records sparse evidence and uncertain birth; DeWeese's critical foreword challenges the conventional 1166–67 death date and the reliability of retrospective chronology. Do not transform traditional death, teaching succession or region-wide political chronology into a verified Activity. Person-only chronology_unresolved, no guessed polity.",
+    "basis_code": "person_specific_chronology_unresolved",
+    "traditional_year": null,
+    "traditional_year_alternative": null,
+    "review_evidence": {
+      "authority_scope": "timeline_disposition_review_evidence_only",
+      "reviewed_at": "2026-12-26",
+      "traditional_community": "Yasi/Turkistan, Central Asian Yasawiyya Sufi tradition; no precise territorial jurisdiction asserted",
+      "sources": [
+        "https://islamansiklopedisi.org.tr/ahmed-yesevi",
+        "https://www.routledge.com/Early-Mystics-in-Turkish-Literature/Leiser-Koprulu-DeWeese-Dankoff/p/book/9780415665124",
+        "https://doi.org/10.47526/3007-8598-2024.2-09"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kemal Eraslan — Ahmed Yesevî, TDV İslâm Ansiklopedisi",
+      "canonical_url": "https://islamansiklopedisi.org.tr/ahmed-yesevi",
+      "citation_text": "Identifies the Sufi founder and explicitly describes scarce historical documentation intermingled with hagiography."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Mehmed Fuad Köprülü — Early Mystics in Turkish Literature, translated by Leiser and Dankoff, foreword by Devin DeWeese",
+      "canonical_url": "https://www.routledge.com/Early-Mystics-in-Turkish-Literature/Leiser-Koprulu-DeWeese-Dankoff/p/book/9780415665124",
+      "citation_text": "Critical edition distinguishes legendary life and historical inquiry; DeWeese's foreword challenges conventional chronology, including the 1166–67 death date."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bauyrzhan Saifunov — Ahmad Yassawi from the Perspective of Primary Sources (Bibliographic Analysis), Hikmet (2024)",
+      "canonical_url": "https://doi.org/10.47526/3007-8598-2024.2-09",
+      "citation_text": "Recent bibliographic study confirms that biographical dates remain a subject of source-based debate."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-26",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "review_context": {
+    "user_authorization": "#3117 explicitly approved 70; chronology HOLD retained as canonical person-only disposition under #1705; no ordinary Activity",
+    "production_screen": "2665 public identities checked with English/Korean/original-script aliases; no match",
+    "namuwiki_review": "Indexed English and Korean variants, including Yasawi, Yesevi, 야사위, 예세비; independent exact person document not confirmed. Prior related-place evidence is not a person article.",
+    "source_review": "Institutional and scholarly indexed evidence reviewed 2026-12-26. No claim of complete PHFC or exact chronology."
+  }
+}
