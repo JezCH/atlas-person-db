@@ -7,7 +7,7 @@ const read = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), "
 test("UI V11 loads Dashboard Monumental presentation after the canonical Dashboard CSS", () => {
   const nav = read("atlas-main-authority-nav.js");
   const base = nav.indexOf('appendStylesheetOnce("./atlas-dashboard.css?v=20261001-canonical-nontimeline-v1');
-  const v11 = nav.indexOf('appendStylesheetOnce("./atlas-dashboard-monumental-v11.css?v=20261010-vis3-05t-d-kpi-caption-v1&editorial=20261221-qa2&color=20261224-v1")');
+  const v11 = nav.indexOf('appendStylesheetOnce("./atlas-dashboard-monumental-v11.css?v=20261010-vis3-05t-d-kpi-caption-v1&editorial=20261221-qa2&color=20261224-v1&distribution=20261226-v1")');
   assert.ok(base >= 0);
   assert.ok(v11 > base);
 });
@@ -120,4 +120,25 @@ test("UI V11 Production acceptance locks the new presentation asset and dark com
   assert.match(verifier, /Dashboard KPI regressed to a bright surface/);
   assert.match(verifier, /Dashboard panel regressed to a bright surface/);
   assert.match(workflow, /atlas-dashboard-monumental-v11\.css/);
+});
+
+test("editorial distribution uses all eight canonical dark marks with measurable contrast and exact shares", () => {
+  const css=read("atlas-dashboard-monumental-v11.css");
+  const palette=read("atlas-person-domain-palette.css");
+  const foundation=read("atlas-ui-visual-foundation.css");
+  const block=css.slice(css.indexOf("/* EDITORIAL-DISTRIBUTION-II"));
+  const token=(source,name)=>{const m=source.match(new RegExp("--"+name+":\\s*(#[0-9a-f]{6})\\s*;","i"));assert.ok(m,name);return m[1];};
+  const luminance=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+  const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+  for(const code of ["governance","military","science","technology","commerce","culture","religion","exploration"]){
+    assert.ok(block.includes('[data-domain="'+code+'"] {\n  --dashboard-domain-color: var(--atlas-person-domain-'+code+'-on-dark);'));
+    const ink=token(palette,"atlas-person-domain-"+code+"-on-dark");
+    for(const surface of ["atlas-divider-soft","atlas-surface-1"])assert.ok(contrast(ink,token(foundation,surface))>=3,code+" "+surface);
+  }
+  assert.match(block,/height: 6px/);
+  assert.doesNotMatch(block,/min-width\s*:|--atlas-person-domain-[a-z-]+\s*:/);
+  assert.match(block,/@media \(forced-colors:active\)/);
+  const js=read("atlas-dashboard.js");
+  assert.ok(js.includes("Math.min(100,Math.max(0,share)).toFixed(4)"));
+  assert.ok(js.includes("share === null ? 0 :"));
 });
