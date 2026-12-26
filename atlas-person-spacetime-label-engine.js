@@ -187,8 +187,10 @@
       // center borrowed space on the historical rail instead of placing the
       // entire long name in the neighboring region to its right.
       const borrowed = range.left < homeLeft - EPSILON || range.right > homeRight + EPSILON;
-      const preferredLeft = borrowed ? label.anchor_x - label.width / 2 : label.anchor_x + anchorGap;
-      const preferredCenter = borrowed ? label.anchor_x : preferredLeft + label.width / 2;
+      const previous = label.previous_left;
+      const keepPrevious = previous != null && Number.isFinite(previous) && previous >= range.left-EPSILON && previous+label.width<=range.right+EPSILON;
+      const preferredLeft = keepPrevious ? previous : borrowed ? label.anchor_x - label.width / 2 : label.anchor_x + anchorGap;
+      const preferredCenter = preferredLeft + label.width / 2;
       const intervals = freeIntervals(label, placed, range, gap);
       if (!intervals.length) continue;
       let best = null;

@@ -35,7 +35,7 @@
     ["./atlas-person-spacetime-person-tracks.js?v=20260902-inspector-evidence", "ATLAS_PERSON_SPACETIME_PERSON_TRACKS"],
     ["./atlas-person-spacetime-political-placement.js?v=20260918-opposition-context", "ATLAS_PERSON_SPACETIME_POLITICAL_PLACEMENT"],
     ["./atlas-person-spacetime-lod.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_LOD"],
-    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
+    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1&coherence=20261226-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
   ]);
   const RUNTIME_OPTIONAL_ASSETS = Object.freeze({
     inspector: Object.freeze(["./atlas-person-spacetime-inspector.js?v=20260903-c8", "ATLAS_PERSON_SPACETIME_INSPECTOR"]),
@@ -661,8 +661,8 @@
     if (!scroll || !currentTimelineProjection?.screenToWorldOrdinal) return;
     const clampedZoom = clampCameraZoom(nextZoom, scroll);
     if (Math.abs(clampedZoom - cameraZoom) < 1e-9) return;
-    const rawViewportX = Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
-    const rawViewportY = Number.isFinite(Number(viewportY)) ? Number(viewportY) : cameraViewportCenterY(scroll);
+    const rawViewportX = viewportX != null && Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
+    const rawViewportY = viewportY != null && Number.isFinite(Number(viewportY)) ? Number(viewportY) : cameraViewportCenterY(scroll);
     const insets = cameraInsets(scroll);
     const safeViewportX = Math.min(scroll.clientWidth, Math.max(insets.left, rawViewportX));
     const safeViewportY = Math.min(scroll.clientHeight, Math.max(insets.top, rawViewportY));
@@ -1134,7 +1134,7 @@
     return Object.freeze(result);
   }
 
-  function packTrackLabels(projectedTracks, timelineHeight, contentWidth, forceAll, viewportRect = null) {
+  function packTrackLabels(projectedTracks, timelineHeight, contentWidth, forceAll, viewportRect = null, previousLabels = new Map()) {
     const { labelEngine } = runtime();
     const worldWidth = Number(contentWidth);
     const viewportLeft = viewportRect ? Math.max(0, Number(viewportRect.visible_left) || 0) : 0;
@@ -1183,6 +1183,7 @@
         text:item.track.display_name,
         anchor_x:anchorX,
         anchor_y:anchorY,
+        previous_left:previousLabels.has(item.track.person_id) ? previousLabels.get(item.track.person_id)-viewportLeft : null,
         min_left:zoneLeft,
         max_right:zoneRight,
         home_left_world:zoneLeftWorld,
@@ -1435,7 +1436,10 @@
     const low = Math.max(p.visibleTop, (bounds?.top ?? p.visibleTop) + half);
     const high = Math.min(p.visibleBottom, (bounds?.bottom ?? p.visibleBottom) - half);
     if (low > high || width > right-left) return null;
-    const mid = targetY ?? (p.visibleTop+p.visibleBottom)/2;
+    const previous = item.previousRect;
+    const previousY = previous ? (previous.top+previous.bottom)/2 : null;
+    if (targetY == null && previous && previous.right-previous.left === width && previous.left>=left && previous.right<=right && previousY>=low && previousY<=high && (previous.left>=p.railX+4 || previous.right<=p.railX-4) && !occupied.some(r=>labelEngine.rectanglesOverlap(previous,r,3))) return previous;
+    const mid = targetY ?? (previousY != null && previousY>=low && previousY<=high ? previousY : (p.visibleTop+p.visibleBottom)/2);
     const clamp = y => Math.max(low,Math.min(high,y));
     // Search exact available gaps, not only a midpoint on one fixed side.
     const relevant = occupied.filter(r=>r.right+3>left && r.left-3<right && r.bottom+half+3>=low && r.top-half-3<=high);
@@ -1534,7 +1538,7 @@
     return accepted;
   }
 
-  function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null, labelPack = { placed: [] }, viewportRect = null) {
+  function renderActivityGlyphs(tracks, projection, contentWidth, opacity, presentation, meanwhileOrdinal = null, labelPack = { placed: [] }, viewportRect = null, previousCaptions = new Map()) {
     const { uncertainty, presentationLayout, labelEngine } = runtime();
     // Person names own the primary reading layer. Political captions can use
     // only its remaining visible space; all underlying Activity rails survive.
@@ -1556,12 +1560,14 @@
       const rect = { left, right:left + naturalWidth, top:y - 10, bottom:y + 10 };
       const bandCode = text(geometry.band_code) || text(segment.subregion_code) || text(segment.macroregion_code);
       const placement = {bandLeft:geometry.band_left,bandRight:geometry.band_right,railX:geometry.rail_x,preferredSide:geometry.label_side,visibleTop,visibleBottom};
+      const previous = previousCaptions.get(key);
+      const previousRect = previous?.personId===track.person_id && previous?.activityId===segment.activity_id && previous.placement?.railX===geometry.rail_x ? previous.rect : null;
       const meanwhileActive = meanwhileOrdinal != null && segment.start_ordinal <= meanwhileOrdinal && meanwhileOrdinal <= segment.end_ordinal;
       const render = (r) => `<i class="spacetime-polity-connector" aria-hidden="true" style="left:${Math.min(geometry.rail_x,r.left>geometry.rail_x?r.left:r.right)}px;top:${(r.top+r.bottom)/2}px;width:${Math.abs(geometry.rail_x-(r.left>geometry.rail_x?r.left:r.right))}px"></i><button type="button" class="spacetime-activity-glyph ${escapeHtml(uncertainty.precisionClass(segment))}${personSelected ? " is-selected" : ""}${personSelected && selectedActivityId === segment.activity_id ? " is-activity-selected" : ""}${meanwhileActive ? " is-meanwhile-active" : ""}" data-spacetime-person="${escapeHtml(track.person_id)}" data-spacetime-activity="${escapeHtml(segment.activity_id)}" data-spacetime-band="${escapeHtml(bandCode)}" data-spacetime-polity-key="${escapeHtml(key)}" data-spacetime-polity-borrowed="${r.left<geometry.band_left || r.right>geometry.band_right ? "true" : "false"}" style="left:${r.left}px;top:${(r.top+r.bottom)/2}px;width:${r.right-r.left}px;opacity:${segmentOpacity}" title="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}" aria-label="${escapeHtml(`${track.display_name} · ${labelText} · ${periodLabel(segment.activity)}`)}"><span>${escapeHtml(labelText)}</span></button>`;
-      return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, placement, render }];
+      return [{ polityKey:key, personId:track.person_id, activityId:segment.activity_id, labelText, bandCode, selected:personSelected, priority:personSelected && selectedActivityId === segment.activity_id ? 0 : personSelected ? 1 : 2, rect, placement, previousRect, render }];
     });
     const captions = selectActivityCaptions(candidates, labelPack.placed.map((label) => label.rect), viewportRect, labelEngine);
-    return { html:captions.map((item) => item.render(item.rect)).join(""), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
+    return { captions, html:captions.map((item) => item.render(item.rect)).join(""), rows:groupVisiblePolities(visibleSegments, new Set(captions.map((item) => item.polityKey)), selectedPersonId, selectedActivityId) };
   }
 
   function renderLabels(projectedTracks, labelPack, lodWeights, needle, meanwhilePersonIds = new Set()) {
@@ -1833,12 +1839,32 @@
     return Object.freeze({ count:ids.length, person_ids:Object.freeze(ids), html });
   }
 
+  // Expand only unambiguous touch selection, without widening visible rails.
+  function nearbyTouchActivity(rails,x,y,radius=12) {
+    const candidates = new Map();
+    for (const rail of rails) {
+      const r=rail.rect;
+      if (y<r.top-2 || y>r.bottom+2) continue;
+      const dx=Math.max(r.left-x,0,x-r.right);
+      if (dx>radius) continue;
+      const key=JSON.stringify([rail.personId,rail.activityId]);
+      if (!candidates.has(key) || dx<candidates.get(key).distance) candidates.set(key,{...rail,distance:dx});
+    }
+    const sorted=[...candidates.values()].sort((a,b)=>a.distance-b.distance);
+    if (!sorted.length) return null;
+    if (sorted.length>1 && sorted[1].distance-sorted[0].distance<6) return {ambiguous:true};
+    return sorted[0];
+  }
+
   function bindVirtualizedLayers(mount, scroll, state) {
     if (!scroll) return;
     const { performance } = runtime();
     const world = { width: state.contentWidth, height: state.timelineHeight };
     const forcedIds = () => selectedPersonId ? new Set([selectedPersonId]) : new Set();
     let lastSignature = "";
+    let lastSegmentSignature = null;
+    let previousLabels = new Map();
+    let previousCaptions = new Map();
     let frame = 0;
 
     const updateCount = (id, value) => {
@@ -1854,6 +1880,17 @@
         world,
         cameraInsets(scroll)
       );
+      const centerX = cullRect.visible_left+cullRect.visible_width/2;
+      const centerY = cullRect.visible_top+cullRect.visible_height/2;
+      const containsX = band => centerX>=band.left && centerX<band.left+band.width;
+      const macro = state.spaceHeader?.macroregions.find(containsX);
+      const sub = state.spaceHeader?.subregions.find(containsX);
+      const era = state.eras?.find(row=>centerY>=row.top && centerY<row.top+row.height);
+      const first = state.projection.historicalYearForScreenY(cullRect.visible_top);
+      const last = state.projection.historicalYearForScreenY(cullRect.visible_top+cullRect.visible_height);
+      const context = [macro?.label,sub?.label,era?.label,first==null||last==null?"":model.yearLabel(first)+"–"+model.yearLabel(last)].filter(Boolean).join(" · ");
+      const location = mount.querySelector("#spacetimeViewportContext");
+      if (location && location.textContent!==context) { location.textContent=context; location.title=context; }
       const forced = forcedIds();
       const segmentTracks = performance.cullTrackSegments(state.visibleTracks, state.projection, state.contentWidth, cullRect, forced);
       const personItems = visibleRailLabelItems(
@@ -1877,17 +1914,27 @@
         const canvasFocus = snapshot?.canvasKind ? snapshot : null;
         const emptyHint = mount.querySelector("#spacetimeViewportEmptyHint");
         if (emptyHint) emptyHint.hidden = Boolean(state.needle) || personItems.length > 0;
-        const labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect);
+        const labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect, previousLabels);
+        previousLabels = new Map(labelPack.placed.map(label=>[label.person_id,label.rect.left]));
         const overflowNames = renderOverflowNameList(personItems, labelPack.deferred);
         const railLayer = mount.querySelector("#spacetimeRailLayer");
         const uncertaintyLayer = mount.querySelector("#spacetimeUncertaintyLayer");
         const labelLayer = mount.querySelector("#spacetimeLabelLayer");
         const activityLayer = mount.querySelector("#spacetimeActivityLayer");
-        if (railLayer) railLayer.innerHTML = renderRails(segmentTracks, state.projection, state.contentWidth, state.lodWeights.rails, state.presentation, state.meanwhileOrdinal);
-        if (uncertaintyLayer) uncertaintyLayer.innerHTML = renderSpatialUncertainty(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities);
-        if (labelLayer) labelLayer.innerHTML = renderLabels(personItems, labelPack, state.lodWeights, state.needle, state.meanwhilePersonIds);
-        const political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect);
-        if (activityLayer) activityLayer.innerHTML = political.html;
+        // Geometry is immutable within this render. Small pans need not recreate rails.
+        const segmentSignature = JSON.stringify([segmentIds,selectedPersonId,selectedActivityId,state.meanwhileOrdinal]);
+        if (segmentSignature!==lastSegmentSignature) {
+          if (railLayer) railLayer.innerHTML = renderRails(segmentTracks, state.projection, state.contentWidth, state.lodWeights.rails, state.presentation, state.meanwhileOrdinal);
+          if (uncertaintyLayer) uncertaintyLayer.innerHTML = renderSpatialUncertainty(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities);
+          lastSegmentSignature=segmentSignature;
+        }
+        const updateMarkup = (node,markup) => {
+          if (node && node.__spacetimeMarkup!==markup) { node.innerHTML=markup; node.__spacetimeMarkup=markup; }
+        };
+        updateMarkup(labelLayer,renderLabels(personItems, labelPack, state.lodWeights, state.needle, state.meanwhilePersonIds));
+        const political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect, previousCaptions);
+        previousCaptions = new Map(political.captions.map(item=>[item.polityKey,item]));
+        updateMarkup(activityLayer,political.html);
         const polityPanel = mount.querySelector("#spacetimeViewportPolities");
         const polityList = mount.querySelector("#spacetimeViewportPolityList");
         if (polityPanel && polityList) {
@@ -1953,6 +2000,16 @@
       if (target && canvas.contains(target)) {
         selectPerson(mount, target.dataset.spacetimePerson, { focus: false });
         return;
+      }
+      if (event.pointerType==="touch" && event.detail>0) {
+        const rails=[...canvas.querySelectorAll(".spacetime-track-rail")].map(node=>({rect:node.getBoundingClientRect(),personId:node.dataset.spacetimePerson,activityId:node.dataset.spacetimeActivity}));
+        const hit=nearbyTouchActivity(rails,event.clientX,event.clientY);
+        if (hit?.ambiguous) {
+          const location=mount.querySelector("#spacetimeViewportContext");
+          if (location) location.textContent="활동선이 밀집되어 있습니다 · 인물명을 선택하세요";
+          return;
+        }
+        if (hit) { selectActivity(mount,hit.personId,hit.activityId,{focus:false}); return; }
       }
       const rect = canvas.getBoundingClientRect();
       const year = state.projection?.historicalYearForScreenY?.(event.clientY - rect.top);
@@ -2336,6 +2393,7 @@
           <span id="spacetimeMeanwhileYearError" class="spacetime-year-jump-error" role="alert"></span>
         </form>
       </div>
+      <div id="spacetimeViewportContext" class="spacetime-viewport-context" aria-label="현재 시공간표 중심 권역 및 보이는 연도 범위"></div>
     </section>
     ${renderSearchResults(searchItems, needle)}
     <div class="spacetime-workspace">
@@ -2446,6 +2504,8 @@
       contentWidth,
       timelineHeight,
       regions,
+      spaceHeader,
+      eras,
       lodWeights,
       needle,
       meanwhileOrdinal,
