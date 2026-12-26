@@ -128,6 +128,23 @@ try{
     assert.ok(inset.padding>=5&&inset.left>=9&&inset.right>=9,"Mobile reading inset "+JSON.stringify(inset));
     evidence.push({width,inset});
   }
+  if(width===1440||width===390){
+    // Real keyboard traversal from the native search control to the next visible facet.
+    const before=await ev('(()=>{const s=document.querySelector("#personMainSearch");s.focus({preventScroll:true});const r=s.getBoundingClientRect();return {w:r.width,h:r.height}})()');
+    await call('Input.dispatchKeyEvent',{type:'rawKeyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,nativeVirtualKeyCode:9});
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,nativeVirtualKeyCode:9});
+    const focus=await ev('(()=>{const e=document.activeElement,c=getComputedStyle(e),r=document.querySelector("#personMainSearch").getBoundingClientRect();const probe=document.createElement("span");document.body.append(probe);probe.style.color="var(--atlas-text-strong)";const expected=getComputedStyle(probe).color;probe.remove();return {facet:e.matches(".person-era-filter-toggle,.person-era-polity-filter"),visible:e.matches(":focus-visible"),outline:c.outlineStyle,size:parseFloat(c.outlineWidth),offset:parseFloat(c.outlineOffset),color:c.outlineColor,expected,searchWidth:r.width,searchHeight:r.height}})()');
+    assert.ok(focus.facet&&focus.visible&&focus.outline==="solid"&&focus.size===2&&focus.offset===-2&&focus.color===focus.expected,"Native keyboard focus "+JSON.stringify(focus));
+    assert.equal(focus.searchWidth,before.w);assert.equal(focus.searchHeight,before.h);
+    const focusImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(out,'interaction-focus-'+width+'.png'),Buffer.from(focusImage.data,'base64'));
+    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const reduced=await ev('(()=>{const e=document.querySelector(".person-era-filter-toggle");return getComputedStyle(e).transitionDuration.split(",").every(v=>parseFloat(v)===0)})()');
+    assert.ok(reduced,"Reduced motion disclosure transition");
+    await call('Emulation.setEmulatedMedia',{features:[]});
+    await ev('document.activeElement.blur()');
+    evidence.push({width,focus,reduced});
+  }
   console.log('LOCAL_EDITORIAL_MEASUREMENT', JSON.stringify({width,measured}));
   const snap=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'register-'+width+'.png'),Buffer.from(snap.data,'base64'));

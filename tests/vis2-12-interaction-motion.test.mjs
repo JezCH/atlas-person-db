@@ -35,3 +35,16 @@ test("VIS2-12 preserves states/layout and does not suppress normal motion",()=>{
  assert.doesNotMatch(code,/\b(?:grid-template|font-size|line-height|letter-spacing|position|transform|pointer-events|text-align|opacity|z-index|background-color|border-color)\s*:/);
  assert.doesNotMatch(code,/data-representative-domain|@keyframes|\.person-register-entry\s*\{|\b--atlas-person-domain-|content\s*:/);
 });
+
+test("editorial keyboard focus is a visible inset ivory ring, separate from persistent selection",()=>{
+ const block=css.slice(css.indexOf("/* EDITORIAL-INTERACTION-II"));
+ assert.match(block,/outline: 2px solid var\(--atlas-text-strong\)/);
+ assert.match(block,/outline-offset: -2px/);
+ assert.match(block,/\.person-era-jump-list \.person-era-jump:focus-visible/);
+ assert.match(block,/\.person-domain-filter-list \.person-domain-filter:focus-visible/);
+ assert.match(block,/\.person-register-entry:focus-visible/);
+ assert.match(block,/@media \(forced-colors: active\)[\s\S]*outline-color: Highlight/);
+ assert.match(block,/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.person-era-filter-toggle,[\s\S]*transition: none !important/);
+ assert.doesNotMatch(block,/\.is-selected\s*[,{]|\.active\s*[,{]|(?:^|[;{])\s*(?:height|width|padding|margin|display|background|color|transform)\s*:/m);
+ assert.ok(html.includes("interaction=20261227-v1"));
+});
