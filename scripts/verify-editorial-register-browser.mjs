@@ -228,8 +228,16 @@ try{
    evidence.push({width,world});
    const worldImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    fs.writeFileSync(path.join(out,'spacetime-'+width+'.png'),Buffer.from(worldImage.data,'base64'));
+   // Toolbar zoom has no pointer coordinates: preserve the usable viewport centre.
+   const cameraProbe='(()=>{const s=document.querySelector(".spacetime-scroll"),c=s.querySelector(".spacetime-canvas");return {left:s.scrollLeft,top:s.scrollTop,w:parseFloat(c.style.width)||c.offsetWidth,h:parseFloat(c.style.height)||c.offsetHeight,ix:c.offsetLeft,iy:c.offsetTop,vw:s.clientWidth,vh:s.clientHeight,maxX:s.scrollWidth-s.clientWidth,maxY:s.scrollHeight-s.clientHeight}})()';
+   const beforeZoom=await ev(cameraProbe);
    await ev('document.querySelector("#spacetimeCameraZoomIn").click()');
    await wait('Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+world.zoom);
+   const afterZoom=await ev(cameraProbe);
+   const clamp=(value,max)=>Math.max(0,Math.min(max,value));
+   const expectedX=clamp((beforeZoom.left+(beforeZoom.vw-beforeZoom.ix)/2)*afterZoom.w/beforeZoom.w-(afterZoom.vw-afterZoom.ix)/2,afterZoom.maxX);
+   const expectedY=clamp((beforeZoom.top+(beforeZoom.vh-beforeZoom.iy)/2)*afterZoom.h/beforeZoom.h-(afterZoom.vh-afterZoom.iy)/2,afterZoom.maxY);
+   assert.ok(Math.abs(afterZoom.left-expectedX)<=4 && Math.abs(afterZoom.top-expectedY)<=4,'Toolbar zoom must preserve historical viewport centre '+width+' '+JSON.stringify({beforeZoom,afterZoom,expectedX,expectedY}));
    await ev('document.querySelector(".spacetime-precision-legend > summary").click()');
    assert.ok(await ev('document.querySelector(".spacetime-precision-legend").open && document.querySelector(".spacetime-precision-content").textContent.includes("실제 이동 경로가 아닙니다")'));
    const legendImage=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
