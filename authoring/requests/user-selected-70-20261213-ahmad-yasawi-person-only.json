@@ -60,6 +60,7 @@
     "user_authorization": "#3117 explicitly approved 70; chronology HOLD retained as canonical person-only disposition under #1705; no ordinary Activity",
     "production_screen": "2665 public identities checked with English/Korean/original-script aliases; no match",
     "namuwiki_review": "Indexed English and Korean variants, including Yasawi, Yesevi, 야사위, 예세비; independent exact person document not confirmed. Prior related-place evidence is not a person article.",
-    "source_review": "Institutional and scholarly indexed evidence reviewed 2026-12-26. No claim of complete PHFC or exact chronology."
+    "source_review": "Institutional and scholarly indexed evidence reviewed 2026-12-26. No claim of complete PHFC or exact chronology.",
+    "transport_recovery_20261226": "Protected Apply 51891335639 failed in runtime ancestry gate before preflight or writer; no canonical write. Fresh identity read confirms absent. Retry exact immutable Person-only requests on current main, no semantic fields changed, no security gate bypass."
   }
 }
