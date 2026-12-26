@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Francisco Franco",
+    "display_name_ko": "프란시스코 프랑코",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-27",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-08-30",
+      "document_title": "프란시스코 프랑코",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%9E%80%EC%8B%9C%EC%8A%A4%EC%BD%94%20%ED%94%84%EB%9E%91%EC%BD%94"
+    }
+  },
+  "request_id": "authoring:franco-kingdom-spain-military-1912-1931-20261227:v1",
+  "polity": {
+    "existing_id": "af53ebb1-ada1-4c4e-9b2b-f5598fdbbf80",
+    "canonical_name_en": "Kingdom of Spain",
+    "display_name_ko": "스페인 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Army officer and military commander",
+    "role_display_name_ko": "육군 장교·군사 지휘관",
+    "start_year": 1912,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1931,
+    "end_month": 4,
+    "end_day": 14,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative military career from African service in 1912 through the end of Alfonso XIII's monarchy on 14 April 1931. Commissioned in 1910; this is the historically salient service interval, not the entire career. Includes Foreign Legion command, Rif War, promotion to brigadier general in 1926 and Zaragoza General Military Academy directorship from 1928. No continuous Morocco deployment claimed. Colonial military service attributed to the Spanish state, not to the opponent or the protectorate as an independent sovereign polity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Real Academia de la Historia — Francisco Franco Bahamonde",
+      "canonical_url": "https://historia-hispanica.rah.es/biografias/17068-undefined",
+      "citation_text": "Biographical entry documents military education in 1907–1910, service in Morocco beginning in 1912, military academy directorship from 1928, senior commands under the Second Republic and participation in the July 1936 uprising."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Francisco Franco — EBSCO Research Starters",
+      "canonical_url": "https://www.ebsco.com/research-starters/history/francisco-franco/",
+      "citation_text": "Military service in Spanish Morocco began in 1912; promotion to brigadier general in 1926."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Second Spanish Republic — Virtual Spanish Civil War Museum",
+      "canonical_url": "https://spanishcivilwarmuseum.com/the-virtual-spanish-civil-war-museum/origins-of-the-war/the-second-spanish-republic/",
+      "citation_text": "Republic proclaimed on 14 April 1931, marking the political boundary."
+    }
+  ]
+}
