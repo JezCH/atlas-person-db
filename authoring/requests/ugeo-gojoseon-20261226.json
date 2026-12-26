@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:ugeo-gojoseon-attested-128-108bce-20261226:v1",
+  "person": {
+    "canonical_name_en": "Ugeo of Gojoseon",
+    "display_name_ko": "우거왕",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Gojoseon",
+    "display_name_ko": "고조선",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "d16ef45f-9721-4eaf-809f-c2ccdc499fb4"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "general_activity",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": -128,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": -108,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Ugeo (右渠), Wiman's grandson and final Gojoseon king. Hou Hanshu retrospectively identifies him as the ruler opposed by Namryeo's coalition in 128 BCE. Shiji and modern Korean historical synthesis document his policy restricting direct contacts of southern polities with Han, the 109–108 BCE war, and his killing in 108 BCE. The 128–108 BCE interval denotes attested royal activity, not a claim that he acceded in 128 BCE. No precise accession, birth, or Gregorian death day is invented."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 — 우거왕",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0039783",
+      "citation_text": "Documents his trade policy, diplomatic conflict, war and death in 108 BCE."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "국사편찬위원회 — 위만조선 멸망 후 군현의 설치와 전개",
+      "canonical_url": "https://contents.history.go.kr/front/hm/view.do?levelId=hm_001_0080",
+      "citation_text": "Translates and contextualizes Hou Hanshu Dongyi Ye passage: Namryeo and others rebelled against Ugeo and submitted to Han in 128 BCE; Canghai Commandery established, abolished 126 BCE; Gojoseon fell in 108 BCE."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 — 위만조선",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0041138",
+      "citation_text": "Distinguishes the later Weilüe account of Jun and Wiman from Shiji/Hanshu; recounts Wiman's appointment and coup and Ugeo's conflict with Han."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-26",
+      "document_title": "우거왕",
+      "url": "https://namu.wiki/w/%EC%9A%B0%EA%B1%B0%EC%99%95"
+    }
+  }
+}
