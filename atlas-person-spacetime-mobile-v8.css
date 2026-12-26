@@ -295,7 +295,8 @@
   .person-spacetime-mount[data-spacetime-tools="instrument-v7"] .spacetime-activity-glyph {
     height: 20px;
     padding: 2px 5px;
-    font-size: 10px;
+    font-size: 12px;
+    line-height: 14px;
   }
 
   /* Sidecar hierarchy: minimap before inspector, selection expands inspector. */
