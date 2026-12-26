@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Francisco Franco",
+    "display_name_ko": "프란시스코 프랑코",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-27",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-08-30",
+      "document_title": "프란시스코 프랑코",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%9E%80%EC%8B%9C%EC%8A%A4%EC%BD%94%20%ED%94%84%EB%9E%91%EC%BD%94"
+    }
+  },
+  "request_id": "authoring:franco-nationalist-military-1936-1939-20261227:v1",
+  "polity": {
+    "existing_id": "9498cc06-a081-4179-8f2b-b60b881dab10",
+    "canonical_name_en": "Spanish State",
+    "display_name_ko": "스페인국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Nationalist military commander",
+    "role_display_name_ko": "국민파 군사 지휘관",
+    "start_year": 1936,
+    "start_month": 7,
+    "start_day": 18,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1939,
+    "end_month": 4,
+    "end_day": 1,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Military role in the Nationalist rebellion and Civil War. The July–September 1936 interval refers to the insurgent military authority that became the Spanish State, not the formally constituted state or nationwide rule. Franco joined the uprising on 18 July, assumed command in Morocco on 19 July, was designated Generalissimo on 29 September, and became head of state on 1 October. Ends at the Civil War's conclusion on 1 April 1939; does not assert that formal military rank then ended. Overlaps the existing head-of-state term because the military and governing activities were concurrent, distinct roles. Preserve existing head-of-state Activity and governance representative domain."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanley G. Payne — The Battle of Madrid – the First Turning Point",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/spanish-civil-war/battle-of-madrid-the-first-turning-point/46650B112C5A68993B2D9375243C75AD",
+      "citation_text": "Franco entered the uprising in July 1936 and took military command in Morocco on 19 July; the Nationalist junta initially had a separate leadership."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Julián Casanova — Nationalist Spain",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/spanish-republic-and-civil-war/nationalist-spain/4B015024F302D412A2471A665F5DA7D6",
+      "citation_text": "Describes Franco's political appointment on 1 October 1936 and direction of the war thereafter."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Warwick — Illustrated timeline of the Spanish Civil War",
+      "canonical_url": "https://warwick.ac.uk/services/library/mrc/collections/digital/scw/timeline2/",
+      "citation_text": "Chronology of the Nationalist uprising, establishment of the alternative military government, and Civil War through April 1939."
+    }
+  ]
+}
