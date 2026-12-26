@@ -301,6 +301,20 @@ try{
    assert.equal(dashboard.kpis,6);
    assert.equal(dashboard.domains,8);
    assert.equal(dashboard.bars,8);
+   const distribution=await ev(`(()=>{
+     const rgb=s=>(s.match(/[0-9.]+/g)||[]).map(Number);
+     const L=s=>rgb(s).slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+     const contrast=(a,b)=>(Math.max(L(a),L(b))+.05)/(Math.min(L(a),L(b))+.05);
+     return [...document.querySelectorAll(".dashboard-domain-row")].map(row=>{
+       const track=row.querySelector(".dashboard-domain-share-track"),fill=track.querySelector("i"),swatch=row.querySelector(".dashboard-domain-swatch"),panel=row.closest(".dashboard-panel");
+       const t=getComputedStyle(track),f=getComputedStyle(fill),s=getComputedStyle(swatch),p=getComputedStyle(panel);
+       const probe=document.createElement("span");row.append(probe);probe.style.color="var(--atlas-person-domain-"+row.dataset.domain+"-on-dark)";const expected=getComputedStyle(probe).color;probe.remove();
+       return {domain:row.dataset.domain,trackContrast:contrast(f.backgroundColor,t.backgroundColor),panelContrast:contrast(s.backgroundColor,p.backgroundColor),same:f.backgroundColor===s.backgroundColor&&f.backgroundColor===expected,height:track.getBoundingClientRect().height,widthError:Math.abs(fill.getBoundingClientRect().width-track.getBoundingClientRect().width*parseFloat(fill.style.width)/100)};
+     });
+   })()`);
+   assert.equal(distribution.length,8);
+   assert.ok(distribution.every(d=>d.same&&d.trackContrast>=3&&d.panelContrast>=3&&d.height===6&&d.widthError<=1),"Dashboard distribution marks "+JSON.stringify(distribution));
+   evidence.push({width,distribution});
    // Measure the rendered text against the composited heat overlay, including
    // the pseudo-element ignored by a plain element-background contrast probe.
    const heatmapContrast=await ev(`(()=>{
