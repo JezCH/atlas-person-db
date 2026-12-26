@@ -524,7 +524,7 @@ test("actual virtualized canvas refresh preserves keyboard focus when a focused 
     visibleRailLabelItems:()=>[{person_id:"p1"}],
     packTrackLabels:()=>({placed:[],deferred:[]}),
     renderOverflowNameList:()=>({count:0,person_ids:[],html:""}),
-    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>"",renderActivityGlyphs:()=>"",
+    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>"",renderActivityGlyphs:()=>({html:"",rows:[],rects:[]}),
     cameraInsets:()=>({}),
     requestAnimationFrame:(fn)=>{queuedFrame=fn;return 1;}
   });
