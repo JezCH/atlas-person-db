@@ -1,0 +1,298 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "subyear_person_activity_20261226_batch01_v1",
+  "as_of": "2026-12-26",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly requested correction of all sub-year Person activity records on 2026-12-26. Batch 01 only; existing protected preflight and writer gates required.",
+  "baseline": {
+    "source": "2026-12-26 exact public Person detail, existing sources, and independently researched historical evidence; legacy_source_key null is a proposed precondition to be checked by protected preflight, not public proof.",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "petain",
+      "type": "rewrite_activity",
+      "activity_id": "ddb3c05a-c847-43ca-a412-0344d0a4a73c",
+      "baseline_before": {
+        "person_id": "46826175-e985-4e8a-ad85-2b01e2fdc088",
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "role_id": "295facdd-6c84-4677-b8dd-8a53e3263793",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1917,
+        "activity_end": 1917,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1917,
+          "month": 5,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1917,
+          "month": 5,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "ddb3c05a-c847-43ca-a412-0344d0a4a73c",
+        "person_id": "46826175-e985-4e8a-ad85-2b01e2fdc088",
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "role_id": "295facdd-6c84-4677-b8dd-8a53e3263793",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start": 1917,
+        "activity_end": 1918,
+        "activity_start_detail": {
+          "year": 1917,
+          "month": 5,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1918,
+          "month": 11,
+          "day": 11,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "15 May 1917 appointment as commander-in-chief of the French armies. FranceArchives confirms he retained the command throughout the war, even under Foch as Allied commander. This general_activity records the source-bounded wartime command through the armistice of 11 November 1918, not an exact termination of all subsequent offices or a claim that command ceased on the armistice date. Activity domain emphasis: military. Original appointment and original sources preserved.",
+        "add_source_links": [
+          {
+            "source_id": "e5fbef6a-9132-44d0-81f7-202612260001",
+            "source_locator_key": "https://francearchives.gouv.fr/fr/findingaid/e34956aad59918e9e1321b83c3d1bbf3c955dcce"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "theodelinda",
+      "type": "rewrite_activity",
+      "activity_id": "8770eecc-22b6-4888-8cd8-5e2c00a560c3",
+      "baseline_before": {
+        "person_id": "50f29a5f-a490-4766-ae1c-da0b4be3c2b5",
+        "polity_id": "19a07635-64c8-4508-b5dc-c4b2065df29d",
+        "role_id": "c1fff3f9-9c0b-4e45-9bed-c3b206695f17",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 616,
+        "activity_end": 616,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 616,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 616,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "after": {
+        "activity_id": "8770eecc-22b6-4888-8cd8-5e2c00a560c3",
+        "person_id": "50f29a5f-a490-4766-ae1c-da0b4be3c2b5",
+        "polity_id": "19a07635-64c8-4508-b5dc-c4b2065df29d",
+        "role_id": "c1fff3f9-9c0b-4e45-9bed-c3b206695f17",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start": 616,
+        "activity_end": 625,
+        "activity_start_detail": {
+          "year": 616,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 625,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "After Agilulf's death (dated 615 or 616), Theodelinda governed with or on behalf of her son Adaloald. Treccani's Raffaello Morghen gives the governing period from 616 to 625, while its modern biography dates her death to about 625. Other chronologies place Adaloald's deposition in 625–626. Use c.616–c.625 as the approximate regency/governing interval, not an exact terminal date or a claim of sole sovereignty. Preserve the contemporary letter and Columbia Epistolae evidence.",
+        "add_source_links": [
+          {
+            "source_id": "e5fbef6a-9132-44d0-81f7-202612260002",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/teodolinda-regina-dei-longobardi_%28Enciclopedia-Italiana%29/"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "semmelweis",
+      "type": "rewrite_activity",
+      "activity_id": "dd76d14b-bf60-456e-9bed-1b18c47630b9",
+      "baseline_before": {
+        "person_id": "e0d4671e-692a-4df2-8e05-7a0b26ce3597",
+        "polity_id": "e176d14c-1bf7-4655-8d23-4be77a5da1b3",
+        "role_id": "2e89170d-786a-49c3-ba91-9aabaccb5c14",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1847,
+        "activity_end": 1847,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1847,
+          "month": 5,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1847,
+          "month": 5,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "dd76d14b-bf60-456e-9bed-1b18c47630b9",
+        "person_id": "e0d4671e-692a-4df2-8e05-7a0b26ce3597",
+        "polity_id": "e176d14c-1bf7-4655-8d23-4be77a5da1b3",
+        "role_id": "2e89170d-786a-49c3-ba91-9aabaccb5c14",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1847,
+        "activity_end": 1849,
+        "activity_start_detail": {
+          "year": 1847,
+          "month": 5,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1849,
+          "month": 3,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Ignaz Semmelweis introduced chlorine hand disinfection at the Vienna General Hospital in May 1847; Jadraque and Carter document supervised implementation in the First Division until his removal as assistant in March 1849. The interval represents that specific Vienna clinical intervention and research phase, not his entire career, later Pest activities, or a claim that germ theory was established then. Retain the original May 1847 milestone and all existing evidence. Medicine remains classified under science.",
+        "add_source_links": [
+          {
+            "source_id": "e5fbef6a-9132-44d0-81f7-202612260003",
+            "source_locator_key": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9203449/"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "subyear-correction:petain",
+      "exact_before": {
+        "source_absent_id": "e5fbef6a-9132-44d0-81f7-202612260001"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e5fbef6a-9132-44d0-81f7-202612260001",
+          "source_key": "source-claim:date-correction:20261226:petain",
+          "source_type": "web_bibliographic_reference",
+          "title": "FranceArchives — Fonds Philippe Pétain (1913–1973)",
+          "canonical_url": "https://francearchives.gouv.fr/fr/findingaid/e34956aad59918e9e1321b83c3d1bbf3c955dcce",
+          "citation_text": "The archival description records appointment on 15 May 1917 and retention of the command through the end of the war, including under Allied commander Foch.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "subyear-correction:theodelinda",
+      "exact_before": {
+        "source_absent_id": "e5fbef6a-9132-44d0-81f7-202612260002"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e5fbef6a-9132-44d0-81f7-202612260002",
+          "source_key": "source-claim:date-correction:20261226:theodelinda",
+          "source_type": "web_bibliographic_reference",
+          "title": "Raffaello Morghen — Teodolinda regina dei Longobardi, Enciclopedia Italiana (1937)",
+          "canonical_url": "https://www.treccani.it/enciclopedia/teodolinda-regina-dei-longobardi_%28Enciclopedia-Italiana%29/",
+          "citation_text": "The entry describes government together with her son after Agilulf's death in 616 until 625.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "subyear-correction:semmelweis",
+      "exact_before": {
+        "source_absent_id": "e5fbef6a-9132-44d0-81f7-202612260003"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e5fbef6a-9132-44d0-81f7-202612260003",
+          "source_key": "source-claim:date-correction:20261226:semmelweis",
+          "source_type": "web_bibliographic_reference",
+          "title": "Jadraque and Carter — What happened at Vienna's Allgemeines Krankenhaus after Semmelweis's contract as Assistant in the First Maternity Division was terminated?",
+          "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9203449/",
+          "citation_text": "The historical study dates the introduction to mid-May 1847 and removal from the First Division to March 1849; it analyses June 1847–March 1849 as the supervised period.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 3,
+    "production_mutation_authorized": false
+  }
+}
