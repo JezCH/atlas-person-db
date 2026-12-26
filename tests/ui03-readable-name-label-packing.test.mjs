@@ -362,7 +362,8 @@ test("Political captions are eligible at default zoom even when Activity decorat
 });
 
 test("Joint allocation protects selected names and never trades an existing detail-scale identity for a polity", () => {
-  assert.match(view,/keepsSelected && \(state\.lodWeights\.activities < 0\.5 \|\| keepsAllNames\)/);
+  assert.match(view,/if \(keepsSelected && keepsAllNames\)/);
+  assert.doesNotMatch(view,/state\.lodWeights\.activities < 0\.5 \|\| keepsAllNames/);
   assert.match(view,/alternatePolitical\.rects\.length > political\.rects\.length/);
   assert.match(view,/const protectedNames = labelPack\.placed\.filter/);
 });
@@ -379,3 +380,34 @@ test("Search selection collapses results without dropping the active filter or h
   assert.match(view,/options\.fromSearch && selectedPersonId\) collapsedSearchQuery = query/);
   assert.match(view,/button\.dataset\.spacetimeSearchResult, \{ focus: true, fromSearch: true \}/);
 });
+
+ test("Small pan retains valid previous name X without changing historical Y",()=>{
+  const r={visible_left:0,visible_top:0,visible_width:300,visible_height:200};
+  const first=pack([item("a","인물",60,50)],200,300,false,r);
+  const old=first.placed[0];
+  const next=pack([item("a","인물",60,50)],200,300,false,{...r,visible_left:4,previousLabels:new Map([["a",old.rect.left]])});
+  assert.equal(next.placed[0].rect.left,old.rect.left);
+  assert.equal(next.placed[0].label_y,old.label_y);
+ });
+ test("Polity annotation retains valid prior rectangle but not an overlapping one",()=>{
+  const begin=view.indexOf("  function fitPolityCaption("),end=view.indexOf("  function selectActivityCaptions(",begin);
+  const fit=new Function(view.slice(begin,end)+"\nreturn fitPolityCaption;")();
+  const previous={left:75,right:115,top:45,bottom:65};
+  const entry={rect:{left:64,right:104,top:40,bottom:60},previousRect:previous,placement:{bandLeft:0,bandRight:150,railX:60,preferredSide:"right",visibleTop:20,visibleBottom:90}};
+  const bounds={left:0,right:150,top:0,bottom:120};
+  assert.deepEqual(fit(entry,[],bounds,engine),previous);
+  assert.notDeepEqual(fit(entry,[previous],bounds,engine),previous);
+ });
+ test("Expanded touch hit uses Activity identity and declines near ties",()=>{
+  const begin=view.indexOf("  function nearbyTouchActivity("),end=view.indexOf("  function bindVirtualizedLayers(",begin);
+  const hit=new Function(view.slice(begin,end)+"\nreturn nearbyTouchActivity;")();
+  const rail=(id,x)=>({personId:id,activityId:id,rect:{left:x,right:x+4,top:10,bottom:80}});
+  assert.equal(hit([rail("a",30)],40,40).activityId,"a");
+  assert.equal(hit([rail("a",30),rail("b",44)],39,40).ambiguous,true);
+  assert.equal(hit([rail("a",30)],80,40),null);
+  assert.equal(hit([rail("a",30)],40,90),null);
+ });
+ test("Default zoom anchors at actual viewport center, not null converted to zero",()=>{
+  assert.match(view,/viewportX != null && Number.isFinite\(Number\(viewportX\)\)/);
+  assert.match(view,/viewportY != null && Number.isFinite\(Number\(viewportY\)\)/);
+ });
