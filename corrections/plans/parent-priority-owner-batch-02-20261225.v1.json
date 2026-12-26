@@ -284,6 +284,402 @@
         "reviewed_notes": "James Cleveland Owens (1913–1980) won four gold medals in the 1936 Berlin Olympics: 100 m, 200 m, long jump, and 4x100 m relay. The historical Germany polity denotes the host in the Nazi period, not Owens' nationality or endorsement of the regime. Year granularity records the Olympic achievement, not his full career. The representative polity for this specific national-team Activity is the United States, whose Olympic team Owens represented, rather than the host country. Retain Berlin and Nazi-era Germany as the event setting and the documented racial discrimination in the United States as historical context; do not infer endorsement of either government.",
         "add_source_links": []
       }
+    },
+    {
+      "case_id": "degas-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "115b31a6-2541-415f-8e03-1348115507c2",
+      "baseline_before": {
+        "person_id": "b811a120-602e-4b39-9466-817217072f83",
+        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "115b31a6-2541-415f-8e03-1348115507c2",
+        "person_id": "b811a120-602e-4b39-9466-817217072f83",
+        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "monet-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "3724339b-f759-464e-a799-e75f0fd5e029",
+      "baseline_before": {
+        "person_id": "c1e5afd5-f1b4-4f2a-a8ed-a4a6b9e3bb39",
+        "role_id": "9ae925f0-e691-4beb-b083-c8ff5adc575e",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "3724339b-f759-464e-a799-e75f0fd5e029",
+        "person_id": "c1e5afd5-f1b4-4f2a-a8ed-a4a6b9e3bb39",
+        "role_id": "9ae925f0-e691-4beb-b083-c8ff5adc575e",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "debussy-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+      "baseline_before": {
+        "person_id": "a0c93e30-3e8a-4f51-93b3-8325519088b2",
+        "role_id": "9dea9188-6adf-44bc-9167-834a47110213",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1894,
+        "activity_end": 1894,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+        "person_id": "a0c93e30-3e8a-4f51-93b3-8325519088b2",
+        "role_id": "9dea9188-6adf-44bc-9167-834a47110213",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1894,
+        "activity_end": 1894,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "cezanne-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+      "baseline_before": {
+        "person_id": "63ba6706-97ad-4641-b70c-25226a34d334",
+        "role_id": "30b386cb-2c30-468d-b2fe-d4ed734f2ef8",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1895,
+        "activity_end": 1895,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+        "person_id": "63ba6706-97ad-4641-b70c-25226a34d334",
+        "role_id": "30b386cb-2c30-468d-b2fe-d4ed734f2ef8",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1895,
+        "activity_end": 1895,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "matisse-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+      "baseline_before": {
+        "person_id": "4361bbd3-ff13-46fe-baef-4287957be478",
+        "role_id": "2642f9b3-afee-4b9f-98bb-0aa721e4c27f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1905,
+        "activity_end": 1905,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+        "person_id": "4361bbd3-ff13-46fe-baef-4287957be478",
+        "role_id": "2642f9b3-afee-4b9f-98bb-0aa721e4c27f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1905,
+        "activity_end": 1905,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "grothendieck-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "b35627ba-acc8-4a7c-b338-8e16f72fb1b2",
+      "baseline_before": {
+        "person_id": "c231dcf9-d4d3-4795-9783-dd82aa5efb29",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1959,
+        "activity_end": 1970,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1970,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b35627ba-acc8-4a7c-b338-8e16f72fb1b2",
+        "person_id": "c231dcf9-d4d3-4795-9783-dd82aa5efb29",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1959,
+        "activity_end": 1970,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1970,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
     }
   ],
   "stage2_assertions": [],
@@ -378,10 +774,112 @@
         ],
         "chronology_claim_count": 0,
         "description_count": 0
+      },
+      {
+        "activity_id": "115b31a6-2541-415f-8e03-1348115507c2",
+        "content_hash": "5be9f56d49b7ba75d010b7e5d840d22b79dd0c421c5d225c53649b05167247a7",
+        "source_links": [
+          {
+            "source_id": "00b50d53-5567-4830-9fd5-03bcc839cac2",
+            "source_locator_key": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "3724339b-f759-464e-a799-e75f0fd5e029",
+        "content_hash": "a9cb39fd2c5169033fb8fdb1d5e7e1ca966bf942d906da78d44d77c5bd5b3247",
+        "source_links": [
+          {
+            "source_id": "4e364c93-05d2-4349-9b93-2dbf5f23ea63",
+            "source_locator_key": "https://www.metmuseum.org/essays/claude-monet-1840-1926"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+        "content_hash": "5203f2359e14b8baf206a152862ed1e2973fba97f4cbda45a3dd36f78824af7f",
+        "source_links": [
+          {
+            "source_id": "3a422444-4a0b-4bfd-b7b6-a1f14b4c0095",
+            "source_locator_key": "https://www.britannica.com/biography/Claude-Debussy"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.bso.org/works/debussy-prelude-to-the-afternoon-of-a-faun"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+        "content_hash": "43677e82c036eb09febe0595b132bba1481edf3713bd9653802f104d8bcdf8f6",
+        "source_links": [
+          {
+            "source_id": "4de7009a-71ad-4182-95b8-369dff83c3fb",
+            "source_locator_key": "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+        "content_hash": "37ae0ecfc1b46773b731dff0f0f8ed0e7088963e29560af322d77204cf13c493",
+        "source_links": [
+          {
+            "source_id": "6db7d079-08a9-4773-9805-d3abb3821c97",
+            "source_locator_key": "https://www.metmuseum.org/essays/fauvism"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.metmuseum.org/ja/essays/fauvism"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "b35627ba-acc8-4a7c-b338-8e16f72fb1b2",
+        "content_hash": "2db03cbea77ffb9796912806a86bc055060eb9584ddf1d46d299931143024305",
+        "source_links": [
+          {
+            "source_id": "9657039e-6a19-4cff-a14f-83912b912186",
+            "source_locator_key": "https://mathshistory.st-andrews.ac.uk/Biographies/Grothendieck/"
+          },
+          {
+            "source_id": "bc57ed84-365e-47da-adcc-9b2fa0e782d7",
+            "source_locator_key": "https://mathshistory.st-andrews.ac.uk/Obituaries/Grothendieck_Guardian/"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.ihes.fr/en/professeur/alexander-grothendieck-1/",
+          "https://www.ihes.fr/en/some-of-grothendiecks-archives-published-online-by-the-university-of-montpellier/",
+          "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/cinquieme-republique"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
       }
     ],
     "archived_semantic_tuple_collision_count": 0,
-    "scope": "Four existing-owner candidate operations, ten original normalized Activity-source links, original notes retained as exact prefix with actual representative context appended. Van Eyck is separately held outside operations; do not accidentally apply. All dates, granularity, roles, relations, UUIDs preserved, no retirement, source or geometry change. No live DB execution or release authorization. Current exact before-state and target scope required.",
+    "scope": "Ten existing-owner candidate operations; 17 original normalized Activity-source links; six new exact owner-only rewrites preserve exact live notes. Van Eyck held outside operations. No live DB execution or release authorization; exact live state and target scope required. No source replacement, retirement or geometry.",
     "held_candidates": [
       {
         "status": "HOLD_TARGET_SCOPE_UNCONFIRMED_NOT_AN_EXECUTION_OPERATION",
@@ -471,6 +969,13 @@
           "description_count": 0
         }
       }
-    ]
+    ],
+    "france_scope_review": {
+      "source_owner": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+      "target_owner": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+      "prior_policy": "Existing #2157/#2166/#2952/#2953/#2954 explicitly preserve France and French Republic distinct. No new Republic per constitutional number; no blanket France reclassification.",
+      "prior_2952_activity_overlap": [],
+      "decision": "Five French cultural milestones entirely within the Third Republic, plus Grothendieck's documented IHES scholarly interval entirely within the Fifth Republic. Existing French Republic UUID covers both constitutional periods. All preserve exact notes, year precision, roles, original source links. Grothendieck IHES institutional biography gives 1958–1970 while its 2017 archive news gives 1959–1970; retain original reviewed 1959 start for this owner-only operation rather than resolving chronology by guess. Not a nationality assertion. Do not transfer Pétain's established de facto Vichy government context, Picasso's wartime-spanning interval, or Joyce/Stravinsky's international events merely from venue evidence. No new identity, deletion, or geometry."
+    }
   }
 }
