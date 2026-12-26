@@ -1174,3 +1174,55 @@
 .dashboard-control-center .dashboard-runtime-exclusion-table td small {
   color: var(--atlas-text-muted);
 }
+
+/* EDITORIAL-DISTRIBUTION-II — readable marks on the actual dark ledger.
+ * Reuse canonical on-dark variants; the semantic palette, data and bar lengths
+ * remain unchanged. No minimum visible length that could imply a nonzero share. */
+.dashboard-control-center .dashboard-domain-row[data-domain="governance"] {
+  --dashboard-domain-color: var(--atlas-person-domain-governance-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="military"] {
+  --dashboard-domain-color: var(--atlas-person-domain-military-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="science"] {
+  --dashboard-domain-color: var(--atlas-person-domain-science-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="technology"] {
+  --dashboard-domain-color: var(--atlas-person-domain-technology-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="commerce"] {
+  --dashboard-domain-color: var(--atlas-person-domain-commerce-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="culture"] {
+  --dashboard-domain-color: var(--atlas-person-domain-culture-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="religion"] {
+  --dashboard-domain-color: var(--atlas-person-domain-religion-on-dark);
+}
+.dashboard-control-center .dashboard-domain-row[data-domain="exploration"] {
+  --dashboard-domain-color: var(--atlas-person-domain-exploration-on-dark);
+}
+.dashboard-control-center .dashboard-domain-swatch {
+  border-radius: 2px;
+  box-shadow: none;
+}
+.dashboard-control-center .dashboard-domain-share-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 1px;
+}
+.dashboard-control-center .dashboard-domain-share-track i {
+  border-radius: 0;
+}
+@media (forced-colors:active) {
+  .dashboard-control-center .dashboard-domain-share-track {
+    forced-color-adjust: none;
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+  .dashboard-control-center .dashboard-domain-share-track i,
+  .dashboard-control-center .dashboard-domain-swatch {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
