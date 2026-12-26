@@ -238,6 +238,7 @@
     const normalized = (Array.isArray(labels) ? labels : []).map((label) => normalizeLabel(label, options));
     normalized.sort((a, b) => (a.forced !== b.forced ? (a.forced ? -1 : 1) : a.anchor_y - b.anchor_y || a.anchor_x - b.anchor_x || a.person_id.localeCompare(b.person_id)));
     const placed = [], deferred = [];
+    const occupied = (options.reservedRects || []).filter(r=>r && [r.left,r.right,r.top,r.bottom].every(Number.isFinite) && r.right>r.left && r.bottom>r.top).map(rect=>({rect}));
     for (const label of normalized) {
       const preferredTop = label.anchor_y - label.height / 2;
       const preferredLeft = clamp(Number.isFinite(label.min_left) ? label.min_left : 0, 0, viewport.width);
@@ -246,12 +247,12 @@
       const horizontalCapacity = horizontalBorrowEnabled(label, viewport.width, options) ? viewport.width : preferredWidth;
       if (preferredTop < -EPSILON || preferredTop + label.height > viewport.height + EPSILON || label.width > horizontalCapacity + EPSILON) { deferred.push(Object.freeze({ ...label, reason: "viewport_capacity" })); continue; }
       let accepted = null;
-      const left = freeLeftPosition(label, placed, viewport.width, gap, options);
+      const left = freeLeftPosition(label, occupied, viewport.width, gap, options);
       if (left != null) {
         const rect = rectFor(label, left);
         accepted = Object.freeze({ ...label, label_x: left, label_y: label.anchor_y, rect, horizontal_shift: left + label.width / 2 - label.anchor_x, connector: connectorFor(label, rect, options) });
       }
-      if (accepted) placed.push(accepted); else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
+      if (accepted) { placed.push(accepted); occupied.push(accepted); } else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
     }
     return Object.freeze({ placed: Object.freeze(placed), deferred: Object.freeze(deferred), viewport });
   }
