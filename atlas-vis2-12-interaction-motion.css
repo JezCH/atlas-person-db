@@ -63,3 +63,51 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* EDITORIAL-INTERACTION-II — ivory keyboard focus, gold persistent selection.
+ * Use inset outlines in clipped rails and crowded controls. Paint only:
+ * no extra DOM, row geometry, focus routing, selection or semantic ink changes. */
+.workspace-shell .sidebar .nav-list .nav-item:focus-visible,
+.mobile-drawer .mobile-nav button:focus-visible,
+.mobile-appbar .mobile-menu-button:focus-visible,
+#personDomainRoot .person-era-nav-controls :is(input,select,button):focus-visible,
+#personDomainRoot .person-era-jump-list .person-era-jump:focus-visible,
+#personDomainRoot .person-domain-filter-list .person-domain-filter:focus-visible,
+#personDomainRoot .person-era-nav-step:focus-visible,
+#personDomainRoot .person-monumental-register .person-table-sort-button:focus-visible,
+#personDomainRoot .person-monumental-register .person-register-entry:focus-visible,
+#personMainDetail.person-main-detail .person-detail-overlay-close:focus-visible,
+#personMainDetail .person-chronicle-activity .person-activity-world-link:focus-visible,
+#personMainDetail .person-evidence-inspector > summary:focus-visible,
+#personMainDetail .person-detail-authoring > summary:focus-visible,
+.dashboard-control-center .dashboard-distribution-index button:focus-visible,
+.polity-browser-shell .polity-browser-card > summary:focus-visible {
+  outline: 2px solid var(--atlas-text-strong);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .workspace-shell .sidebar .nav-list .nav-item:focus-visible,
+  .mobile-drawer .mobile-nav button:focus-visible,
+  .mobile-appbar .mobile-menu-button:focus-visible,
+  #personDomainRoot .person-era-nav-controls :is(input,select,button):focus-visible,
+  #personDomainRoot .person-era-jump-list .person-era-jump:focus-visible,
+  #personDomainRoot .person-domain-filter-list .person-domain-filter:focus-visible,
+  #personDomainRoot .person-era-nav-step:focus-visible,
+  #personDomainRoot .person-monumental-register .person-table-sort-button:focus-visible,
+  #personDomainRoot .person-monumental-register .person-register-entry:focus-visible,
+  #personMainDetail.person-main-detail .person-detail-overlay-close:focus-visible,
+  #personMainDetail .person-chronicle-activity .person-activity-world-link:focus-visible,
+  #personMainDetail .person-evidence-inspector > summary:focus-visible,
+  #personMainDetail .person-detail-authoring > summary:focus-visible,
+  .dashboard-control-center .dashboard-distribution-index button:focus-visible,
+  .polity-browser-shell .polity-browser-card > summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #personDomainRoot .person-era-filter-toggle,
+  #personDomainRoot .person-era-nav-step {
+    transition: none !important;
+    animation: none !important;
+  }
+}
