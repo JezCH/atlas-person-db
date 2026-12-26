@@ -1928,7 +1928,7 @@
         const snapshot = captureRenderFocus(mount);
         const canvasFocus = snapshot?.canvasKind ? snapshot : null;
         const emptyHint = mount.querySelector("#spacetimeViewportEmptyHint");
-        if (emptyHint) emptyHint.hidden = Boolean(state.needle) || personItems.length > 0;
+        if (emptyHint) emptyHint.hidden = personItems.length > 0 || (Boolean(state.needle) && !state.projectedTracks.length);
         let labelPack = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect);
         let political = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, labelPack, cullRect);
         // Allocate both annotation layers on the same historical canvas.
@@ -2348,7 +2348,62 @@
     });
   }
 
-  function renderInto(mount) {
+  // Distance is measured to real reviewed activity rails in canvas space,
+  // not to Person representatives or to coordinates including sticky axes.
+  function nearestReviewedRailTarget(tracks, projection, presentation, contentWidth, rect, presentationLayout) {
+    const width = Number(rect?.visible_width), height = Number(rect?.visible_height);
+    const left = Number(rect?.visible_left), top = Number(rect?.visible_top);
+    if (![width,height,left,top].every(Number.isFinite) || width<=0 || height<=0) return null;
+    const cx = left+width/2, cy = top+height/2;
+    let nearest = null, best = Infinity, hasVisibleRail = false;
+    for (const track of tracks || []) {
+      for (const segment of track.primary_segments || []) {
+        if (!Number.isFinite(segment.start_ordinal) || !Number.isFinite(segment.end_ordinal)) continue;
+        const geometry = presentationLayout.geometryForSegment(presentation, segment);
+        const x = Number.isFinite(geometry?.rail_x) ? geometry.rail_x
+          : Number.isFinite(segment.x_anchor) ? segment.x_anchor*contentWidth : NaN;
+        const a = projection.yForOrdinal(segment.start_ordinal);
+        const b = projection.yForOrdinal(segment.end_ordinal);
+        if (![x,a,b].every(Number.isFinite)) continue;
+        const start = Math.min(a,b), end = Math.max(a,b);
+        const y = Math.min(end,Math.max(start,cy));
+        const drawnEnd = start+Math.max(2,end-start);
+        if (x>left-1.5 && x<left+width+1.5 &&
+          Math.min(drawnEnd,top+height)-Math.max(start,top)>0.5) hasVisibleRail=true;
+        const distance = Math.hypot((x-cx)/width,(y-cy)/height);
+        if (distance<best) {
+          best=distance;
+          nearest={person_id:track.person_id,x,y};
+        }
+      }
+    }
+    return nearest ? {...nearest,hasVisibleRail} : null;
+  }
+
+  function recoverEmptyCamera(scroll, projection, visibleTracks, presentation, contentWidth, timelineHeight, onlyWhenEmpty = true) {
+    if (!scroll) return null;
+    const { performance, presentationLayout, exploration } = runtime();
+    const insets = cameraInsets(scroll);
+    const rect = performance.viewportWorldRect(
+      {left:scroll.scrollLeft,top:scroll.scrollTop},
+      {width:scroll.clientWidth,height:scroll.clientHeight},
+      {width:contentWidth,height:timelineHeight},insets
+    );
+    const nearest = nearestReviewedRailTarget(visibleTracks,projection,presentation,contentWidth,rect,presentationLayout);
+    if (!nearest || (onlyWhenEmpty && nearest.hasVisibleRail)) return null;
+    const target = exploration.focusScrollTarget(nearest,
+      {width:scroll.clientWidth,height:scroll.clientHeight},
+      {scrollWidth:scroll.scrollWidth,scrollHeight:scroll.scrollHeight},
+      {leftInset:insets.left,topInset:insets.top}
+    );
+    if (!target) return null;
+    scroll.scrollLeft=target.left;
+    scroll.scrollTop=target.top;
+    updateCameraPosition(scroll,projection);
+    return nearest;
+  }
+
+  function renderInto(mount, {initialCamera = false} = {}) {
     mount.dataset.spacetimeTools = "instrument-v7";
     const renderFocus = captureRenderFocus(mount);
     const overflowDisclosureWasOpen = mount.querySelector("#spacetimeNameOverflow")?.open === true;
@@ -2527,6 +2582,9 @@
       const focusedTrack = compiled.partitioned.tracks.find((track) => track.person_id === requested.personId) || null;
       focusActivityInViewport(scroll, projection, focusedTrack, requested.activityId, requested.ordinal, contentWidth);
     }
+    // A fresh, unfiltered entry should show reviewed history, not blank
+    // space. Never re-anchor after a user pan, search, or restored history.
+    if (initialCamera) recoverEmptyCamera(scroll,projection,visibleTracks,presentation,contentWidth,timelineHeight);
     bindVirtualizedLayers(mount, scroll, {
       projectedTracks,
       visibleTracks,
@@ -2570,22 +2628,14 @@
     mount.querySelector("#spacetimeEmptySearch")?.addEventListener("click", () => {
       mount.querySelector("#spacetimeSearch")?.focus();
     });
-    // Empty-screen navigation is explicit; the default historical camera is preserved.
+    // Explicit recovery also works while search results exist outside this viewport.
     mount.querySelector("#spacetimeFocusNearbyPerson")?.addEventListener("click", () => {
       const activeScroll = mount.querySelector(".spacetime-scroll");
-      if (!activeScroll) return;
-      const insets = cameraInsets(activeScroll);
-      const width = Math.max(1, activeScroll.clientWidth - insets.left);
-      const height = Math.max(1, activeScroll.clientHeight - insets.top);
-      const x = activeScroll.scrollLeft + insets.left + width / 2;
-      const y = activeScroll.scrollTop + insets.top + height / 2;
-      let nearest = null, best = Number.POSITIVE_INFINITY;
-      for (const candidate of projectedTracks) {
-        if (!Number.isFinite(candidate?.x) || !Number.isFinite(candidate?.y)) continue;
-        const distance = Math.hypot((candidate.x - x) / width, (candidate.y - y) / height);
-        if (distance < best) { best = distance; nearest = candidate; }
+      const nearest = recoverEmptyCamera(activeScroll,projection,visibleTracks,presentation,contentWidth,timelineHeight,false);
+      if (nearest) {
+        scheduleExplorationSnapshot();
+        activeScroll?.focus({preventScroll:true});
       }
-      if (nearest?.person_id) selectPerson(mount, nearest.person_id, { focus: true });
     });
 
     const searchResults = mount.querySelector("#spacetimeSearchResults");
@@ -2809,7 +2859,9 @@
           pendingFocusPersonId = null;
         }
       }
-      renderInto(mount);
+      const initialCamera = cameraCenterOrdinal == null && !explorationState && !canResumeExploration
+        && !requestedPersonId && !selectedPersonId && !query && !Number.isInteger(meanwhileSelectedOrdinal);
+      renderInto(mount, {initialCamera});
       if (!canResumeExploration && !requestedPlacementMissing && requestedActivityId) {
         const opened = await beginActivityExploration(mount, requestedPersonId, requestedActivityId, { focus:true });
         if (!opened && mount.isConnected) {
