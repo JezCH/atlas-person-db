@@ -1,0 +1,981 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_02_20261225_v1",
+  "as_of": "2026-12-25",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved historical representative parent-polity rule merged #3169. Existing #3176 is separately fixed at ten operations; do not change its head while protected request #3195 exists.",
+  "baseline": {
+    "source": "Protected archive 17135295976 run 50094134949 baseline-a.json directly opened 2026-12-25; archive date 2026-12-17",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "101e606a1db0840fa2866ca7b4932ecac1243c94"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "rijkuomaja-swedish-context",
+      "type": "rewrite_activity",
+      "activity_id": "b1a29af0-ca64-4c15-8190-a57100131509",
+      "baseline_before": {
+        "person_id": "2846a3ce-8c07-4fa2-8196-e83eadd9199e",
+        "role_id": "7ba99681-68c4-4c98-969a-bf7ff2f8f291",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1730,
+        "activity_end": 1741,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5b393728-e9da-4f60-9550-3d386e12dab5",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1730,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1741,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b1a29af0-ca64-4c15-8190-a57100131509",
+        "person_id": "2846a3ce-8c07-4fa2-8196-e83eadd9199e",
+        "role_id": "7ba99681-68c4-4c98-969a-bf7ff2f8f291",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1730,
+        "activity_end": 1741,
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "93613017-b4c4-5f82-8e96-3ce6b2d3a61e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1730,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1741,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Rijkuo-Maja (Rika Maja, 1661–1757) was a historically attested Sámi noaidi and wealthy reindeer owner from Mausjaur in the Arvidsjaur forest-Sámi area. Documentary tax records place her at Mausjaur in 1730 and 1741; ATLAS uses that bounded documentary interval as representative activity rather than inventing a full leadership term. The Civilization mod's 'Ume Sámi ruler' framing is normalized: sources describe her as an influential noaidi and community figure, not a formal sovereign. Mausjaur lies in the southeastern Ume Sámi dialect area, close to the Ume–Pite Sámi boundary. The tax records and Lundmark's discussion support this as a religious and community Activity in Sweden, not a formal sovereign office or necessarily a representative commissioned by a Sámi community. Sweden is the overarching contemporary historical representative; preserve the Forest Sámi identity, the Mausjaur fiscal area, religious traditions and approximate interval. This is not a claim of equal status under Swedish rule.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "camarao-portuguese-royal-service",
+      "type": "rewrite_activity",
+      "activity_id": "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+      "baseline_before": {
+        "person_id": "fd373bb6-2bc9-4026-8399-89610b8359e4",
+        "role_id": "7289fb25-3757-4d8f-a678-c7f44382d626",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1630,
+        "activity_end": 1648,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a1179341-adfc-47dc-8ea5-75b83b048da2",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1630,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1648,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+        "person_id": "fd373bb6-2bc9-4026-8399-89610b8359e4",
+        "role_id": "7289fb25-3757-4d8f-a678-c7f44382d626",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1630,
+        "activity_end": 1648,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1630,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1648,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Potiguara leader commanding Indigenous forces against the Dutch in Portuguese Brazil, rather than sovereign of Brazil. The recorded interval covers documented military leadership. The Joaquim Nabuco Foundation and peer-reviewed Topoi research document his participation alongside Portuguese forces from 1630 and military commissions and honors from the Portuguese crown. Portugal is the overarching representative polity for this documented military activity: Portuguese Brazil remained a Portuguese crown possession in the Iberian personal union and after the Portuguese Restoration. Preserve the Potiguara leadership and colonial Brazilian military context, not an assertion that the Potiguara people as a whole shared his allegiance or that he was an independent ruler. No relation or office-period precision change.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "bradman-australian-national-team",
+      "type": "rewrite_activity",
+      "activity_id": "82352208-3e50-4d81-9e47-f07268131b5c",
+      "baseline_before": {
+        "person_id": "5b92c18a-f67e-4909-a793-cb4a970409de",
+        "role_id": "98714fd6-6f95-4192-aee2-6f56820bcc42",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1948,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1948,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1948,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "82352208-3e50-4d81-9e47-f07268131b5c",
+        "person_id": "5b92c18a-f67e-4909-a793-cb4a970409de",
+        "role_id": "98714fd6-6f95-4192-aee2-6f56820bcc42",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1948,
+        "activity_end": 1948,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1948,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1948,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Sir Donald George Bradman (1908–2001) captained the Australian touring side in England in 1948; his final Test was at The Oval, London. UK is the activity venue, not his nationality. For this national-team Activity the representative polity is Australia, the team he actually captained, rather than the country in which the matches were played. Retain England and the Oval as the venue context. This is not a nationality-only assignment of his entire career, and does not alter the representative-year chronology.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "owens-us-olympic-team",
+      "type": "rewrite_activity",
+      "activity_id": "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+      "baseline_before": {
+        "person_id": "ffa434ef-40a3-4869-8441-317ba15b76f3",
+        "role_id": "f2e5d71e-b493-4820-8342-1c5264040211",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1936,
+        "activity_end": 1936,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+        "person_id": "ffa434ef-40a3-4869-8441-317ba15b76f3",
+        "role_id": "f2e5d71e-b493-4820-8342-1c5264040211",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1936,
+        "activity_end": 1936,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1936,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "James Cleveland Owens (1913–1980) won four gold medals in the 1936 Berlin Olympics: 100 m, 200 m, long jump, and 4x100 m relay. The historical Germany polity denotes the host in the Nazi period, not Owens' nationality or endorsement of the regime. Year granularity records the Olympic achievement, not his full career. The representative polity for this specific national-team Activity is the United States, whose Olympic team Owens represented, rather than the host country. Retain Berlin and Nazi-era Germany as the event setting and the documented racial discrimination in the United States as historical context; do not infer endorsement of either government.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "degas-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "115b31a6-2541-415f-8e03-1348115507c2",
+      "baseline_before": {
+        "person_id": "b811a120-602e-4b39-9466-817217072f83",
+        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "115b31a6-2541-415f-8e03-1348115507c2",
+        "person_id": "b811a120-602e-4b39-9466-817217072f83",
+        "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "monet-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "3724339b-f759-464e-a799-e75f0fd5e029",
+      "baseline_before": {
+        "person_id": "c1e5afd5-f1b4-4f2a-a8ed-a4a6b9e3bb39",
+        "role_id": "9ae925f0-e691-4beb-b083-c8ff5adc575e",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "3724339b-f759-464e-a799-e75f0fd5e029",
+        "person_id": "c1e5afd5-f1b4-4f2a-a8ed-a4a6b9e3bb39",
+        "role_id": "9ae925f0-e691-4beb-b083-c8ff5adc575e",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1874,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "debussy-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+      "baseline_before": {
+        "person_id": "a0c93e30-3e8a-4f51-93b3-8325519088b2",
+        "role_id": "9dea9188-6adf-44bc-9167-834a47110213",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1894,
+        "activity_end": 1894,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+        "person_id": "a0c93e30-3e8a-4f51-93b3-8325519088b2",
+        "role_id": "9dea9188-6adf-44bc-9167-834a47110213",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1894,
+        "activity_end": 1894,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1894,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "cezanne-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+      "baseline_before": {
+        "person_id": "63ba6706-97ad-4641-b70c-25226a34d334",
+        "role_id": "30b386cb-2c30-468d-b2fe-d4ed734f2ef8",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1895,
+        "activity_end": 1895,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+        "person_id": "63ba6706-97ad-4641-b70c-25226a34d334",
+        "role_id": "30b386cb-2c30-468d-b2fe-d4ed734f2ef8",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1895,
+        "activity_end": 1895,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1895,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "matisse-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+      "baseline_before": {
+        "person_id": "4361bbd3-ff13-46fe-baef-4287957be478",
+        "role_id": "2642f9b3-afee-4b9f-98bb-0aa721e4c27f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1905,
+        "activity_end": 1905,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+        "person_id": "4361bbd3-ff13-46fe-baef-4287957be478",
+        "role_id": "2642f9b3-afee-4b9f-98bb-0aa721e4c27f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1905,
+        "activity_end": 1905,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1905,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "grothendieck-french-republic",
+      "type": "rewrite_activity",
+      "activity_id": "b35627ba-acc8-4a7c-b338-8e16f72fb1b2",
+      "baseline_before": {
+        "person_id": "c231dcf9-d4d3-4795-9783-dd82aa5efb29",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1959,
+        "activity_end": 1970,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1970,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b35627ba-acc8-4a7c-b338-8e16f72fb1b2",
+        "person_id": "c231dcf9-d4d3-4795-9783-dd82aa5efb29",
+        "role_id": "9cb5f495-bdf3-40da-a28a-b0774c5ab371",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1959,
+        "activity_end": 1970,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1970,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archived_activities": [
+      {
+        "activity_id": "b1a29af0-ca64-4c15-8190-a57100131509",
+        "content_hash": "0496d253643cf18089c3796ba8eadb1275b73b3804a822aae6900ef0ec9f6e5f",
+        "source_links": [
+          {
+            "source_id": "a2bf619a-0289-4155-b4e1-e3b03a1f68cb",
+            "source_locator_key": "https://libris.kb.se/bib/3327778"
+          },
+          {
+            "source_id": "fc42ecf6-83a0-46c8-a1b7-07ba54cb0c8d",
+            "source_locator_key": "https://doi.org/10.30674/scripta.67160"
+          }
+        ],
+        "review_sources": [
+          "https://paperity.org/p/243612764/rijkuo-maja-and-silbo-gammoe-towards-the-question-of-female-shamanism-in-the-saami-area"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+        "content_hash": "645c4976366463fce811241401dbd442b5250e49d44a13c53686a965edd1268f",
+        "source_links": [
+          {
+            "source_id": "d376adb1-e7f3-49a9-bccd-22db6aa72e48",
+            "source_locator_key": "https://en.wikipedia.org/wiki/Filipe_Camar%C3%A3o"
+          },
+          {
+            "source_id": "f7a175ab-adfc-4ec8-b699-f04b03d40a5d",
+            "source_locator_key": "https://sevenpubl.com.br/editora/article/view/5995"
+          }
+        ],
+        "review_sources": [
+          "https://pesquisaescolar.fundaj.gov.br/pt-br/artigo/felipe-camarao/",
+          "https://www.scielo.br/j/topoi/a/3GrZb9QNK9HPd5FJkmXTsZz/?format=html"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "82352208-3e50-4d81-9e47-f07268131b5c",
+        "content_hash": "8d8341f2b4cfc76eedc8e931df3ba00c7c780f534f628b29b9fb3bebaff8e7cc",
+        "source_links": [
+          {
+            "source_id": "b41229e0-7db5-42a1-b82d-9fc0fcf91539",
+            "source_locator_key": "https://www.slsa.sa.gov.au/bradmans-biography"
+          },
+          {
+            "source_id": "ea09372d-011f-4fc7-ab6c-df8fd5d64e8d",
+            "source_locator_key": "https://sahof.org.au/hall-of-fame-member/donald-bradman/"
+          },
+          {
+            "source_id": "f8a1ab24-ee7b-4a2d-a1ae-5d1700095d5b",
+            "source_locator_key": "https://adbonline.anu.edu.au/biography/bradman-sir-donald-george-don-32376"
+          }
+        ],
+        "review_sources": [
+          "https://sahof.org.au/award-winner/1948-the-invincibles-cricket/",
+          "https://digital-classroom.nma.gov.au/learning-modules/australia-federation-defining-moments-1901-present/54-1929-don-bradman-australias-greatest-cricketer"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+        "content_hash": "3e2de2601b4e23b6753684aada972e402c195238942ee607b6a6f578e985c62a",
+        "source_links": [
+          {
+            "source_id": "6f8f6fbe-9da5-4500-a0bf-59a08acd0af5",
+            "source_locator_key": "https://postalmuseum.si.edu/exhibition/playing-to-win-the-olympics/jesse-owens-at-the-1936-summer-olympics"
+          },
+          {
+            "source_id": "7361d38e-2258-4241-959f-56510126d219",
+            "source_locator_key": "https://www.ushmm.org/exhibition/olympics/?content=aa_athletes&lang=en"
+          },
+          {
+            "source_id": "82f07bd9-cab1-480c-934d-b7d1104a965f",
+            "source_locator_key": "https://www.teamusa.com/hall-of-fame/hall-of-fame-members/jesse-owens"
+          }
+        ],
+        "review_sources": [
+          "https://encyclopedia.ushmm.org/content/en/article/the-nazi-olympics-berlin-1936-african-american-voices-and-jim-crow-america",
+          "https://www.teamusa.com/hall-of-fame/hall-of-fame-members/jesse-owens",
+          "https://library.osu.edu/1936-olympics"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "115b31a6-2541-415f-8e03-1348115507c2",
+        "content_hash": "5be9f56d49b7ba75d010b7e5d840d22b79dd0c421c5d225c53649b05167247a7",
+        "source_links": [
+          {
+            "source_id": "00b50d53-5567-4830-9fd5-03bcc839cac2",
+            "source_locator_key": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "3724339b-f759-464e-a799-e75f0fd5e029",
+        "content_hash": "a9cb39fd2c5169033fb8fdb1d5e7e1ca966bf942d906da78d44d77c5bd5b3247",
+        "source_links": [
+          {
+            "source_id": "4e364c93-05d2-4349-9b93-2dbf5f23ea63",
+            "source_locator_key": "https://www.metmuseum.org/essays/claude-monet-1840-1926"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+        "content_hash": "5203f2359e14b8baf206a152862ed1e2973fba97f4cbda45a3dd36f78824af7f",
+        "source_links": [
+          {
+            "source_id": "3a422444-4a0b-4bfd-b7b6-a1f14b4c0095",
+            "source_locator_key": "https://www.britannica.com/biography/Claude-Debussy"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.bso.org/works/debussy-prelude-to-the-afternoon-of-a-faun"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+        "content_hash": "43677e82c036eb09febe0595b132bba1481edf3713bd9653802f104d8bcdf8f6",
+        "source_links": [
+          {
+            "source_id": "4de7009a-71ad-4182-95b8-369dff83c3fb",
+            "source_locator_key": "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.metmuseum.org/essays/paul-cezanne-1839-1906"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+        "content_hash": "37ae0ecfc1b46773b731dff0f0f8ed0e7088963e29560af322d77204cf13c493",
+        "source_links": [
+          {
+            "source_id": "6db7d079-08a9-4773-9805-d3abb3821c97",
+            "source_locator_key": "https://www.metmuseum.org/essays/fauvism"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.metmuseum.org/ja/essays/fauvism"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "b35627ba-acc8-4a7c-b338-8e16f72fb1b2",
+        "content_hash": "2db03cbea77ffb9796912806a86bc055060eb9584ddf1d46d299931143024305",
+        "source_links": [
+          {
+            "source_id": "9657039e-6a19-4cff-a14f-83912b912186",
+            "source_locator_key": "https://mathshistory.st-andrews.ac.uk/Biographies/Grothendieck/"
+          },
+          {
+            "source_id": "bc57ed84-365e-47da-adcc-9b2fa0e782d7",
+            "source_locator_key": "https://mathshistory.st-andrews.ac.uk/Obituaries/Grothendieck_Guardian/"
+          }
+        ],
+        "review_sources": [
+          "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+          "https://www.ihes.fr/en/professeur/alexander-grothendieck-1/",
+          "https://www.ihes.fr/en/some-of-grothendiecks-archives-published-online-by-the-university-of-montpellier/",
+          "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/cinquieme-republique"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "archived_semantic_tuple_collision_count": 0,
+    "scope": "Ten existing-owner candidate operations; 17 original normalized Activity-source links; six new exact owner-only rewrites preserve exact live notes. Van Eyck held outside operations. No live DB execution or release authorization; exact live state and target scope required. No source replacement, retirement or geometry.",
+    "held_candidates": [
+      {
+        "status": "HOLD_TARGET_SCOPE_UNCONFIRMED_NOT_AN_EXECUTION_OPERATION",
+        "reason": "Existing Burgundian State direct activity only Charles the Bold 1467–1477. Need historical catalog scope evidence for Philip the Good in 1432; preserve current owner until verified. Text stop condition in an executable candidate is not a machine-enforced guard, so remove it from operations.",
+        "prior_candidate": {
+          "case_id": "van-eyck-burgundian-composite-court",
+          "type": "rewrite_activity",
+          "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+          "baseline_before": {
+            "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
+            "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+            "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+            "activity_start": 1432,
+            "activity_end": 1432,
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "polity_id": "7cfc86c6-d386-4b5b-b099-b2647cd69b4a",
+            "source_count": 1,
+            "observed_public_start": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            },
+            "observed_public_end": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            }
+          },
+          "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+          "after": {
+            "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+            "person_id": "a73103e4-a4fd-4103-9346-c0c697585966",
+            "role_id": "5ae74c0c-42a8-4fad-a3e4-50ab4f2ef0a2",
+            "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+            "activity_start": 1432,
+            "activity_end": 1432,
+            "confidence": "well_established",
+            "chronology_status": "reviewed",
+            "legacy_source_key": null,
+            "polity_id": "03251aab-6b3b-4889-af00-7733e96926eb",
+            "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+            "activity_start_detail": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            },
+            "activity_end_detail": {
+              "year": 1432,
+              "month": null,
+              "day": null,
+              "granularity": "year",
+              "certainty": "exact",
+              "calendar": "unspecified_historical"
+            },
+            "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+            "reviewed_notes": "ATLAS uses 1432 as van Eyck's representative Burgundian artistic milestone year. He was in the service of Philip the Good, Duke of Burgundy, and by May 1432 had completed the Ghent Altarpiece left unfinished by his brother Hubert. The artistic milestone occurred in Ghent and his court career spanned Bruges and Lille under the same Burgundian ruler. The wider Burgundian composite polity, rather than the Duchy of Burgundy proper, is the proposed representative owner. The territories retained distinct institutions; this is not a claim of a centralized unitary sovereign state or official contemporary name. Preserve the duke's title, Flemish artistic locality and date. Before release, verify that the existing Burgundian State identity covers Philip's composite possessions as well as Charles's reign; if its intended scope is restricted to a later distinct political entity, STOP and revise this candidate. Do not move Philip's existing ducal office automatically.",
+            "add_source_links": []
+          }
+        },
+        "archived_evidence": {
+          "activity_id": "f61b96d8-f7f5-43b4-b0ec-955dd58e7763",
+          "content_hash": "3993f32c583a92c7dca4eb23fd8f9b07c5e490080640b92809582af1713850a0",
+          "source_links": [
+            {
+              "source_id": "c94bc2f7-ab5e-4e37-b44b-159da80dffd0",
+              "source_locator_key": "https://www.nationalgallery.org.uk/paintings/catalogues/campbell-1998/jan-van-eyck"
+            }
+          ],
+          "review_sources": [
+            "https://www.metmuseum.org/essays/jan-van-eyck-ca-1390-1441",
+            "https://www.metmuseum.org/fr/essays/burgundian-netherlands-court-life-and-patronage",
+            "https://www.cambridge.org/core/books/abs/charles-the-bold-in-italy-14671477/introduction/9C185AE648F4F2486CC9A47A404F6EAC",
+            "https://www.jstor.org/stable/j.ctt3fhv47"
+          ],
+          "chronology_claim_count": 0,
+          "description_count": 0
+        }
+      }
+    ],
+    "france_scope_review": {
+      "source_owner": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+      "target_owner": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+      "prior_policy": "Existing #2157/#2166/#2952/#2953/#2954 explicitly preserve France and French Republic distinct. No new Republic per constitutional number; no blanket France reclassification.",
+      "prior_2952_activity_overlap": [],
+      "decision": "Five French cultural milestones entirely within the Third Republic, plus Grothendieck's documented IHES scholarly interval entirely within the Fifth Republic. Existing French Republic UUID covers both constitutional periods. All preserve exact notes, year precision, roles, original source links. Grothendieck IHES institutional biography gives 1958–1970 while its 2017 archive news gives 1959–1970; retain original reviewed 1959 start for this owner-only operation rather than resolving chronology by guess. Not a nationality assertion. Do not transfer Pétain's established de facto Vichy government context, Picasso's wartime-spanning interval, or Joyce/Stravinsky's international events merely from venue evidence. No new identity, deletion, or geometry."
+    }
+  }
+}
