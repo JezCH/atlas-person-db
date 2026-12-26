@@ -809,7 +809,19 @@ async function main() {
       uncertaintyCount = await evaluate(client, "document.querySelectorAll('.spacetime-spatial-uncertainty').length");
     }
 
-    const at1500 = await collect1500(client, { macro:at500.macro, sub:at500.sub });
+    // At 1500% the viewport can legitimately land in an unpopulated part
+    // of the historical world (including the uncertainty sampling pan above).
+    // Exercise the real user recovery control, not an injected camera shortcut.
+    let at1500 = await collect1500(client, { macro:at500.macro, sub:at500.sub });
+    if (!at1500.visibleRailPersonIds.length) {
+      const recovery=await evaluate(client,`(()=>{const b=document.querySelector("#spacetimeFocusNearbyPerson"),h=b?.closest("#spacetimeViewportEmptyHint"),s=document.querySelector(".spacetime-scroll");if(!b||h?.hidden||!b.getClientRects().length)return null;const before={left:s.scrollLeft,top:s.scrollTop,zoom:document.querySelector("#spacetimeCameraZoomValue").textContent};b.click();return before})()`);
+      assert(recovery,"Empty 1500% viewport has no accessible nearby-Activity recovery",at1500);
+      await waitFor(client,`(()=>{const h=document.querySelector("#spacetimeViewportEmptyHint");return h?.hidden&&document.querySelectorAll(".spacetime-track-label").length>0})()`,10000);
+      at1500=await collect1500(client,{macro:at500.macro,sub:at500.sub});
+      assert(at1500.zoom===recovery.zoom.trim(),"Nearby recovery altered zoom",at1500);
+      assert(at1500.visibleRailPersonIds.length>0,"Nearby recovery did not reach a real rail",at1500);
+      at1500.emptyViewportRecovered=true;
+    }
     at1500.uncertaintyCount = uncertaintyCount;
     assert(at1500.zoom === "1500%", "Maximum visual zoom is not 1500%", at1500);
     assert(at1500.placeOpacity > 0.99, "Reviewed Place layer is not fully visible at 1500%", at1500);

@@ -453,3 +453,41 @@ test("Search selection collapses results without dropping the active filter or h
   const impossible=engine.packLabels(labs,{width:140,height:100},{...opts,recoverFragmentedNames:true});
   assert.ok(impossible.deferred.length>0);
  });
+
+test("Empty viewport recovery targets a reviewed Activity interval, not a distant Person representative", () => {
+  const begin=view.indexOf("  function nearestReviewedRailTarget(");
+  const end=view.indexOf("  function selectedRailTracks(",begin);
+  assert.ok(begin>0 && end>begin);
+  const nearest=new Function(view.slice(begin,end)+"\nreturn nearestReviewedRailTarget;")();
+  const segment=(x,start,end)=>({x_anchor:x,start_ordinal:start,end_ordinal:end});
+  const tracks=[{person_id:"near",primary_segments:[segment(.31,800,950),segment(.31,110,160)]},
+    {person_id:"far",primary_segments:[segment(.55,120,140)]},
+    {person_id:"invalid",primary_segments:[segment(.1,null,150)]}];
+  const geometry={geometryForSegment:()=>null};
+  const projection={yForOrdinal:n=>n};
+  const rect={visible_left:100,visible_top:100,visible_width:200,visible_height:100};
+  const result=nearest(tracks,projection,null,1000,rect,geometry);
+  assert.deepEqual(result,{person_id:"near",x:310,y:150,hasVisibleRail:false});
+  const visible=nearest(tracks,projection,null,1000,{...rect,visible_left:120},geometry);
+  assert.equal(visible.hasVisibleRail,true);
+  assert.equal(nearest([],projection,null,1000,rect,geometry),null);
+});
+test("Fresh entry alone can recover blank camera; filtered offscreen matches retain explicit recovery",()=>{
+  assert.match(view,/const initialCamera = cameraCenterOrdinal == null && !explorationState && !canResumeExploration/);
+  assert.match(view,/if \(initialCamera\) recoverEmptyCamera/);
+  assert.match(view,/onlyWhenEmpty && nearest\.hasVisibleRail/);
+  assert.match(view,/personItems\.length > 0 \|\| \(Boolean\(state\.needle\) && !state\.projectedTracks\.length\)/);
+  assert.match(view,/recoverEmptyCamera\(activeScroll,projection,visibleTracks,presentation,contentWidth,timelineHeight,false\)/);
+});
+
+ test("Offscreen direction references the selected real Activity and disappears when visible",()=>{
+  const begin=view.indexOf("  function selectedRailTracks("),end=view.indexOf("  function recoverEmptyCamera(",begin);
+  const api=new Function(view.slice(begin,end)+"\nreturn {selectedRailTracks,offscreenRailDirection};")();
+  const tracks=[{person_id:"a",primary_segments:[{activity_id:"a1"},{activity_id:"a2"}]},{person_id:"b",primary_segments:[{activity_id:"b1"}]}];
+  assert.deepEqual(api.selectedRailTracks(tracks,"a","a2")[0].primary_segments,[{activity_id:"a2"}]);
+  assert.equal(api.selectedRailTracks(tracks,"unknown",null).length,0);
+  const rect={visible_left:100,visible_top:100,visible_width:200,visible_height:100};
+  assert.equal(api.offscreenRailDirection({x:50,y:220,hasVisibleRail:false},rect).arrow,"↙");
+  assert.equal(api.offscreenRailDirection({x:150,y:90,hasVisibleRail:false},rect).arrow,"↑");
+  assert.equal(api.offscreenRailDirection({x:150,y:130,hasVisibleRail:true},rect),null);
+ });
