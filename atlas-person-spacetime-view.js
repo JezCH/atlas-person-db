@@ -35,7 +35,7 @@
     ["./atlas-person-spacetime-person-tracks.js?v=20260902-inspector-evidence", "ATLAS_PERSON_SPACETIME_PERSON_TRACKS"],
     ["./atlas-person-spacetime-political-placement.js?v=20260918-opposition-context", "ATLAS_PERSON_SPACETIME_POLITICAL_PLACEMENT"],
     ["./atlas-person-spacetime-lod.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_LOD"],
-    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
+    ["./atlas-person-spacetime-label-engine.js?v=20260920-global-name-overlay&homeband=20261121-centered-rail-origin-v1&homecenter=20261226-v1", "ATLAS_PERSON_SPACETIME_LABEL_ENGINE"]
   ]);
   const RUNTIME_OPTIONAL_ASSETS = Object.freeze({
     inspector: Object.freeze(["./atlas-person-spacetime-inspector.js?v=20260903-c8", "ATLAS_PERSON_SPACETIME_INSPECTOR"]),
@@ -1177,6 +1177,14 @@
       const zoneLeft = viewportRect ? Math.max(0, Math.min(packingWidth, zoneLeftWorld - viewportLeft)) : zoneLeftWorld;
       const zoneRight = viewportRect ? Math.max(zoneLeft, Math.min(packingWidth, zoneRightWorld - viewportLeft)) : zoneRightWorld;
 
+      // The preferred inscription zone excludes the rail corridor; it is
+      // not the geographic home band. Keep both contracts independent.
+      const rawHomeLeft = Number(item?.presentation_band_left);
+      const rawHomeRight = Number(item?.presentation_band_right);
+      const hasHomeBand = Number.isFinite(rawHomeLeft) && Number.isFinite(rawHomeRight) && rawHomeRight > rawHomeLeft;
+      const homeLeftWorld = hasHomeBand ? Math.max(0, Math.min(worldWidth, rawHomeLeft)) : zoneLeftWorld;
+      const homeRightWorld = hasHomeBand ? Math.max(homeLeftWorld, Math.min(worldWidth, rawHomeRight)) : zoneRightWorld;
+
       labels.push({
         person_id:item.track.person_id,
         track_id:item.track.track_id,
@@ -1185,8 +1193,10 @@
         anchor_y:anchorY,
         min_left:zoneLeft,
         max_right:zoneRight,
-        home_left_world:zoneLeftWorld,
-        home_right_world:zoneRightWorld,
+        home_left_world:homeLeftWorld,
+        home_right_world:homeRightWorld,
+        home_min_left:Math.max(0, Math.min(packingWidth, homeLeftWorld - viewportLeft)),
+        home_max_right:Math.max(0, Math.min(packingWidth, homeRightWorld - viewportLeft)),
         region_code:bandCode,
         forced:forceAll || selectedPersonId === item.track.person_id
       });
@@ -1205,6 +1215,7 @@
         labelWidthSafety:6,
         maxHorizontalShift:packingWidth,
         borrowHorizontalSpace:true,
+        keepBorrowedCenterInHome:true,
         preserveFullTextWidth:true,
         gap:labelEngine.DEFAULT_HORIZONTAL_GAP
       }
