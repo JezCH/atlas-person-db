@@ -66,6 +66,7 @@
   let timelineCache = null;
   let searchTextCache = new Map();
   let query = "";
+  let collapsedSearchQuery = null;
   let selectedPersonId = null;
   let externalFocusPersonId = null; // direct Person link stays visible while prior search remains intact
   let explorationOrigin = null; // transient evidence-backed Activity exploration scene
@@ -713,11 +714,13 @@
     externalFocusPersonId = nextPersonId; // explicit choice stays visible with existing search
     if (selectedPersonId) window.dispatchEvent(new CustomEvent("atlas-spacetime-person-selected", { detail: { personId:selectedPersonId } }));
     pendingFocusPersonId = options.focus === false ? null : selectedPersonId;
+    if (options.fromSearch && selectedPersonId) collapsedSearchQuery = query;
     if (selectedPersonId && options.detail) {
       cameraZoom = Math.max(cameraZoom, FOCUS_DETAIL_ZOOM);
       pendingCameraAnchor = null;
     }
     renderInto(mount);
+    if (options.fromSearch && selectedPersonId) mount.querySelector(".spacetime-scroll")?.focus({preventScroll:true});
     return true;
   }
 
@@ -1276,10 +1279,10 @@
     return `<div class="spacetime-unresolved-list">${visible.map((entry) => `<div class="spacetime-unresolved-row"><strong>${escapeHtml(personLabel(entry.person))}</strong><span>${escapeHtml(polityLabel(entry.activity))}</span><span>${escapeHtml(periodLabel(entry.activity))}</span><small>${escapeHtml(reasonLabel(entry.reason))}</small></div>`).join("")}${rows.length > max ? `<p class="spacetime-more">외 ${rows.length - max}건</p>` : ""}</div>`;
   }
 
-  function renderSearchResults(items, needle) {
+  function renderSearchResults(items, needle, collapsed = false) {
     if (!needle) return "";
     const visible = items.slice(0, 8);
-    return `<section class="spacetime-search-results card" aria-label="검색 결과"><div class="spacetime-search-results-head"><strong>검색 결과</strong><span>${items.length}명${items.length > visible.length ? ` · 상위 ${visible.length}명 표시` : ""}</span></div>${visible.length ? `<div class="spacetime-search-result-list">${visible.map((item) => `<button id="spacetimeSearchResult-${escapeHtml(item.person_id)}" type="button" data-spacetime-search-result="${escapeHtml(item.person_id)}"><strong>${escapeHtml(item.display_name)}</strong><span>${escapeHtml(polityLabel(item.representative?.activity))}</span><small>${escapeHtml(periodLabel(item.representative?.activity))}</small></button>`).join("")}</div>` : '<p class="spacetime-empty-inline">일치하는 위치 확정 인물이 없습니다.</p>'}</section>`;
+    return `<details id="spacetimeSearchResults" class="spacetime-search-results card" aria-label="검색 결과"${collapsed ? "" : " open"}><summary class="spacetime-search-results-head"><strong>검색 결과 · 필터 적용 중</strong><span>${items.length}명${items.length > visible.length ? ` · 상위 ${visible.length}명 표시` : ""}</span></summary>${visible.length ? `<div class="spacetime-search-result-list">${visible.map((item) => `<button id="spacetimeSearchResult-${escapeHtml(item.person_id)}" type="button" data-spacetime-search-result="${escapeHtml(item.person_id)}"><strong>${escapeHtml(item.display_name)}</strong><span>${escapeHtml(polityLabel(item.representative?.activity))}</span><small>${escapeHtml(periodLabel(item.representative?.activity))}</small></button>`).join("")}</div>` : '<p class="spacetime-empty-inline">일치하는 위치 확정 인물이 없습니다.</p>'}</details>`;
   }
 
   function ordinalLabel(ordinal) {
@@ -2366,7 +2369,7 @@
         </form>
       </div>
     </section>
-    ${renderSearchResults(searchItems, needle)}
+    ${renderSearchResults(searchItems, needle, collapsedSearchQuery === query)}
     <div class="spacetime-workspace">
     <section class="spacetime-frame card${responsive.mobile ? " is-mobile-presentation" : ""}" data-spacetime-visual="chronology-v6" data-spacetime-presentation="${responsive.mobile ? "mobile" : "desktop"}" data-spacetime-space-stage="${escapeHtml(spaceHeader.stage)}" data-spacetime-zoom="${Math.round(cameraZoom * 100)}" data-spacetime-overview="${cameraZoom <= CAMERA_DEFAULT_ZOOM ? "true" : "false"}" style="--spacetime-axis-width:${responsive.axisWidth}px;--spacetime-header-height:${responsive.headerHeight}px;--spacetime-era-axis-width:${responsive.eraAxisWidth}px;--spacetime-year-axis-width:${responsive.axisWidth - responsive.eraAxisWidth}px"><div class="spacetime-scroll" tabindex="0" aria-label="역사 시간과 검토된 정치체 권역에 따른 인물 활동 궤적 및 등록 인물 밀도 분포">
       <div class="spacetime-sticky-corner"><span>시대</span><span>연도<small>${escapeHtml(timeAxis.stage_label)}</small></span></div>
@@ -2527,10 +2530,15 @@
       if (nearest?.person_id) selectPerson(mount, nearest.person_id, { focus: true });
     });
 
+    const searchResults = mount.querySelector("#spacetimeSearchResults");
+    searchResults?.addEventListener("toggle", () => {
+      if (mount.contains(searchResults)) collapsedSearchQuery = searchResults.open ? null : query;
+    });
     const searchInput = mount.querySelector("#spacetimeSearch");
     searchInput?.addEventListener("input", (event) => {
       externalFocusPersonId = null;
       query = event.target.value || "";
+      collapsedSearchQuery = null;
       if (event.isComposing) return;
       invalidateMeanwhileInteraction();
       renderInto(mount);
@@ -2542,10 +2550,11 @@
         const first = searchItems[0];
         if (!first) return;
         event.preventDefault();
-        selectPerson(mount, first.person_id, { focus: true });
+        selectPerson(mount, first.person_id, { focus: true, fromSearch: true });
       } else if (event.key === "Escape" && query) {
         event.preventDefault();
         query = "";
+        collapsedSearchQuery = null;
         invalidateMeanwhileInteraction();
         renderInto(mount);
         requestAnimationFrame(() => mount.querySelector("#spacetimeSearch")?.focus());
@@ -2638,7 +2647,7 @@
     mount.querySelector("#spacetimeCameraZoomOut")?.addEventListener("click", () => requestCameraZoom(mount, cameraZoom / CAMERA_ZOOM_STEP));
     mount.querySelector("#spacetimeCameraZoomIn")?.addEventListener("click", () => requestCameraZoom(mount, cameraZoom * CAMERA_ZOOM_STEP));
     mount.querySelector("#spacetimeCameraZoomReset")?.addEventListener("click", () => requestCameraZoom(mount, CAMERA_DEFAULT_ZOOM));
-    mount.querySelectorAll("[data-spacetime-search-result]").forEach((button) => button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeSearchResult, { focus: true })));
+    mount.querySelectorAll("[data-spacetime-search-result]").forEach((button) => button.addEventListener("click", () => selectPerson(mount, button.dataset.spacetimeSearchResult, { focus: true, fromSearch: true })));
     mount.querySelectorAll("[data-spacetime-inspector-activity]").forEach((button) => button.addEventListener("click", () => void beginActivityExploration(mount, selectedPersonId, button.dataset.spacetimeInspectorActivity, { focus: false })));
     mount.querySelector("#spacetimePrevPerson")?.addEventListener("click", () => {
       const personId = exploration.adjacentPersonId(navigationItems, selectedPersonId, -1);
