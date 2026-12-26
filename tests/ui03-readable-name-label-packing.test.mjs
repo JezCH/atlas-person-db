@@ -332,3 +332,37 @@ test("Home band, not the narrow preferred inscription zone, defines geographic o
   assert.ok((p.rect.left+p.rect.right)/2>=196);
   assert.ok((p.rect.left+p.rect.right)/2<=294);
 });
+
+test("Political rectangles reserve shared capacity without moving Person chronology or erasing identities", () => {
+  const entries=[item("selected","고종",95,100),item("other","이토 히로부미",145,100),item("later","안중근",95,170)];
+  const viewport={visible_left:50,visible_top:30,visible_width:300,visible_height:220};
+  const blocked={left:50,right:350,top:85,bottom:115};
+  const result=pack(entries,624,940,false,viewport,[blocked]);
+  assert.deepEqual(result.placed.map(l=>l.person_id),["later"]);
+  assert.deepEqual(result.deferred.map(l=>l.person_id).sort(),["other","selected"]);
+  assert.equal(result.placed[0].label_y,170);
+  assert.equal(engine.rectanglesOverlap(result.placed[0].rect,blocked,2),false);
+});
+
+test("Political captions are eligible at default zoom even when Activity decoration opacity is zero", () => {
+  const begin=view.indexOf("  function polityViewportKey(");
+  const end=view.indexOf("  function renderLabels(",begin);
+  const api=new Function("text","polityLabel","runtime","selectedPersonId","selectedActivityId","escapeHtml","periodLabel",view.slice(begin,end)+"\nreturn renderActivityGlyphs;")(
+    v=>String(v??""),a=>a.polity.display_name,()=>({
+      uncertainty:{precisionClass:()=>"is-place"},
+      presentationLayout:{geometryForSegment:()=>({rail_x:100,band_left:0,band_right:300,label_left:105,band_code:"east_asia",label_side:"right"})},
+      labelEngine:engine
+    }),null,null,v=>String(v??""),()=>"period");
+  const tracks=[{person_id:"a",display_name:"고종",primary_segments:[{activity_id:"a1",x_anchor:0.2,start_ordinal:20,end_ordinal:100,activity:{polity:{id:"p1",display_name:"조선"}}}]}];
+  const result=api(tracks,{yForOrdinal:n=>n},300,0,{},null,{placed:[]},{visible_left:0,visible_top:0,visible_width:300,visible_height:150});
+  assert.equal(result.rows.length,1);
+  assert.equal(result.rows[0].shown,true);
+  assert.equal(result.rects.length,1);
+  assert.match(result.html,/조선/);
+});
+
+test("Joint allocation protects selected names and never trades an existing detail-scale identity for a polity", () => {
+  assert.match(view,/keepsSelected && \(state\.lodWeights\.activities < 0\.5 \|\| keepsAllNames\)/);
+  assert.match(view,/alternatePolitical\.rects\.length > political\.rects\.length/);
+  assert.match(view,/const protectedNames = labelPack\.placed\.filter/);
+});
