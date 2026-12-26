@@ -638,7 +638,7 @@
   function horizontalPointerRatio(scroll, viewportX) {
     const geometry = horizontalCameraGeometry(scroll);
     if (!geometry) return null;
-    const raw = Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
+    const raw = viewportX != null && Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
     const safe = Math.min(geometry.viewport_width, Math.max(geometry.axis_width, raw));
     const localX = Math.max(0, safe - geometry.axis_width);
     return Math.min(1, Math.max(0, (scroll.scrollLeft + localX) / geometry.world_width));
@@ -647,7 +647,7 @@
   function scrollLeftForHorizontalPointerRatio(scroll, ratio, viewportX) {
     const geometry = horizontalCameraGeometry(scroll);
     if (!geometry || ratio == null) return null;
-    const raw = Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
+    const raw = viewportX != null && Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
     const safe = Math.min(geometry.viewport_width, Math.max(geometry.axis_width, raw));
     const localX = Math.max(0, safe - geometry.axis_width);
     const usableWidth = Math.max(1, geometry.viewport_width - geometry.axis_width);
@@ -661,8 +661,8 @@
     if (!scroll || !currentTimelineProjection?.screenToWorldOrdinal) return;
     const clampedZoom = clampCameraZoom(nextZoom, scroll);
     if (Math.abs(clampedZoom - cameraZoom) < 1e-9) return;
-    const rawViewportX = Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
-    const rawViewportY = Number.isFinite(Number(viewportY)) ? Number(viewportY) : cameraViewportCenterY(scroll);
+    const rawViewportX = viewportX != null && Number.isFinite(Number(viewportX)) ? Number(viewportX) : cameraViewportCenterX(scroll);
+    const rawViewportY = viewportY != null && Number.isFinite(Number(viewportY)) ? Number(viewportY) : cameraViewportCenterY(scroll);
     const insets = cameraInsets(scroll);
     const safeViewportX = Math.min(scroll.clientWidth, Math.max(insets.left, rawViewportX));
     const safeViewportY = Math.min(scroll.clientHeight, Math.max(insets.top, rawViewportY));
