@@ -123,11 +123,9 @@
     const hardRight = viewportWidth;
     const preferredLeft = clamp(Number.isFinite(label.min_left) ? label.min_left : hardLeft, hardLeft, hardRight);
     const preferredRight = clamp(Number.isFinite(label.max_right) ? label.max_right : hardRight, preferredLeft, hardRight);
-    const preferred = candidatePositionsForRange(label, preferredLeft, preferredRight, options);
-    if (!horizontalBorrowEnabled(label, viewportWidth, options)) return preferred;
-    const borrowed = candidatePositionsForRange(label, hardLeft, hardRight, options);
-    const seen = new Set(preferred);
-    return [...preferred, ...borrowed.filter((left) => !seen.has(left))];
+    const positions = placementRanges(label, viewportWidth, options)
+      .flatMap(range => candidatePositionsForRange(label, range.left, range.right, options));
+    return [...new Set(positions)];
   }
   function verticalRangeOverlaps(label, rect, gap = 0) {
     const safeGap = Math.max(0, Number(gap) || 0);
@@ -144,7 +142,21 @@
     if (preferredRight > preferredLeft + EPSILON) ranges.push(Object.freeze({ left: preferredLeft, right: preferredRight }));
     if (horizontalBorrowEnabled(label, viewportWidth, options)
       && (preferredLeft > hardLeft + EPSILON || preferredRight < hardRight - EPSILON)) {
-      ranges.push(Object.freeze({ left: hardLeft, right: hardRight }));
+      // Borrow only the space needed around the true home band. The centre of
+      // the complete inscription must remain inside that band, not a neighbour.
+      // This is a presentation constraint, not a change to the historical rail.
+      if (options.keepBorrowedCenterInHome === true) {
+        const homeLeft = clamp(Number.isFinite(label.home_min_left) ? label.home_min_left : preferredLeft, hardLeft, hardRight);
+        const homeRight = clamp(Number.isFinite(label.home_max_right) ? label.home_max_right : preferredRight, homeLeft, hardRight);
+        if (homeRight > homeLeft + EPSILON) {
+          ranges.push(Object.freeze({
+            left: Math.max(hardLeft, homeLeft - label.width / 2),
+            right: Math.min(hardRight, homeRight + label.width / 2)
+          }));
+        }
+      } else {
+        ranges.push(Object.freeze({ left: hardLeft, right: hardRight }));
+      }
     }
     return ranges;
   }
