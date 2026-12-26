@@ -70,7 +70,12 @@ test("editorial world maintains readable context and distinguishes era and regio
  const canvas=read("atlas-person-spacetime-monumental-canvas.css"), ticks=read("atlas-person-spacetime-precision-ticks-v2.css"), browser=read("scripts/verify-editorial-register-browser.mjs");
  assert.match(canvas,/\.spacetime-canvas\.has-person-selection \.spacetime-track-label:not\(\.is-selected\) \{\s*opacity: \.68 !important;/);
  assert.match(canvas,/\.spacetime-track-label:not\(\.is-selected\):is\(:hover,:focus-visible\) \{\s*opacity: 1 !important;/);
- const world=canvas.slice(canvas.indexOf("/* EDITORIAL-WORLD"));
+ const worldStart=canvas.indexOf("/* EDITORIAL-WORLD"), worldEnd=canvas.indexOf("/* Political context remains distinct",worldStart+1);
+ assert.ok(worldStart>=0&&worldEnd>worldStart,"Editorial material must remain separate from political context and search layout");
+ const world=canvas.slice(worldStart,worldEnd);
+ const politicalEnd=canvas.indexOf("/* Search remains a filter",worldEnd+1);
+ assert.ok(politicalEnd>worldEnd);
+ assert.doesNotMatch(canvas.slice(worldEnd,politicalEnd),/--spacetime-person-domain-[a-z-]+\s*:|\b(?:width|height|top|left|position|transform|font-size|z-index)\s*:/);
  assert.match(world,/\.spacetime-region-line \{\s*background: var\(--atlas-divider\);/);
  assert.match(world,/\.spacetime-era-boundary \{[^}]*var\(--atlas-honor-metal\)/);
  assert.doesNotMatch(world,/\b(?:width|height|top|left|position|transform|font-size|z-index)\s*:|--spacetime-person-domain-[a-z-]+\s*:/);

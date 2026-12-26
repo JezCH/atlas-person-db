@@ -1,0 +1,39 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3197,
+  "head_sha": "211e79eedcd139bc09d80d9414009583abecffba",
+  "plan_path": "corrections/plans/parent-priority-owner-batch-02-20261225.v1.json",
+  "batch_id": "parent_priority_owner_batch_02_20261225_v1",
+  "activity_ids": [
+    "b1a29af0-ca64-4c15-8190-a57100131509",
+    "8aa20a8e-fdcd-43df-a024-3b9dc40a430f",
+    "82352208-3e50-4d81-9e47-f07268131b5c",
+    "b3a58b1b-4358-4684-8fc6-eb8b090c7948",
+    "115b31a6-2541-415f-8e03-1348115507c2",
+    "3724339b-f759-464e-a799-e75f0fd5e029",
+    "121e0e2f-cb36-4d94-9bbe-93c0a4fac4c0",
+    "83cc9da4-85a1-46a6-90c8-3bd125dc53aa",
+    "2c570a64-17e1-4c96-aa57-b38ee47e1614",
+    "b35627ba-acc8-4a7c-b338-8e16f72fb1b2"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 0,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 0,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}
