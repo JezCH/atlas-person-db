@@ -424,3 +424,29 @@ test("Search selection collapses results without dropping the active filter or h
   for(const x of result.placed){assert.equal(x.label_y,100);if(x.recovered_with_connected_borrow){assert.equal(x.connector.x1,x.anchor_x);assert.ok(x.borrowed_from_home_band);}}
   for(let a=0;a<result.placed.length;a++)for(let b=a+1;b<result.placed.length;b++)assert.equal(engine.rectanglesOverlap(result.placed[a].rect,result.placed[b].rect,2),false);
  });
+
+test("Empty viewport recovery targets a reviewed Activity interval, not a distant Person representative", () => {
+  const begin=view.indexOf("  function nearestReviewedRailTarget(");
+  const end=view.indexOf("  function recoverEmptyCamera(",begin);
+  assert.ok(begin>0 && end>begin);
+  const nearest=new Function(view.slice(begin,end)+"\nreturn nearestReviewedRailTarget;")();
+  const segment=(x,start,end)=>({x_anchor:x,start_ordinal:start,end_ordinal:end});
+  const tracks=[{person_id:"near",primary_segments:[segment(.31,800,950),segment(.31,110,160)]},
+    {person_id:"far",primary_segments:[segment(.55,120,140)]},
+    {person_id:"invalid",primary_segments:[segment(.1,null,150)]}];
+  const geometry={geometryForSegment:()=>null};
+  const projection={yForOrdinal:n=>n};
+  const rect={visible_left:100,visible_top:100,visible_width:200,visible_height:100};
+  const result=nearest(tracks,projection,null,1000,rect,geometry);
+  assert.deepEqual(result,{person_id:"near",x:310,y:150,hasVisibleRail:false});
+  const visible=nearest(tracks,projection,null,1000,{...rect,visible_left:120},geometry);
+  assert.equal(visible.hasVisibleRail,true);
+  assert.equal(nearest([],projection,null,1000,rect,geometry),null);
+});
+test("Fresh entry alone can recover blank camera; filtered offscreen matches retain explicit recovery",()=>{
+  assert.match(view,/const initialCamera = cameraCenterOrdinal == null && !explorationState && !canResumeExploration/);
+  assert.match(view,/if \(initialCamera\) recoverEmptyCamera/);
+  assert.match(view,/onlyWhenEmpty && nearest\.hasVisibleRail/);
+  assert.match(view,/personItems\.length > 0 \|\| \(Boolean\(state\.needle\) && !state\.projectedTracks\.length\)/);
+  assert.match(view,/recoverEmptyCamera\(activeScroll,projection,visibleTracks,presentation,contentWidth,timelineHeight,false\)/);
+});
