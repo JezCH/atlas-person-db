@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:stetson-kennedy-united-states-1937-2011-20261227:v1",
+  "person": {
+    "canonical_name_en": "Stetson Kennedy",
+    "display_name_ko": "스테트슨 케네디",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-27",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Folklorist, investigative writer and human rights activist",
+    "role_display_name_ko": "민속학자·탐사보도 작가·인권운동가",
+    "start_year": 1937,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 2011,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "William Stetson Kennedy (1916-10-05–2011-08-27). Joined the Florida Federal Writers' Project in 1937; researched folklore, oral history and ethnic studies through 1942; published Palmetto Country (1942), Southern Exposure (1946), and exposés of the Ku Klux Klan and Jim Crow. His role in exposing the Klan is documented, but some published first-person accounts incorporated another investigator's experiences; no claim that he alone caused the Klan's decline. Florida Historical Society documents continuing work through his death in 2011. The interval represents his documented general scholarly, literary and advocacy career from federal-project entry to last active year, not continuous public office or continuous physical presence in the United States. He also spent time abroad. Representative domain science is the current v2 code for the approved scholarly/knowledge classification."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Library of Congress — Stetson Kennedy Biography",
+      "canonical_url": "https://www.loc.gov/static/collections/florida-folklife-from-the-works-progress-administration/articles-and-essays/stetson-kennedy-biography/",
+      "citation_text": "Documents joining the Florida Writers' Project in 1937, folklore and oral history leadership, and Palmetto Country (1942)."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Florida Historical Society — Stetson Kennedy",
+      "canonical_url": "https://myfloridahistory.org/authors/stetson-kennedy",
+      "citation_text": "Documents folklore work, authorship and activism, and continuation of his work until his death in 2011."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Broward County Library Digital Archives — Stetson Kennedy Letters",
+      "canonical_url": "https://digitalarchives.broward.org/digital/collection/p16146coll8",
+      "citation_text": "Archives identify William Stetson Kennedy, born October 5, 1916 and died August 27, 2011; collection covers federal writers project and Klan writings."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "New Georgia Encyclopedia — Stetson Kennedy (1916–2011)",
+      "canonical_url": "https://www.georgiaencyclopedia.org/articles/history-archaeology/stetson-kennedy-1916-2011/",
+      "citation_text": "Documents his investigative writing, information shared with journalists and law enforcement, publication abroad, and the qualifications surrounding his accounts of infiltration."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-27",
+      "review_reason": "related_or_derivative_only"
+    }
+  }
+}
