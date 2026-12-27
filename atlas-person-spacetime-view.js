@@ -31,7 +31,7 @@
     ["./atlas-person-spacetime-control-state.js?v=20260923-spacetime-owner-v1", "ATLAS_PERSON_SPACETIME_CONTROL_STATE"],
     ["./atlas-person-spacetime-exploration.js?v=20260826-p11", "ATLAS_PERSON_SPACETIME_EXPLORATION"],
     ["./atlas-person-spacetime-data-parity.js?v=20260902-final-parity", "ATLAS_PERSON_SPACETIME_DATA_PARITY"],
-    ["./atlas-person-spacetime-performance.js?v=20260826-p13", "ATLAS_PERSON_SPACETIME_PERFORMANCE"],
+    ["./atlas-person-spacetime-performance.js?v=20260826-p13&preparedCull=20261227-v1", "ATLAS_PERSON_SPACETIME_PERFORMANCE"],
     ["./atlas-person-spacetime-person-tracks.js?v=20260902-inspector-evidence", "ATLAS_PERSON_SPACETIME_PERSON_TRACKS"],
     ["./atlas-person-spacetime-political-placement.js?v=20260918-opposition-context", "ATLAS_PERSON_SPACETIME_POLITICAL_PLACEMENT"],
     ["./atlas-person-spacetime-lod.js?v=20260920-exact-fit-floor", "ATLAS_PERSON_SPACETIME_LOD"],
@@ -1070,9 +1070,9 @@
     return searchable;
   }
 
-  function visibleRailLabelItems(projectedTracks, segmentTracks, projection, presentation, contentWidth, cullRect) {
+  function visibleRailLabelItems(projectedTracks, segmentTracks, projection, presentation, contentWidth, cullRect, preparedPersons = null) {
     const { exploration, presentationLayout } = runtime();
-    const projectedByPerson = new Map((Array.isArray(projectedTracks) ? projectedTracks : []).map((item) => [item.person_id, item]));
+    const projectedByPerson = preparedPersons || new Map((Array.isArray(projectedTracks) ? projectedTracks : []).map((item) => [item.person_id, item]));
     const visibleLeft = Number(cullRect?.visible_left) || 0;
     const visibleTop = Number(cullRect?.visible_top) || 0;
     const visibleRight = visibleLeft + Math.max(1, Number(cullRect?.visible_width) || 1);
@@ -1876,6 +1876,8 @@
     if (!scroll) return;
     const { performance } = runtime();
     const world = { width: state.contentWidth, height: state.timelineHeight };
+    const preparedCull = performance.prepareTrackCull(state.visibleTracks,state.projection,state.contentWidth);
+    const preparedPersons = new Map(state.projectedTracks.map(item=>[item.person_id,item]));
     const forcedIds = () => selectedPersonId ? new Set([selectedPersonId]) : new Set();
     let lastSignature = "";
     let lastSegmentSignature = null;
@@ -1885,7 +1887,7 @@
 
     const updateCount = (id, value) => {
       const node = mount.querySelector(`#${id}`);
-      if (node) node.textContent = String(value);
+      if (node && node.textContent!==String(value)) node.textContent = String(value);
     };
 
     const refresh = () => {
@@ -1915,21 +1917,22 @@
         if (direction) {
           const label=selected[0].display_name||"선택 인물";
           const message=label+" · "+direction.label+" · 위치로 이동";
-          directionButton.textContent=direction.arrow+" 위치";
-          directionButton.title=message;
-          directionButton.setAttribute("aria-label",message);
+          const caption=direction.arrow+" 위치";
+          if (directionButton.textContent!==caption) directionButton.textContent=caption;
+          if (directionButton.title!==message) { directionButton.title=message; directionButton.setAttribute("aria-label",message); }
         }
         directionButton.hidden=!direction;
       }
       const forced = forcedIds();
-      const segmentTracks = performance.cullTrackSegments(state.visibleTracks, state.projection, state.contentWidth, cullRect, forced);
+      const segmentTracks = performance.cullTrackSegments(state.visibleTracks, state.projection, state.contentWidth, cullRect, forced, preparedCull);
       const personItems = visibleRailLabelItems(
         state.projectedTracks,
         segmentTracks,
         state.projection,
         state.presentation,
         state.contentWidth,
-        cullRect
+        cullRect,
+        preparedPersons
       );
       const segmentIds = segmentTracks.flatMap((track) => (track.primary_segments || []).map((segment) => segment.stable_id || `${track.person_id}:${segment.start_ordinal}:${segment.end_ordinal}`));
       const personIds = personItems.map((item) => item.person_id);

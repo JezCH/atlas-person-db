@@ -86,3 +86,22 @@ test("coarse placement remains renderable when its uncertainty range intersects 
   assert.equal(culled.length, 1);
   assert.equal(culled[0].person_id, "coarse");
 });
+
+test("Prepared cull matches legacy results across pan, uncertainty and forced cases without repeated projection",()=>{
+  let calls=0;
+  const counted={yForOrdinal(n){calls++;return Number(n);}};
+  const tracks=Array.from({length:120},(_,i)=>({person_id:"p"+i,track_id:"t"+i,primary_segments:[
+    {stable_id:"a"+i,x_anchor:(i%10)/10,x_min:Math.max(0,(i%10)/10-.1),x_max:Math.min(1,(i%10)/10+.1),start_ordinal:i*23,end_ordinal:i*23+40},
+    {stable_id:"b"+i,x_anchor:(i%7)/7,start_ordinal:i*19,end_ordinal:i*19+200},
+    ...(i%7===0?[{stable_id:"invalid"+i,x_anchor:NaN,start_ordinal:0,end_ordinal:10}]:[])
+  ]}));
+  const prepared=perf.prepareTrackCull(tracks,counted,1400);
+  const initialCalls=calls;
+  for(let i=0;i<40;i++){
+    const rect={left:(i*83)%1300,top:i*67,width:250,height:220};
+    const forced=new Set([i%2?"p119":"t0"]);
+    assert.deepEqual(perf.cullPreparedTrackSegments(prepared,rect,forced),perf.cullTrackSegments(tracks,projection,1400,rect,forced));
+    assert.deepEqual(perf.cullTrackSegments(tracks,counted,1400,rect,forced,prepared),perf.cullPreparedTrackSegments(prepared,rect,forced));
+  }
+  assert.equal(calls,initialCalls,"Panning must not project the same world rail twice");
+});

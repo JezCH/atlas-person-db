@@ -92,7 +92,42 @@
     return Object.freeze({ left: leftX - 12, right: rightX + 180, top: top - 12, bottom: bottom + 12, width: Math.max(192, rightX - leftX + 192), height: Math.max(24, bottom - top + 24) });
   }
 
-  function cullTrackSegments(tracks, projection, contentWidth, rectInput, forcedIdsInput = []) {
+  // Geometry is immutable within one camera render; project it only once.
+  function prepareTrackCull(tracks, projection, contentWidth) {
+    return Object.freeze((tracks || []).map(track => {
+      const entries=(track?.primary_segments || []).map(segment=>{
+        const raw=segmentRect(segment,projection,contentWidth);
+        return {segment,bounds:raw ? normalizeRect(raw) : null};
+      });
+      let envelope=null;
+      for (const {bounds:b} of entries) {
+        if (!b) continue;
+        if (!envelope) envelope={left:b.left,top:b.top,right:b.right,bottom:b.bottom};
+        else {
+          envelope.left=Math.min(envelope.left,b.left); envelope.top=Math.min(envelope.top,b.top);
+          envelope.right=Math.max(envelope.right,b.right); envelope.bottom=Math.max(envelope.bottom,b.bottom);
+        }
+      }
+      return {track,entries,envelope};
+    }));
+  }
+
+  function cullPreparedTrackSegments(prepared, rectInput, forcedIdsInput = []) {
+    const forcedIds=forcedIdsInput instanceof Set ? forcedIdsInput : new Set(forcedIdsInput || []);
+    const rect=normalizeRect(rectInput);
+    const intersects=b=>Boolean(b && b.left<=rect.right && b.right>=rect.left && b.top<=rect.bottom && b.bottom>=rect.top);
+    const result=[];
+    for (const {track,entries,envelope} of prepared) {
+      const force=forcedIds.has(track?.person_id)||forcedIds.has(track?.track_id);
+      if (!force && !intersects(envelope)) continue;
+      const segments=entries.filter(row=>force||intersects(row.bounds)).map(row=>row.segment);
+      if (segments.length) result.push(Object.freeze({...track,primary_segments:Object.freeze(segments)}));
+    }
+    return Object.freeze(result);
+  }
+
+  function cullTrackSegments(tracks, projection, contentWidth, rectInput, forcedIdsInput = [], prepared = null) {
+    if (prepared) return cullPreparedTrackSegments(prepared,rectInput,forcedIdsInput);
     const forcedIds = forcedIdsInput instanceof Set ? forcedIdsInput : new Set(forcedIdsInput || []);
     const result = [];
     for (const track of tracks || []) {
@@ -116,6 +151,8 @@
     rectIntersects,
     cullProjectedItems,
     segmentRect,
+    prepareTrackCull,
+    cullPreparedTrackSegments,
     cullTrackSegments
   });
 });
