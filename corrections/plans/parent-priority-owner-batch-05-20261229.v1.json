@@ -1,0 +1,204 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_05_20261229_v1",
+  "as_of": "2026-12-29",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved representative parent-polity rule #3169 and ongoing whole-population correction #1895. Preserve separate actual political authority and original historical context. Existing four batches remain immutable; no release authorization implied.",
+  "baseline": {
+    "source": "Protected Baseline A #17918779612 from run #51968555722, directly extracted; 1202 polities/3155 activities",
+    "protected_baseline_digest": "sha256:4720e46086a46a2b5e58aff1fa03122072677d8b1906e2b18741374cd4e848b9",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "ce7a0c5b71c52e4cdd0cc3cf8f71d360bb724876"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "serra-new-spain-mission-context",
+      "type": "rewrite_activity",
+      "activity_id": "6c1c628f-49e7-44df-9c53-3b5d2b310a66",
+      "baseline_before": {
+        "person_id": "56a31af0-1aa5-40e6-9860-36fb6b41d800",
+        "role_id": "5f4b9249-c9d2-4c74-8157-ee5e47691667",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1769,
+        "activity_end": 1784,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "67ea837b-9ff6-4ade-ba49-00e73cf0b4b3",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1769,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1784,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "6c1c628f-49e7-44df-9c53-3b5d2b310a66",
+        "person_id": "56a31af0-1aa5-40e6-9860-36fb6b41d800",
+        "role_id": "5f4b9249-c9d2-4c74-8157-ee5e47691667",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1769,
+        "activity_end": 1784,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "3a04b31b-c924-4f94-9437-7f4e44443551",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1769,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1784,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "masemikensh-chile-navarino-1923",
+      "type": "rewrite_activity",
+      "activity_id": "d1c309e0-4596-4e72-b1a5-d4c7582c92e5",
+      "baseline_before": {
+        "person_id": "d32125da-b2b6-4668-8b01-0076d4fb9deb",
+        "role_id": "8102d425-3603-444b-bd32-89efae50b11f",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1923,
+        "activity_end": 1923,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "bd82c009-11e1-4cb6-a8e7-681a2f63b181",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1923,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1923,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "d1c309e0-4596-4e72-b1a5-d4c7582c92e5",
+        "person_id": "d32125da-b2b6-4668-8b01-0076d4fb9deb",
+        "role_id": "8102d425-3603-444b-bd32-89efae50b11f",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1923,
+        "activity_end": 1923,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "521d06a9-e617-42ef-b03b-e14b158789f9",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1923,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1923,
+          "month": 4,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archived_activities": [
+      {
+        "activity_id": "6c1c628f-49e7-44df-9c53-3b5d2b310a66",
+        "content_hash": "5479940c0ffcf6f1152fbd3064de006207584fa10064f01591b816fc68154ae9",
+        "source_links": [
+          {
+            "source_id": "11e9e925-4e9b-472e-ad85-35eb19c76448",
+            "source_locator_key": "https://teachingamericanhistory.org/junipero-serra-gaspar-de-portola-and-the-spanish-conquest-of-california/"
+          },
+          {
+            "source_id": "ab8ece64-9e0a-401e-b5b4-eca1b2c5fc2a",
+            "source_locator_key": "https://sanluisrey.org/who-founded-california-missions/"
+          }
+        ],
+        "review_sources": [
+          "https://churchlifejournal.nd.edu/articles/st-junipero-serra-between-colonialism-and-conversion/",
+          "https://academic.oup.com/reference/62379/reference-article-abstract/554981929"
+        ],
+        "reason": "The selected 1769–1784 activity is Franciscan mission leadership in Alta California within the Viceroyalty of New Spain, not local civil governorship or an independent territorial crown. Existing exact notes preserve Alta California and religious role. This is representative colonial political context, not erasure of indigenous peoples or a claim of effective authority over every indigenous settlement.",
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "d1c309e0-4596-4e72-b1a5-d4c7582c92e5",
+        "content_hash": "d68312a7d7763285755baa0255be62372374e6ef298ef8a186cfb6ceb7a52dd4",
+        "source_links": [
+          {
+            "source_id": "49365485-254e-47f8-95c8-5992dcf8eea6",
+            "source_locator_key": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0001754.pdf"
+          }
+        ],
+        "review_sources": [
+          "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0001754.pdf",
+          "https://www.scielo.cl/scielo.php?pid=S0718-22442020000200229&script=sci_arttext"
+        ],
+        "reason": "Specific April 1923 Chiejaus initiation ceremony at Assif/Puerto Mejillones, Navarino Island; the recorded role is a Yaghan ceremonial teacher, expressly not political ruler. Chilean administrative concessions and occupation on Navarino documented in the scholarly record before 1923. Preserve Yaghan identity and event in exact notes; do not claim consent, allegiance, or a sovereign Yaghan state.",
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "archived_semantic_tuple_collision_count": 0,
+    "scope": "Two exact existing Activity owner changes; preserve 3 original source pairs, role, relation, period and chronological precision. Zero count delta, no new identities, retirements, geometry, or source mutation. Current live exact preflight required."
+  }
+}
