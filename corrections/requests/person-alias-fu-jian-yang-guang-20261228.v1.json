@@ -1,0 +1,56 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "person-alias:fu-jian-yang-guang:20261228:v1",
+  "evidence": {
+    "user_direction": "Explicit user approval to add four aliases to existing Persons, with no new Person or preferred-name replacement.",
+    "current_public_identity": "Both UUIDs and both preferred names rechecked against Production 2026-12-28; source evidence distinguishes 苻堅 from 苻健. English Fu Jian is a romanization shared with another historical person, so do not infer historical identity from the alias alone; canonical writer rejects actual name collisions.",
+    "writer_pr": 3240
+  },
+  "operations": [
+    {
+      "type": "add_person_alias",
+      "case_id": "fu-jian-en",
+      "person_id": "8e6aefc7-3ba4-5419-a64a-5f73479c52b4",
+      "locale": "en",
+      "alias": "Fu Jian",
+      "expected_canonical_key": "Emperor Xuanzhao of Former Qin",
+      "expected_name_en": "Emperor Xuanzhao of Former Qin",
+      "expected_name_ko": "전진 선소제",
+      "evidence_url": "https://ctext.org/datawiki.pl?if=en&res=772268"
+    },
+    {
+      "type": "add_person_alias",
+      "case_id": "fu-jian-ko",
+      "person_id": "8e6aefc7-3ba4-5419-a64a-5f73479c52b4",
+      "locale": "ko",
+      "alias": "부견",
+      "expected_canonical_key": "Emperor Xuanzhao of Former Qin",
+      "expected_name_en": "Emperor Xuanzhao of Former Qin",
+      "expected_name_ko": "전진 선소제",
+      "evidence_url": "https://ctext.org/datawiki.pl?if=en&res=772268"
+    },
+    {
+      "type": "add_person_alias",
+      "case_id": "yang-guang-en",
+      "person_id": "53e756b2-5623-5f83-ab0f-985609decf2c",
+      "locale": "en",
+      "alias": "Yang Guang",
+      "expected_canonical_key": "Emperor Yang of Sui",
+      "expected_name_en": "Emperor Yang of Sui",
+      "expected_name_ko": "수 양제",
+      "evidence_url": "https://cbdb.fas.harvard.edu/cbdbapi/person?id=0030957"
+    },
+    {
+      "type": "add_person_alias",
+      "case_id": "yang-guang-ko",
+      "person_id": "53e756b2-5623-5f83-ab0f-985609decf2c",
+      "locale": "ko",
+      "alias": "양광",
+      "expected_canonical_key": "Emperor Yang of Sui",
+      "expected_name_en": "Emperor Yang of Sui",
+      "expected_name_ko": "수 양제",
+      "evidence_url": "https://cbdb.fas.harvard.edu/cbdbapi/person?id=0030957"
+    }
+  ]
+}
