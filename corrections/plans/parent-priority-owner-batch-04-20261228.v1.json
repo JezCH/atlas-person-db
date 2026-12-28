@@ -1,0 +1,205 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_04_20261228_v1",
+  "as_of": "2026-12-28",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved actual historical national-name and representative-polity rules. Existing batches #3176/#3197/#3222 remain immutable after protected preflight; no independent review or release approval implied by draft.",
+  "baseline": {
+    "source": "Protected Baseline A #17918779612 from run #51968555722, directly extracted; 1202 polities/3155 activities",
+    "protected_baseline_digest": "sha256:4720e46086a46a2b5e58aff1fa03122072677d8b1906e2b18741374cd4e848b9",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "ce7a0c5b71c52e4cdd0cc3cf8f71d360bb724876"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "volta-first-french-republic-1801",
+      "type": "rewrite_activity",
+      "activity_id": "91bf45ab-e822-4935-aab5-35286327017a",
+      "baseline_before": {
+        "person_id": "1f11d706-f2d0-4d24-aae3-c551692e1050",
+        "role_id": "06079723-cf3b-4fc0-a53b-4f34abedca5f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1801,
+        "activity_end": 1801,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1801,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1801,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "91bf45ab-e822-4935-aab5-35286327017a",
+        "person_id": "1f11d706-f2d0-4d24-aae3-c551692e1050",
+        "role_id": "06079723-cf3b-4fc0-a53b-4f34abedca5f",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1801,
+        "activity_end": 1801,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "24c975e9-f93c-548b-bfcb-60043d9e6c4f",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1801,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1801,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "camus-french-republic-1957",
+      "type": "rewrite_activity",
+      "activity_id": "3576b9fd-4c46-4aae-a642-8598fdfe7ee8",
+      "baseline_before": {
+        "person_id": "c3ff9587-63e8-486f-b489-54d17717338c",
+        "role_id": "bba22327-7e4c-4eef-8cab-6570292aae1d",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1957,
+        "activity_end": 1957,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1957,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1957,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "3576b9fd-4c46-4aae-a642-8598fdfe7ee8",
+        "person_id": "c3ff9587-63e8-486f-b489-54d17717338c",
+        "role_id": "bba22327-7e4c-4eef-8cab-6570292aae1d",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1957,
+        "activity_end": 1957,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1957,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1957,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archived_activities": [
+      {
+        "activity_id": "91bf45ab-e822-4935-aab5-35286327017a",
+        "content_hash": "805b7f63b76945f7d6557eea4a6d9087e3a5009f2c2932414db4b83b0b0d495f",
+        "source_links": [
+          {
+            "source_id": "0b466833-68e4-4336-afdd-a21b5f07cd71",
+            "source_locator_key": "https://museoperlastoria.unipv.it/historical-figures-2/volta-alessandro/"
+          },
+          {
+            "source_id": "f458f61b-e053-4623-813d-056994a6fa18",
+            "source_locator_key": "https://lemelson.mit.edu/resources/alessandro-volta"
+          }
+        ],
+        "review_sources": [
+          "https://catalogue.museogalileo.it/biography/AlessandroVolta.html",
+          "https://www.degruyterbrill.com/document/doi/10.1515/pac-2023-0504/html",
+          "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/consulat-et-premier-empire"
+        ],
+        "reason": "Specific 1801 invited scientific demonstration at Institut de France in Paris under Consulate, not invention in Italy in 1800. Existing First Republic identity models Consulate through 1804. Preserve exact activity definition and Italian personal identity.",
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "3576b9fd-4c46-4aae-a642-8598fdfe7ee8",
+        "content_hash": "0618a473be28d25da7b8dcb934ee92d8e15734c186031cc29cc2b9d6e0bfc381",
+        "source_links": [
+          {
+            "source_id": "148fe411-cc28-4001-af4c-638a4e5d1f49",
+            "source_locator_key": "https://www.nobelprize.org/prizes/literature/1957/camus/facts/"
+          }
+        ],
+        "review_sources": [
+          "https://www.nobelprize.org/prizes/literature/1957/camus/facts/",
+          "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/quatrieme-republique"
+        ],
+        "reason": "Nobel record attests France as residence, not Stockholm as representative polity. 1957 belongs to the Fourth Republic; use existing common French Republic identity, not new constitutional-number polity.",
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "archived_semantic_tuple_collision_count": 0,
+    "scope": "Two owner-only changes, three original source links, no new identities, source additions, retirements or geometry changes. Source snapshot later than prior batches. Exact current state and protected preflight required."
+  }
+}
