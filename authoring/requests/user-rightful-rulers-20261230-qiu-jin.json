@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-rightful-rulers-20261230:qiu-jin:v1",
+  "request_id": "authoring:user-rightful-rulers-20261230:qiu-jin:v2",
   "person": {
     "canonical_name_en": "Qiu Jin",
     "display_name_ko": "추근",
@@ -21,11 +21,11 @@
     "historicity": "historical"
   },
   "activity": {
-    "relation_type": "opposes",
+    "relation_type": "active_in",
     "period_basis": "general_activity",
     "role": "Revolutionary and women's rights activist",
     "role_display_name_ko": "혁명운동가·여성권리 운동가",
-    "start_year": 1904,
+    "start_year": 1906,
     "start_month": null,
     "start_day": null,
     "start_certainty": "exact",
@@ -37,7 +37,7 @@
     "end_calendar": "gregorian",
     "confidence": "well_established",
     "chronology_status": "reviewed",
-    "notes": "Anti-Qing revolutionary activity began during study in Japan in 1904, then Chinese revolutionary societies, women's journalism and Datong School; execution 1907-07-15. Relation opposes indicates political target, not continuous physical presence in Qing territory or sovereign rule."
+    "notes": "Representative China-based revolutionary and women's rights activity after return from Japan: girls' school teaching and women's journalism in 1906; Datong School and anti-Qing organizing in 1907 until execution on 15 July. Primary active_in identifies the historical country of activity, not loyalty or state office. Earlier Japan-based anti-Qing activism in 1904–05 is retained in historical notes, not attributed to physical residence in Qing China. Prior preflight blocked primary opposes; no canonical write for this request."
   },
   "sources": [
     {
@@ -57,6 +57,12 @@
       "title": "KCI — 추근의 대통학당 활동에 관한 연구",
       "canonical_url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002572492",
       "citation_text": "Korean scholarly spelling and revolutionary/women's rights activities."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "China Culture — Qiu Jin",
+      "canonical_url": "https://en.chinaculture.org/focus/focus/cities/2010-08/11/content_390571.htm",
+      "citation_text": "Return from Japan, revolutionary organization in China, anti-Qing activities."
     }
   ],
   "external_references": {
@@ -74,6 +80,6 @@
     "user_authorization": "Explicit user instruction to register reviewed Rightful Rulers candidates; excludes separately review-only Houphouet-Boigny.",
     "production_screen": "Bounded live canonical/alias searches; existing Frida Kahlo only reused, all four other exact candidates absent.",
     "namuwiki_review": "Bounded Korean and original-name index searches 추근, 치우진, 추진, 秋瑾, Qiu Jin found historical academic sources but no exact independently indexed NamuWiki article.",
-    "source_review": "Historical source review 2026-12-30. Protected preflight and exact production readback required; no PHFC rating claim."
+    "source_review": "Historical source review 2026-12-30. Protected preflight and exact production readback required; no PHFC rating claim. Recovery of exact blocked request from run 52561299673; start limited to documented China-based 1906 phase (return 1905 or 1906), retains opposition in role/notes. Other four requests committed; do not replay them."
   }
 }
