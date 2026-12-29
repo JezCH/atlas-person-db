@@ -1,0 +1,98 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-houphouet-boigny-20261230:president:v1",
+  "person": {
+    "canonical_name_en": "Félix Houphouët-Boigny",
+    "display_name_ko": "펠릭스 우푸에부아니",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Côte d'Ivoire",
+    "display_name_ko": "코트디부아르",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1960,
+    "start_month": 12,
+    "start_day": 7,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1993,
+    "end_month": 12,
+    "end_day": 7,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "First president of sovereign Côte d'Ivoire. Election on 27 November is distinguished from formal office commencement on 7 December. Died in office."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Présidence de la Côte d’Ivoire — Les Anciens Présidents",
+      "canonical_url": "https://www.presidence.ci/presidence/anciens-presidents/",
+      "citation_text": "Official biography: invested prime minister by legislative assembly on 30 April 1959; national sovereignty on 7 August 1960; first president."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Assemblée nationale — Félix Houphouët-Boigny",
+      "canonical_url": "https://www2.assemblee-nationale.fr/sycomore/fiche?num_dept=3874",
+      "citation_text": "Born 18 October 1905; death 7 December 1993; French parliamentary and ministerial career; declaration of Ivorian independence 7 August 1960 and first presidency."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fondation Charles de Gaulle — Félix (Dia) Houphouët-Boigny",
+      "canonical_url": "https://www.charles-de-gaulle.org/lhomme-et-son-oeuvre/biographies-de-son-entourage/felix-dia-houphouet-boigny/",
+      "citation_text": "Election as president on 27 November 1960, after independence; death on 7 December 1993."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archontology — Côte d’Ivoire: Heads of State",
+      "canonical_url": "https://archontology.org/nations/cote_divoire/00_1959_td_s.php",
+      "citation_text": "Chronology distinguishes 30 April 1959 premiership, 30 July 1960 transition of title, and formal presidential term 7 December 1960–7 December 1993."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "World Statesmen — Côte d'Ivoire",
+      "canonical_url": "https://www.worldstatesmen.org/Cote_dIvorie.html",
+      "citation_text": "Head of state from 30 April 1959 to 7 December 1960, then president 7 December 1960–7 December 1993; prime minister listing and head-of-state title chronology differ on precise premiership end."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gouvernement de Côte d’Ivoire — Histoire de l'indépendance",
+      "canonical_url": "https://www.bilan.gouv.ci/actualite/898",
+      "citation_text": "First government formed 30 April 1959, autonomous republic lacked sovereign powers until independence on 7 August 1960."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-30",
+      "document_title": "펠릭스 우푸에부아니",
+      "url": "https://namu.wiki/w/%ED%8E%A0%EB%A6%AD%EC%8A%A4%20%EC%9A%B0%ED%91%B8%EC%97%90%EB%B6%80%EC%95%84%EB%8B%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "No matching public Côte d'Ivoire or Ivory Coast polity found. Historical evidence establishes autonomous versus sovereign phase; canonical protected resolution must prevent duplication. No geometry asserted."
+  },
+  "review_context": {
+    "user_authorization": "Explicit user instruction to register Félix Houphouët-Boigny, after prior review.",
+    "production_screen": "Bounded current Person and polity searches for Houphou, 우푸에부아니, Ivoire, Ivory Coast returned zero.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%8E%A0%EB%A6%AD%EC%8A%A4%20%EC%9A%B0%ED%91%B8%EC%97%90%EB%B6%80%EC%95%84%EB%8B%88",
+    "namuwiki_review": "Exact indexed person title; confirmed first president and death 7 Dec 1993; store canonical namu.wiki URL.",
+    "source_review": "Official biography, French assembly, institutional and office chronology sources. Distinguish elected 27 Nov from formal presidency 7 Dec 1960. Protected preflight and production readback required."
+  }
+}
