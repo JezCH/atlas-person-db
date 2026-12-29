@@ -491,3 +491,33 @@ test("Fresh entry alone can recover blank camera; filtered offscreen matches ret
   assert.equal(api.offscreenRailDirection({x:150,y:90,hasVisibleRail:false},rect).arrow,"↑");
   assert.equal(api.offscreenRailDirection({x:150,y:130,hasVisibleRail:true},rect),null);
  });
+
+test("Explicit political reading can recover captions without changing rails or losing the selected name",()=>{
+  const begin=view.indexOf("  function polityViewportKey("),end=view.indexOf("  function renderLabels(",begin);
+  const render=new Function("text","polityLabel","runtime","selectedPersonId","selectedActivityId","escapeHtml","periodLabel",view.slice(begin,end)+"\nreturn renderActivityGlyphs;")(
+    v=>String(v??""),a=>a.polity.display_name,()=>({
+      uncertainty:{precisionClass:()=>"is-place"},
+      presentationLayout:{geometryForSegment:(_,seg)=>({rail_x:seg.x_anchor*260,band_left:0,band_right:260,label_left:0,band_code:"east_asia",label_side:"right"})},
+      labelEngine:engine
+    }),"selected","a1",String,()=>"period");
+  const make=(id,name,x)=>({...item(id,name,x,50),label_zone_left:0,label_zone_right:260,presentation_band_left:0,presentation_band_right:260});
+  const items=[make("selected","시부사와 에이이치",4),make("other","이토 히로부미",150)];
+  const rect={visible_left:0,visible_top:0,visible_width:260,visible_height:100};
+  const tracks=items.map((i,j)=>({...i.track,primary_segments:[{activity_id:j?"a2":"a1",x_anchor:j?.60:.015,start_ordinal:49,end_ordinal:51,activity:{polity:{id:j?"p2":"p1",display_name:j?"일본":"조선"}}}]}));
+  const before=JSON.stringify(tracks),projection={yForOrdinal:n=>n};
+  const names=pack(items,100,260,false,rect);
+  const baseline=render(tracks,projection,260,0,{},null,names,rect);
+  const preferred=render(tracks,projection,260,0,{},null,{placed:names.placed.filter(l=>l.person_id==="selected")},rect);
+  const repacked=pack(items,100,260,false,rect,preferred.rects);
+  assert.equal(names.placed.length,2);
+  assert.equal(baseline.rects.length,0);
+  assert.equal(preferred.rects.length,2);
+  assert.deepEqual(repacked.placed.map(l=>l.person_id),["selected"]);
+  assert.deepEqual(repacked.deferred.map(l=>l.person_id),["other"]);
+  assert.equal(repacked.placed[0].label_y,50);
+  assert.equal(JSON.stringify(tracks),before);
+  assert.ok(preferred.rects.every(r=>!engine.rectanglesOverlap(r,repacked.placed[0].rect,2)));
+  assert.match(view,/else if \(polityFocus && keepsSelected\)/);
+  assert.match(view,/polityPanel\.hidden = unplaced\.length === 0 && !polityFocus/);
+  assert.match(view,/id="spacetimePolityFocusToggle"/);
+});

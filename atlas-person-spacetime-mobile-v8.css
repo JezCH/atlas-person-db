@@ -607,3 +607,8 @@
   flex:0 0 auto; min-height:44px; min-width:44px; padding:4px 6px; background:transparent; border:1px solid var(--atlas-material-hairline-soft); color:var(--atlas-text-secondary); cursor:pointer;
 }
 .person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimeSelectedDirection:focus-visible { outline:2px solid var(--atlas-focus-ring); }
+
+/* Explicit alternate reading preference; no additional top toolbar or canvas. */
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimePolityFocusToggle {min-height:44px;max-width:100%;margin:0 6px 8px;padding:6px 12px;border:1px solid var(--atlas-material-hairline-soft);background:transparent;color:var(--atlas-text-strong);font-size:13px;cursor:pointer;}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimePolityFocusToggle[aria-pressed="true"] {border-color:var(--atlas-honor-metal-strong);}
+.person-spacetime-mount[data-spacetime-tools="instrument-v7"] #spacetimePolityFocusToggle:focus-visible {outline:2px solid var(--atlas-focus-ring);outline-offset:-2px;}

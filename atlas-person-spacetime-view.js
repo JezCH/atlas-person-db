@@ -1933,7 +1933,8 @@
       );
       const segmentIds = segmentTracks.flatMap((track) => (track.primary_segments || []).map((segment) => segment.stable_id || `${track.person_id}:${segment.start_ordinal}:${segment.end_ordinal}`));
       const personIds = personItems.map((item) => item.person_id);
-      const signature = `${personIds.join(",")}|${segmentIds.join(",")}|${selectedPersonId || ""}|${selectedActivityId || ""}|${state.meanwhileOrdinal ?? ""}|${state.needle}|${state.lodWeights.labels}|${state.lodWeights.rails}|${state.lodWeights.activities}|${Math.round(cullRect.visible_left)}|${Math.round(cullRect.visible_top)}`;
+      const polityFocus = mount.dataset?.spacetimePolityFocus === "true";
+      const signature = `${polityFocus}|${personIds.join(",")}|${segmentIds.join(",")}|${selectedPersonId || ""}|${selectedActivityId || ""}|${state.meanwhileOrdinal ?? ""}|${state.needle}|${state.lodWeights.labels}|${state.lodWeights.rails}|${state.lodWeights.activities}|${Math.round(cullRect.visible_left)}|${Math.round(cullRect.visible_top)}`;
 
       if (signature !== lastSignature) {
         // Scroll/resize virtualizes these canvas buttons independently from
@@ -1950,15 +1951,20 @@
         // At every scale preserve already visible Person identities. Political
         // captions may use remaining space; the existing polity disclosure
         // preserves every unplaced political identity.
-        if (!state.needle && political.rows.some(row=>!row.shown)) {
+        if ((!state.needle || polityFocus) && political.rows.some(row=>!row.shown)) {
           const protectedNames = labelPack.placed.filter(label=>label.person_id===selectedPersonId);
           const alternatePolitical = renderActivityGlyphs(segmentTracks, state.projection, state.contentWidth, state.lodWeights.activities, state.presentation, state.meanwhileOrdinal, {placed:protectedNames}, cullRect);
           if (alternatePolitical.rects.length > political.rects.length) {
-            const alternateNames = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, false, cullRect, alternatePolitical.rects);
+            const alternateNames = packTrackLabels(personItems, state.timelineHeight, state.contentWidth, Boolean(state.needle), cullRect, alternatePolitical.rects);
             const alternateIds = new Set(alternateNames.placed.map(label=>label.person_id));
             const keepsSelected = protectedNames.every(label=>alternateIds.has(label.person_id));
             const keepsAllNames = labelPack.placed.every(label=>alternateIds.has(label.person_id));
             if (keepsSelected && keepsAllNames) {
+              labelPack = alternateNames;
+              political = alternatePolitical;
+            } else if (polityFocus && keepsSelected) {
+              // Explicit reading preference only. All Activity rails remain,
+              // and the existing overflow lists every displaced full name.
               labelPack = alternateNames;
               political = alternatePolitical;
             }
@@ -1987,7 +1993,16 @@
           updateCount("spacetimeViewportPolityCount",rows.length);
           updateCount("spacetimeViewportPolityUnlabelled",rows.filter((row)=>!row.shown).length);
           const unplaced = rows.filter(row=>!row.shown);
-          polityPanel.hidden = unplaced.length === 0;
+          polityPanel.hidden = unplaced.length === 0 && !polityFocus;
+          const focusToggle = mount.querySelector("#spacetimePolityFocusToggle");
+          if (focusToggle) {
+            focusToggle.setAttribute("aria-pressed",String(polityFocus));
+            focusToggle.textContent = polityFocus ? "기본 인물 중심 표시로 복귀" : "정치체 우선 표시";
+          }
+          const focusStatus = mount.querySelector("#spacetimePolityFocusStatus");
+          if (focusStatus) focusStatus.textContent = polityFocus
+            ? "정치체 우선 · 인물 활동선은 그대로 유지되며 일부 이름은 추가 인물 목록에서 확인할 수 있습니다."
+            : "인물 이름과 정치체가 같은 표시 공간을 사용합니다. 필요할 때 정치체 이름을 우선 배치할 수 있습니다.";
           const markup = unplaced.map((row)=>{
             const {track,segment} = row.representative;
             return `<li><button type="button" class="spacetime-polity-index-item" data-spacetime-index-polity="${escapeHtml(row.key)}" data-index-person="${escapeHtml(track.person_id)}" data-index-activity="${escapeHtml(segment.activity_id)}"><strong>${escapeHtml(row.label)}</strong><small>${row.persons.size}명 · ${row.activities.size}개 활동</small></button></li>`;
@@ -2034,6 +2049,13 @@
       frame = requestAnimationFrame(refresh);
     };
 
+    mount.querySelector("#spacetimePolityFocusToggle")?.addEventListener("click", () => {
+      mount.dataset.spacetimePolityFocus = mount.dataset.spacetimePolityFocus === "true" ? "false" : "true";
+      // Do not carry placements from the other reading preference across the switch.
+      previousLabels = new Map();
+      previousCaptions = new Map();
+      schedule();
+    });
     const canvas = mount.querySelector(".spacetime-canvas");
     canvas?.addEventListener("click", (event) => {
       const activityTarget = event.target.closest?.("[data-spacetime-activity]");
@@ -2642,7 +2664,8 @@
       </div>
       <details id="spacetimeViewportPolities" class="spacetime-viewport-polities"${polityDisclosureWasOpen ? " open" : ""} hidden>
         <summary>표 안에 이름을 표시하지 못한 정치체 <b id="spacetimeViewportPolityUnlabelled">0</b>개 <small>· 전체 <b id="spacetimeViewportPolityCount">0</b>개 중</small></summary>
-        <p>현재 화면의 공간이 부족한 정치체입니다. 관련 활동선과 역사적 위치는 그대로 유지됩니다.</p>
+        <p id="spacetimePolityFocusStatus">인물 이름과 정치체가 같은 표시 공간을 사용합니다. 필요할 때 정치체 이름을 우선 배치할 수 있습니다.</p>
+        <button id="spacetimePolityFocusToggle" type="button" aria-pressed="${mount.dataset.spacetimePolityFocus==="true"}">${mount.dataset.spacetimePolityFocus==="true"?"기본 인물 중심 표시로 복귀":"정치체 우선 표시"}</button>
         <ul id="spacetimeViewportPolityList" aria-label="표 안 미배치 정치체"></ul>
       </details>
     </section>
