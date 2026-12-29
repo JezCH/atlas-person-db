@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-rightful-rulers-20261230:kundavai:v1",
+  "person": {
+    "canonical_name_en": "Kundavai Pirattiyar",
+    "display_name_ko": "쿤다바이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "bcbbdf0d-006c-4643-84c1-58151fe2e98e",
+    "canonical_name_en": "Chola Empire",
+    "display_name_ko": "촐라 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Royal patron of temple arts and endowments",
+    "role_display_name_ko": "왕실 사원·예술 후원자",
+    "start_year": 1013,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1013,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Rajaraja I elder sister, daughter of Parantaka II, not Rajaraja's daughter of same name. Gifts documented by Brihadishvara inscription no. 6 through regnal year 29 (c.1013–1014); approximate representative inscription anchor c.1013 only, not full lifetime or continuous tenure. Further gifts through Rajendra's third regnal year recorded in nos. 7–8. Royal artistic and cultural patronage; no claim of reigning sovereignty."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "IGNCA — Brihadishvara Temple, inscriptions nos. 6–8",
+      "canonical_url": "https://ignca.gov.in/brhadisvaratemple/VIMAN/INSCRIPTIONS/04.html",
+      "citation_text": "Names elder sister, images she established, gold, ornaments and endowments; regnal-year evidence."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "DHARMA — South Indian Inscriptions II",
+      "canonical_url": "https://erc-dharma.github.io/tfa-sii-epigraphy/workflow-output/DHARMA_INSSII02.html",
+      "citation_text": "Epigraphic edition identifies elder sister and gifts."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID confirmed through bounded Production polity search. No geographic assertions."
+  },
+  "review_context": {
+    "user_authorization": "Explicit user instruction to register reviewed Rightful Rulers candidates; excludes separately review-only Houphouet-Boigny.",
+    "production_screen": "Bounded live canonical/alias searches; existing Frida Kahlo only reused, all four other exact candidates absent.",
+    "namuwiki_review": "Bounded independent exact article index searches: Kundavai, Kundavai Pirattiyar, 쿤다바이, 쿤다바이 피라티야르, 촐라 공주; no exact independent NamuWiki person document established. Do not attach same-name daughter.",
+    "source_review": "Historical source review 2026-12-30. Protected preflight and exact production readback required; no PHFC rating claim."
+  }
+}
