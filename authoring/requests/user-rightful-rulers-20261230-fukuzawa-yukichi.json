@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-rightful-rulers-20261230:fukuzawa-yukichi:v1",
+  "person": {
+    "canonical_name_en": "Fukuzawa Yukichi",
+    "display_name_ko": "후쿠자와 유키치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6",
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Educator and intellectual",
+    "role_display_name_ko": "교육자·사상가",
+    "start_year": 1868,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1901,
+    "end_month": 2,
+    "end_day": 3,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Meiji-period representative activity from founding/naming Keio Gijuku in 1868 to documented death 1901; predecessor school founded 1858 under Tokugawa is not claimed part of Meiji-era activity. Intellectual and educational work, not state office."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Diet Library — FUKUZAWA Yukichi",
+      "canonical_url": "https://www.ndl.go.jp/portrait/e/datas/185/index.html",
+      "citation_text": "1835–1901, Keio Gijuku 1868, major works 1872 and 1875."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Keio University — Yukichi Fukuzawa",
+      "canonical_url": "https://www.keio.ac.jp/en/about/philosophy/fukuzawa-en/",
+      "citation_text": "Education and public intellectual career in Meiji Japan."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-30",
+      "document_title": "후쿠자와 유키치",
+      "url": "https://namu.wiki/w/%ED%9B%84%EC%BF%A0%EC%9E%90%EC%99%80%20%EC%9C%A0%ED%82%A4%EC%B9%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID confirmed through bounded Production polity search. No geographic assertions."
+  },
+  "review_context": {
+    "user_authorization": "Explicit user instruction to register reviewed Rightful Rulers candidates; excludes separately review-only Houphouet-Boigny.",
+    "production_screen": "Bounded live canonical/alias searches; existing Frida Kahlo only reused, all four other exact candidates absent.",
+    "namuwiki_review": "Exact independently indexed historical person article https://www.namu.moe/w/%ED%9B%84%EC%BF%A0%EC%9E%90%EC%99%80%20%EC%9C%A0%ED%82%A4%EC%B9%98 . Fictional character disambiguation excluded.",
+    "source_review": "Historical source review 2026-12-30. Protected preflight and exact production readback required; no PHFC rating claim."
+  }
+}
