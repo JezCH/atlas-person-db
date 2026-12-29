@@ -268,7 +268,7 @@ const labelAssociationCode = `
 
 /* Exactly bounded existing-session Chrome sampling: 16 targeted windows per
  * zoom, 4 screenshots total. The historical X/Y axes are read-only. */
-async function captureDenseWindows(client, zoom) {
+async function captureDenseWindows(client, zoom, {mobile=false, windows=DENSE_WINDOWS, verifyOverflow=true}={}) {
   const before = await evaluate(client, `(() => {
     const s=document.querySelector(".spacetime-scroll");
     const canvas=s?.querySelector(".spacetime-canvas");
@@ -287,7 +287,7 @@ async function captureDenseWindows(client, zoom) {
   assert(before && before.ticks.length >= 2, "Dense historical probe could not read the real uniform time axis", before);
   const samples=[];
   const screenshots=[];
-  for(const window of DENSE_WINDOWS){
+  for(const window of windows){
     const band=before.bands.find(item=>item.code===window.subregion);
     assert(band && band.width>0,"Dense historical probe is missing reviewed subregion "+window.subregion,band);
     for(const year of window.years){
@@ -324,6 +324,19 @@ async function captureDenseWindows(client, zoom) {
           .filter(el=>Number(getComputedStyle(el).opacity)>0.02)
           .map(el=>el.dataset.spacetimePerson).filter(Boolean))].sort();
         const rails=ids(".spacetime-track-rail"),names=ids(".spacetime-track-label");
+        const railPolities=[...new Set(qa(".spacetime-track-rail").filter(intersects).filter(el=>Number(getComputedStyle(el).opacity)>0.02).map(el=>el.dataset.spacetimePolityKey).filter(Boolean))];
+        const glyphs=qa(".spacetime-activity-glyph");
+        const polityLabels=glyphs.map(el=>el.dataset.spacetimePolityKey);
+        const polityFallback=qa("[data-spacetime-index-polity]").map(el=>el.dataset.spacetimeIndexPolity);
+        const polityAccounted=new Set([...polityLabels,...polityFallback]);
+        const polity={visible_count:railPolities.length,direct_count:polityLabels.length,fallback_count:polityFallback.length,
+          missing:railPolities.filter(id=>!polityAccounted.has(id)),
+          extra:[...polityAccounted].filter(id=>!railPolities.includes(id)),
+          duplicates:polityLabels.length+polityFallback.length-polityAccounted.size,
+          clipped:glyphs.filter(el=>{const s=el.querySelector("span");return s&&s.scrollWidth>s.clientWidth+1}).map(el=>el.dataset.spacetimePolityKey),
+          fallback_visible:!q("#spacetimeViewportPolities")?.hidden,
+          annotation_overlap:(${overlapCode})([...qa(".spacetime-track-label"),...glyphs]).count
+        };
         const overflowButtons=qa(".spacetime-overflow-person[data-spacetime-overflow-person]");
         const overflowIds=overflowButtons.map(el=>el.dataset.spacetimeOverflowPerson).filter(Boolean);
         const overflowUnique=[...new Set(overflowIds)];
@@ -334,6 +347,7 @@ async function captureDenseWindows(client, zoom) {
         const labelAssociation=(${labelAssociationCode})(
           qa(".spacetime-track-label"),qa(".spacetime-label-home-anchor"),qa(".spacetime-track-rail"));
         return {
+          polity,
           person_count:Number(q("#spacetimeDomPersonCount")?.textContent||0),
           label_count:Number(q("#spacetimeDomLabelCount")?.textContent||0),
           deferred_count:Number(q("#spacetimeDeferredLabelCount")?.textContent||0),
@@ -373,13 +387,16 @@ async function captureDenseWindows(client, zoom) {
         issues.push("Person visible rail/label/overflow identity mismatch");
       if(observed.labelAssociation.violation_count!==0) issues.push("Person origin marker/rail association");
       if(observed.label_count>0 && observed.min_font_px<13.5)
-        issues.push("desktop name font silently shrunk");
+        issues.push("name font silently shrunk");
+      if(observed.polity.missing.length||observed.polity.extra.length||observed.polity.duplicates) issues.push("political identity mismatch");
+      if(observed.polity.fallback_count>0&&!observed.polity.fallback_visible) issues.push("political fallback hidden");
+      if(observed.polity.clipped.length||observed.polity.annotation_overlap) issues.push("political caption clipping or overlap");
       const sample={zoom,area:window.area,subregion:window.subregion,year,
         target,actual, ...observed,issues};
       samples.push(sample);
       if((window.subregion==="western-europe"&&year===1900)
         ||(window.subregion==="china"&&year===1700)){
-        const filename=`spacetime-dense-${zoom}-${window.subregion}-${year}.png`;
+        const filename=`spacetime-dense-${mobile?"mobile-":""}${zoom}-${window.subregion}-${year}.png`;
         await screenshot(client,filename);
         screenshots.push(filename);
       }
@@ -387,7 +404,7 @@ async function captureDenseWindows(client, zoom) {
   }
   // End-to-end accessible Person selection from a crowded viewport.
   // This is a user-driven selection (not a silent zoom/recenter).
-  const chosen=await evaluate(client,`(() => {
+  const chosen=verifyOverflow ? await evaluate(client,`(() => {
     const button=document.querySelector("#spacetimeNameOverflowList [data-spacetime-overflow-person]");
     if(!button) return null;
     const personId=button.dataset.spacetimeOverflowPerson;
@@ -397,7 +414,7 @@ async function captureDenseWindows(client, zoom) {
     if(document.activeElement!==button) throw new Error("Dense Person overflow item must be keyboard-focusable");
     button.click();
     return personId;
-  })()`);
+  })()`) : null;
   let overflowNavigation=null;
   if(chosen){
     await waitFor(client,"Boolean(document.querySelector('#spacetimeInspector:not(.is-empty)'))",10000);
@@ -433,13 +450,13 @@ async function captureDenseWindows(client, zoom) {
     return true;
   })()`);
   await sleep(400);
-  return {zoom,windows:samples,screenshots,overflow_navigation:overflowNavigation,
+  return {zoom,mobile,windows:samples,screenshots,overflow_navigation:overflowNavigation,
     observed_areas:[...new Set(samples.filter(s=>s.person_count>0).map(s=>s.area))],
     failures:samples.filter(s=>s.issues.length).map(s=>({
       subregion:s.subregion,year:s.year,zoom:s.zoom,issues:s.issues,
       person_count:s.person_count,label_count:s.label_count,
       deferred_count:s.deferred_count,overlap_count:s.overlap_count,
-      association_violations:s.labelAssociation.violations
+      association_violations:s.labelAssociation.violations,polity:s.polity
     }))};
 }
 
@@ -600,6 +617,27 @@ async function collect1500(client, geometry500) {
       geometry500:${JSON.stringify(geometry500)}
     };
   })()`);
+}
+
+// Measure Chrome touch emulation separately from physical-device and INP claims.
+async function measureMobilePanAndTouch(client) {
+  await client.call("Emulation.setTouchEmulationEnabled",{enabled:true,maxTouchPoints:2});
+  try {
+    const before=await evaluate(client,'(()=>{const o=document.querySelector("#spacetimeCameraZoomValue");o.scrollIntoView({block:"center"});const r=o.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,zoom:Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)}})()');
+    await client.call("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:before.x,y:before.y,id:1}]});
+    await client.call("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:before.x,y:before.y+30,id:1}]});
+    await sleep(100);
+    await client.call("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await waitFor(client,'Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)>'+before.zoom,10000);
+    const touchZoom=await evaluate(client,'Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)');
+    await evaluate(client,'document.querySelector("#spacetimeCameraZoomReset").click()');
+    await waitFor(client,'Number(document.querySelector(".spacetime-frame").dataset.spacetimeZoom)===500',10000);
+    const pan=await evaluate(client,`(async()=>{const s=document.querySelector(".spacetime-scroll");const start={left:s.scrollLeft,top:s.scrollTop};const dx=start.left+96<s.scrollWidth-s.clientWidth?4:-4;const dy=start.top+144<s.scrollHeight-s.clientHeight?6:-6;const frames=[];let prev=performance.now();for(let i=0;i<24;i++){s.scrollLeft+=dx;s.scrollTop+=dy;const now=await new Promise(requestAnimationFrame);frames.push(Math.max(0,now-prev));prev=now}const end={left:s.scrollLeft,top:s.scrollTop};s.scrollLeft=start.left;s.scrollTop=start.top;await new Promise(requestAnimationFrame);const sorted=frames.slice().sort((a,b)=>a-b);return {samples:frames.length,p50_ms:sorted[Math.floor((sorted.length-1)*.5)],p95_ms:sorted[Math.ceil(sorted.length*.95)-1],max_ms:Math.max(...frames),over_50ms:frames.filter(t=>t>50).length,movement_px:Math.hypot(end.left-start.left,end.top-start.top),measurement:"scripted pan RAF intervals, not INP or physical-device FPS"}})()`);
+    assert(pan.movement_px>0&&pan.samples===24,"Mobile animation measurement did not move the actual camera",{before,touchZoom,pan});
+    return {touch_zoom_before:before.zoom,touch_zoom_after:touchZoom,pan};
+  } finally {
+    await client.call("Emulation.setTouchEmulationEnabled",{enabled:false});
+  }
 }
 
 async function collectMobile(client) {
@@ -1060,6 +1098,16 @@ async function main() {
     );
     assert(mobile.statusSummaryVisible && !mobile.statusMoreOpen, "Mobile secondary status details are not collapsed by default", mobile);
     await screenshot(client, "spacetime-mobile-390.png");
+    const mobileInteraction=await measureMobilePanAndTouch(client);
+    const mobileWindows=DENSE_WINDOWS.map(window=>({...window,years:window.years.slice(-2)}));
+    const mobileDense500=await captureDenseWindows(client,"500",{mobile:true,windows:mobileWindows,verifyOverflow:false});
+    for(let i=0;i<12;i++){if(await evaluate(client,'document.querySelector("#spacetimeCameraZoomIn").disabled'))break;await evaluate(client,'document.querySelector("#spacetimeCameraZoomIn").click()');await sleep(100)}
+    await waitFor(client,'document.querySelector("#spacetimeCameraZoomValue").textContent.trim()==="1500%"',10000);
+    const mobileDense1500=await captureDenseWindows(client,"1500",{mobile:true,windows:mobileWindows,verifyOverflow:false});
+    fs.writeFileSync(path.join(OUT_DIR,"mobile-dense-windows.json"),JSON.stringify({at_500_percent:mobileDense500,at_1500_percent:mobileDense1500,interaction:mobileInteraction},null,2)+"\n");
+    for(const record of [mobileDense500,mobileDense1500]){assert(record.windows.length===8&&record.observed_areas.length===2,"Mobile dense probe missing reviewed areas",record);assert(record.failures.length===0,"Mobile dense Person/polity coverage failed",record.failures);}
+    await evaluate(client,'document.querySelector("#spacetimeCameraZoomReset").click()');
+    await waitFor(client,'document.querySelector("#spacetimeCameraZoomValue").textContent.trim()==="500%"',10000);
 
     // Reuse the same real selected pair, not synthetic historical Person IDs.
     const ui07Mobile = await verifyUi07MobileJourney(client, ui07Helpers, ui07Desktop.pair, PRODUCTION_URL);
@@ -1107,10 +1155,12 @@ async function main() {
       ui07_mobile_roundtrip:ui07Mobile,
       mobile,
       mobile_expanded_minimap:mobileExpanded,
+      mobile_dense_window_acceptance:{at_500_percent:mobileDense500,at_1500_percent:mobileDense1500},
+      mobile_interaction_measurement:mobileInteraction,
       console_errors:filteredConsoleErrors,
       resource_errors:resourceErrors,
       runtime_exceptions:exceptions,
-      screenshots:["spacetime-500.png","spacetime-1500.png",...dense500.screenshots,...dense1500.screenshots,"spacetime-activity-meanwhile.png","ui06b-activity-origin-return.png","spacetime-mobile-390.png","ui07-desktop-compare.png","ui07-desktop-return.png","ui07-mobile-390-compare.png","ui07-mobile-390-return.png"],
+      screenshots:["spacetime-500.png","spacetime-1500.png",...dense500.screenshots,...dense1500.screenshots,...mobileDense500.screenshots,...mobileDense1500.screenshots,"spacetime-activity-meanwhile.png","ui06b-activity-origin-return.png","spacetime-mobile-390.png","ui07-desktop-compare.png","ui07-desktop-return.png","ui07-mobile-390-compare.png","ui07-mobile-390-return.png"],
       status:"PASS"
     };
     fs.writeFileSync(path.join(OUT_DIR,"visual-acceptance.json"), JSON.stringify(report,null,2)+"\n");
