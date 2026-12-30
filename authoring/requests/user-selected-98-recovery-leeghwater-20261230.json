@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:leeghwater:20261230:v1",
+  "person": {
+    "canonical_name_en": "Jan Leeghwater",
+    "display_name_ko": "얀 리흐워터",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ca23bccc-7651-4ced-8f1a-8cb0d3fc629f",
+    "canonical_name_en": "Dutch Republic",
+    "display_name_ko": "네덜란드 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Hydraulic Engineer",
+    "role_display_name_ko": "수력·간척 기술자",
+    "start_year": 1629,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1641,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative planning and engineering advocacy for Haarlemmermeer drainage from 1629 through publication of Haerlemmer-Meer-Boeck in 1641. The drainage was not achieved during his lifetime; the publication and planning, not later completion, are the activity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Hoogheemraadschap Hollands Noorderkwartier — Haarlemmer-Meer-Boeck",
+      "canonical_url": "https://en.hhnk.nl/haarlemmer-meer-boeck",
+      "citation_text": "Dutch water authority states Leeghwater worked on the proposal from 1629 and published the book in 1641; it did not bring about the desired project during his lifetime."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Digital Library for Dutch Literature — Haerlemmermeerboeck",
+      "canonical_url": "https://www.dbnl.org/titels/titel.php?id=leeg001haer02",
+      "citation_text": "Bibliographic catalog establishes first edition in 1641 and author Jan Adriaansz Leeghwater."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Global Anabaptist Mennonite Encyclopedia — Jan Adriaensz Leeghwater",
+      "canonical_url": "https://gameo.org/index.php?title=Leeghwater%2C_Jan_Adriaensz_%281575-1650%29",
+      "citation_text": "Biographical reference records engineering identity and death in 1650."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14 and current user request to complete. Prior evidence HOLD, not an explicit user STOP.",
+    "namuwiki_review": "Indexed variants 얀 리흐워터, 얀 레이흐바터, 얀 레이흐워터, Jan Adriaansz Leeghwater. Related Civilization VI mod list https://www.namu.moe/w/%EB%AC%B8%EB%AA%85%206/%EB%AA%A8%EB%93%9C%20%EC%9C%84%EC%9D%B8 names him; no separate exact article in reviewed results.",
+    "production_screen": "Fresh 2685-person public identity projection: no exact or meaningful alias match for this identity; canonical preflight required.",
+    "historical_review": "Original #2549 and independently checked scholarly/institutional records; exact existing polity reused."
+  }
+}
