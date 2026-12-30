@@ -42,9 +42,15 @@
   "sources": [
     {
       "source_type": "web_bibliographic_reference",
-      "title": "Farhad Daftary — Carmatians, Encyclopaedia Iranica",
-      "canonical_url": "https://www.iranicaonline.org/articles/carmatians-ismailis/",
-      "citation_text": "Documents Hamdan's missionary activity from 874–875 (or earlier), the 899 schism, and the transfer of Bahrain's rule to the Isfahani Mahdi in September–October 931 for eighty days."
+      "title": "Saïd Amir Arjomand — Messianism and Sociopolitical Revolution in Medieval Islam",
+      "canonical_url": "https://www.ucpress.edu/books/messianism-and-sociopolitical-revolution-in-medieval-islam/hardcover",
+      "citation_text": "University of California Press, 2022, p. 244, chapter Apocalyptic Messianism in the Fatimid Revolution: the Mahdi of Isfahan ruled for eighty days."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Shiraz Ali Hajiani — Reconstructing Alamut: New Approaches to the Study of the Qiyāma and the Nizari Polity in Iran",
+      "canonical_url": "https://knowledge.uchicago.edu/records/4594r-6c538",
+      "citation_text": "University of Chicago doctoral dissertation, June 2019, discussion of the 931 episode of the Isfahani Mahdi and eighty-day authority in Bahrain (PDF page 477)."
     }
   ],
   "external_references": {
@@ -62,6 +68,6 @@
     "user_authorization": "2026-12-30 explicit approval to register Hamdan Qarmat and Abu'l-Fadl al-Isfahani",
     "production_screen": "Previous exact-name and alias searches returned no matching Person; canonical writer preflight required.",
     "namuwiki_review": "Indexed searches in English, Korean and name variants found only related Qarmatian movement material, no independently indexed exact person article; do not link movement as person.",
-    "source_review": "Specialist historical evidence; no claim of day precision."
+    "source_review": "Specialist historical evidence; no claim of day precision. Run 52685355589 no writes, shared Iranica canonical URL assertion collision. Substitute independently verified academic book and doctoral dissertation, retaining 931/80 days and previously reviewed Iranica context in notes."
   }
 }

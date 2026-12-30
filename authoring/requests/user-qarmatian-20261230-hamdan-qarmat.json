@@ -22,7 +22,7 @@
   },
   "activity": {
     "relation_type": "active_in",
-    "period_basis": "general_activity",
+    "period_basis": "religious_activity",
     "role": "Ismaili missionary and religious organizer",
     "role_display_name_ko": "이스마일파 선교사·종교운동 조직자",
     "start_year": 874,
@@ -40,12 +40,6 @@
     "notes": "Representative Iraq-based da'wa from c.874–875 through the 899 doctrinal schism. Later identification with Fatimid missionary Abu Ali Hasan and death in 933 are scholarly reconstructions; neither extends this Iraq-based activity. Primary polity is historical setting, not allegiance."
   },
   "sources": [
-    {
-      "source_type": "web_bibliographic_reference",
-      "title": "Farhad Daftary — Carmatians, Encyclopaedia Iranica",
-      "canonical_url": "https://www.iranicaonline.org/articles/carmatians-ismailis/",
-      "citation_text": "Documents Hamdan's missionary activity from 874–875 (or earlier), the 899 schism, and the transfer of Bahrain's rule to the Isfahani Mahdi in September–October 931 for eighty days."
-    },
     {
       "source_type": "web_bibliographic_reference",
       "title": "Wilferd Madelung — Hamdan Qarmat, Encyclopaedia Iranica",
@@ -74,6 +68,6 @@
     "user_authorization": "2026-12-30 explicit approval to register Hamdan Qarmat and Abu'l-Fadl al-Isfahani",
     "production_screen": "Previous exact-name and alias searches returned no matching Person; canonical writer preflight required.",
     "namuwiki_review": "Indexed searches in English, Korean and name variants found only related Qarmatian movement material, no independently indexed exact person article; do not link movement as person.",
-    "source_review": "Specialist historical evidence; no claim of day precision."
+    "source_review": "Specialist historical evidence; no claim of day precision. Run 52685355589 proved no writes (BLOCKED=2). Removed only shared colliding Iranica Carmatians URL; Hamdan-specific Madelung/IIS references independently document his Iraq organization and split. Use religious_activity period basis."
   }
 }
