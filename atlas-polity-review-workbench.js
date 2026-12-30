@@ -198,6 +198,7 @@
         '<div class="polity-browser-dataset-head"><div><small>현재 정치체 원본</small><strong data-polity-source>불러오는 중</strong></div><span data-polity-status>조회 중</span></div>' +
         '<div data-polity-kpis>' + summaryHtml(null) + '</div>' +
       '</section>' +
+      '<div data-polity-chronograph hidden></div>' +
       '<div class="polity-browser-list" data-current-polity-list></div>' +
       '<button type="button" class="btn polity-browser-more" data-polity-load-more hidden>더 보기</button>' +
     '</section>';
@@ -211,6 +212,8 @@
     const more = root.querySelector("[data-polity-load-more]");
     const collectionControl = root.querySelector("[data-polity-collection]");
     const collectionNote = root.querySelector("[data-polity-collection-note]");
+
+    const chronograph = window.ATLAS_POLITY_CHRONOGRAPH_VIEW?.mount?.(root.querySelector("[data-polity-chronograph]"), {onSelect: id => selectPolity(id,{scroll:false}), onReady: () => render()});
 
     function render() {
       const needle = normalizeText(search?.value || "");
@@ -228,12 +231,16 @@
         const selectedIndex = matched.findIndex((polity) => String(polity?.id || "").toLowerCase() === selectedPolityId);
         if (selectedIndex >= visibleLimit) visibleLimit = selectedIndex + 1;
       }
-      const shown = matched.slice(0, visibleLimit);
+      const chart = chronograph?.update(live.polities, matched.map(p=>String(p.id).toLowerCase()), selectedPolityId, live.status === "ready");
+      const displayRows = chart?.active && !needle ? matched.filter(p=>{const id=String(p.id).toLowerCase();return chart.unresolved.has(id)||id===selectedPolityId||openPolityIds.has(id);}).sort((a,b)=>Number(String(b.id).toLowerCase()===selectedPolityId)-Number(String(a.id).toLowerCase()===selectedPolityId)) : matched;
+      const shown = displayRows.slice(0, visibleLimit);
 
       if (live.status === "loading") {
         list.innerHTML = '<section class="card polity-browser-state"><strong>현재 정치체 데이터를 불러오는 중입니다.</strong></section>';
       } else if (live.status === "error") {
         list.innerHTML = '<section class="card polity-browser-state is-error"><strong>정치체 데이터를 읽지 못했습니다.</strong><p>' + escapeHtml(live.error?.message || live.error || "알 수 없는 오류") + '</p></section>';
+      } else if (chart?.active && !displayRows.length && matched.length) {
+        list.innerHTML = '<p class="polity-browser-state">연대표에서 정치체를 선택하면 상세 정보가 표시됩니다.</p>';
       } else if (!matched.length) {
         list.innerHTML = '<section class="card polity-browser-state"><strong>조건에 맞는 현재 정치체가 없습니다.</strong></section>';
       } else {
@@ -241,15 +248,15 @@
       }
 
       if (kpis) kpis.innerHTML = summaryHtml(live.summary);
-      if (count) count.textContent = live.status === "ready" ? "표시 " + shown.length.toLocaleString("ko-KR") + " / 검색 결과 " + matched.length.toLocaleString("ko-KR") : "";
+      if (count) count.textContent = live.status === "ready" ? (chart?.active ? "검색 결과 "+matched.length.toLocaleString("ko-KR")+" · 아래 상세/미확정 "+shown.length.toLocaleString("ko-KR") : "표시 " + shown.length.toLocaleString("ko-KR") + " / 검색 결과 " + matched.length.toLocaleString("ko-KR")) : "";
       if (status) {
         status.textContent = live.status === "ready" ? "현재 DB 기준" : live.status === "error" ? "조회 실패" : "조회 중";
         status.classList.toggle("is-error", live.status === "error");
       }
       if (source) source.textContent = live.status === "ready" ? (live.source || "기준 정치체 조회") : "불러오는 중";
       if (more) {
-        more.hidden = live.status !== "ready" || shown.length >= matched.length;
-        more.textContent = more.hidden ? "더 보기" : "더 보기 (" + (matched.length - shown.length).toLocaleString("ko-KR") + "개 남음)";
+        more.hidden = live.status !== "ready" || shown.length >= displayRows.length;
+        more.textContent = more.hidden ? "더 보기" : "더 보기 (" + (displayRows.length - shown.length).toLocaleString("ko-KR") + "개 남음)";
       }
       // A refreshed list may preserve open state for a previously hidden card.
       // Read only the details actually mounted and expanded on this page.
