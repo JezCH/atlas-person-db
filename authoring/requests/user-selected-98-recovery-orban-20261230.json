@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:orban:20261230:v1",
+  "person": {
+    "canonical_name_en": "Orban (cannon founder)",
+    "display_name_ko": "우르반",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "6d1520e2-0aff-5063-b2b7-95eb86daf372",
+    "canonical_name_en": "Ottoman Empire",
+    "display_name_ko": "오스만 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "general_activity",
+    "role": "Metal founder",
+    "role_display_name_ko": "주조 기술자",
+    "start_year": 1453,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "julian",
+    "end_year": 1453,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "julian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative year-precision historical service to Mehmed II in 1453 as a metal founder. No inferred birthplace, date/cause of death, technical specifications, or claim of uninterrupted career. Medieval historical certainty of deceased status; exact death chronology unresolved."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gábor Ágoston — Guns for the Sultan, index",
+      "canonical_url": "https://assets.cambridge.org/052184/3138/index/0521843138_index.htm",
+      "citation_text": "Scholarly index identifies Orban as a historical founder distinct from other similarly named individuals."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gábor Ágoston — Firangi, Zarbzan, and Rum Dasturi: The Ottomans and the Diffusion of Firearms in Asia",
+      "canonical_url": "https://www.researchgate.net/profile/Gabor-Agoston/publication/349537646_FIRANGI_ZARBZAN_AND_RUM_DASTURI_THE_OTTOMANS_AND_THE_DIFFUSION_OF_FIREARMS_IN_ASIA",
+      "citation_text": "Historical study identifies Master Orban's work for Mehmed II before the 1453 siege. Only broad historical attribution is recorded."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14 and current user request to complete. Prior evidence HOLD, not an explicit user STOP.",
+    "namuwiki_review": "Indexed historical name variants 우르반, 오르반, Urban, Orban with historical context. Results were related game/object entries and fictional One Piece namesake, including Civilization VI mod list https://www.namu.moe/w/%EB%AC%B8%EB%AA%85%206/%EB%AA%A8%EB%93%9C%20%EC%9C%84%EC%9D%B8; no independent exact person title.",
+    "production_screen": "Fresh 2685-person public identity projection: no exact or meaningful alias match for this identity; canonical preflight required.",
+    "historical_review": "Original #2549 and independently checked scholarly/institutional records; exact existing polity reused."
+  }
+}

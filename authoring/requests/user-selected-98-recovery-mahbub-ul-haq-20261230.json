@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:mahbub-ul-haq:20261230:v1",
+  "person": {
+    "canonical_name_en": "Mahbub ul Haq",
+    "display_name_ko": "마붑 울 하크",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "commerce",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Economist",
+    "role_display_name_ko": "경제학자",
+    "start_year": 1989,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1990,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative initiation of the UNDP Human Development Report in New York in 1989–1990; overall guidance of the 1990 first report and collaboration with other economists. United States is territorial context of this work, not a claim of US government service or US nationality. UNDP is the institutional context, not a sovereign polity. Primary field economics follows existing ATLAS Keynes commerce classification."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "UNDP — Inaugural Mahbub ul Haq-Amartya Sen Lecture",
+      "canonical_url": "https://hdr.undp.org/content/inaugural-mahbub-ul-haq-amartya-sen-lecture-unige",
+      "citation_text": "UNDP retrospective documents Haq's leadership in the Human Development Report initiative and the 1990 first report."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Social Science Research Council — About Human Development",
+      "canonical_url": "https://measureofamerica.org/human-development/",
+      "citation_text": "Identifies Haq as economist and publication of the first UNDP Human Development Report in 1990."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Inter Press Service — Author of UN Human Development Report Dies",
+      "canonical_url": "https://www.ipsnews.net/1998/07/development-author-of-un-human-development-report-dies/",
+      "citation_text": "Contemporary obituary records death in New York in 1998 and his role in launching the report."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14 and current user request to complete. Prior evidence HOLD, not an explicit user STOP.",
+    "namuwiki_review": "External index search of 마붑 울 하크, 마흐부브 울 하크, 마흐붑 울하크, 마부브 울 하크, Mahbub ul Haq and Mahbub ul-Haq with NamuWiki/mirror restrictions and human development index terms returned no relevant independent or related target. Do not borrow Zia-ul-Haq or other unrelated names.",
+    "production_screen": "Fresh 2685-person public identity projection: no exact or meaningful alias match for this identity; canonical preflight required.",
+    "historical_review": "Original #2549 and independently checked scholarly/institutional records; exact existing polity reused."
+  }
+}
