@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-qarmatian-20261230:abu-l-fadl-al-isfahani:v1",
+  "person": {
+    "canonical_name_en": "Abu'l-Fadl al-Isfahani",
+    "display_name_ko": "아불 파들 알이스파하니",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "32780dd8-6fa5-419b-80d6-5b620f9fc483",
+    "canonical_name_en": "Qarmatian State of Bahrayn",
+    "display_name_ko": "바레인 카르마트국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Ruler",
+    "role_display_name_ko": "통치자",
+    "start_year": 931,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 931,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Rule transferred in Ramadan 319 AH (September–October 931 CE); reign lasted eighty days before execution on Abu Tahir's orders. Year-level representative interval; exact start/end dates unknown and possible year-boundary uncertainty is not resolved by invented dates. Same-year bounds do not mean one-day reign. Abu Tahir's existing broader ruler interval is not silently changed."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Farhad Daftary — Carmatians, Encyclopaedia Iranica",
+      "canonical_url": "https://www.iranicaonline.org/articles/carmatians-ismailis/",
+      "citation_text": "Documents Hamdan's missionary activity from 874–875 (or earlier), the 899 schism, and the transfer of Bahrain's rule to the Isfahani Mahdi in September–October 931 for eighty days."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing Production polity UUID verified; no new geography."
+  },
+  "review_context": {
+    "user_authorization": "2026-12-30 explicit approval to register Hamdan Qarmat and Abu'l-Fadl al-Isfahani",
+    "production_screen": "Previous exact-name and alias searches returned no matching Person; canonical writer preflight required.",
+    "namuwiki_review": "Indexed searches in English, Korean and name variants found only related Qarmatian movement material, no independently indexed exact person article; do not link movement as person.",
+    "source_review": "Specialist historical evidence; no claim of day precision."
+  }
+}
