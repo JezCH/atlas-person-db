@@ -166,6 +166,7 @@
     let collectionKey = "";
     let collectionNotice = "";
     let visibleLimit = PAGE_SIZE;
+    let chartActive = false;
     let selectedPolityId = String(initialPolityId || "").trim().toLowerCase();
     // Revealing a route target may clear filters once; refresh is not navigation.
     let pendingSelectionReveal = Boolean(selectedPolityId);
@@ -227,12 +228,14 @@
       }
       if (collectionNote) collectionNote.innerHTML = collection ? escapeHtml(collection.description) +
         (collection.evidence ? ' <a href="' + escapeHtml(collection.evidence.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(collection.evidence.label) + '</a>' : '') : escapeHtml(collectionNotice);
+      const chart = chronograph?.update(live.polities, matched.map(p=>String(p.id).toLowerCase()), selectedPolityId, live.status === "ready");
+      if(chart?.active&&!chartActive)visibleLimit=PAGE_SIZE;
+      chartActive=Boolean(chart?.active);
+      const displayRows = chartActive && !needle ? matched.filter(p=>{const id=String(p.id).toLowerCase();return !chart.placed.has(id)||chart.unresolved.has(id)||id===selectedPolityId||openPolityIds.has(id);}).sort((a,b)=>Number(String(b.id).toLowerCase()===selectedPolityId)-Number(String(a.id).toLowerCase()===selectedPolityId)) : matched;
       if (selectedPolityId && keepSelectedInPage) {
-        const selectedIndex = matched.findIndex((polity) => String(polity?.id || "").toLowerCase() === selectedPolityId);
+        const selectedIndex = displayRows.findIndex((polity) => String(polity?.id || "").toLowerCase() === selectedPolityId);
         if (selectedIndex >= visibleLimit) visibleLimit = selectedIndex + 1;
       }
-      const chart = chronograph?.update(live.polities, matched.map(p=>String(p.id).toLowerCase()), selectedPolityId, live.status === "ready");
-      const displayRows = chart?.active && !needle ? matched.filter(p=>{const id=String(p.id).toLowerCase();return chart.unresolved.has(id)||id===selectedPolityId||openPolityIds.has(id);}).sort((a,b)=>Number(String(b.id).toLowerCase()===selectedPolityId)-Number(String(a.id).toLowerCase()===selectedPolityId)) : matched;
       const shown = displayRows.slice(0, visibleLimit);
 
       if (live.status === "loading") {
@@ -327,7 +330,7 @@
       root.querySelectorAll("[data-polity-filter]").forEach((button) => {
         button.classList.toggle("is-active", button.dataset.polityFilter === "all");
       });
-      visibleLimit = Math.max(PAGE_SIZE,index + 1);
+      visibleLimit = chartActive ? PAGE_SIZE : Math.max(PAGE_SIZE,index + 1);
       render();
       const card = [...root.querySelectorAll("[data-polity-id]")].find((row) => String(row.dataset.polityId || "").toLowerCase() === selectedPolityId);
       if (card) {

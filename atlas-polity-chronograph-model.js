@@ -65,5 +65,14 @@
     }
     return {segments,placed,unresolved,rejected,duplicates,total:unique.size,leaves,macroregions:continuum.macroregions,min:segments.length?min:null,max:segments.length?max:null,maxLanes};
   }
-  return Object.freeze({build,pack,ordinal,yearFromOrdinal:time.ordinalToHistoricalYear,yearLabel:time.yearLabel});
+  // Historical year numbers, not astronomical ordinals, anchor decade/century ticks.
+  function ticksBetween(start,end,step){
+    if(!Number.isFinite(start)||!Number.isFinite(end)||start>end||!Number.isSafeInteger(step)||step<1)return [];
+    const out=[];
+    for(let year=Math.ceil(start/step)*step;year<=Math.min(-1,end);year+=step)out.push(year);
+    if(start<=0&&end>=0)out.push(0);
+    for(let year=Math.max(step,Math.ceil((Math.max(start,0)+1)/step)*step);year-1<=end;year+=step)if(year!==1)out.push(year-1);
+    return out;
+  }
+  return Object.freeze({build,pack,ordinal,ticksBetween,yearFromOrdinal:time.ordinalToHistoricalYear,yearLabel:time.yearLabel});
 });

@@ -26,12 +26,12 @@
       const sw=scroll.clientWidth,sh=scroll.clientHeight,sl=scroll.scrollLeft,st=scroll.scrollTop;if(!sw||!sh)return;
       const lw=baseW*zoom,yearPx=baseH*zoom;
       header.style.transform="translateX("+(-sl)+"px)";header.replaceChildren();axis.replaceChildren();
-      for(const b of layout.macroregions){const l=b.min_space*width,w=(b.max_space-b.min_space)*width;if(l+w<sl||l>sl+sw)continue;const n=el("div","pc-macro",b.label);n.style.left=l+"px";n.style.width=w+"px";header.append(n)}
+      for(const b of layout.macroregions){const l=b.min_space*width,w=(b.max_space-b.min_space)*width;if(l+w<sl||l>sl+sw)continue;const n=el("div","pc-macro",b.label);const visibleL=Math.max(l,sl),visibleR=Math.min(l+w,sl+sw);n.style.left=visibleL+"px";n.style.width=Math.max(0,visibleR-visibleL)+"px";header.append(n)}
       const wantedGrid=new Set(),wantedMarks=new Set(),first=Math.max(0,Math.floor(sl/lw)),last=Math.min(layout.leaves.length-1,Math.floor((sl+sw)/lw));
       function gridLine(key,style,cls){wantedGrid.add(key);let n=grid.get(key);if(!n){n=el("div",cls);grid.set(key,n);world.append(n)}Object.assign(n.style,style)}
       for(let i=first;i<=last;i++){const b=layout.leaves[i];if(lw>=52){const n=el("div","pc-leaf",b.label);n.style.left=i*lw+"px";n.style.width=lw+"px";header.append(n)}gridLine("leaf"+i,{left:i*lw+"px",top:"0px",height:height+"px"},"pc-vline")}
       const wantedYears=72/yearPx,steps=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000],step=steps.find(s=>s>=wantedYears)||Math.ceil(wantedYears/100000)*100000;
-      for(let o=Math.ceil((layout.min+st/yearPx)/step)*step;o<layout.max&&y(o)<=st+sh;o+=step){const n=el("span","pc-tick",model.yearLabel(model.yearFromOrdinal(o)));n.style.top=y(o)-st+"px";axis.append(n);gridLine("year"+o,{left:"0px",top:y(o)+"px",width:width+"px"},"pc-hline")}
+      for(const o of model.ticksBetween(Math.max(layout.min,layout.min+st/yearPx),Math.min(layout.max-1,layout.min+(st+sh)/yearPx),step)){const n=el("span","pc-tick",model.yearLabel(model.yearFromOrdinal(o)));n.style.top=y(o)-st+"px";axis.append(n);gridLine("year"+o,{left:"0px",top:y(o)+"px",width:width+"px"},"pc-hline")}
       if(focusYear!==null&&focusYear>=layout.min&&focusYear<layout.max)gridLine("focus",{left:"0px",top:y(focusYear)+"px",width:width+"px"},"pc-focus-year");
       for(const p of layout.segments){
         if(p.leaf<first||p.leaf>last||y(p.end)<st||y(p.start)>st+sh)continue;
@@ -41,7 +41,10 @@
         n.classList.toggle("is-selected",p.id===selected);n.classList.toggle("is-approximate",p.approximate);n.classList.toggle("is-dimmed",!matches.has(p.id));n.classList.toggle("is-at-year",focusYear!==null&&p.start<=focusYear&&focusYear<p.end);
         n.style.left=x(p)-Math.max(.5,w-2)/2+"px";n.style.top=y(p.start)+"px";n.style.width=Math.max(.5,w-2)+"px";n.style.height=Math.max(.5,h)+"px";
         if(measure)measure.font="600 12px sans-serif";const labelWidth=measure?measure.measureText(p.name).width:p.name.length*13;
-        n.textContent=w>=labelWidth+12&&h>=20?p.name:"";
+        const visibleHeight=Math.min(y(p.end),st+sh)-Math.max(y(p.start),st);
+        let label=n.firstElementChild;if(!label){label=el("span","pc-mark-label");n.append(label)}
+        label.hidden=!(w>=labelWidth+12&&visibleHeight>=20);
+        label.textContent=p.name;label.style.top=clamp(st-y(p.start)+5,2,Math.max(2,h-18))+"px";
       }
       for(const [key,n] of marks)if(!wantedMarks.has(key)&&doc.activeElement!==n){n.remove();marks.delete(key)}
       for(const [key,n] of grid)if(!wantedGrid.has(key)){n.remove();grid.delete(key)}
