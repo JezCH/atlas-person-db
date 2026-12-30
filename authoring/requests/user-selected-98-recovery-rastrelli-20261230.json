@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:rastrelli:20261230:v1",
+  "person": {
+    "canonical_name_en": "Francesco Bartolomeo Rastrelli",
+    "display_name_ko": "프란체스코 바르톨로메오 라스트렐리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Architect",
+    "role_display_name_ko": "건축가",
+    "start_year": 1754,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1762,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative Winter Palace architectural project in St Petersburg, 1754–1762 as dated by the Hermitage and city encyclopedia. This is a project interval rather than a claim of continuous employment or exact final interior completion. Russian Empire designation applies to the existing Russian polity in this period. Distinguish from sculptor father Carlo Bartolomeo Rastrelli."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "State Hermitage Museum — Facts and figures",
+      "canonical_url": "https://www.hermitagemuseum.org/about/facts_and_figures?lng=en",
+      "citation_text": "Museum identifies the Winter Palace construction interval 1754–1762 and architect Francesco Bartolomeo Rastrelli."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Saint Petersburg Encyclopedia — Winter Palace",
+      "canonical_url": "https://www.encspb.ru/object/2805380255?dv=1000000000&lc=en",
+      "citation_text": "Corroborates the palace project and architect, 1754–1762."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Tsarskoe Selo State Museum — Francesco Rastrelli",
+      "canonical_url": "https://www.tzar.ru/en/science/architects/rastrelli?special_version=Y",
+      "citation_text": "Distinguishes Francesco (1700–1771) from his sculptor father and documents Russian architectural work."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-30",
+      "document_title": "프란체스코 바르톨로메오 라스트렐리",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%9E%80%EC%B2%B4%EC%8A%A4%EC%BD%94%20%EB%B0%94%EB%A5%B4%ED%86%A8%EB%A1%9C%EB%A9%94%EC%98%A4%20%EB%9D%BC%EC%8A%A4%ED%8A%B8%EB%A0%90%EB%A6%AC"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit user-selected 98 roster (2026-10-14), current 2026-12-30 completion instruction; prior #2549 review hold is evidence-related, not user STOP.",
+    "historical_review": "Prior research/person-registration/preproduction-remaining31-review-20261019.json archived at 3f61300eba0d64ca0006296a05c0b1ae9139fc38; current independent institutional sources and exact current polity bindings.",
+    "namuwiki_review": "Exact independent Person title indexed at m.namu.moe; dates and architectural identity match. Existing Russia UUID verified via public historical designation; no new polity.",
+    "production_screen": "2026-12-30 full identity projection checked against roster English/Korean and variants; no matching Person. Canonical writer preflight required."
+  }
+}
