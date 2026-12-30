@@ -66,5 +66,8 @@
       "canonical_url": "https://warwick.ac.uk/services/library/mrc/collections/digital/scw/timeline2/",
       "citation_text": "Chronology of the Nationalist uprising, establishment of the alternative military government, and Civil War through April 1939."
     }
-  ]
+  ],
+  "review_context": {
+    "transport_recovery_20261230": "Apply 52725494093 preflight READY=3, BLOCKED=0; HTTP 400 AUTHORING_RUNTIME_SHA_MISMATCH at apply. Fresh public read still one original head-of-state Activity. Retry exact original request IDs and historical/source semantics on current main; no guard bypass."
+  }
 }
