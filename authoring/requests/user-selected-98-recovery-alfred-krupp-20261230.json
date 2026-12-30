@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:alfred-krupp:20261230:v1",
+  "person": {
+    "canonical_name_en": "Alfred Krupp",
+    "display_name_ko": "알프레드 크루프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "commerce",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "a5982b52-4f13-53c3-93f6-3cfe5075d630",
+    "canonical_name_en": "Kingdom of Prussia",
+    "display_name_ko": "프로이센 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Industrialist",
+    "role_display_name_ko": "산업가",
+    "start_year": 1853,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1853,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative industrial innovation and Prussian patent in 1853 for the seamless railway wheel tire; year-precision historical event, not an inferred day or full corporate tenure. Distinguish Alfred (1812–1887) from Friedrich, Friedrich Alfred and Alfried Krupp. Industrial entrepreneur is the primary domain, not a military commander."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsches Historisches Museum — Alfred Krupp",
+      "canonical_url": "https://www.dhm.de/lemo/biografie/alfred-krupp",
+      "citation_text": "Biographical chronology documents the entrepreneur and the seamless railway tire development in 1853."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "thyssenkrupp — Company Emblems",
+      "canonical_url": "https://www.thyssenkrupp.com/en/company/company-history/company-emblems",
+      "citation_text": "Corporate archive specifies Alfred Krupp's seamless forged railway tire patent in Prussia in 1853."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit user-selected 98 roster (2026-10-14), current 2026-12-30 completion instruction; prior #2549 review hold is evidence-related, not user STOP.",
+    "historical_review": "Prior research/person-registration/preproduction-remaining31-review-20261019.json archived at 3f61300eba0d64ca0006296a05c0b1ae9139fc38; current independent institutional sources and exact current polity bindings.",
+    "namuwiki_review": "Indexed both 알프레드 크루프 and 알프레트 크루프 with Person disambiguators; results include company/family page 크루프 (https://namu.moe/w/%ED%81%AC%EB%A3%A8%ED%94%84), which discusses him but is not independent person article. Other-person and unrelated wiki results excluded. Terminal related_or_derivative_only per current SOP.",
+    "production_screen": "2026-12-30 full identity projection checked against roster English/Korean and variants; no matching Person. Canonical writer preflight required."
+  }
+}
