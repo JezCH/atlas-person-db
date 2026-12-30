@@ -66,5 +66,8 @@
       "canonical_url": "https://spanishcivilwarmuseum.com/the-virtual-spanish-civil-war-museum/origins-of-the-war/the-second-spanish-republic/",
       "citation_text": "Republic proclaimed on 14 April 1931, marking the political boundary."
     }
-  ]
+  ],
+  "review_context": {
+    "transport_recovery_20261230": "Apply 52725494093 preflight READY=3, BLOCKED=0; HTTP 400 AUTHORING_RUNTIME_SHA_MISMATCH at apply. Fresh public read still one original head-of-state Activity. Retry exact original request IDs and historical/source semantics on current main; no guard bypass."
+  }
 }
