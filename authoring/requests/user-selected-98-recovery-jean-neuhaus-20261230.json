@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:jean-neuhaus:20261230:v1",
+  "person": {
+    "canonical_name_en": "Jean Neuhaus II",
+    "display_name_ko": "장 노이하우스 2세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "commerce",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ff5f5bfa-2f12-442c-9621-d2d71c94382f",
+    "canonical_name_en": "Belgium",
+    "display_name_ko": "벨기에",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Chocolatier",
+    "role_display_name_ko": "쇼콜라티에",
+    "start_year": 1912,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1912,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative 1912 creation of the filled Belgian praline at the Galerie de la Reine shop in Brussels. Jean Neuhaus Jr. (1877–1953), grandson of the Swiss-born founder, not his grandfather. Do not attribute the 1915 packaging invention of Louise Agostini to him."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Focus on Belgium — Jean Neuhaus Junior: the inventor of Belgian pralines",
+      "canonical_url": "https://focusonbelgium.be/en/Do%20you%20know%20these%20Belgians/jean-neuhaus-junior",
+      "citation_text": "Belgian government profile identifies Jean Neuhaus Jr. (1877–1953) and dates his filled praline innovation to 1912."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Neuhaus — Made in Belgium",
+      "canonical_url": "https://www.neuhauschocolates.com/en_BE/made-in-belgium/madeinbelgium.html",
+      "citation_text": "Corporate history identifies the original Brussels boutique as the place of Jean Neuhaus Jr.'s 1912 innovation."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14; current instruction 2026-12-30 to complete registration. Prior evidence HOLD resolved by bounded source and indexed NamuWiki review, not a user STOP.",
+    "namuwiki_review": "Search variants 장 노이하우스 2세, 장 노이하우스, 장 뉴하우스, Jean Neuhaus, and names with NamuWiki/mirror site restrictions yielded indexed company article 노이하우스 at https://dark.namu.moe/w/%EB%85%B8%EC%9D%B4%ED%95%98%EC%9A%B0%EC%8A%A4, which identifies the grandson, not an independent Person page.",
+    "production_screen": "Fresh 2685-person public identity list on 2026-12-30: no matching exact identity or meaningful alias; protected canonical preflight required.",
+    "historical_review": "Original #2549 review and new institution-specific evidence; no speculative polity or timeline."
+  }
+}
