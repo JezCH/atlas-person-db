@@ -1,0 +1,45 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "person-timeline:frida-kahlo-chronology-to-timeline:20261230:v1",
+  "release_order": 3246,
+  "evidence": {
+    "activity_authoring_pr": "https://github.com/JezCH/atlas-person-db/pull/3246",
+    "decision": "User approved activity completion for existing Frida Kahlo. Public Production readback confirms the reviewed Mexico painting Activity; the previous reason for chronology_unresolved is obsolete. Preserve Person, Activity, sources and representative domain; change only timeline disposition.",
+    "source": "https://www.moma.org/artists/2963",
+    "production_read_verified_at": "2026-12-30",
+    "expected_person": {
+      "historicity": "historical",
+      "representative_domain": "culture",
+      "activity_count": 1
+    },
+    "activity_milestones": [
+      "1925–1954 Painter — Mexico"
+    ]
+  },
+  "operations": [
+    {
+      "type": "set_person_timeline_disposition",
+      "case_id": "frida-kahlo-dated-artistic-career",
+      "person_id": "448f77dc-f960-4ac5-9038-49e96cf964da",
+      "expected_current_disposition": {
+        "disposition": "chronology_unresolved",
+        "reason": "Frida Kahlo is securely historical, but this bounded queue-registration operation does not assert a reviewed canonical polity-bound Activity rail. Person identity, representative domain, and sources are registered now; timeline placement remains subject to separate Activity/Polity review.",
+        "basis_code": "queue_registration_activity_chronology_not_yet_reviewed",
+        "traditional_year": null,
+        "traditional_year_alternative": null,
+        "review_evidence": {
+          "sources": [
+            "https://www.moma.org/artists/2963"
+          ],
+          "reviewed_at": "2026-10-04",
+          "authority_scope": "timeline_disposition_review_evidence_only"
+        }
+      },
+      "replacement_disposition": "timeline",
+      "expected_activity_ids": [
+        "8cdbdff5-31e6-4e34-a848-d918b37fd5b8"
+      ]
+    }
+  ]
+}
