@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hiromichi-yahara:okinawa:20270101:v1",
+  "person": {
+    "canonical_name_en": "Hiromichi Yahara",
+    "display_name_ko": "야하라 히로미치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2027-01-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6",
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "32nd Army Senior Operations Staff Officer",
+    "role_display_name_ko": "제32군 고급참모(작전 담당)",
+    "start_year": 1944,
+    "start_month": 3,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": 6,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative activity from formation of the 32nd Army in March 1944 through the end of its organized Okinawa campaign in June 1945; not an asserted exact formal discharge date. Colonel and senior operations staff officer, not commander or chief of staff. Historical significance is his role in theater-level military planning and the later firsthand historical account; no claim of sole command or endorsement of conduct."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "20世紀日本人名事典 — 八原博通",
+      "canonical_url": "https://kotobank.jp/word/%E5%85%AB%E5%8E%9F%E5%8D%9A%E9%80%9A-1116914",
+      "citation_text": "Biographical dictionary records his 1944 appointment to the 32nd Army as senior staff officer responsible for operations and his role in Okinawa campaign planning."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Okinawa Prefectural Archives — Japanese Thirty-second Army staff photograph, February 1945",
+      "canonical_url": "https://www2.archives.pref.okinawa.jp/opa/SearchPicsDetail2.aspx?kword=73-14-4&pid=58062",
+      "citation_text": "Contemporary staff photograph identifies Colonel Hiromichi Yahara as senior staff officer (G-3), distinct from the commanding general and chief of staff."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Army University Press — Okinawa Virtual Staff Ride Preliminary Study Guide, p. 214",
+      "canonical_url": "https://www.armyupress.army.mil/Portals/7/educational-services/staff-rides/VSR/Okinawa-VSR/Okinawa%20VSR%20Preliminary%20Study%20Guide.pdf#page=214",
+      "citation_text": "Biographical entry documents service with the 32d Army since March 1944 and death on 7 May 1981."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2027-01-01",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit user registration approval 2027-01-01.",
+    "production_screen": "Public identity census 2697 Persons, no Yahara/八原/야하라 match; existing Empire of Japan reused, no polity restore or tombstone modification.",
+    "namuwiki_review": "External exact title and alternate Japanese name queries found only Japanese military personnel list (https://d.namu.moe/w/일본군/인물), not independent article. Other AI wiki is not NamuWiki."
+  }
+}
