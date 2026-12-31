@@ -1,0 +1,363 @@
+{
+  "schema": "atlas-polity-national-name-repair-prebinding/v1",
+  "status": "REVIEW_REQUIRED_NON_EXECUTABLE",
+  "as_of": "2027-01-01",
+  "authority": "Current #1895 national-name rule, user-directed correction. Do not apply until original restore metadata and protected review gates resolved; no duplicate registrations.",
+  "source_archive": {
+    "id": 11697859340,
+    "reference": "2026-10-11 read-only full census actually opened; current public readback 6 activities"
+  },
+  "kingdom_restoration": {
+    "schema": "atlas-correction-manifest/v2",
+    "review_status": "approved",
+    "request_id": "polity-restore:romania-kingdom-distinct-national-name:2027-01-01:v1",
+    "release_order": 3263,
+    "evidence": {
+      "user_direction": "2027-01-01 user directs correction under current #1895 national-name rule. 1881 law officially proclaims Kingdom: https://history.state.gov/historicaldocuments/frus1881/d602; 1947 law no.363 explicitly replaces it with People's Republic: https://legislatie.juridice.ro/act/e82d97feaa1e.",
+      "retirement_proof": "Actual protected archive 11697859340 (2026-10-11), raw.retirements and retirement_names: exact original null-survivor retirement. #1286 immutable reviewed retirement request owned reference total 2, external 0; run 35496650906 success. September run artifact expired, original preferred-name row UUIDs not recovered. Proposed reconstruction uses new technical name-row IDs only, NOT new Polity UUID; exact archived name strings and original polity UUID preserved. Requires explicit review of name-row reconstruction, separate protected verification and exact live tombstone; no execution before that gate.",
+      "source_proof": "Original activity and designation source b3e7b14a-4e53-4306-bc1c-5ba989a7598a verified in actual 2026-10-11 source inventory; already exists, no fabricated historical source."
+    },
+    "operations": [
+      {
+        "type": "restore_retired_polity",
+        "case_id": "restore-original-kingdom-of-romania",
+        "expected_retirement": {
+          "retired_polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+          "survivor_polity_id": null,
+          "canonical_key": "Kingdom of Romania",
+          "polity_type": "historical_polity",
+          "historicity": "historical",
+          "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+          "source_request_id": "polity-retirement:state-form-batch3-after-reviewed-merge:2026-09-20:v1",
+          "source_case_id": "polity-retire:kingdom-of-romania-after-temporal-merge"
+        },
+        "restore_preferred_names": [
+          {
+            "id": "9c6fd90b-635a-4315-8f7d-5410734bb707",
+            "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+            "locale": "en",
+            "name": "Kingdom of Romania",
+            "name_type": "canonical",
+            "is_preferred": true
+          },
+          {
+            "id": "9c6fd90b-635a-4315-8f7d-5410734bb708",
+            "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+            "locale": "ko",
+            "name": "루마니아 왕국",
+            "name_type": "display",
+            "is_preferred": true
+          }
+        ],
+        "restore_source_ids": [
+          "b3e7b14a-4e53-4306-bc1c-5ba989a7598a"
+        ]
+      }
+    ]
+  },
+  "kingdom_activity_relink": {
+    "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+    "batch_id": "restore_distinct_romania_kingdom_activities_20270101_v1",
+    "as_of": "2027-01-01",
+    "status": "REVIEWED_DISTINCT_HISTORICAL_NATIONAL_NAME_RESTORE_REQUIRED",
+    "release_order": 3264,
+    "contract": "stage2/contracts/correction-v2-current.v1.json",
+    "decision_authority": "User 2027-01-01, #1895 current 2026-12-07/21 national-name rule.",
+    "execution_rules": {
+      "production_executable": false,
+      "production_mutation_authorized": false,
+      "exact_live_before_snapshot_required": true,
+      "preserve_all_existing_normalized_source_links_and_locators": true,
+      "territory_geometry_mutation_forbidden": true,
+      "physical_person_merge_forbidden": true
+    },
+    "evidence": {
+      "decision": "1881 and 1947 official-name boundaries documented at https://history.state.gov/historicaldocuments/frus1881/d602 and https://legislatie.juridice.ro/act/e82d97feaa1e. Exact original Activities/Source IDs in protected archive 11697859340 and latest public reads. Restore only the two original kingdom Activities and existing designation to original owner after actual restore. Preserve both Activity UUIDs, roles, year bounds, notes, all exact source links; old designation date range is editorial modeled coverage not full polity duration. No Person deletion. Spatial restoration is separate, reverse only exact #1283 kingdom mapping removal after real polity restoration."
+    },
+    "operations": [
+      {
+        "case_id": "restore-romania-kingdom-carol-into-romania",
+        "type": "rewrite_activity",
+        "activity_id": "e0df1a74-47db-4259-919b-3a106475f131",
+        "baseline_before": {
+          "person_id": "4b73b9a2-153a-4e43-8034-cc087fd6c32b",
+          "polity_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
+          "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+          "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+          "activity_start": 1881,
+          "activity_end": 1914,
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "source_count": 1
+        },
+        "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+        "after": {
+          "activity_id": "e0df1a74-47db-4259-919b-3a106475f131",
+          "person_id": "4b73b9a2-153a-4e43-8034-cc087fd6c32b",
+          "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+          "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+          "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+          "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+          "activity_start": 1881,
+          "activity_end": 1914,
+          "activity_start_detail": {
+            "year": 1881,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1914,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+          "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+        }
+      },
+      {
+        "case_id": "restore-romania-kingdom-antonescu-into-romania",
+        "type": "rewrite_activity",
+        "activity_id": "e0b1fa83-0022-4b93-8eca-cfbab3d4c3eb",
+        "baseline_before": {
+          "person_id": "bc74b0b3-9f03-42d7-89b2-32844f866395",
+          "polity_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
+          "role_id": "87887548-7d9b-440b-955d-39a31b283a22",
+          "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+          "activity_start": 1940,
+          "activity_end": 1944,
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "source_count": 1
+        },
+        "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+        "after": {
+          "activity_id": "e0b1fa83-0022-4b93-8eca-cfbab3d4c3eb",
+          "person_id": "bc74b0b3-9f03-42d7-89b2-32844f866395",
+          "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+          "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+          "role_id": "87887548-7d9b-440b-955d-39a31b283a22",
+          "period_basis_id": "19bbe662-2a30-5a7e-8073-8d19e1e2299c",
+          "activity_start": 1940,
+          "activity_end": 1944,
+          "activity_start_detail": {
+            "year": 1940,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "activity_end_detail": {
+            "year": 1944,
+            "month": null,
+            "day": null,
+            "granularity": "year",
+            "certainty": "exact",
+            "calendar": "gregorian"
+          },
+          "confidence": "well_established",
+          "chronology_status": "reviewed",
+          "legacy_source_key": null,
+          "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+          "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS"
+        }
+      }
+    ],
+    "stage2_assertions": [
+      {
+        "type": "relink_polity_designation",
+        "decision_id": "restore-romania-kingdom-original-designation-owner",
+        "exact_before": {
+          "designation": {
+            "id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+            "polity_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
+            "designation_type": "state_form",
+            "valid_from_year": 1881,
+            "valid_from_month": null,
+            "valid_from_day": null,
+            "valid_from_granularity": "year",
+            "valid_from_certainty": "exact",
+            "valid_from_calendar": "gregorian",
+            "valid_to_year": 1944,
+            "valid_to_month": null,
+            "valid_to_day": null,
+            "valid_to_granularity": "year",
+            "valid_to_certainty": "exact",
+            "valid_to_calendar": "gregorian",
+            "confidence": "reviewed",
+            "notes": "Reviewed temporal state-form designation covering the currently modeled Kingdom of Romania Activities from 1881 through 1944 on the stable Romania identity. The bound follows reviewed modeled coverage and does not claim to encode the monarchy's full constitutional endpoint."
+          },
+          "names": [
+            {
+              "id": "79ab9f0c-0b26-5620-9c4c-e94cb626eadf",
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "locale": "en",
+              "name": "Kingdom of Romania",
+              "is_preferred": true
+            },
+            {
+              "id": "1150a72f-e693-5dd7-ab4d-9ad220237ca1",
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "locale": "ko",
+              "name": "루마니아 왕국",
+              "is_preferred": true
+            }
+          ],
+          "source_links": [
+            {
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "source_id": "b3e7b14a-4e53-4306-bc1c-5ba989a7598a",
+              "source_locator_key": "https://agerpres.ro/documentare/2019/09/24/o-personalitate-pe-zi-carol-i-primul-rege-al-romaniei-domnitor-din-1866-rege-1881-1914--376303"
+            },
+            {
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "source_id": "a387b95e-d478-4353-9396-29539d7279a5",
+              "source_locator_key": "https://en.wikipedia.org/wiki/Ion_Antonescu"
+            }
+          ]
+        },
+        "exact_after": {
+          "designation": {
+            "id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+            "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+            "designation_type": "state_form",
+            "valid_from_year": 1881,
+            "valid_from_month": null,
+            "valid_from_day": null,
+            "valid_from_granularity": "year",
+            "valid_from_certainty": "exact",
+            "valid_from_calendar": "gregorian",
+            "valid_to_year": 1944,
+            "valid_to_month": null,
+            "valid_to_day": null,
+            "valid_to_granularity": "year",
+            "valid_to_certainty": "exact",
+            "valid_to_calendar": "gregorian",
+            "confidence": "reviewed",
+            "notes": "Reviewed temporal state-form designation covering the currently modeled Kingdom of Romania Activities from 1881 through 1944 on the stable Romania identity. The bound follows reviewed modeled coverage and does not claim to encode the monarchy's full constitutional endpoint."
+          },
+          "names": [
+            {
+              "id": "79ab9f0c-0b26-5620-9c4c-e94cb626eadf",
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "locale": "en",
+              "name": "Kingdom of Romania",
+              "is_preferred": true
+            },
+            {
+              "id": "1150a72f-e693-5dd7-ab4d-9ad220237ca1",
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "locale": "ko",
+              "name": "루마니아 왕국",
+              "is_preferred": true
+            }
+          ],
+          "source_links": [
+            {
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "source_id": "b3e7b14a-4e53-4306-bc1c-5ba989a7598a",
+              "source_locator_key": "https://agerpres.ro/documentare/2019/09/24/o-personalitate-pe-zi-carol-i-primul-rege-al-romaniei-domnitor-din-1866-rege-1881-1914--376303"
+            },
+            {
+              "polity_designation_id": "6202b7d0-0406-52c5-9eaa-feefafe0831f",
+              "source_id": "a387b95e-d478-4353-9396-29539d7279a5",
+              "source_locator_key": "https://en.wikipedia.org/wiki/Ion_Antonescu"
+            }
+          ]
+        }
+      }
+    ],
+    "polity_relation_assertions": [],
+    "results": {
+      "activity_relinks": 2,
+      "designation_relinks": 1,
+      "physical_deletions": 0,
+      "production_mutation_authorized": false
+    }
+  },
+  "spatial": {
+    "polity_id": "63c0aa8d-bc0b-42c5-9118-612b6c650646",
+    "region": "europe",
+    "subregion": "balkans",
+    "original_removal": "spatial/reviewed-bindings/corrections/reviewed-state-form-polity-retirement-batch3-20260920.corrections.json",
+    "requirement": "Remove only the exact kingdom removal entry, retain Ecuador and Ostrogoth entries and overrides, regenerate index and test parity; actual live restore prerequisite."
+  },
+  "remaining": {
+    "national_name_phases": [
+      {
+        "name": "United Romanian Principalities",
+        "ko": "루마니아 연합공국",
+        "period": "1862-02-05 to 1866-07-12",
+        "evidence": "https://www.archontology.org/nations/romania/01_polity.php",
+        "status": "No current target Activity; no speculative person registration."
+      },
+      {
+        "name": "Romania",
+        "ko": "루마니아",
+        "period": "1866-07-12 to 1881-03-26; again from 1989-12-29",
+        "existing_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
+        "decision": "Reuse existing historical Romania owner for Carol's actual 1866–1881 national name; recurrence identity scope after 1989 requires reviewed distinction, no active post-1989 activity. Do not invent separate 'Principality of Romania' as official title.",
+        "evidence": "https://www.archontology.org/nations/romania/01_polity.php"
+      },
+      {
+        "name": "Romanian People's Republic",
+        "ko": "루마니아 인민공화국",
+        "period": "1947-12-30 to 1965-08-21",
+        "status": "distinct identity missing in live search; tombstone/full-name collision preflight required; register_missing_historical_polity writer #3106 still gated",
+        "source": "https://legislatie.juridice.ro/act/e82d97feaa1e"
+      },
+      {
+        "name": "Socialist Republic of Romania",
+        "ko": "루마니아 사회주의 공화국",
+        "period": "1965-08-21 to 1989-12-29",
+        "status": "distinct identity missing in live search; exact protected name check; #3106",
+        "source": "https://www.cdep.ro/ords/pls/legis/legis_pck.htp_act?ida=39268"
+      }
+    ],
+    "activity_relinks": [
+      {
+        "activity_id": "ab6427b4-5ee6-4fc4-aaf6-0402a3c943ec",
+        "person_id": "8d602ee8-f8bd-4d17-a9a6-f011ab6e8c2e",
+        "decision": "split at documented 1965-08-21 official-name boundary; separate July first/general secretary role change if verified; preserve original UUID on one successor fragment and original source link on every fragment. Confirm exact party office dates, do not equate party leadership and head of state.",
+        "source_id": "e5bed928-08fc-4dc5-8348-c51b32781d9e"
+      },
+      {
+        "activity_id": "a4eafd20-d051-486e-ade8-0f2d21466dd4",
+        "person_id": "8d602ee8-f8bd-4d17-a9a6-f011ab6e8c2e",
+        "target": "Socialist Republic of Romania",
+        "start": "1967-12-09",
+        "end": "1974-03-28 (head of state phase; review chair held ex officio after that date)",
+        "source": "https://www.archontology.org/nations/romania/00_1947_89_s.php",
+        "source_id": "e5bed928-08fc-4dc5-8348-c51b32781d9e"
+      },
+      {
+        "activity_id": "7ca66447-6fe1-46f7-a902-5502604bceaa",
+        "person_id": "8d602ee8-f8bd-4d17-a9a6-f011ab6e8c2e",
+        "target": "Socialist Republic of Romania",
+        "start": "1974-03-28",
+        "end": "1989-12-22",
+        "source": "https://www.archontology.org/nations/romania/00_1947_89_s.php",
+        "source_id": "e5bed928-08fc-4dc5-8348-c51b32781d9e"
+      }
+    ],
+    "source_prerequisite": "Add primary official-name source records via canonical source writer, then existing-source IDs for #3106 only after verified release. Do not substitute Wikipedia alone. Preserve all 7 original Romania Activity-source pairs."
+  },
+  "blockers": [
+    "Original pre-retirement name row IDs expired with September workflow artifact; proposal new metadata row UUIDs require independent acceptance or recover original IDs.",
+    "#3126 raw restore protected-preflight capability remains draft; do not bypass required review.",
+    "#3106 missing historical national-name registration service remains draft; no new republic identity via unsupported write.",
+    "Current source archive is historical; exact live before-state and authoritative source verification mandatory."
+  ],
+  "production_executable": false
+}
