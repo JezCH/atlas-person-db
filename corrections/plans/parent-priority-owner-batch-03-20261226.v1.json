@@ -1,0 +1,780 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_03_20261226_v1",
+  "as_of": "2026-12-26",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved representative historical parent-polity and actual affiliation rule, merged #3169. Existing exact-head batches #3176 and #3197 remain immutable after protected preflight.",
+  "baseline": {
+    "source": "Protected archive 17135295976 run 50094134949; baseline-a.json opened and compared in container",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "sacagawea-us-corps-of-discovery",
+      "type": "rewrite_activity",
+      "activity_id": "c73146d6-0558-502f-8e81-11343e41f963",
+      "baseline_before": {
+        "person_id": "d20abd93-4c12-596b-a361-085c50d56a95",
+        "role_id": "a5550966-a461-5870-baa0-df9bce5b60e6",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1804,
+        "activity_end": 1806,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement.json:15:c635b3f320096c5a",
+        "polity_id": "b4661c32-d567-56e3-b61f-d27a77d72897",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1804,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1806,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "c73146d6-0558-502f-8e81-11343e41f963",
+        "person_id": "d20abd93-4c12-596b-a361-085c50d56a95",
+        "role_id": "a5550966-a461-5870-baa0-df9bce5b60e6",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1804,
+        "activity_end": 1806,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement.json:15:c635b3f320096c5a",
+        "polity_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1804,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1806,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Sacagawea was a Lemhi Shoshone interpreter and diplomatic intermediary who joined the US government-sponsored Corps of Discovery following recruitment of Toussaint Charbonneau at Fort Mandan in 1804. She travelled west with the party in 1805 and returned in 1806. She provided linguistic and geographical assistance and helped with relations with Indigenous peoples; the expedition journals do not establish that she led the entire route. The representative owner for this particular expedition activity is the United States, not a claim that she was a US citizen or commissioned officer, that she represented all Lemhi Shoshone, or that the United States then held sovereignty over every place visited. Preserve the original 1804–1806 year-level activity interval and legacy provenance, which include recruitment rather than only westward travel.",
+        "add_source_links": [
+          {
+            "source_id": "79e63b2d-d291-47b4-9192-35c1440861d4",
+            "source_locator_key": "https://www.nps.gov/places/hiring-of-charbonneau-and-sacagawea.htm"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pablo-tac-papal-academic-context",
+      "type": "rewrite_activity",
+      "activity_id": "8b0e4bde-f48a-4d38-bf13-cdc48dca1e7a",
+      "baseline_before": {
+        "person_id": "299c8de4-e1cc-4a3f-a82f-4abe29b1d6b8",
+        "role_id": "10fdf62b-3fe7-43d9-a0d8-3c99b931ae11",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1840,
+        "activity_end": 1841,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "d3bef56f-e7dc-4e7d-bb12-3fe068367dfe",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1840,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1841,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "8b0e4bde-f48a-4d38-bf13-cdc48dca1e7a",
+        "person_id": "299c8de4-e1cc-4a3f-a82f-4abe29b1d6b8",
+        "role_id": "10fdf62b-3fe7-43d9-a0d8-3c99b931ae11",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1840,
+        "activity_end": 1841,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "8b9861de-251a-4713-b976-1fdb7d757450",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1840,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1841,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Pablo Tac, a Payómkawichum/Luiseño scholar from Mission San Luis Rey, wrote a Luiseño grammar, dictionary and history around 1840 while studying for the priesthood in Rome, where he lived from 1834 until his death in 1841. His work is a rare first-person Indigenous account of Luiseño language and colonial history. The existing source and University of California Press's scholarly description establish the actual Roman academic environment, not just a coincidental manuscript publication venue. For this documented intellectual Activity, Papal States is the contemporary representative historical polity. Preserve his Payómkawichum identity, the Indigenous subject of his scholarship and its critical perspective on colonial history; no claim of Papal political office, citizenship, or official delegation by his community. Original approximate 1840 and exact 1841 year-level boundaries retained.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "hobbes-commonwealth-1655",
+      "type": "rewrite_activity",
+      "activity_id": "48563eb4-16c7-4d7c-b12e-1b764d80ff74",
+      "baseline_before": {
+        "person_id": "a8a7430f-24c4-4da5-93e7-40f480bbe854",
+        "role_id": "9c9933fc-f349-421c-941d-dfd03cb8ca6b",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1655,
+        "activity_end": 1655,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "d3131d3e-ff4b-5d4d-b5d2-ddfd5e9bda1d",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1655,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 1655,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "48563eb4-16c7-4d7c-b12e-1b764d80ff74",
+        "person_id": "a8a7430f-24c4-4da5-93e7-40f480bbe854",
+        "role_id": "9c9933fc-f349-421c-941d-dfd03cb8ca6b",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1655,
+        "activity_end": 1655,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "3414b003-6e04-52fe-9b78-d7f4bb388a2d",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1655,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 1655,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "ATLAS uses 1655 as a conservative representative English intellectual-activity year. Hobbes had returned to England in 1651 and published De Corpore in 1655, one of the major works of his Elements of Philosophy project. In 1655 the monarchy was abolished and the contemporary polity was the Commonwealth under the Protectorate. The existing Commonwealth identity already represents Oliver Cromwell's 1653–1658 Lord Protector office over England, Scotland and Ireland. The corrected owner reflects that historical political context, not Hobbes's personal political allegiance or the entire chronology of his career. Retain the original milestone, London/England context and year precision.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "pena-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+      "baseline_before": {
+        "person_id": "070c0e51-946a-4378-b83c-c100c99e4084",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1906,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1906,
+          "month": 11,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1909,
+          "month": 6,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+        "person_id": "070c0e51-946a-4378-b83c-c100c99e4084",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1906,
+        "activity_end": 1909,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1906,
+          "month": 11,
+          "day": 15,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1909,
+          "month": 6,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "vargas-president-1934-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1934,
+        "activity_end": 1945,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1945,
+          "month": 10,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1934,
+        "activity_end": 1945,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1945,
+          "month": 10,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "goulart-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+      "baseline_before": {
+        "person_id": "58a8e97e-c6d9-4eab-b5d1-5190cd045fb1",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1961,
+        "activity_end": 1964,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1961,
+          "month": 9,
+          "day": 8,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1964,
+          "month": 4,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+        "person_id": "58a8e97e-c6d9-4eab-b5d1-5190cd045fb1",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1961,
+        "activity_end": 1964,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1961,
+          "month": 9,
+          "day": 8,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1964,
+          "month": 4,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "vargas-provisional-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "4cf709a4-6644-447f-a1a6-b1326518308e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1930,
+        "activity_end": 1934,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1930,
+          "month": 11,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "4cf709a4-6644-447f-a1a6-b1326518308e",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1930,
+        "activity_end": 1934,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1930,
+          "month": 11,
+          "day": 3,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1934,
+          "month": 7,
+          "day": 20,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "vargas-president-1951-united-states-of-brazil",
+      "type": "rewrite_activity",
+      "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+      "baseline_before": {
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1951,
+        "activity_end": 1954,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1951,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1954,
+          "month": 8,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+        "person_id": "3f4d5781-d570-491d-a2fc-686c15180657",
+        "role_id": "2f9e499f-050f-51ba-b2b7-1cc2935e5126",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 1951,
+        "activity_end": 1954,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start_detail": {
+          "year": 1951,
+          "month": 1,
+          "day": 31,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1954,
+          "month": 8,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "PRESERVE_EXACT_LIVE_NOTES",
+        "source_links_policy": "PRESERVE_ALL_EXISTING_NORMALIZED_SOURCE_LINKS_AND_LOCATORS",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "sacagawea-nps-hiring-evidence",
+      "exact_before": {
+        "source_absent_id": "79e63b2d-d291-47b4-9192-35c1440861d4"
+      },
+      "exact_after": {
+        "source": {
+          "id": "79e63b2d-d291-47b4-9192-35c1440861d4",
+          "source_key": "source-claim:polity-affiliation:20261226:sacagawea:nps-hiring",
+          "source_type": "web_bibliographic_reference",
+          "title": "Hiring of Charbonneau and Sacagawea — National Park Service",
+          "canonical_url": "https://www.nps.gov/places/hiring-of-charbonneau-and-sacagawea.htm",
+          "citation_text": "The National Park Service documents joining the Corps of Discovery at the Knife River villages and the complementary interpreting skills of Sacagawea and Charbonneau.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archived_activities": [
+      {
+        "activity_id": "c73146d6-0558-502f-8e81-11343e41f963",
+        "content_hash": "c635b3f320096c5a0ad79af85379bedfd5e8b6870f7d324a729452aab263d4c4",
+        "source_links": [
+          {
+            "source_id": "55efaae0-3d24-5462-9d30-bc813ea7de0a",
+            "source_locator_key": "pending-records-supplement.json:15"
+          }
+        ],
+        "review_sources": [
+          "https://www.nps.gov/places/hiring-of-charbonneau-and-sacagawea.htm",
+          "https://www.nps.gov/lecl/learn/historyculture/sacagawea.htm",
+          "https://www.nps.gov/knri/learn/historyculture/lewis-and-clark.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "8b0e4bde-f48a-4d38-bf13-cdc48dca1e7a",
+        "content_hash": "a8778da532ba59ba75d1af0406ec98808fc7020630a4573bd867a49f15882b2f",
+        "source_links": [
+          {
+            "source_id": "4b2d944a-f7d7-4526-8d1a-f8bd87f8856a",
+            "source_locator_key": "https://www.degruyterbrill.com/document/doi/10.1525/9780520950290/html"
+          }
+        ],
+        "review_sources": [
+          "https://www.ucpress.edu/books/pablo-tac-indigenous-scholar/hardcover",
+          "https://www.jstor.org/stable/10.1525/j.ctt1pn669"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "48563eb4-16c7-4d7c-b12e-1b764d80ff74",
+        "content_hash": "4182bfd450b9857367a504259df7dd33968a3721005221d678adacd76afc85a5",
+        "source_links": [
+          {
+            "source_id": "37981a71-f1fe-4588-9a67-78a385db2efa",
+            "source_locator_key": "https://plato.stanford.edu/entries/hobbes/"
+          }
+        ],
+        "review_sources": [
+          "https://plato.stanford.edu/entries/hobbes/",
+          "https://www.rep.routledge.com/articles/biographical/hobbes-thomas-1588-1679/v-1/sections/life-32264/",
+          "https://www.rcp.ac.uk/news-and-media/news-and-opinion/civil-war-commonwealth-and-restoration/",
+          "https://www.verfassungsgeschichte.ch/GB_1653_Instrument%20of%20Government.pdf"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "7a021719-8a81-4367-9fd1-64e75f996563",
+        "content_hash": "e831854f4511bf8ab9405c7fb0ef91e33487081c28ac7c8df804e60ab655be45",
+        "source_links": [
+          {
+            "source_id": "e91990eb-2d4a-4e05-afc0-9a5d9f6b741a",
+            "source_locator_key": "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/affonso-penna/nome-do-presidente"
+          }
+        ],
+        "review_sources": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "b1f52253-fcbf-4ba4-a061-37491658bf38",
+        "content_hash": "e89c1cef7af8ec3851c650c55c7d74f0e0404947347e8a6f41a9467a44d6e2db",
+        "source_links": [
+          {
+            "source_id": "155e452e-37c2-467d-9109-ea00d02ac399",
+            "source_locator_key": "https://www.gov.br/secretariageral/pt-br/centrais-de-conteudo/biblioteca-da-pr/galeria-dos-ex-presidentes/Vargas/biografia-completa"
+          },
+          {
+            "source_id": "b437a64e-c8e8-46cf-9c5f-a54e1ff31802",
+            "source_locator_key": "https://www2.camara.leg.br/a-camara/conheca/historia/Ex_presidentesCD_Republica/republica1.html"
+          }
+        ],
+        "review_sources": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao34.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao37.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "db3aa305-ff94-460b-a88d-2ed044a4f638",
+        "content_hash": "2afdc61b175baf7993063f4227596278ea78ad1234fb06ac36fec4b059a827b2",
+        "source_links": [
+          {
+            "source_id": "210cf5c9-f24a-4c39-858d-f3defb655916",
+            "source_locator_key": "https://www.gov.br/secretariageral/pt-br/centrais-de-conteudo/biblioteca-da-pr/galeria-dos-ex-presidentes/goulart"
+          },
+          {
+            "source_id": "2c979032-b8a4-437c-b54d-7da810ca7066",
+            "source_locator_key": "https://www.biblioteca.presidencia.gov.br/presidencia/ex-presidentes/joao-goulart/nome-do-presidente"
+          }
+        ],
+        "review_sources": [
+          "https://planalto.gov.br/ccivil_03/constituicao/constituicao46.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "e82ebfff-537e-43e0-b1f6-452c1b7cb27c",
+        "content_hash": "b558e9bbd0615d769cbf1c191c3ffc8d7a894a66be62576996224e6860a724d3",
+        "source_links": [
+          {
+            "source_id": "0c46a9fd-bb62-4471-9097-dec28ca4cfe3",
+            "source_locator_key": "https://www2.camara.leg.br/a-camara/conheca/historia/a2republica.html"
+          },
+          {
+            "source_id": "7af312fd-c780-4b6d-aca2-d1d6b1b949e3",
+            "source_locator_key": "https://www.gov.br/secretariageral/pt-br/centrais-de-conteudo/biblioteca-da-pr/galeria-dos-ex-presidentes/Vargas/biografia-completa"
+          }
+        ],
+        "review_sources": [
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao91.htm",
+          "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao34.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "ed7c3548-8dd4-479e-94e4-c6a382264a2d",
+        "content_hash": "adf07190ad7f85bd3c9f5f141f0d224819dd16385250dedc301d2931e3d26ff8",
+        "source_links": [
+          {
+            "source_id": "af4ce4c4-b1fd-455d-8206-c50129779984",
+            "source_locator_key": "https://cpdoc.fgv.br/pesquisa-conhecimento/getulio-vargas-1954"
+          },
+          {
+            "source_id": "d1c02b65-5707-470f-b95b-b125fc9ed11d",
+            "source_locator_key": "https://www2.camara.leg.br/a-camara/conheca/historia/Ex_presidentesCD_Republica/republica4.html"
+          }
+        ],
+        "review_sources": [
+          "https://planalto.gov.br/ccivil_03/constituicao/constituicao46.htm"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "archived_semantic_tuple_collision_count": 0,
+    "scope": "Eight original Activities, twelve existing source links, proposed one NPS source/+1 link only. Existing UUIDs and original periods and relation/role preserved. No new polity, no retirement, no geometry. Five Brazil rows require current target identity and exact live preflight. No Production release by draft.",
+    "counterexamples": [
+      {
+        "owner": "efd4c9de-ff9f-4cb2-9d71-a7240100be59",
+        "activity": "c9824df9-7ca7-46e6-b82a-f2dbf9c3c111",
+        "disposition": "KEEP",
+        "reason": "Formally appointed Crow tribal historian in 1948, not merely an artist of Crow ancestry.",
+        "refs": [
+          "https://www.va.gov/cheyenne-health-care/programs/dr-joseph-medicine-crow-high-bird/",
+          "https://americanindian.si.edu/nk360/plains-belonging-nation/crow-nation"
+        ]
+      },
+      {
+        "owner": "49951425-53b1-41ff-a0fd-45ee53396338",
+        "activity": "e1f8f071-2cf8-4439-bca6-92b474510f7f",
+        "disposition": "KEEP",
+        "reason": "Museum and university film archive explicitly describe actual spiritual, cultural and political community leadership. No claim of sovereign state.",
+        "refs": [
+          "https://museumsc.org/collections-spotlight-essie-parrish/",
+          "https://aifg.arizona.edu/node/186"
+        ]
+      },
+      {
+        "owner": "0878aa48-8344-43c4-91f7-08ed3a991333",
+        "activity": "3296cddd-2981-49eb-8f23-883ab66e4b8c",
+        "disposition": "HOLD_DISTINCT_HISTORICAL_STATE_TARGET",
+        "reason": "Transitional head of state before the constitution of the restored Kingdom on 24 Sep 1993. No exact appropriate separate target in archived catalog; determine actual transitional state name and status (not automatic use of one rival administration), check original tombstone and current catalog before any registration or relink. Preserve the existing 1993 dates.",
+        "refs": [
+          "https://peacekeeping.un.org/sites/default/files/past/untacbackgr2.html",
+          "https://1997-2001.state.gov/background_notes/cambodia_0196_bgn.html"
+        ]
+      }
+    ],
+    "commonwealth_scope": {
+      "target_uuid": "3414b003-6e04-52fe-9b78-d7f4bb388a2d",
+      "archived_preferred_name": "Commonwealth of England",
+      "supporting_existing_activity_id": "58934180-1837-5cdc-be91-de5cf183f60b",
+      "decision": "1653–1658 existing Cromwell office explicitly covers Commonwealth of England, Scotland and Ireland. 1655 Hobbes belongs to that existing identity, not Kingdom of England. This owner correction does not merge 1649–1653 or decide whether a separate original national name was adopted in 1653; review name/scope separately."
+    },
+    "brazil_scope": {
+      "source_owner": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+      "source_canonical_key": "Empire of Brazil",
+      "target_owner": "750bf6be-49e9-4215-95ff-a356ba1831cd",
+      "target_canonical_key": "United States of Brazil",
+      "prior_decision": "Reopen prior country-continuity merge only under the later actual historical national-name rule (#1895 comment 7471010692). Target existed live with zero archived Activities, not a new polity and not deletion authority. Verify current exact live identity, retirement status, source and designations before release; if missing or target identity scope changed, hold these five rows, not invent a replacement.",
+      "review": "1891 Article 1, 1934 Article 1, 1937 and 1946 constitutions explicitly name Estados Unidos do Brasil. The 1930 provisional government and the 1937 regime change are not changes of this national name. All five reviewed offices fall before 1967. Preserve exact notes, role, chronology and all nine original source pairs. No changes to Pedro I/II imperial offices. Exclude Pelé 1957–1971, Médici 1969–1974 and Itamar Franco 1992–1995 pending separate Federal Republic identity/name boundary. Chamber of Deputies dates official change to Law 5.389 of 22 February 1968 and Opinion H-733 of 14 September 1968; verify original legal text and effect before selecting exact split boundary.",
+      "refs": [
+        "https://www2.camara.leg.br/a-camara/conheca/historia/historia/a5republica.html",
+        "https://www2.camara.leg.br/legin/fed/consti/1960-1969/constituicao-1967-24-janeiro-1967-365194-publicacaooriginal-1-pl.html"
+      ]
+    }
+  }
+}
