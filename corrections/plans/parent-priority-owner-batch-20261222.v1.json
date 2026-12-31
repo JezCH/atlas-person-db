@@ -1,0 +1,962 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "parent_priority_owner_batch_20261222_v1",
+  "as_of": "2026-12-22",
+  "status": "DRAFT_REVIEWED_ARCHIVED_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly approved historical parent-polity priority and requested corrections and application; active issue #1895; policy PR #3169. Preserve actual distinct crowns and historical names. This draft is not release authorization.",
+  "baseline": {
+    "source": "Protected Correction Apply artifact 17135295976, run 50094134949, baseline-a.json (direct archive extraction)",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT",
+    "deployment_sha": "101e606a1db0840fa2866ca7b4932ecac1243c94"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "nansen-fram",
+      "type": "rewrite_activity",
+      "activity_id": "f264a5d9-a869-4d6e-a4c3-6b84c5083e9a",
+      "baseline_before": {
+        "person_id": "347bfa00-63df-4dcc-9f1a-1bfd1abb8897",
+        "role_id": "fbd3c393-8706-4102-a956-5fa09327ab8e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1893,
+        "activity_end": 1896,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1893,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1896,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "f264a5d9-a869-4d6e-a4c3-6b84c5083e9a",
+        "person_id": "347bfa00-63df-4dcc-9f1a-1bfd1abb8897",
+        "role_id": "fbd3c393-8706-4102-a956-5fa09327ab8e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1893,
+        "activity_end": 1896,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1893,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1896,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Fridtjof Nansen (1861–1930) led the scientific work of the first Fram expedition (1893–1896); Otto Sverdrup was ship captain. Nansen did not reach the North Pole. The expedition had Norwegian parliamentary and royal support during the union with Sweden. Norway remains the expedition's specific national affiliation; the Sweden–Norway union is its overarching historical political context under the ATLAS representative-polity rule, not a claim of Arctic territorial sovereignty or union-wide funding. His subsequent diplomacy and humanitarian work are distinct activities.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "nobel-1867",
+      "type": "rewrite_activity",
+      "activity_id": "61103d74-a83f-4ad8-bae0-5ee6f95eeaa8",
+      "baseline_before": {
+        "person_id": "651d1013-a4ec-4bf1-9426-3ba94c339433",
+        "role_id": "19173090-f129-4b3b-b8fc-cdca7c2b0c05",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1867,
+        "activity_end": 1867,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "93613017-b4c4-5f82-8e96-3ce6b2d3a61e",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "61103d74-a83f-4ad8-bae0-5ee6f95eeaa8",
+        "person_id": "651d1013-a4ec-4bf1-9426-3ba94c339433",
+        "role_id": "19173090-f129-4b3b-b8fc-cdca7c2b0c05",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1867,
+        "activity_end": 1867,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1867,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "ATLAS uses 1867 as Nobel's representative technological milestone year: the development and patenting of dynamite. The original record specifically describes his Swedish patent; the Swedish technological setting is retained within the contemporary Sweden–Norway union, not a claim that the union issued one common patent or that his whole multinational industrial career took place there.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "copernicus-warmia",
+      "type": "rewrite_activity",
+      "activity_id": "11dbfb97-46c7-41ca-b849-6dfc632c94ad",
+      "baseline_before": {
+        "person_id": "d2fa20c9-e747-4d25-b3d4-a62d713a9c5f",
+        "role_id": "b09119c2-a949-485f-acb8-348febf3e0a9",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1503,
+        "activity_end": 1543,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "71a35164-1f10-4a5f-b769-ae646da62693",
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1503,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1543,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "11dbfb97-46c7-41ca-b849-6dfc632c94ad",
+        "person_id": "d2fa20c9-e747-4d25-b3d4-a62d713a9c5f",
+        "role_id": "b09119c2-a949-485f-acb8-348febf3e0a9",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1503,
+        "activity_end": 1543,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "97b7e996-cb8f-5527-b171-6ea28d9991d3",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1503,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1543,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Copernicus returned from Italy to Warmia in 1503 and, while serving at Bishop Lucas Watzenrode's court in Lidzbark Warmiński, developed an early outline of his astronomical system before 1510. From 1510 he worked principally at Frombork, continuing observations and calculations while holding offices in the Warmian cathedral chapter. His De revolutionibus orbium coelestium was published in Nuremberg in 1543, the year of his death. This Activity models sustained intellectual and astronomical work rather than his entire lifespan or ecclesiastical office. Warmia was an autonomous prince-bishopric within Royal Prussia and the Polish Crown; preserve that immediate institutional and territorial setting while using the Kingdom of Poland as the overarching historical representative polity. No claim of a separate royal or ecclesiastical office is made by this Activity.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "augustine-hippo",
+      "type": "rewrite_activity",
+      "activity_id": "8e9b0cf8-432c-4bcf-bd54-5ba618bc282b",
+      "baseline_before": {
+        "person_id": "4bf8192e-0e44-43f7-8971-05b0b1f74111",
+        "role_id": "4e2953c3-27b0-4fa4-932c-81e8817e0f94",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 396,
+        "activity_end": 430,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "94ae5d33-1ba5-46f9-be5a-121b76f63a08",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 396,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 430,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "after": {
+        "activity_id": "8e9b0cf8-432c-4bcf-bd54-5ba618bc282b",
+        "person_id": "4bf8192e-0e44-43f7-8971-05b0b1f74111",
+        "role_id": "4e2953c3-27b0-4fa4-932c-81e8817e0f94",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": 396,
+        "activity_end": 430,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "54e73d73-15ca-431f-b7b4-904bd48f6183",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 396,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 430,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Augustine was ordained priest at Hippo in 391 and succeeded to the bishopric about 396, serving until his death during the Vandal siege in 430. This Activity records his major ecclesiastical office in Roman Africa within the Western Roman Empire, not an imperial, provincial, Romano-Maghreb, or Phoenician rulership. Preserve the African church, Hippo and Vandal siege as local historical context.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "namatjira-painting",
+      "type": "rewrite_activity",
+      "activity_id": "62c6940d-b0e3-4ad9-8374-34c77f0f8f44",
+      "baseline_before": {
+        "person_id": "d27b8690-89b9-440c-b04f-60539bd2a699",
+        "role_id": "b98bf031-4761-45b6-b7d0-aaa4960782fb",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1938,
+        "activity_end": 1959,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "3cc77732-c317-4c82-b5ae-ee800a620622",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1938,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "62c6940d-b0e3-4ad9-8374-34c77f0f8f44",
+        "person_id": "d27b8690-89b9-440c-b04f-60539bd2a699",
+        "role_id": "b98bf031-4761-45b6-b7d0-aaa4960782fb",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1938,
+        "activity_end": 1959,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b4523cbd-3ac7-4a69-9a7d-8200f770f07e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1938,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1959,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Western Arrernte artist's nationally recognized career from the 1938 solo exhibition until 1959. His Western Arrernte identity, ancestral Country and cultural knowledge are essential to his work, and racial discrimination and restrictions shaped his life. Australia is the overarching contemporary political context for this artistic Activity, not a claim of political sovereignty, a denial of Indigenous identity or a claim of equal legal status throughout the period.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "pachomius-roman-monastic-communities",
+      "type": "rewrite_activity",
+      "activity_id": "d560a531-d658-4e9e-897a-f1a0e3060845",
+      "baseline_before": {
+        "person_id": "1b9cf127-1cd2-43c7-8260-99650754ea42",
+        "role_id": "af847f51-a19b-41da-afcf-717db9a68998",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 320,
+        "activity_end": 346,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b2a9d4a0-a2f3-402a-ba3e-f617109ac92d",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 320,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 346,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "d560a531-d658-4e9e-897a-f1a0e3060845",
+        "person_id": "1b9cf127-1cd2-43c7-8260-99650754ea42",
+        "role_id": "af847f51-a19b-41da-afcf-717db9a68998",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 320,
+        "activity_end": 346,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 320,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 346,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Pachomius established the major cenobitic monastic community at Tabennisi around 320 and directed an expanding federation until his death in 346. He was not a ruler of Egypt. Roman Egypt remains the specific geographical and institutional setting of this religious activity within the Roman imperial state. The representative owner is the existing Rome identity (canonical key Roman Empire), as used for other fourth-century activities before the conventional 395 eastern/western political boundary; this is not a claim that the imperial government was centralized under a single emperor throughout his lifetime.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "athanasius-roman-festal-letter",
+      "type": "rewrite_activity",
+      "activity_id": "fb58317a-eeca-4b54-9570-68f8b8efd67c",
+      "baseline_before": {
+        "person_id": "923ed6a2-ee96-4434-9fdd-4b651120a95e",
+        "role_id": "80ed8cd4-2d4c-4aa3-be91-da374ee79fe3",
+        "period_basis_id": "71d6a7c6-2bbe-53b6-b898-067623ab27dc",
+        "activity_start": 367,
+        "activity_end": 367,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "b2a9d4a0-a2f3-402a-ba3e-f617109ac92d",
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "fb58317a-eeca-4b54-9570-68f8b8efd67c",
+        "person_id": "923ed6a2-ee96-4434-9fdd-4b651120a95e",
+        "role_id": "80ed8cd4-2d4c-4aa3-be91-da374ee79fe3",
+        "period_basis_id": "71d6a7c6-2bbe-53b6-b898-067623ab27dc",
+        "activity_start": 367,
+        "activity_end": 367,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 367,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Thirty-ninth Festal Letter of 367 on biblical canon; not uninterrupted episcopal tenure despite exiles. Alexandria and Roman Egypt are retained as the specific setting of his episcopal and theological activity in the eastern administrative part of the Roman Empire. The existing Rome identity represents the wider pre-395 Roman imperial political context rather than a claim of provincial sovereignty or an office of the imperial government.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "beccaria-habsburg-monarchy",
+      "type": "rewrite_activity",
+      "activity_id": "5eb91743-c681-4c43-8881-e383447abc99",
+      "baseline_before": {
+        "person_id": "74d914dc-3c46-444b-ab23-f1b9c124a569",
+        "role_id": "ba8eb132-06fd-4543-8b57-58d3eb42fd3b",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1762,
+        "activity_end": 1770,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "7a42d8c3-ab50-45b4-a654-bca96cf5da70",
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1762,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1770,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "5eb91743-c681-4c43-8881-e383447abc99",
+        "person_id": "74d914dc-3c46-444b-ab23-f1b9c124a569",
+        "role_id": "ba8eb132-06fd-4543-8b57-58d3eb42fd3b",
+        "period_basis_id": "59746055-a8af-5002-adf4-3cbbcddc2e38",
+        "activity_start": 1762,
+        "activity_end": 1770,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "f75ab5c8-b947-56f9-9344-ae46fb589d43",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1762,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1770,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Cesare Beccaria was a Milanese jurist, economist, and leading figure of the Milanese Enlightenment. ATLAS bounds his principal published intellectual activity from 1762, when his first economic essay on the monetary disorders of the State of Milan appeared, through 1770, when he published Ricerche intorno alla natura dello stile, identified by Treccani as his last publication. His influential Dei delitti e delle pene was written in 1763–1764 and published in 1764. From 1768 he also held the chair of political economy at Milan's Scuole Palatine, and from 1771 his career shifted into Habsburg public administration. The Duchy of Milan under Austrian Habsburg rule is the historically specific local context; the Habsburg Monarchy is the overarching representative polity for this intellectual activity. Preserve Milan's institutions and the local Enlightenment context; this does not abolish its distinct political offices or retroject the Austrian Empire founded in 1804. His later administrative career is retained as context rather than extending this intellectual_activity to his death in 1794.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "berthelsen-danish-greenland-editor",
+      "type": "rewrite_activity",
+      "activity_id": "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+      "baseline_before": {
+        "person_id": "0ae0db3e-f655-4b76-a552-82a5bbcd3097",
+        "role_id": "27d26d2f-f4c0-4d8d-8fd9-0ec9d2e65baa",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1861,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1861,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+        "person_id": "0ae0db3e-f655-4b76-a552-82a5bbcd3097",
+        "role_id": "27d26d2f-f4c0-4d8d-8fd9-0ec9d2e65baa",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1861,
+        "activity_end": 1874,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "c117fb82-4943-40d6-bc2d-740f0665665a",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1861,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1874,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Rasmus Berthelsen (1827–1901), Greenlandic educator, poet and first editor of Atuagagdliutit. Library of Congress specifies editor 1861–1874. West Greenland community context, not a sovereign polity or government role. During this interval Greenland was a colony under Danish administration (after the 1814 separation of Denmark and Norway, before incorporation into Denmark in 1953). Denmark is the overarching contemporary representative polity; retain West Greenland Kalaallit identity, Inuit-language journalism, the colonial setting, and the existing activity role. This is not a claim that Greenland was an integral Danish province in 1861 or that the editor was a Danish government officer.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "aron-danish-greenland-art",
+      "type": "rewrite_activity",
+      "activity_id": "bb90ad5d-958f-45b1-a98a-f05549ff91f9",
+      "baseline_before": {
+        "person_id": "82b977da-7843-471e-8768-82603a5b4ebb",
+        "role_id": "f5e9757d-ffe6-4017-9939-d0eddba8ac43",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1858,
+        "activity_end": 1869,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1858,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1869,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "bb90ad5d-958f-45b1-a98a-f05549ff91f9",
+        "person_id": "82b977da-7843-471e-8768-82603a5b4ebb",
+        "role_id": "f5e9757d-ffe6-4017-9939-d0eddba8ac43",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1858,
+        "activity_end": 1869,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "polity_id": "c117fb82-4943-40d6-bc2d-740f0665665a",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start_detail": {
+          "year": 1858,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1869,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Aalut Kangermiu (1822–1869), Inuit artist and storyteller in Kangeq, West Greenland. Dated cultural activity follows the 1858 request for collecting stories and drawings through death in 1869; start approximate. Kalaallit here is an ethnocultural community under colonial administration, not independent state or an assertion of political office. Denmark is the overarching contemporary representative polity for the documented West Greenland cultural activity. Keep Kalaallit culture, local place and historical colonial context; the correction does not redefine the artist's ethnicity, cultural identity or Greenland's constitutional status.",
+        "add_source_links": []
+      }
+    }
+  ],
+  "stage2_assertions": [],
+  "polity_relation_assertions": [],
+  "companion_assertions": [],
+  "evidence": {
+    "archive_semantic_tuple_collision_count": 0,
+    "archived_activities": [
+      {
+        "activity_id": "f264a5d9-a869-4d6e-a4c3-6b84c5083e9a",
+        "content_hash": "6375e9c8ac3033d0cac9e0f3e07120a670941a3667093360ef0cd78b26a15d1e",
+        "source_links": [
+          {
+            "source_id": "41d24857-94eb-40c5-926d-3f92697caa30",
+            "source_locator_key": "https://snl.no/Fridtjof_Nansen"
+          },
+          {
+            "source_id": "7a8a4a68-d7c8-4210-be1e-df4ed663979b",
+            "source_locator_key": "https://frammuseum.no/en/polar-history/expeditions/the-first-fram-expedition-1893-1896/"
+          },
+          {
+            "source_id": "d46a3b0e-3aac-402a-95e1-c79f77feda2a",
+            "source_locator_key": "https://www.uib.no/en/arts-and-gardens/77660/fridtjof-nansen"
+          }
+        ],
+        "review_sources": [
+          "https://frammuseum.no/en/polar-history/vessels/the-polar-ship-fram/",
+          "https://www.stortinget.no/en/in-english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "61103d74-a83f-4ad8-bae0-5ee6f95eeaa8",
+        "content_hash": "3e8635284f1dfe7937cd091de2df7384009d7e5229a7518c9fe3fb4e60604419",
+        "source_links": [
+          {
+            "source_id": "9e4ca68b-cc55-49bc-84af-fa7794bd78de",
+            "source_locator_key": "https://www.nobelprize.org/alfred-nobel/"
+          }
+        ],
+        "review_sources": [
+          "https://www.kva.se/en/prizes/nobel-prizes/alfred-nobel/",
+          "https://www.nobelpeaceprize.org/nobel-peace-prize/history/alfred-nobel",
+          "https://www.stortinget.no/en/in-english/about-the-storting/historical-highlights/milestones-in-norways-democratic-history/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "11dbfb97-46c7-41ca-b849-6dfc632c94ad",
+        "content_hash": "0f2517ed2d1efde471ca505018ce8ce3272d7fb4da582f9a7d1147c3a21c2889",
+        "source_links": [
+          {
+            "source_id": "12e91b0a-9b6c-4dba-b69c-7b38d27cda7a",
+            "source_locator_key": "https://muzeumkopernika.pl/mikolaj-kopernik/"
+          },
+          {
+            "source_id": "24383cc9-6eb9-4cd2-a8c0-def3498eeade",
+            "source_locator_key": "https://muzeumkopernika.pl/mikolaj-kopernik-zycie-i-dzielo/"
+          },
+          {
+            "source_id": "35f66156-2d40-44a5-ac66-0ffc70e37c38",
+            "source_locator_key": "https://www.cambridge.org/core/journals/science-in-context/article/abs/copernicuss-development-in-context-politics-astrology-cosmology-and-a-princebishopric/E19F8E61D47B54478A3C8C392DA37A31"
+          },
+          {
+            "source_id": "6adf7c1d-5d44-44c9-9f76-afb9aae5187e",
+            "source_locator_key": "https://www.loc.gov/item/46031925"
+          }
+        ],
+        "review_sources": [
+          "https://web.astronomicalheritage.net/index.php/show-entity?identity=254&idsubentity=1&tmpl=system",
+          "https://pomorskie.travel/en/articles/wizyty-mikolaja-kopernika-w-dzisiejszym-wojewodztwie-pomorskim-czesc-1/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "8e9b0cf8-432c-4bcf-bd54-5ba618bc282b",
+        "content_hash": "1ceecd4b85fffdff42538c65f46fb2319b7a3e9ddafad9ff65c23eed1cf62774",
+        "source_links": [
+          {
+            "source_id": "12b34920-0e09-45aa-88f5-0ce56d798df9",
+            "source_locator_key": "https://plato.stanford.edu/entries/augustine/"
+          }
+        ],
+        "review_sources": [
+          "https://plato.stanford.edu/entries/augustine/",
+          "https://experts.umn.edu/en/publications/augustine-as-a-bishop-hippo/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "62c6940d-b0e3-4ad9-8374-34c77f0f8f44",
+        "content_hash": "187ab8763a5b681136a1c0f2de6c1e3cc90438181302c236aae5220011676a86",
+        "source_links": [
+          {
+            "source_id": "3f4fe1cb-ccba-4801-9ad1-2666ba5c098f",
+            "source_locator_key": "https://adb.anu.edu.au/biography/namatjira-albert-elea-11217"
+          }
+        ],
+        "review_sources": [
+          "https://adb.anu.edu.au/biography/namatjira-albert-elea-11217",
+          "https://portrait.gov.au/portrait.php?portraitID=144",
+          "https://www.samuseum.sa.gov.au/collection/archives/provenances/aa229"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "d560a531-d658-4e9e-897a-f1a0e3060845",
+        "content_hash": "113d3f0d2fd7311ae43b9592ffdb5ab25dcbd5fd68ba08b9b0e55ac075fa3944",
+        "source_links": [
+          {
+            "source_id": "619cf070-b564-4c7d-bc16-6a8206419917",
+            "source_locator_key": "https://www.degruyterbrill.com/document/doi/10.1525/9780520341692/html"
+          }
+        ],
+        "review_sources": [
+          "https://escholarship.org/uc/item/8tq0h18g",
+          "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/dynasty-of-theodosius/13877E996427028C87E955CCD1948F9C"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "fb58317a-eeca-4b54-9570-68f8b8efd67c",
+        "content_hash": "fb7ad05407a481f8956d64686751ca70967d508c41f81c02035cc9b9e7b43673",
+        "source_links": [
+          {
+            "source_id": "659c52d9-9945-48e9-b652-aee0edc85415",
+            "source_locator_key": "https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/canon-formation-and-social-conflict-in-fourthcentury-egypt-athanasius-of-alexandrias-thirtyninth-festal-letter/32DE04D9904E7E77475FB529FA4B67BD"
+          },
+          {
+            "source_id": "badabc0c-464c-4718-a097-6a5af8d1fb76",
+            "source_locator_key": "https://dacb.org/stories/egypt/athanasius/"
+          }
+        ],
+        "review_sources": [
+          "https://escholarship.org/uc/item/8tq0h18g",
+          "https://www.cambridge.org/core/books/abs/cambridge-ancient-history/dynasty-of-theodosius/13877E996427028C87E955CCD1948F9C"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "5eb91743-c681-4c43-8881-e383447abc99",
+        "content_hash": "53118b8208bf2f9808eca97adced45adc1df328e72bc37cf4a200b9513691fde",
+        "source_links": [
+          {
+            "source_id": "10689ef1-6c40-48aa-bd41-8467563bcd3d",
+            "source_locator_key": "https://www.cambridge.org/core/journals/austrian-history-yearbook/article/abs/italian-nationality-problem-of-the-austrian-empire1/684FE8FBA69E886CBBA311001720A7DD"
+          },
+          {
+            "source_id": "607337a7-6239-4280-be8a-dc7313b4c84c",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/cesare-beccaria_%28Dizionario-di-Storia%29/"
+          },
+          {
+            "source_id": "73344c46-21f4-4411-9a67-ee96ab4a2806",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/cesare-beccaria_%28Il-Contributo-italiano-alla-storia-del-Pensiero%3A-Economia%29/"
+          },
+          {
+            "source_id": "90b78dcf-2fc4-419f-9e0d-519e1925fd4e",
+            "source_locator_key": "https://www.treccani.it/enciclopedia/milano_%28Dizionario-di-Storia%29/"
+          }
+        ],
+        "review_sources": [
+          "https://www.cambridge.org/core/journals/austrian-history-yearbook/article/abs/italian-nationality-problem-of-the-austrian-empire1/684FE8FBA69E886CBBA311001720A7DD",
+          "https://radicalt-os.kdl.kcl.ac.uk/database/agents/2647/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+        "content_hash": "4196974ea7ca25e15b560886e2e79d5b22d640ff4989e2a000368df509e5ca56",
+        "source_links": [
+          {
+            "source_id": "78f2771f-b7b1-4c85-b327-b1cab044beb4",
+            "source_locator_key": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland"
+          },
+          {
+            "source_id": "a216321e-4ccb-40b0-bb5a-a1590899e90f",
+            "source_locator_key": "https://biografiskleksikon.lex.dk/Rasmus_Berthelsen"
+          },
+          {
+            "source_id": "c814abdc-20d7-447b-acf8-e76e6c01b0cd",
+            "source_locator_key": "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/"
+          }
+        ],
+        "review_sources": [
+          "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/",
+          "https://guides.loc.gov/danish-newspapers/newspapers-from-the-faroes-and-greenland"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      },
+      {
+        "activity_id": "bb90ad5d-958f-45b1-a98a-f05549ff91f9",
+        "content_hash": "22525d137a0641b673a2f4cbd93e99e15d592d2bd722e701b183b5618470506f",
+        "source_links": [
+          {
+            "source_id": "78f2771f-b7b1-4c85-b327-b1cab044beb4",
+            "source_locator_key": "https://www.iwgia.org/en/news/iw-2021-kalaallit-nunaat-greenland"
+          },
+          {
+            "source_id": "9ad1fceb-4b67-4186-94c5-fc5605b0311d",
+            "source_locator_key": "https://www.nuukkunstmuseum.com/en/200-years-aalut-kangermiu-1822-1869/"
+          },
+          {
+            "source_id": "f0d8e71a-168f-47a7-9594-1541de8a625d",
+            "source_locator_key": "https://www.inuitartfoundation.org/profiles/artist/Aron-of-Kangeq"
+          }
+        ],
+        "review_sources": [
+          "https://blogs.loc.gov/international-collections/2016/11/atuagagdliutit-the-first-inuit-newspaper-published-in-greenland-kaltdlit-nunt/",
+          "https://guides.loc.gov/danish-newspapers/newspapers-from-the-faroes-and-greenland",
+          "https://www.nuukkunstmuseum.com/en/200-years-aalut-kangermiu-1822-1869/"
+        ],
+        "chronology_claim_count": 0,
+        "description_count": 0
+      }
+    ],
+    "scope": "Ten existing Activity UUIDs, 23 original normalized Activity-source links. All count deltas zero; only owner and notes change. No retirement, new IDs, source additions/deletions or geometry changes. Exact live owner scope, content, sources and spatial compatibility require protected rollback-only preflight. #3165/#3167/#3168 remain closed superseded. Do not apply without all governing release gates.",
+    "parent_scope_adjudication": {
+      "roman_empire": {
+        "target_uuid": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+        "current_preferred_name": "Rome",
+        "archived_target_pre395_examples": [
+          "Constantine I 306–337",
+          "Julian 361–363",
+          "Basil of Caesarea 370",
+          "Gregory of Nazianzus 380",
+          "Theodosius I 379–395"
+        ],
+        "reason": "Use existing Roman Empire canonical UUID for fourth-century religious activity. Separate eastern imperial administration and multiple emperors did exist before 395; the overall Roman state remains adequate. This is not a determination of the Roman Republic/Empire historical-name family or authorization to retire Roman Egypt. Stop if the live target no longer has the reviewed pre-395 scope."
+      },
+      "cantor": {
+        "status": "REVIEW_REQUIRED_NEW_POLITY_DEPENDENCY",
+        "activity_id": "6b9bd32a-b64f-4a02-a1ff-daa72772a8eb",
+        "current_owner": "a5982b52-4f13-53c3-93f6-3cfe5075d630",
+        "archived_content_hash": "4c1aa4b7c39444443f57d5ddedcf4e730c6c294d639bb8c63fcec0bff36f7bce",
+        "proposed_periods": [
+          {
+            "start_year": 1870,
+            "end_year": 1870,
+            "polity": "North German Confederation",
+            "polity_uuid": null
+          },
+          {
+            "start_year": 1871,
+            "end_year": 1897,
+            "polity": "German Empire",
+            "polity_uuid": "4203b03f-524f-5466-b718-37b72ae61e38"
+          }
+        ],
+        "reason": "The protected catalog has no separate North German Confederation UUID. Existing German Confederation is 1815–1866, not a valid replacement. Bundestag and 1871 constitutional source substantiate the federation and 1871 change; preserve Cantor's full 1870–1897 scientific interval and all existing sources. Historical year granularity retained in proposed intervals, no invented exact Activity dates; require current catalog/tombstone check and canonical registration, exact split plan and fresh protected preflight. No new UUID allocated, no Cantor mutation in this batch.",
+        "refs": [
+          "https://www.bundestag.de/besuche/ausstellungen/verfassung/tafel12",
+          "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/constitution-of-the-german-empire-april-16-1871",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/"
+        ]
+      },
+      "greenland": {
+        "old": "91357c31-5939-484f-8e3e-9e34c5b6664a",
+        "target": "c117fb82-4943-40d6-bc2d-740f0665665a",
+        "reviewed_source_owner_activities": 3,
+        "proposed_rewrites": [
+          "4eca53eb-e0ba-43b8-8b20-8040db1f5de9",
+          "bb90ad5d-958f-45b1-a98a-f05549ff91f9"
+        ],
+        "retained_pending_context": {
+          "activity_id": "788c23eb-b30f-42ed-bd21-3fc9d512dd15",
+          "content_hash": "e0c1f5c6bbde039c192009fdcf4147bf51b3c02f4cf59f0b6cdf97af8ff42ac9",
+          "reason": "Hans Hendrik's career involved expeditions of multiple countries and periods among the Inughuit; do not relabel the entire career as service for Denmark merely because Greenland was his origin. Compare individual expedition activities/context representation.",
+          "sources": [
+            "https://www.biographi.ca/en/bio/hans_hendrik_11E.html"
+          ]
+        },
+        "historical_scope": "Danish-Norwegian Greenland bec4c7f9-8253-493c-adbb-abf367d3fead is archived for Egede 1721–1736, not a target for 19th-century records. Actual Denmark existing target; no fabricated distinct colony identity or retirement. If current catalog has a more appropriate actual historical Danish colonial owner and role requires it, stop for review."
+      }
+    }
+  }
+}
