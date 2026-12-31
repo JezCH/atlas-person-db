@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-lise-meitner-20261211:v1",
+  "person": {
+    "canonical_name_en": "Lise Meitner",
+    "display_name_ko": "리제 마이트너",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "93613017-b4c4-5f82-8e96-3ce6b2d3a61e",
+    "canonical_name_en": "Sweden",
+    "display_name_ko": "스웨덴",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1939,
+    "end_year": 1939,
+    "notes": "Physical interpretation of fission with Otto Frisch published in 1939 while Meitner was in Swedish exile.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Lise Meitner — www.aps.org",
+      "canonical_url": "https://www.aps.org/apsnews/2015/02/1939-meitner-frisch-nuclear-fission",
+      "citation_text": "Physical interpretation of fission with Otto Frisch published in 1939 while Meitner was in Swedish exile."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Lise Meitner — www.kth.se",
+      "canonical_url": "https://www.kth.se/en/biblioteket/anvanda-biblioteket/studera-i-biblioteke/vem-var/lise-meitner-1.979331",
+      "citation_text": "Physical interpretation of fission with Otto Frisch published in 1939 while Meitner was in Swedish exile."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "리제 마이트너",
+      "url": "https://namu.wiki/w/%EB%A6%AC%EC%A0%9C%20%EB%A7%88%EC%9D%B4%ED%8A%B8%EB%84%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Sweden; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A6%AC%EC%A0%9C%20%EB%A7%88%EC%9D%B4%ED%8A%B8%EB%84%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

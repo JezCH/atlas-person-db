@@ -123,11 +123,9 @@
     const hardRight = viewportWidth;
     const preferredLeft = clamp(Number.isFinite(label.min_left) ? label.min_left : hardLeft, hardLeft, hardRight);
     const preferredRight = clamp(Number.isFinite(label.max_right) ? label.max_right : hardRight, preferredLeft, hardRight);
-    const preferred = candidatePositionsForRange(label, preferredLeft, preferredRight, options);
-    if (!horizontalBorrowEnabled(label, viewportWidth, options)) return preferred;
-    const borrowed = candidatePositionsForRange(label, hardLeft, hardRight, options);
-    const seen = new Set(preferred);
-    return [...preferred, ...borrowed.filter((left) => !seen.has(left))];
+    const positions = placementRanges(label, viewportWidth, options)
+      .flatMap(range => candidatePositionsForRange(label, range.left, range.right, options));
+    return [...new Set(positions)];
   }
   function verticalRangeOverlaps(label, rect, gap = 0) {
     const safeGap = Math.max(0, Number(gap) || 0);
@@ -144,7 +142,21 @@
     if (preferredRight > preferredLeft + EPSILON) ranges.push(Object.freeze({ left: preferredLeft, right: preferredRight }));
     if (horizontalBorrowEnabled(label, viewportWidth, options)
       && (preferredLeft > hardLeft + EPSILON || preferredRight < hardRight - EPSILON)) {
-      ranges.push(Object.freeze({ left: hardLeft, right: hardRight }));
+      // Borrow only the space needed around the true home band. The centre of
+      // the complete inscription must remain inside that band, not a neighbour.
+      // This is a presentation constraint, not a change to the historical rail.
+      if (options.keepBorrowedCenterInHome === true) {
+        const homeLeft = clamp(Number.isFinite(label.home_min_left) ? label.home_min_left : preferredLeft, hardLeft, hardRight);
+        const homeRight = clamp(Number.isFinite(label.home_max_right) ? label.home_max_right : preferredRight, homeLeft, hardRight);
+        if (homeRight > homeLeft + EPSILON) {
+          ranges.push(Object.freeze({
+            left: Math.max(hardLeft, homeLeft - label.width / 2),
+            right: Math.min(hardRight, homeRight + label.width / 2)
+          }));
+        }
+      } else {
+        ranges.push(Object.freeze({ left: hardLeft, right: hardRight }));
+      }
     }
     return ranges;
   }
@@ -191,6 +203,9 @@
       const preferredCenter = borrowed ? label.anchor_x : preferredLeft + label.width / 2;
       const intervals = freeIntervals(label, placed, range, gap);
       if (!intervals.length) continue;
+      // Retain previous geometry only when the full rectangle still fits a current free interval and geographic constraints.
+      const previous=label.previous_left;
+      if (previous!=null && Number.isFinite(previous) && intervals.some(i=>previous>=i.left-EPSILON && previous+label.width<=i.right+EPSILON)) return previous;
       let best = null;
       for (const interval of intervals) {
         const maxLeft = interval.right - label.width;
@@ -220,12 +235,80 @@
     if (distance <= threshold + EPSILON) return null;
     return Object.freeze({ x1: label.anchor_x, y1: label.anchor_y, x2: endX, y2: label.anchor_y, length: distance });
   }
+  function recoverFragmentedNames(placed,deferred,reserved,viewport,gap,options) {
+    const recoverable=deferred.filter(l=>l.reason==="collision_capacity");
+    if (!recoverable.length) return;
+    // Independent vertical conflict components: reflow annotation X only.
+    const pending=[...placed,...recoverable].sort((a,b)=>
+      (a.anchor_y-a.height/2)-(b.anchor_y-b.height/2) || a.person_id.localeCompare(b.person_id));
+    const components=[];
+    let group=[],end=-Infinity;
+    for (const label of pending) {
+      const top=label.anchor_y-label.height/2;
+      if (group.length && top>=end+gap-EPSILON) {
+        components.push(group); group=[]; end=-Infinity;
+      }
+      group.push(label);
+      end=Math.max(end,top+label.height);
+    }
+    if (group.length) components.push(group);
+    const compare=(a,b)=>a.person_id.localeCompare(b.person_id);
+    for (const component of components) {
+      // Keep extra work bounded during interactive exploration.
+      if (component.length>32 || !component.some(l=>recoverable.includes(l))) continue;
+      const ids=new Set(component.map(l=>l.person_id));
+      const original=placed.filter(l=>ids.has(l.person_id));
+      const fixed=original.filter(l=>l.forced);
+      const fixedIds=new Set(fixed.map(l=>l.person_id));
+      const oldIds=new Set(original.map(l=>l.person_id));
+      const obstacles=[...reserved,...placed.filter(l=>!ids.has(l.person_id)),...fixed];
+      const movable=component.filter(l=>!fixedIds.has(l.person_id));
+      const byX=(a,b)=>a.anchor_x-b.anchor_x || compare(a,b);
+      const byY=(a,b)=>a.anchor_y-b.anchor_y || byX(a,b);
+      const orders=[byX,(a,b)=>byX(b,a),byY,(a,b)=>byY(b,a),
+        (a,b)=>b.width-a.width||byY(a,b),(a,b)=>a.width-b.width||byY(a,b)];
+      let best=null;
+      for (const order of orders) {
+        for (const direction of ["left","right"]) {
+          const used=[...obstacles], next=[...fixed];
+          for (const label of [...movable].sort((a,b)=>Number(oldIds.has(b.person_id))-Number(oldIds.has(a.person_id)) || order(a,b))) {
+            const intervals=freeIntervals(label,used,{left:0,right:viewport.width},gap);
+            if (!intervals.length) continue;
+            const interval=direction==="left"?intervals[0]:intervals.at(-1);
+            const x=direction==="left"?interval.left:interval.right-label.width;
+            const rect=rectFor(label,x);
+            const connector=connectorFor(label,rect,{...options,connectorThreshold:0});
+            const homeLeft=Number.isFinite(label.home_min_left)?label.home_min_left:label.min_left;
+            const homeRight=Number.isFinite(label.home_max_right)?label.home_max_right:label.max_right;
+            const outside=rect.left<homeLeft-EPSILON||rect.right>homeRight+EPSILON;
+            const accepted=Object.freeze({...label,label_x:x,label_y:label.anchor_y,rect,
+              horizontal_shift:x+label.width/2-label.anchor_x,connector,
+              recovered_with_connected_borrow:outside&&Boolean(connector)});
+            next.push(accepted); used.push(accepted);
+          }
+          const nextIds=new Set(next.map(l=>l.person_id));
+          if (next.length<=original.length || !original.every(l=>nextIds.has(l.person_id))) continue;
+          const oldById=new Map(original.map(l=>[l.person_id,l]));
+          const cost=next.reduce((sum,l)=>sum+Math.abs(l.horizontal_shift)
+            +(oldById.has(l.person_id)?Math.abs(l.label_x-oldById.get(l.person_id).label_x):0),0);
+          if (!best||next.length>best.rows.length||(next.length===best.rows.length&&cost<best.cost)) best={rows:next,cost};
+        }
+      }
+      if (!best) continue;
+      const retained=placed.filter(l=>!ids.has(l.person_id));
+      placed.length=0; placed.push(...retained,...best.rows);
+      const restored=new Set(best.rows.map(l=>l.person_id));
+      const remaining=deferred.filter(l=>!restored.has(l.person_id));
+      deferred.length=0; deferred.push(...remaining);
+    }
+  }
   function packLabels(labels, viewportInput, options = {}) {
     const viewport = Object.freeze({ width: positive(viewportInput?.width, "viewport.width"), height: positive(viewportInput?.height, "viewport.height") });
     const gap = Math.max(0, Number(options.gap ?? DEFAULT_HORIZONTAL_GAP) || 0);
     const normalized = (Array.isArray(labels) ? labels : []).map((label) => normalizeLabel(label, options));
     normalized.sort((a, b) => (a.forced !== b.forced ? (a.forced ? -1 : 1) : a.anchor_y - b.anchor_y || a.anchor_x - b.anchor_x || a.person_id.localeCompare(b.person_id)));
     const placed = [], deferred = [];
+    const occupied = (options.reservedRects || []).filter(r=>r && [r.left,r.right,r.top,r.bottom].every(Number.isFinite) && r.right>r.left && r.bottom>r.top).map(rect=>({rect}));
     for (const label of normalized) {
       const preferredTop = label.anchor_y - label.height / 2;
       const preferredLeft = clamp(Number.isFinite(label.min_left) ? label.min_left : 0, 0, viewport.width);
@@ -234,12 +317,37 @@
       const horizontalCapacity = horizontalBorrowEnabled(label, viewport.width, options) ? viewport.width : preferredWidth;
       if (preferredTop < -EPSILON || preferredTop + label.height > viewport.height + EPSILON || label.width > horizontalCapacity + EPSILON) { deferred.push(Object.freeze({ ...label, reason: "viewport_capacity" })); continue; }
       let accepted = null;
-      const left = freeLeftPosition(label, placed, viewport.width, gap, options);
+      const left = freeLeftPosition(label, occupied, viewport.width, gap, options);
       if (left != null) {
         const rect = rectFor(label, left);
         accepted = Object.freeze({ ...label, label_x: left, label_y: label.anchor_y, rect, horizontal_shift: left + label.width / 2 - label.anchor_x, connector: connectorFor(label, rect, options) });
       }
-      if (accepted) placed.push(accepted); else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
+      if (accepted) { placed.push(accepted); occupied.push(accepted); } else deferred.push(Object.freeze({ ...label, reason: "collision_capacity" }));
+    }
+    // Only after trying every home-centred label, use remaining shared canvas
+    // capacity for deferred names. Preserve all accepted labels and historical
+    // Y, reserved rectangles, complete text, and real rail origin.
+    if (options.recoverDeferredWithConnectedBorrow === true && options.keepBorrowedCenterInHome === true) {
+      const remaining = [];
+      for (const label of deferred) {
+        if (label.reason !== "collision_capacity") { remaining.push(label); continue; }
+        const left = freeLeftPosition(label, occupied, viewport.width, gap, {
+          ...options, keepBorrowedCenterInHome:false, borrowHorizontalSpace:true
+        });
+        if (left == null) { remaining.push(label); continue; }
+        const rect = rectFor(label,left);
+        const connector = connectorFor(label,rect,{...options,connectorThreshold:0});
+        // A cross-band inscription without a real connector is not a valid
+        // recovery. Keep it accessible in the existing overflow instead.
+        if (!connector) { remaining.push(label); continue; }
+        const accepted=Object.freeze({...label,label_x:left,label_y:label.anchor_y,rect,horizontal_shift:left+label.width/2-label.anchor_x,connector,recovered_with_connected_borrow:true});
+        placed.push(accepted); occupied.push(accepted);
+      }
+      deferred.length=0; deferred.push(...remaining);
+    }
+    if (options.recoverFragmentedNames===true && options.borrowHorizontalSpace===true) {
+      const reserved=(options.reservedRects||[]).filter(r=>r&&[r.left,r.right,r.top,r.bottom].every(Number.isFinite)&&r.right>r.left&&r.bottom>r.top).map(rect=>({rect}));
+      recoverFragmentedNames(placed,deferred,reserved,viewport,gap,options);
     }
     return Object.freeze({ placed: Object.freeze(placed), deferred: Object.freeze(deferred), viewport });
   }

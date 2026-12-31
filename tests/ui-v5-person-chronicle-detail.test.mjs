@@ -46,7 +46,9 @@ test("DETAIL-M3 uses one shared inscription type for historical identity heading
   assert.match(css, /\.person-chronicle-identity h2 \{[\s\S]*?font-family: var\(--atlas-font-inscription\);/);
   assert.match(css, /\.person-name-register b \{[\s\S]*?font-family: var\(--atlas-font-inscription\);/);
   assert.match(css, /\.person-chronicle-activity header h4 \{[\s\S]*?font-family: var\(--atlas-font-inscription\);/);
-  assert.equal((css.match(/font-family: var\(--atlas-font-inscription\);/g) || []).length, 3);
+  // Editorial sections now share the existing historical inscription face.
+  assert.match(css, /#personMainDetail \.person-chronicle-section > h3,\s*#personMainDetail \.person-chronicle-section \.person-detail-section-head > h3 \{[^}]*font-family: var\(--atlas-font-inscription\);/);
+  assert.equal((css.match(/font-family: var\(--atlas-font-inscription\);/g) || []).length, 4);
   assert.doesNotMatch(css, /font-family: var\(--atlas-font-display,/);
   assert.doesNotMatch(css, /font-family: var\(--atlas-font-display\)/);
 });

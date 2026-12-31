@@ -1,0 +1,71 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-georg-simon-ohm-20261211:v1",
+  "person": {
+    "canonical_name_en": "Georg Simon Ohm",
+    "display_name_ko": "게오르크 옴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "a5982b52-4f13-53c3-93f6-3cfe5075d630",
+    "canonical_name_en": "Kingdom of Prussia",
+    "display_name_ko": "프로이센 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1827,
+    "end_year": 1827,
+    "notes": "Publication of mathematical theory of galvanic circuits in Berlin in 1827.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Georg Simon Ohm — www.deutsche-biographie.de",
+      "canonical_url": "https://www.deutsche-biographie.de/gnd118736116.html",
+      "citation_text": "Publication of mathematical theory of galvanic circuits in Berlin in 1827."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "게오르크 시몬 옴",
+      "url": "https://namu.wiki/w/%EA%B2%8C%EC%98%A4%EB%A5%B4%ED%81%AC%20%EC%8B%9C%EB%AA%AC%20%EC%98%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity Kingdom of Prussia; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%B2%8C%EC%98%A4%EB%A5%B4%ED%81%AC%20%EC%8B%9C%EB%AA%AC%20%EC%98%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

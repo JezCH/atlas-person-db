@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hiromichi-yahara:32nd-army:20270101:v1",
+  "person": {
+    "canonical_name_en": "Hiromichi Yahara",
+    "display_name_ko": "야하라 히로미치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2027-01-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6",
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Senior Operations Staff Officer, 32nd Army",
+    "role_display_name_ko": "제32군 고급참모(작전 담당)",
+    "start_year": 1944,
+    "start_month": 3,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": 6,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative military activity from assignment to the 32nd Army in March 1944 through the end of organized Okinawa fighting in June 1945. This is not an assertion of an exact formal discharge date. Yahara was a colonel and senior operations staff officer, not the army commander."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "20世紀日本人名事典 — 八原博通",
+      "canonical_url": "https://kotobank.jp/word/%E5%85%AB%E5%8E%9F%E5%8D%9A%E9%80%9A-1116914",
+      "citation_text": "Japanese biographical dictionary identifies Yahara as senior staff officer responsible for the Okinawa defense policy."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Okinawa Prefectural Archives — photograph of the Thirty-second Army staff, February 1945",
+      "canonical_url": "https://www2.archives.pref.okinawa.jp/opa/SearchPicsDetail2.aspx?kword=73-14-4&pid=58062",
+      "citation_text": "Archival caption identifies Colonel Hiromichi Yahara as Senior Staff Officer (G-3), Thirty-second Army."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chuo Koron Shinsha — Okinawa Kessen, author biography",
+      "canonical_url": "https://www.e-hon.ne.jp/bec/SA/Detail?Action_id=121&Rec_id=6015&Sza_id=C0&refShinCode=0100000000000033274928",
+      "citation_text": "Publisher biography records assignment as senior staff officer in March 1944 and death in 1981."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. Army — Okinawa: The Last Battle",
+      "canonical_url": "https://www.army.mil/article-amp/257747/okinawa_the_last_battle",
+      "citation_text": "Army historical account identifies Yahara's operations staff role and the June 1945 end of organized fighting."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2027-01-01",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit approval 2027-01-01.",
+    "production_screen": "2697 live persons, Yahara variants absent. Reuse existing Empire of Japan, no polity mutation or tombstone repair.",
+    "namuwiki_review": "Independent exact-person document not located by indexed name query; no speculative link."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-ernest-shackleton-20261213:v1",
+  "person": {
+    "canonical_name_en": "Ernest Shackleton",
+    "display_name_ko": "어니스트 섀클턴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "exploration",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Leader of the Imperial Trans-Antarctic Expedition",
+    "role_display_name_ko": "남극 횡단 탐험대 지도자",
+    "start_year": 1914,
+    "end_year": 1914,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ernest Shackleton (1874–1922) launched the Imperial Trans-Antarctic Expedition in 1914 with British government approval. The representative year denotes the expedition launch, not a successful crossing or the entire expedition duration. The polity represents expedition affiliation rather than sovereignty over Antarctica."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Geographical Society — Ernest Shackleton: South Pole expeditions and Endurance",
+      "canonical_url": "https://www.rgs.org/our-collections/stories-from-our-collections/explore-our-collections/portrait-of-ernest-shackleton",
+      "citation_text": "Biographical dates and British government approval of the 1914 expedition."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Museums Greenwich — Meet Ernest Shackleton",
+      "canonical_url": "https://www.rmg.co.uk/schools-communities/teacher-resources/meet-ernest-shackleton",
+      "citation_text": "Corroborates the 1914 departure aboard Endurance."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "어니스트 섀클턴",
+      "url": "https://namu.wiki/w/%EC%96%B4%EB%8B%88%EC%8A%A4%ED%8A%B8%20%EC%84%80%ED%81%B4%ED%84%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 04; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 live canonical Person identity projection (2499 persons) checked against English/Korean names; polity catalog exact UUID confirmed.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%96%B4%EB%8B%88%EC%8A%A4%ED%8A%B8%20%EC%84%80%ED%81%B4%ED%84%B4",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

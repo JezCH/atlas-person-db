@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:gustavo-adolfo-becquer:representative:v1",
+  "person": {
+    "canonical_name_en": "Gustavo Adolfo Bécquer",
+    "display_name_ko": "구스타보 아돌포 베케르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "af53ebb1-ada1-4c4e-9b2b-f5598fdbbf80",
+    "canonical_name_en": "Kingdom of Spain",
+    "display_name_ko": "스페인 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet and author publishing Leyendas in El Contemporáneo",
+    "role_display_name_ko": "시인·엘 콘템포라네오에 전설 연작 발표",
+    "start_year": 1861,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1861,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1836–1870. Madrid literary newspaper published La ajorca de oro, El monte de las ánimas (7 November) and other legends in 1861. Not posthumous 1871 collected Rimas nor fictional chronology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biblioteca Virtual Miguel de Cervantes — Cronología de Gustavo Adolfo Bécquer",
+      "canonical_url": "https://www.cervantesvirtual.com/obra-visor/cronologia-de-gustavo-adolfo-becquer--0/html/00cf1ff0-82b2-11df-acc7-002185ce6064_5.html",
+      "citation_text": "1861 chronology lists dates of Bécquer's Leyendas in El Contemporáneo, including El monte de las ánimas on 7 November."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biblioteca Virtual Miguel de Cervantes — El Monte de las Ánimas",
+      "canonical_url": "https://www.letrasmexicanas.mx/portales/biblioteca_nacional_de_mexico/obra/el-monte-de-las-animas/",
+      "citation_text": "Catalogue identifies author Gustavo Adolfo Bécquer, 1836–1870."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "구스타보 아돌포 베케르",
+      "url": "https://namu.wiki/w/%EA%B5%AC%EC%8A%A4%ED%83%80%EB%B3%B4%20%EC%95%84%EB%8F%8C%ED%8F%AC%20%EB%B2%A0%EC%BC%80%EB%A5%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity af53ebb1-ada1-4c4e-9b2b-f5598fdbbf80 extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2650 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%B5%AC%EC%8A%A4%ED%83%80%EB%B3%B4%20%EC%95%84%EB%8F%8C%ED%8F%AC%20%EB%B2%A0%EC%BC%80%EB%A5%B4",
+    "source_review": "Institutional and exact indexed NamuWiki sources reviewed on 2026-12-25. Protected preflight and public readback required; no PHFC or visual acceptance claim."
+  }
+}

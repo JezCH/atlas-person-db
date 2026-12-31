@@ -1,0 +1,60 @@
+{
+  "schema": "atlas-human-person-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:buono-da-malamocco:legendary-person-only:v1",
+  "person": {
+    "canonical_name_en": "Buono da Malamocco",
+    "display_name_ko": "본 다 말라모코",
+    "person_type": "historical",
+    "historicity": "legendary_or_composite",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty"
+  },
+  "representative_domain": "commerce",
+  "timeline_disposition": {
+    "disposition": "legendary",
+    "reason": "Named Venetian merchant in the later Translatio Sancti Marci narrative with Rusticus of Torcello. Scholarship distinguishes an independently reported ninth-century relic transfer from the later narrative naming Bonus; the named individual's historical existence, personal life and dates are not independently established. Record only the historically significant legendary identity, not a verified person-specific Activity or historical office.",
+    "basis_code": "later_legendary_narrative_person_unverified",
+    "traditional_year": null,
+    "traditional_year_alternative": null,
+    "review_evidence": {
+      "authority_scope": "timeline_disposition_review_evidence_only",
+      "reviewed_at": "2026-12-30",
+      "traditional_community": "Venice (tradition of merchant Bonus from Malamocco; no canonical polity assignment)",
+      "traditional_event": "Tradition assigns the relic transfer to 828; not a verified date of personal activity.",
+      "historicity_boundary": "No independently established existence or individual chronology. Medieval narrative is not evidence of a presently living individual; life-status screen does not authenticate the legendary identity.",
+      "sources": [
+        "https://www.degruyterbrill.com/document/doi/10.1515/9789048555536-014/html",
+        "https://www.treccani.it/enciclopedia/culto-e-liturgia_%28Storia-di-Venezia%29/"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Thefts of Relics in Italy — The stabilisation of the furta sacra tradition: St Mark's relics",
+      "canonical_url": "https://www.degruyterbrill.com/document/doi/10.1515/9789048555536-014/html",
+      "citation_text": "Discusses competing dates of composition of the Translatio, its narrative naming Bonus from Malamocco and Rusticus from Torcello, and the ninth-century pilgrimage testimony about the relic transfer without proving the merchants' identities."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Treccani, Storia di Venezia — Culto e liturgia",
+      "canonical_url": "https://www.treccani.it/enciclopedia/culto-e-liturgia_%28Storia-di-Venezia%29/",
+      "citation_text": "Historical encyclopedia identifies the two merchant protagonists of the transfer narrative and discusses the significance of their local associations in Venetian tradition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Original user-selected 98 roster contains this exact named person. User requested completion of outstanding approved registrations and prior explicit non-timeline Person-only or HOLD route for historicity/chronology uncertainty. No ordinary historical Activity authorized.",
+    "production_screen": "Full 2685-person identity projection confirmed absence, including Buono/Malamocco variants. No duplicate creation.",
+    "namuwiki_review": "Search indexed Korean variants 본 다 말라모코, 부오노/보노 다 말라모코, 부오노 디 말라모코 and English Buono da Malamocco. Only related Civilization VI mod page lists this individual https://www.namu.moe/w/%EB%AC%B8%EB%AA%85%206/%EB%AA%A8%EB%93%9C%20%EC%9C%84%EC%9D%B8, not an independent personal document.",
+    "historical_review": "Preserves prior #2549 historicity HOLD for timeline as explicit legendary disposition. Uses existing canonical non-timeline Person-only path #1705; no new schema, no invented event/date, no new polity. Commerce is the traditional merchant role, not a verified historical office."
+  }
+}

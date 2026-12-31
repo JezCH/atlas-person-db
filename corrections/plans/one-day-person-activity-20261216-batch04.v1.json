@@ -1,0 +1,521 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "one_day_person_activity_20261216_batch04_v1",
+  "as_of": "2026-12-16",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User requested comprehensive correction of one-day Person activity periods; exact protected baseline, existing source preservation and rollback-only dry-run required.",
+  "baseline": {
+    "source": "2026-12-16 compact Production census and five exact public Person detail reads",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "olleta",
+      "type": "rewrite_activity",
+      "activity_id": "c4fbee24-4dff-4cee-987d-1cbc40b87ed5",
+      "baseline_before": {
+        "person_id": "ac9384bd-4638-4bf1-b38e-718d8fa87758",
+        "polity_id": "ef2687fa-1db8-4a15-9ac0-f0bfa7880a94",
+        "role_id": "e1346e6f-d9ba-4050-8541-7864abc589ed",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1744,
+        "activity_end": 1744,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 1744,
+          "month": 3,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1744,
+          "month": 3,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "c4fbee24-4dff-4cee-987d-1cbc40b87ed5",
+        "person_id": "ac9384bd-4638-4bf1-b38e-718d8fa87758",
+        "polity_id": "ef2687fa-1db8-4a15-9ac0-f0bfa7880a94",
+        "role_id": "e1346e6f-d9ba-4050-8541-7864abc589ed",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "67a57b37-1853-5f2a-b7ab-e6b2d32b56b6",
+        "activity_start": 1744,
+        "activity_end": 1744,
+        "activity_start_detail": {
+          "year": 1744,
+          "month": 3,
+          "day": 14,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1744,
+          "month": 3,
+          "day": 27,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "The existing Urbina study explicitly cites archival attestations of Martín Olleta as governor of the Chono population on 14 and 27 March 1744, both associated with Cailín. This is the minimum documented leadership interval, not the beginning or end of his full chieftainship; his 1742 rescue of Wager survivors is distinct.",
+        "add_source_links": []
+      }
+    },
+    {
+      "case_id": "sohn",
+      "type": "rewrite_activity",
+      "activity_id": "b232fcc7-681c-44a7-be7a-74bd765b846e",
+      "baseline_before": {
+        "person_id": "28c35064-0755-496c-8c19-d15c73250edb",
+        "polity_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+        "role_id": "0aa0d6a6-811a-4011-8624-1c6cb3a54ad7",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1936,
+        "activity_end": 1936,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1936,
+          "month": 8,
+          "day": 9,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1936,
+          "month": 8,
+          "day": 9,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "b232fcc7-681c-44a7-be7a-74bd765b846e",
+        "person_id": "28c35064-0755-496c-8c19-d15c73250edb",
+        "polity_id": "1742fd4e-6e63-4210-9081-fcb166b42d6f",
+        "role_id": "0aa0d6a6-811a-4011-8624-1c6cb3a54ad7",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1932,
+        "activity_end": 1936,
+        "activity_start_detail": {
+          "year": 1932,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1936,
+          "month": 8,
+          "day": 9,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Representative documented marathon and long-distance competitive phase from the 1932 Korean marathon result through Olympic marathon victory on 9 August 1936. Korean athletic identity and principal formative context were colonial Korea; he competed internationally, including under the Japanese delegation, and Berlin was the event venue, not nationality or career polity. This interval does not assert that he was an Olympic champion before 1936 or exclude his earlier 5000m results and later Korean sports administration.",
+        "add_source_links": [
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8101",
+            "source_locator_key": "https://encykorea.aks.ac.kr/Article/E0067205"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pele",
+      "type": "rewrite_activity",
+      "activity_id": "03d8565a-64ac-492b-a6da-d8bbb4855f70",
+      "baseline_before": {
+        "person_id": "ebae4a22-5bfc-4110-a8a5-1c51bd57fa50",
+        "polity_id": "678683e3-4a02-46be-9095-d639147b0fc8",
+        "role_id": "2cecab29-c0f6-435a-a3ae-f01591875ab5",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1970,
+        "activity_end": 1970,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1970,
+          "month": 6,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1970,
+          "month": 6,
+          "day": 21,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "03d8565a-64ac-492b-a6da-d8bbb4855f70",
+        "person_id": "ebae4a22-5bfc-4110-a8a5-1c51bd57fa50",
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "role_id": "2cecab29-c0f6-435a-a3ae-f01591875ab5",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1957,
+        "activity_end": 1971,
+        "activity_start_detail": {
+          "year": 1957,
+          "month": 7,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1971,
+          "month": 7,
+          "day": 18,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Brazil senior national-team playing career, debut 7 July 1957 and final appearance 18 July 1971. Three World Cup titles are career achievements (1958, 1962, 1970); the Mexico City final on 21 June 1970 is a milestone, not the full career. Brazil is the represented national team, not the physical venue of every match; club career is distinct.",
+        "add_source_links": [
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8102",
+            "source_locator_key": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/endrick-and-brazils-youngest-debutants"
+          },
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8103",
+            "source_locator_key": "https://www.cbf.com.br/selecao-brasileira/noticias/detalhes/selecao-masculina/pele-completaria-84-anos-nesta-quarta-feira"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cruyff",
+      "type": "rewrite_activity",
+      "activity_id": "b8caa165-69cb-442e-9cd9-a98176e25eb4",
+      "baseline_before": {
+        "person_id": "75fe8161-4317-4a76-87bb-11834fe167f1",
+        "polity_id": "2a3df3a5-6f18-42c0-8332-3ccaebdf3508",
+        "role_id": "560010f7-1913-4c5a-99e5-028af7ca20c1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1974,
+        "activity_end": 1974,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1974,
+          "month": 7,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1974,
+          "month": 7,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "b8caa165-69cb-442e-9cd9-a98176e25eb4",
+        "person_id": "75fe8161-4317-4a76-87bb-11834fe167f1",
+        "polity_id": "cde8c7d2-c0bd-5e43-9d2a-ebfdcb7e9b1e",
+        "role_id": "560010f7-1913-4c5a-99e5-028af7ca20c1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1966,
+        "activity_end": 1977,
+        "activity_start_detail": {
+          "year": 1966,
+          "month": 9,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1977,
+          "month": 10,
+          "day": 26,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Netherlands senior national-team playing career; first cap 7 September 1966 against Hungary and last cap 26 October 1977 against Belgium. The 7 July 1974 World Cup final in West Germany is retained as a milestone. The captaincy and runner-up descriptor concerns that tournament, not the entirety of the career. Netherlands is the represented team, not every match venue.",
+        "add_source_links": [
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8104",
+            "source_locator_key": "https://www.knvb.nl/node/17451"
+          },
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8105",
+            "source_locator_key": "https://www.onsoranje.nl/toernooien/490/selectie/185184/speler/9326"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "maradona",
+      "type": "rewrite_activity",
+      "activity_id": "1e019b69-02ac-483d-a855-872215bbd0af",
+      "baseline_before": {
+        "person_id": "582d11e4-3d3f-4ca8-b5af-97c1f6b15650",
+        "polity_id": "678683e3-4a02-46be-9095-d639147b0fc8",
+        "role_id": "4aad7ce0-2b35-4414-91ba-9ed9f2f88741",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1986,
+        "activity_end": 1986,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1986,
+          "month": 6,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1986,
+          "month": 6,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "1e019b69-02ac-483d-a855-872215bbd0af",
+        "person_id": "582d11e4-3d3f-4ca8-b5af-97c1f6b15650",
+        "polity_id": "ac181549-e327-4982-93b5-2c411ad2bc9d",
+        "role_id": "4aad7ce0-2b35-4414-91ba-9ed9f2f88741",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1977,
+        "activity_end": 1994,
+        "activity_start_detail": {
+          "year": 1977,
+          "month": 2,
+          "day": 27,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1994,
+          "month": 6,
+          "day": 25,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Argentina senior national-team playing career from 27 February 1977 to 25 June 1994. The captaincy and championship refer to the 1986 tournament, with the Mexico City final on 29 June 1986 retained as a milestone. Argentina denotes the represented national team, not every match venue; club and coaching careers are separate.",
+        "add_source_links": [
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8106",
+            "source_locator_key": "https://www.afa.com.ar/es/posts/maradona-y-mexico-1986-la-consagracion-de-un-capitan-eterno"
+          },
+          {
+            "source_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8107",
+            "source_locator_key": "https://www.rsssf.org/miscellaneous/maradona-intl.html"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:sohn:1",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8101"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8101",
+          "source_key": "source-claim:date-correction:20261216:sohn:1",
+          "source_type": "web_bibliographic_reference",
+          "title": "Academy of Korean Studies — Sohn Kee-chung",
+          "canonical_url": "https://encykorea.aks.ac.kr/Article/E0067205",
+          "citation_text": "Documents 1932 marathon placing, 1933–35 races, 1936 Olympic victory and subsequent sports administration.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:pele:1",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8102"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8102",
+          "source_key": "source-claim:date-correction:20261216:pele:1",
+          "source_type": "web_bibliographic_reference",
+          "title": "FIFA — Endrick and Brazil's youngest debutants",
+          "canonical_url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/endrick-and-brazils-youngest-debutants",
+          "citation_text": "Pelé senior Brazil debut 7 July 1957.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:pele:2",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8103"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8103",
+          "source_key": "source-claim:date-correction:20261216:pele:2",
+          "source_type": "web_bibliographic_reference",
+          "title": "Brazilian Football Confederation — Pelé completaria 84 anos",
+          "canonical_url": "https://www.cbf.com.br/selecao-brasileira/noticias/detalhes/selecao-masculina/pele-completaria-84-anos-nesta-quarta-feira",
+          "citation_text": "Documents final Brazil appearance against Yugoslavia on 18 July 1971.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:cruyff:1",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8104"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8104",
+          "source_key": "source-claim:date-correction:20261216:cruyff:1",
+          "source_type": "web_bibliographic_reference",
+          "title": "KNVB — Johan Cruijff zette ook Oranje op de wereldkaart",
+          "canonical_url": "https://www.knvb.nl/node/17451",
+          "citation_text": "Documents senior debut on 7 September 1966 and 1974 World Cup final.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:cruyff:2",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8105"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8105",
+          "source_key": "source-claim:date-correction:20261216:cruyff:2",
+          "source_type": "web_bibliographic_reference",
+          "title": "KNVB OnsOranje — Johan Cruijff international appearances",
+          "canonical_url": "https://www.onsoranje.nl/toernooien/490/selectie/185184/speler/9326",
+          "citation_text": "Lists final Netherlands appearance on 26 October 1977.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:maradona:1",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8106"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8106",
+          "source_key": "source-claim:date-correction:20261216:maradona:1",
+          "source_type": "web_bibliographic_reference",
+          "title": "AFA — Maradona y México 1986",
+          "canonical_url": "https://www.afa.com.ar/es/posts/maradona-y-mexico-1986-la-consagracion-de-un-capitan-eterno",
+          "citation_text": "Confirms Argentina debut in 1977 and four World Cups through 1994.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:maradona:2",
+      "exact_before": {
+        "source_absent_id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8107"
+      },
+      "exact_after": {
+        "source": {
+          "id": "d75a5bea-20c8-4ec4-a5ea-2e2b3d8e8107",
+          "source_key": "source-claim:date-correction:20261216:maradona:2",
+          "source_type": "web_bibliographic_reference",
+          "title": "RSSSF — Diego Armando Maradona International Appearances",
+          "canonical_url": "https://www.rsssf.org/miscellaneous/maradona-intl.html",
+          "citation_text": "Lists exact first and last international caps, 27 February 1977 and 25 June 1994.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 5,
+    "production_mutation_authorized": false
+  }
+}

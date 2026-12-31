@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:george-c-marshall-20261217:v1",
+  "person": {
+    "canonical_name_en": "George C. Marshall",
+    "display_name_ko": "조지 C. 마셜",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Chief of Staff of the United States Army",
+    "role_code": "chief_of_staff_of_the_united_states_army",
+    "role_display_name_ko": "미국 육군참모총장",
+    "start_year": 1939,
+    "start_month": 9,
+    "start_day": 1,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": 11,
+    "end_day": 18,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "George Catlett Marshall Jr. (1880-12-31 to 1959-10-16), U.S. Army officer and statesman. His substantive Army Chief of Staff tenure is the representative Activity; earlier acting service is excluded. He directed Army mobilization and strategic planning during World War II and attained General of the Army rank in December 1944. Later served as Secretary of State (1947-01-21 to 1949-01-20) and Secretary of Defense (1950–1951), and received the 1953 Nobel Peace Prize for his role in European recovery. Those later offices are distinct from the recorded military term; the notes do not assert continuous tenure or head-of-state authority."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "George C. Marshall Foundation — Timeline",
+      "canonical_url": "https://www.marshallfoundation.org/life-legacy/timeline/",
+      "citation_text": "Chronology based on U.S. Army General Orders No. 39 (17 October 1959): sworn in 1 September 1939, retired as Chief of Staff 18 November 1945, later offices and death 16 October 1959."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. Department of State, Office of the Historian — George Catlett Marshall",
+      "canonical_url": "https://history.state.gov/departmenthistory/people/marshall-george-catlett",
+      "citation_text": "Army Chief of Staff during World War II; Secretary of State 21 January 1947 to 20 January 1949, postwar recovery and 1953 Nobel Peace Prize."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "U.S. Department of Defense Historical Office — George C. Marshall",
+      "canonical_url": "https://history.defense.gov/Multimedia/Biographies/Article-View/Article/571266/george-c-marshall/",
+      "citation_text": "Birth 31 December 1880, Army Chief of Staff from 1939, wartime mobilization, subsequent cabinet offices, Nobel Peace Prize and death 16 October 1959."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-17",
+      "document_title": "조지 C. 마셜",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%A7%80%20C.%20%EB%A7%88%EC%85%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing United States polity reused; no new spatial facts or boundaries asserted."
+  },
+  "review_context": {
+    "task": "User-authorized George C. Marshall registration; military primary domain and representative Army Chief of Staff term consistent with existing Douglas MacArthur classification",
+    "production_screen": "Bounded Production Marshall search zero; 마셜 search only William Marshal. Existing United States and Army Chief of Staff role exact identities observed; authoritative preflight required.",
+    "namuwiki_evidence_method": "Exact indexed mirror document confirmed, including redirect from 조지 마셜; canonical host not directly verified.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A1%B0%EC%A7%80%20C.%20%EB%A7%88%EC%85%9C",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-17"
+  }
+}

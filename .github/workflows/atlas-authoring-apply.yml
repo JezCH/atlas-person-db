@@ -175,6 +175,19 @@ jobs:
               done
             fi
 
+            # ATLAS_RECOVERY_3099_BOUNDED_V1: replay only the exact timed-out user batch.
+            if [[ "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]] &&
+               ! git show "${{ github.event.before }}:.github/workflows/atlas-authoring-apply.yml" | grep -q 'ATLAS_RECOVERY_3099_BOUNDED_V1'; then
+              recovery_sha=3cc97acdcc04a399d7bfd9e8a0f7100221c40ee9
+              git merge-base --is-ancestor "$recovery_sha" "$GITHUB_SHA"
+              mapfile -t recovery_paths < <(git diff --name-only --diff-filter=A "$recovery_sha^" "$recovery_sha" -- 'authoring/requests/user-approved-core35-*-20261211.json')
+              [[ "${#recovery_paths[@]}" -eq 38 ]] || { echo 'Unexpected #3099 recovery cardinality' >&2; exit 1; }
+              for manifest in "${recovery_paths[@]}"; do
+                [[ "$(git rev-parse "$recovery_sha:$manifest")" == "$(git rev-parse "$GITHUB_SHA:$manifest")" ]] || { echo "Recovery manifest drift: $manifest" >&2; exit 1; }
+                printf '%s\n' "$manifest" >> /tmp/atlas-candidates.txt
+              done
+            fi
+
             # Do not trigger the all-approved bulk audit for mixed workflow
             # fixes: that is expensive and unrelated to a Runtime handoff fix.
             if [[ ! -s /tmp/atlas-candidates.txt && "$changed_for_audit" == '.github/workflows/atlas-authoring-apply.yml' ]]; then
@@ -971,7 +984,7 @@ jobs:
             echo "Refreshed Authoring runtime SHA: ${ATLAS_RUNTIME_SHA}" >&2
           }
 
-          post_human_batch() {
+          post_human_batch_one() {
             local operation="$1"
             local paths_json="$2"
             local requests_json="$3"
@@ -1007,6 +1020,84 @@ jobs:
               return 0
             done
             return 1
+          }
+
+          # Bound every HTTP invocation, including the canonical replay. Keep
+          # original request IDs, authentication, and full logical batch evidence.
+          post_human_batch() {
+            local op="$1" paths="$2" requests="$3" ids="$4" response="$5"
+            local limit=5 count offset n p r c part status
+            local -a parts=()
+            count="$(jq -er 'length' <<<"$requests")" || return 1
+            jq -e --argjson n "$count" 'type=="array" and length==$n' <<<"$paths" >/dev/null || return 1
+            jq -e --argjson n "$count" 'type=="array" and length==$n' <<<"$ids" >/dev/null || return 1
+            if (( count <= limit )); then
+              post_human_batch_one "$@"
+              return $?
+            fi
+            for ((offset=0; offset<count; offset+=limit)); do
+              p="$(jq -c --argjson a "$offset" --argjson b "$((offset+limit))" '.[$a:$b]' <<<"$paths")" || return 1
+              r="$(jq -c --argjson a "$offset" --argjson b "$((offset+limit))" '.[$a:$b]' <<<"$requests")" || return 1
+              c="$(jq -c --argjson a "$offset" --argjson b "$((offset+limit))" '.[$a:$b]' <<<"$ids")" || return 1
+              n="$(jq -er 'length' <<<"$r")" || return 1
+              part="${response%.json}.part-$(printf '%03d' "$offset").json"
+              echo "Bounded Authoring $op: offset=$offset count=$n total=$count" >&2
+              status="$(post_human_batch_one "$op" "$p" "$r" "$c" "$part")" || return 1
+              if [[ "$status" != "200" && ! ( "$op" == "apply_batch" && "$status" == "409" ) ]]; then
+                cp "$part" "$response" || return 1
+                echo "Chunk HTTP $status at $offset; preserve prior evidence, fail closed; replay canonical state before retrying writes." >&2
+                printf '%s' "$status"
+                return 0
+              fi
+              if [[ "$op" == "preflight_batch" ]]; then
+                jq -e --argjson n "$n" --argjson paths "$p" '
+                  .ok==true and .auth_method=="github_oidc"
+                  and .marker=="ATLAS_HUMAN_AUTHORING_BATCH_V1" and .schema=="atlas-human-authoring-batch/v1"
+                  and .operation=="preflight_batch" and .committed==false and .count==$n
+                  and (.results|type=="array" and length==$n)
+                  and (([.results[].index]|sort)==[range(0;$n)])
+                  and all(.results[]; (.status|IN("READY","ALREADY_PRESENT","BLOCKED")) and .manifest_path==$paths[.index])
+                  and .ready_count==([.results[]|select(.status=="READY")]|length)
+                  and .already_present_count==([.results[]|select(.status=="ALREADY_PRESENT")]|length)
+                  and .blocked_count==([.results[]|select(.status=="BLOCKED")]|length)
+                ' "$part" >/dev/null || { echo "Invalid preflight chunk at $offset" >&2; return 1; }
+              else
+                jq -e --argjson n "$n" --arg status "$status" '
+                  .auth_method=="github_oidc" and .marker=="ATLAS_HUMAN_AUTHORING_BATCH_V1"
+                  and .schema=="atlas-human-authoring-batch/v1" and .count==$n
+                  and (.results|type=="array") and (.failures|type=="array")
+                  and .succeeded_count==(.results|length) and .failed_count==(.failures|length)
+                  and (.succeeded_count+.failed_count)==$n
+                  and all(.results[]; .marker=="ATLAS_HUMAN_AUTHORING_V1" and .committed==true)
+                  and (if $status=="200" then .ok==true and .operation=="apply_batch" and .committed==true and .partial_commit==false and .failed_count==0
+                    else .ok==false and .code=="HUMAN_AUTHORING_BATCH_PARTIAL_FAILURE" and .failed_count>0 end)
+                ' "$part" >/dev/null || { echo "Invalid apply chunk at $offset; canonical replay required" >&2; return 1; }
+              fi
+              jq --argjson offset "$offset" '
+                .results |= map(if (.index|type)=="number" then .index += $offset else . end)
+                | if (.failures|type)=="array" then .failures |= map(if (.index|type)=="number" then .index += $offset else . end) else . end
+              ' "$part" > "$part.indexed" || return 1
+              parts+=("$part.indexed")
+            done
+            if [[ "$op" == "preflight_batch" ]]; then
+              jq -s '{
+                ok:true, auth_method:"github_oidc", marker:"ATLAS_HUMAN_AUTHORING_BATCH_V1",
+                schema:"atlas-human-authoring-batch/v1", operation:"preflight_batch", committed:false,
+                count:(map(.count)|add), ready_count:(map(.ready_count)|add),
+                already_present_count:(map(.already_present_count)|add), blocked_count:(map(.blocked_count)|add),
+                results:([.[].results[]])
+              }' "${parts[@]}" > "$response" || return 1
+              printf '200'
+            else
+              jq -s '([.[].results[]]) as $results | ([.[].failures[]]) as $failures |
+                {ok:($failures|length==0), auth_method:"github_oidc", marker:"ATLAS_HUMAN_AUTHORING_BATCH_V1",
+                 schema:"atlas-human-authoring-batch/v1", operation:"apply_batch", committed:($failures|length==0),
+                 partial_commit:(($results|length)>0 and ($failures|length)>0), count:(map(.count)|add),
+                 succeeded_count:($results|length), failed_count:($failures|length), results:$results, failures:$failures}
+                | if .failed_count>0 then .+{code:"HUMAN_AUTHORING_BATCH_PARTIAL_FAILURE"} else . end
+              ' "${parts[@]}" > "$response" || return 1
+              if jq -e '.failed_count==0' "$response" >/dev/null; then printf '200'; else printf '409'; fi
+            fi
           }
 
           mapfile -t manifests < /tmp/atlas-manifests.txt

@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-lapulapu-20261216:v1",
+  "person": {
+    "canonical_name_en": "Lapulapu",
+    "display_name_ko": "라푸라푸",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Lapulapu's Mactan chiefdom",
+    "display_name_ko": "라푸라푸의 막탄 수장국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Chief of a Mactan community",
+    "role_display_name_ko": "막탄 지역 공동체 수장",
+    "start_year": 1521,
+    "end_year": 1521,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Lapulapu (Çilapulapu in Pigafetta) was one of the chiefs on Mactan documented in 1521. The polity label is descriptive of the community he led, not a claimed historical formal state name or sole sovereignty over the entire island; Zula was another chief. The year marks his documented leadership, not the start/end of an otherwise unknown reign or an invented death date. His refusal to recognize Spanish sovereignty and resistance in 1521 are documented."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Historical Commission of the Philippines — Lapulapu historical marker (2021)",
+      "canonical_url": "https://philhistoricsites.nhcp.gov.ph/registry_database/lapulapu-2/",
+      "citation_text": "Documents the person and leadership in defense of Mactan in 1521."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Quincentennial Committee — Battle of Mactan Beyond Textbooks",
+      "canonical_url": "https://www.nqc.gov.ph/en/resources/battle-of-mactan-beyond-textbooks/",
+      "citation_text": "Identifies Çilapulapu as a chief of Mactan distinct from Zula and his refusal to recognize the Spanish king."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Quincentennial Committee — Lapulapu versus Lapu-Lapu",
+      "canonical_url": "https://www.nqc.gov.ph/en/resources/lapulapu-versus-lapu-lapu/",
+      "citation_text": "Documents the NHCP-approved spelling Lapulapu for the historical Mactan leader."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "라푸라푸",
+      "url": "https://namu.wiki/w/%EB%9D%BC%ED%91%B8%EB%9D%BC%ED%91%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "NHCP/NQC identify two distinct Mactan chiefs; the proposed local chiefdom is a historically attested political actor, not a newly invented territorial boundary. Searches for Mactan and 막탄 did not identify an existing polity, and Cebu is distinct. No spatial extent or coordinates asserted."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review; actual sovereign or local political authority requires distinct historically attested polity rather than false binding.",
+    "production_screen": "Live identity projection screened 2026-12-16, 2542 persons, English/Korean aliases including Ngô Quyền, Nezahualcoyotl, Çilapulapu; no matching identity. Exact polity searches recorded in spatial evidence.",
+    "domain_basis": "Political rule and leadership of a historical community: governance.",
+    "namuwiki_evidence_method": "Exact indexed independent person document found in mirror search; direct original not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%9D%BC%ED%91%B8%EB%9D%BC%ED%91%B8",
+    "polity_basis": "Existing Human Authoring declared-polity route with reviewed_hold for unverified spatial facts (precedent #2973); no P14 or geometry changes.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

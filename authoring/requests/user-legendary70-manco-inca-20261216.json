@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-manco-inca-20261216:v1",
+  "person": {
+    "canonical_name_en": "Manco Inca Yupanqui",
+    "display_name_ko": "망코 잉카 유판키",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "2d3fb0b3-508c-52d6-997b-8e9d18c02937",
+    "canonical_name_en": "Inca Empire",
+    "display_name_ko": "잉카 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Inca ruler appointed during the Spanish conquest",
+    "role_display_name_ko": "스페인 정복기 잉카 황제",
+    "start_year": 1533,
+    "end_year": 1533,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Manco Inca Yupanqui (also Manco Capac II) was designated Inca ruler after Atahualpa's death in 1533. This year-only record marks his accession under Spanish occupation, not the entire reign, nor a claim of independent imperial control. Formal royal inauguration occurred in March 1534; subsequent Vilcabamba state is distinct and not attached to this record. Distinct from legendary founding ruler Manco Capac."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sabine MacCormack, History, Historical Record, and Ceremonial Action: Incas and Spaniards in Cuzco",
+      "canonical_url": "https://www.cambridge.org/core/journals/comparative-studies-in-society-and-history/article/abs/history-historical-record-and-ceremonial-action-incas-and-spaniards-in-cuzco/3ACF7548ABA5F47BC42E15A566AF60B3",
+      "citation_text": "Distinguishes selection after Atahualpa's 1533 death and the 1534 inauguration."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopedia of Latin American History and Culture — Manco Inca (c. 1516–1545)",
+      "canonical_url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/manco-inca-c-1516-1545",
+      "citation_text": "Identifies early colonial Inca emperor, reign beginning 1533."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Conquest of the Americas (Fifteenth and Sixteenth Centuries)",
+      "canonical_url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/conquest-americas-fifteenth-and-sixteenth-centuries",
+      "citation_text": "Documents appointment as emperor in 1533 and later rebellion; death-year discrepancy not asserted."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "망코 잉카 유판키",
+      "url": "https://namu.wiki/w/%EB%A7%9D%EC%BD%94%20%EC%9E%89%EC%B9%B4%20%EC%9C%A0%ED%8C%90%ED%82%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via live polity catalog; no invented spatial facts."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2542-person live identity projection screened across English and Korean aliases; Sharif Hussein, Husein Gradascevic, Hussein bin Talal, Saddam Hussein and founder Manco Capac are distinct.",
+    "domain_basis": "Inca sovereign title and subsequent leadership; governance.",
+    "namuwiki_evidence_method": "Search returned indexed independent mirror page with exact title and matching historical identity. Direct original not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A7%9D%EC%BD%94%20%EC%9E%89%EC%B9%B4%20%EC%9C%A0%ED%8C%90%ED%82%A4",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

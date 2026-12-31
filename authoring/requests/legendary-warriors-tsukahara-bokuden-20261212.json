@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-tsukahara-bokuden-20261212:v1",
+  "person": {
+    "canonical_name_en": "Tsukahara Bokuden",
+    "display_name_ko": "쓰카하라 보쿠덴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Japan",
+    "display_name_ko": "일본",
+    "existing_id": "e029b047-544a-52c7-8897-4e494ac72af4",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Swordsman and martial arts teacher",
+    "role_display_name_ko": "검술가·무예 사범",
+    "start_year": 1504,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1557,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Kashima City records three training journeys in 1504, 1523 and 1557. The interval bounds those documented episodes rather than asserting continuous travel. Traditional duel statistics and stories are not stored as facts."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kashima City — 塚原卜伝 鹿島新当流",
+      "canonical_url": "https://www.city.kashima.ibaraki.jp/site/karuta/16036.html",
+      "citation_text": "Records life dates and three journeys."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ibaraki Prefecture Board of Education — 鹿島新當流",
+      "canonical_url": "https://kyoiku.pref.ibaraki.jp/bunkazai/ken-366/",
+      "citation_text": "Documents Bokuden and the Kashima school."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-12",
+      "document_title": "츠카하라 보쿠덴",
+      "url": "https://namu.wiki/w/%EC%B8%A0%EC%B9%B4%ED%95%98%EB%9D%BC%20%EB%B3%B4%EC%BF%A0%EB%8D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical-person document.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%B8%A0%EC%B9%B4%ED%95%98%EB%9D%BC%20%EB%B3%B4%EC%BF%A0%EB%8D%B4",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

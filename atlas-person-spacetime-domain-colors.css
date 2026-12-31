@@ -61,7 +61,7 @@
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-track-label[data-representative-domain]:not(.is-selected):not(.is-meanwhile-active):not(:hover) {
   border-color: transparent;
   border-left-color: var(--spacetime-person-domain-edge);
-  background: linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(18,21,24,.84) 36%, rgba(18,21,24,.54) 78%, rgba(18,21,24,0));
+  background: linear-gradient(90deg, var(--spacetime-person-domain-tint), rgba(20,35,44,.84) 36%, rgba(20,35,44,.54) 78%, rgba(20,35,44,0));
   box-shadow: none;
 }
 

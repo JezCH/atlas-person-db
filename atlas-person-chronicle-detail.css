@@ -40,7 +40,7 @@
 }
 #personMainDetail[data-representative-domain="military"] {
   --person-detail-domain-wash: rgba(184,58,58,.045);
-  --person-detail-domain-accent: var(--atlas-person-domain-military-on-dark, #e06a6a);
+  --person-detail-domain-accent: var(--atlas-person-domain-military-on-dark, #ed8585);
 }
 #personMainDetail[data-representative-domain="science"] {
   --person-detail-domain-wash: rgba(63,120,197,.045);
@@ -56,7 +56,7 @@
 }
 #personMainDetail[data-representative-domain="culture"] {
   --person-detail-domain-wash: rgba(154,91,165,.045);
-  --person-detail-domain-accent: var(--atlas-person-domain-culture-on-dark, #c07ac7);
+  --person-detail-domain-accent: var(--atlas-person-domain-culture-on-dark, #d08bd8);
 }
 #personMainDetail[data-representative-domain="religion"] {
   --person-detail-domain-wash: rgba(226,215,185,.035);
@@ -117,7 +117,7 @@
   margin: 0;
   border: 0;
   border-radius: 2px;
-  background: #111417;
+  background: #0b1922;
   box-shadow:
     0 0 0 1px var(--atlas-material-hairline-soft),
     0 18px 36px rgba(0,0,0,.24);
@@ -126,7 +126,7 @@
 .person-chronicle-hero .person-detail-portrait-neutral {
   background:
     radial-gradient(circle at 50% 24%, var(--atlas-material-wash-selected), transparent 48%),
-    linear-gradient(145deg, #1c2024, #111417);
+    linear-gradient(145deg, #1a2d38, #0b1922);
 }
 
 .person-chronicle-hero .person-detail-portrait::before {
@@ -160,7 +160,7 @@
 
 .person-detail-canonical {
   margin: 8px 0 0;
-  color: #8f969a;
+  color: var(--atlas-text-secondary);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
@@ -920,7 +920,7 @@
 .person-detail-authoring .person-portrait-upload-preview {
   border-color: #343b40;
   border-radius: 3px;
-  background: #15191c;
+  background: #172a35;
 }
 
 .person-detail-authoring .person-profile-form label > span,
@@ -935,7 +935,7 @@
 .person-detail-authoring .person-portrait-metadata-form select {
   border-color: #3a4147;
   border-radius: 3px;
-  background: #111518;
+  background: #10212b;
   color: #c9c7c1;
 }
 
@@ -1155,4 +1155,164 @@
 #personMainDetail .person-chronicle-activity .person-activity-world-link:focus-visible {
   outline: 2px solid #e8cf98;
   outline-offset: 3px;
+}
+
+/* EDITORIAL-CHRONICLE — reading hierarchy and exploration affordance.
+ * Existing portrait frame, activity order, evidence and authoring are untouched.
+ * Scope to the selected Person surface, not the compact register or comparison. */
+#personMainDetail.person-main-detail {
+  scrollbar-color: #71858b var(--atlas-canvas-deep);
+}
+#personMainDetail .person-chronicle-section > h3,
+#personMainDetail .person-chronicle-section .person-detail-section-head > h3 {
+  flex-wrap: wrap;
+  column-gap: 9px;
+  row-gap: 3px;
+  color: var(--atlas-text-strong);
+  font-family: var(--atlas-font-inscription);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+}
+#personMainDetail .person-detail-section-index {
+  color: var(--atlas-honor-metal-strong);
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 650;
+}
+#personMainDetail .person-chronicle-section h3 small {
+  color: var(--atlas-text-muted);
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+#personMainDetail .person-chronicle-section .person-description p {
+  color: var(--atlas-text);
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#personMainDetail .person-chronicle-body .person-empty-inline {
+  color: var(--atlas-text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+#personMainDetail .person-chronicle-activity .person-activity-period-display {
+  color: var(--atlas-honor-metal-strong) !important;
+  font-size: 14px !important;
+  letter-spacing: 0;
+}
+#personMainDetail .person-chronicle-activity header h4 {
+  color: var(--atlas-text-strong);
+  overflow-wrap: anywhere;
+}
+#personMainDetail .person-chronicle-activity .person-activity-role-line {
+  color: var(--atlas-text-secondary) !important;
+  font-size: 12px !important;
+  line-height: 1.55;
+}
+#personMainDetail .person-chronicle-activity .person-activity-meta,
+#personMainDetail .person-chronicle-activity .person-activity-dates small {
+  color: var(--atlas-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+/* The whole actions group used to fade to .42, including the primary
+ * history exploration action. Keep both actions readable, distinguish intent. */
+#personMainDetail .person-chronicle-activity .person-activity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  opacity: 1;
+  transition: none;
+}
+#personMainDetail .person-chronicle-activity .person-activity-world-link {
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 12px;
+  color: var(--atlas-text-strong);
+  background: var(--atlas-material-m2);
+}
+#personMainDetail .person-chronicle-activity .person-activity-actions .mini-btn.delete {
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 6px;
+  color: var(--atlas-danger);
+  font-size: 11px;
+}
+#personMainDetail .person-chronicle-activity .person-activity-actions .mini-btn.delete:focus-visible {
+  outline: 2px solid var(--atlas-focus-ring);
+  outline-offset: 2px;
+}
+#personMainDetail .person-chronicle-activity .person-evidence-inspector > summary {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding-block: 10px;
+}
+#personMainDetail .person-chronicle-identity .person-chronicle-spacetime-link,
+#personMainView #personMainDetail .person-compare-add {
+  min-height: 44px;
+}
+#personMainView #personMainDetail .person-compare-add {
+  background: transparent;
+  border-color: var(--atlas-divider);
+  color: var(--atlas-text);
+}
+#personMainView #personMainDetail .person-compare-add[aria-pressed="true"] {
+  border-color: var(--atlas-honor-metal);
+  background: var(--atlas-material-wash-selected);
+}
+#personMainView #personMainDetail .person-compare-add:hover:not(:disabled) {
+  background: var(--atlas-material-m2);
+}
+#personMainDetail > .person-detail-overlay-close {
+  width: 44px;
+  height: 44px;
+  color: var(--atlas-text-secondary);
+}
+@media (max-width: 760px) {
+  #personMainDetail .person-chronicle-activity > header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  #personMainDetail .person-chronicle-activity .person-activity-actions {
+    justify-content: flex-start;
+  }
+  #personMainDetail .person-chronicle-section > h3,
+  #personMainDetail .person-chronicle-section .person-detail-section-head > h3 {
+    font-size: 16px;
+  }
+}
+
+/* EDITORIAL-TYPE-II — the chronicle title and chapter headings are
+ * inscriptions; factual dates and readable prose retain separate roles. */
+#personMainDetail .person-chronicle-identity h2 {
+  font-kerning: normal;
+  letter-spacing: -.018em;
+}
+#personMainDetail .person-chronicle-section h3 small {
+  color: var(--atlas-text-secondary);
+}
+#personMainDetail .person-chronicle-activity .person-activity-period-display {
+  font-family: var(--atlas-font-sans, sans-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* EDITORIAL-ENGRAVING-II — catalogue folio mark beneath the existing
+ * chapter numeral, not a box, duplicated label or ornament over the title. */
+@media (forced-colors:none) {
+  #personMainDetail .person-detail-section-index {
+    background-image: linear-gradient(90deg, var(--atlas-material-rail-soft), transparent);
+    background-size: 16px 1px;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+  }
+}
+.workspace-shell[data-atlas-ornament="off"] #personMainDetail .person-detail-section-index {
+  background-image: none;
 }

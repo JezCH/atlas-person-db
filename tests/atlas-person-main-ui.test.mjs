@@ -74,10 +74,10 @@ test('Person Main owns visible Polity, Relation, and domain filter state and del
   assert.doesNotMatch(renderGroupsBody, /readPerson\(/);
 });
 
-test('Person search is rendered with visible Polity and Relation controls while status sits beside era status', () => {
+test('Person search and responsive Polity and Relation disclosure share the era navigation status', () => {
   assert.match(nav, /search\.id = "personMainSearch"/);
   assert.match(nav, /intro\.append\(title, status, summary\)/);
-  assert.match(nav, /controls\.append\(search, select, relation\)/);
+  assert.match(nav, /controls\.append\(search, filterToggle, select, relation\)/);
   assert.match(nav, /atlas-person-search-change/);
   assert.match(main, /function setSearchQuery/);
   assert.match(main, /window\.addEventListener\("atlas-person-search-change"/);

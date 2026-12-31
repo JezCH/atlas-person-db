@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:nazim-hikmet:representative:v1",
+  "person": {
+    "canonical_name_en": "Nâzım Hikmet",
+    "display_name_ko": "나짐 히크메트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "28448862-277d-4738-9fb4-7f51a9e4c03a",
+    "canonical_name_en": "Turkey",
+    "display_name_ko": "튀르키예",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet publishing 835 Lines",
+    "role_display_name_ko": "시인·835행 출간",
+    "start_year": 1929,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1929,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1902–1963. Literary foundation documents 835 Satır in 1929 following return to Turkey. Representative publication activity in Republic of Turkey; does not assign later Soviet exile or Ottoman birthplace to this phase."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Republic of Türkiye Ministry of Culture and Tourism — Nâzım Hikmet",
+      "canonical_url": "https://www.ktb.gov.tr/EN-119439/nazim-hikmet.html",
+      "citation_text": "Lists 835 Satır (835 Verses) in 1929."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nâzım Hikmet Culture and Art Foundation — On His Poetry",
+      "canonical_url": "https://www.nazimhikmet.org.tr/en/nazim-hikmet/personal/on-his-poetry/",
+      "citation_text": "Connects return to Turkey and 1929 publication to a new period in Turkish poetry."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nâzım Hikmet Culture and Art Foundation — Works",
+      "canonical_url": "https://www.nazimhikmet.org.tr/en/nazim-hikmet/works/",
+      "citation_text": "Lists the collection and publication year."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "나짐 히크메트",
+      "url": "https://namu.wiki/w/%EB%82%98%EC%A7%90%20%ED%9E%88%ED%81%AC%EB%A9%94%ED%8A%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID 28448862-277d-4738-9fb4-7f51a9e4c03a extracted directly from current response; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicit registration approval, not A waitlist",
+    "production_screen": "Current 2616 canonical identities searched using English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%82%98%EC%A7%90%20%ED%9E%88%ED%81%AC%EB%A9%94%ED%8A%B8",
+    "source_review": "2026-12-25 institutional and academic pages plus exact-title indexed NamuWiki mirrors reviewed. No PHFC or visual acceptance claim."
+  }
+}

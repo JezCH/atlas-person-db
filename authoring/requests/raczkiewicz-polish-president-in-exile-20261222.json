@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:raczkiewicz-polish-president-in-exile-20261222:v1",
+  "person": {
+    "canonical_name_en": "Władysław Raczkiewicz",
+    "display_name_ko": "브와디스와프 라치키에비치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-22",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Second Polish Republic",
+    "display_name_ko": "폴란드 제2공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "d196f9f5-059c-411c-af45-af44a53838ff"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President in Exile",
+    "role_display_name_ko": "망명 대통령",
+    "start_year": 1939,
+    "start_month": 9,
+    "start_day": 30,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1947,
+    "end_month": 6,
+    "end_day": 6,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Raczkiewicz (1885–1947) assumed the presidency of the Republic of Poland in Paris on 30 September 1939 and served in exile until his death in Ruthin, Wales, on 6 June 1947. This is the constitutional continuation of the Second Polish Republic in exile, consistent with the existing Sikorski activity under the same polity; it does not assert territorial control over occupied Poland or postwar Poland. He previously served as Senate Marshal (1930–1935)."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Portal Edukacyjny Senatu RP — Władysław Raczkiewicz",
+      "canonical_url": "https://senat.edu.pl/senatorowie/wladyslaw-raczkiewicz/",
+      "citation_text": "Official Senate biography records the 30 September 1939 assumption of office and death on 6 June 1947, and Senate marshal service in 1930–1935."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Józef Piłsudski Institute of America — Archival Fonds No. 087",
+      "canonical_url": "https://www.pilsudski.org/en/collections/archives-catalog/718-fonds-087",
+      "citation_text": "Archival biography confirms nomination as successor in 1939 and holding the presidential position until death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Senat Rzeczypospolitej Polskiej — Prace / Posiedzenia",
+      "canonical_url": "https://www.senat.gov.pl/prace/posiedzenia/przebieg%2C473%2C2.html",
+      "citation_text": "Official Senate record states presidency in exile 1939–1947 and death on 6 June 1947."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-22",
+      "review_reason": "related_or_derivative_only"
+    }
+  }
+}

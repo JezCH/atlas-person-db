@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-alexander-suvorov-20261214:v1",
+  "person": {
+    "canonical_name_en": "Alexander Suvorov",
+    "display_name_ko": "알렉산드르 수보로프",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Field marshal and coalition army commander",
+    "role_display_name_ko": "육군 원수·연합군 지휘관",
+    "start_year": 1799,
+    "end_year": 1799,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Alexander Vasilyevich Suvorov (1730–1800) commanded coalition troops in the 1799 Italian and Swiss campaigns. The Russian polity identifies the state whose armed forces he served, not a claim that the campaigns occurred inside Russia. Year granularity avoids calendar-conversion ambiguity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "State Memorial Museum of Alexander Suvorov — Biography of the Commander",
+      "canonical_url": "https://suvorovmuseum.ru/en/%D0%BE-%D1%81%D1%83%D0%B2%D0%BE%D1%80%D0%BE%D0%B2%D0%B5",
+      "citation_text": "Life chronology, appointment and 1799 campaign."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge University Press — Russia’s Historical Experience in Mountain Warfare",
+      "canonical_url": "https://www.cambridge.org/core/books/at-wars-summit/russias-historical-experience-in-mountain-warfare/DDFF5F586D273F8165ED1DED9431C8D1",
+      "citation_text": "Russian service and 1799 Swiss campaign in the Second Coalition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "알렉산드르 수보로프",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%88%98%EB%B3%B4%EB%A1%9C%ED%94%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity UUID verified via live polity catalog; no new polity created."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 08. Individual historical identity and representative activity reviewed.",
+    "production_screen": "2026-12-14 canonical live identity projection 2522 persons: English names screened; no matching Nyerere or Suvorov.",
+    "domain_basis": "Military commander, not a sovereign or head of state.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%A0%89%EC%82%B0%EB%93%9C%EB%A5%B4%20%EC%88%98%EB%B3%B4%EB%A1%9C%ED%94%84?from=%EC%88%98%EB%B3%B4%EB%A1%9C%ED%94%84",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

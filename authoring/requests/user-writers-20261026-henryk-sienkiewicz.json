@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:henryk-sienkiewicz:representative:v1",
+  "person": {
+    "canonical_name_en": "Henryk Sienkiewicz",
+    "display_name_ko": "헨리크 시엔키에비치",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist serializing Quo Vadis in Warsaw",
+    "role_display_name_ko": "소설가·쿠오 바디스 바르샤바 연재",
+    "start_year": 1895,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1896,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1846–1916. Warsaw Gazeta Polska serialization from 26 March 1895 to 29 February 1896. Warsaw then in the Russian Empire; publication activity anchor, not a claim to Russian nationality or continuous physical residence during the serial. Avoid fictional Roman chronology and Nobel award venue."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Library of Poland — Quo vadis Henryka Sienkiewicza manuscript exhibition",
+      "canonical_url": "https://www.bn.org.pl/aktualnosci/323-quo-vadis-henryka-sienkiewicza---pokaz-rekopisu.html",
+      "citation_text": "Manuscript documentation states the serial publication interval in Gazeta Polska."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Culture.pl — Quo Vadis, Henryk Sienkiewicz",
+      "canonical_url": "https://culture.pl/en/work/quo-vadis-henryk-sienkiewicz",
+      "citation_text": "Literary account confirms serialization between March 1895 and February 1896."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kazimierz Wielki University Museum — Boston edition of Quo vadis",
+      "canonical_url": "https://muzeum.ukw.edu.pl/jednostka/muzeum_dyplomacji/czasowe_wystawy/80881/monolog-rzeczy---bostonskie-wydanie-quo-vadis",
+      "citation_text": "Identifies Warsaw newspaper and other venues under partitioned Poland; serialization ended February 1896."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "헨리크 시엔키에비치",
+      "url": "https://namu.wiki/w/%ED%97%A8%EB%A6%AC%ED%81%AC%20%EC%8B%9C%EC%97%94%ED%82%A4%EC%97%90%EB%B9%84%EC%B9%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Programmatically extracted existing polity UUID dd07fc4c-b3ac-59ac-bdf2-9cc190893327; no new geometry. Historical activity association, not personal location throughout period."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly approved registration; no A waitlist",
+    "production_screen": "Current 2616 canonical identities, EN/KO/common alias no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%97%A8%EB%A6%AC%ED%81%AC%20%EC%8B%9C%EC%97%94%ED%82%A4%EC%97%90%EB%B9%84%EC%B9%98",
+    "source_review": "2026-12-25 indexed institutional/academic pages and exact-title indexed NamuWiki mirrors reviewed; no PHFC or UI acceptance claim."
+  }
+}

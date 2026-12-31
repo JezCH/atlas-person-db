@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:apollodorus:20261230:v1",
+  "person": {
+    "canonical_name_en": "Apollodorus of Damascus",
+    "display_name_ko": "다마스쿠스의 아폴로도로스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "5d9a6186-bbe6-5d1a-ba93-02190ae4c417",
+    "canonical_name_en": "Rome",
+    "display_name_ko": "로마",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Architect",
+    "role_display_name_ko": "건축가",
+    "start_year": 104,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 105,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative construction interval for Trajan's Bridge over the Danube, c.104–105 CE; earlier start dates also occur in scholarship. Completion in 105 is supported by archaeological scholarship. Roman imperial commission, not Dacian state service. Do not assert disputed attribution of Trajan's Column or exact death circumstances."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Institution of Civil Engineers — Apollodorus of Damascus",
+      "canonical_url": "https://www.ice.org.uk/what-is-civil-engineering/meet-the-engineers/apollodorus-of-damascus",
+      "citation_text": "Identifies Apollodorus as Trajan's engineer and architect associated with the bridge across the Danube."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smarthistory — The Forum of Trajan",
+      "canonical_url": "https://smarthistory.org/forum-and-markets-of-trajan/",
+      "citation_text": "Art-historical account credits him with the bridge built around 105 CE, citing Procopius, and distinguishes uncertain attribution of the Forum and Column."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "1911 Encyclopaedia Britannica — Apollodorus of Damascus",
+      "canonical_url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Apollodorus_%28of_Damascus%29",
+      "citation_text": "Historical reference places bridge construction in 104–105 CE; the beginning is treated as approximate."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-30",
+      "document_title": "다마스쿠스의 아폴로도로스",
+      "url": "https://namu.wiki/w/%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4%EC%9D%98%20%EC%95%84%ED%8F%B4%EB%A1%9C%EB%8F%84%EB%A1%9C%EC%8A%A4"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit user-selected 98 roster (2026-10-14), current 2026-12-30 completion instruction; prior #2549 review hold is evidence-related, not user STOP.",
+    "historical_review": "Prior research/person-registration/preproduction-remaining31-review-20261019.json archived at 3f61300eba0d64ca0006296a05c0b1ae9139fc38; current independent institutional sources and exact current polity bindings.",
+    "namuwiki_review": "Exact independently indexed Person title (d.namu.moe), same ancient Roman architect, not mythographer. Prior source/identity HOLD released with stronger bridge-specific evidence.",
+    "production_screen": "2026-12-30 full identity projection checked against roster English/Korean and variants; no matching Person. Canonical writer preflight required."
+  }
+}

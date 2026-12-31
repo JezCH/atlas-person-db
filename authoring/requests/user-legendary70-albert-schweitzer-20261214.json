@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-albert-schweitzer-20261214:v1",
+  "person": {
+    "canonical_name_en": "Albert Schweitzer",
+    "display_name_ko": "알베르트 슈바이처",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "683037ec-b5e1-4373-986e-c63df8ea75c2",
+    "canonical_name_en": "Norway",
+    "display_name_ko": "노르웨이",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Physician and humanitarian delivering Nobel Peace Prize lecture",
+    "role_display_name_ko": "의사·인도주의자·노벨 평화상 강연",
+    "start_year": 1954,
+    "end_year": 1954,
+    "start_month": 11,
+    "end_month": 11,
+    "start_day": 4,
+    "end_day": 4,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Albert Schweitzer (1875–1965), physician and humanitarian, delivered his Nobel Peace Prize lecture in Oslo on 4 November 1954. The award is for 1952, distinct from the 1954 lecture. The Norwegian activity is documented and not a claim that his hospital was in Norway. The 1913 Lambaréné hospital is separate and its contemporary locality requires an appropriate polity record."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Schweitzer, Albert",
+      "canonical_url": "https://www.deutsche-biographie.de/gnd11861214X.html?language=en",
+      "citation_text": "1952 award presented in Oslo on 4 November 1954 and hospital work."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Lindau Nobel Laureate Meetings — Albert Schweitzer in Lindau",
+      "canonical_url": "https://mediatheque.lindau-nobel.org/recordings/42296/albert-schweitzer-in-lindau",
+      "citation_text": "Corroborates 1954 Oslo journey and peace lecture."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Centre Schweitzer — Biographie",
+      "canonical_url": "https://centreschweitzer.org/qui-sommes-nous/albert-schweitzer/biographie/",
+      "citation_text": "Life, hospital and Nobel Prize context."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "알베르트 슈바이처",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%8A%88%EB%B0%94%EC%9D%B4%EC%B2%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%8A%88%EB%B0%94%EC%9D%B4%EC%B2%98",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

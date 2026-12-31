@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:pope-john-xxiii-20261216:v1",
+  "person": {
+    "canonical_name_en": "Pope John XXIII",
+    "display_name_ko": "요한 23세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "c45984c8-0ced-4e3f-bbf5-2376fa1c6250",
+    "canonical_name_en": "Vatican City",
+    "display_name_ko": "바티칸 시국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Pope and Sovereign",
+    "role_display_name_ko": "교황·세속 군주",
+    "start_year": 1958,
+    "start_month": 10,
+    "start_day": 28,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1963,
+    "end_month": 6,
+    "end_day": 3,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Angelo Giuseppe Roncalli (1881–1963), 261st pope, elected 28 October 1958 and died 3 June 1963. Convened the Second Vatican Council and initiated revision of canon law. His sovereignty over Vatican City is recorded as the Activity; his representative Person domain is religion, not governance. Distinct from Baldassare Cossa, the fifteenth-century antipope John XXIII."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Holy See — Biographical Profile of His Holiness Pope John XXIII",
+      "canonical_url": "https://www.vatican.va/content/john-xxiii/en/biography/documents/hf_j-xxiii_bio_20190722_biografia.html",
+      "citation_text": "Election on 28 October 1958, religious reforms, and death on 3 June 1963."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Vatican City State — 11 October: Saint John XXIII",
+      "canonical_url": "https://www.vaticanstate.va/en/component/content/article/11-october-saint-john-xxiii.html?Itemid=216&catid=51",
+      "citation_text": "Official Vatican City biographical chronology corroborates election and death."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "요한 23세",
+      "url": "https://namu.wiki/w/%EC%9A%94%ED%95%9C%2023%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Exact existing Vatican City polity reused; no new boundaries or spatial mutations asserted."
+  },
+  "review_context": {
+    "task": "User-authorized Pope John XXIII registration; religion primary domain",
+    "production_screen": "Bounded Production Person searches John XXIII and Roncalli returned zero; exact existing Vatican City and Pope and Sovereign identity observed in Person read. Protected authoritative preflight not yet performed.",
+    "namuwiki_evidence_method": "Exact indexed mirror document confirms personal name and pontificate dates.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EC%9A%94%ED%95%9C%2023%EC%84%B8",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-16"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-chen-guangdong-20261220:v1",
+  "person": {
+    "canonical_name_en": "Chen Jitang",
+    "display_name_ko": "천지탕",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Guangdong military regime",
+    "display_name_ko": "광둥 군벌 정권",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "5c5a7373-84db-4a45-b08f-e3f86b4aa727"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Guangdong military ruler",
+    "role_display_name_ko": "광둥 군벌 통치자",
+    "start_year": 1929,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1936,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Regional military-political regime documented by Boorman and Modern China study, not a claim of uninterrupted formal governorship. Identity variants: 陳濟棠; 陈济棠; 진제당; Ch'en Chi-t'ang."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biographical Dictionary of Republican China — Chen Jitang (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/chen-jitang/",
+      "citation_text": "Biographical account of Chen Jitang's Guangdong military-political regime and downfall."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Building and Funding a Warlord Regime: The Experience of Chen Jitang in Guangdong, 1929–1936",
+      "citation_text": "Modern China 28(2), 2002, study of Chen Jitang's regime between 1929 and 1936."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "천지탕",
+      "url": "https://namu.wiki/w/%EC%B2%9C%EC%A7%80%ED%83%95"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%B2%9C%EC%A7%80%ED%83%95",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

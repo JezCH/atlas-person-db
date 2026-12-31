@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-babe-ruth-2026-12-14:v1",
+  "person": {
+    "canonical_name_en": "Babe Ruth",
+    "display_name_ko": "베이브 루스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Baseball player and single-season home run record setter",
+    "role_display_name_ko": "야구 선수·시즌 60홈런 기록",
+    "start_year": 1927,
+    "end_year": 1927,
+    "start_month": 9,
+    "end_month": 9,
+    "start_day": 30,
+    "end_day": 30,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "George Herman Ruth (1895–1948) hit his 60th home run of the 1927 season on 30 September at Yankee Stadium, setting the then single-season major league record. This event is not a claim that the record still stands."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Baseball Hall of Fame — Ruth, Babe",
+      "canonical_url": "https://baseballhall.org/hall-of-famers/ruth-babe",
+      "citation_text": "Identity, life dates and 60 home runs in 1927."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Society for American Baseball Research — September 30, 1927: Babe Ruth hits record 60th home run",
+      "canonical_url": "https://sabr.org/gamesproj/game/september-30-1927-babe-ruth-hits-record-60th-home-run/",
+      "citation_text": "Exact date and game location."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "베이브 루스",
+      "url": "https://namu.wiki/w/%EB%B2%A0%EC%9D%B4%EB%B8%8C%20%EB%A3%A8%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity verified via live catalog; event venue, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 06. Individual historical identity and representative achievement reviewed.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons: English/Korean variants and birth names screened; no matching identities.",
+    "domain_basis": "Existing canonical culture classification for sports (Muhammad Ali boxer and Jigoro Kano); no new taxonomy.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B2%A0%EC%9D%B4%EB%B8%8C%20%EB%A3%A8%EC%8A%A4",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

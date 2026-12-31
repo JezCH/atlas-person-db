@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-approved-core35-charles-augustin-de-coulomb-20261211:v1",
+  "person": {
+    "canonical_name_en": "Charles-Augustin de Coulomb",
+    "display_name_ko": "샤를 오귀스탱 드 쿨롱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-11",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Physicist",
+    "role_display_name_ko": "물리학자",
+    "start_year": 1785,
+    "end_year": 1785,
+    "notes": "Torsion-balance investigations of electrical force in 1785.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Charles-Augustin de Coulomb — www.aps.org",
+      "canonical_url": "https://www.aps.org/apsnews/2016/06/coulomb-measures-electric-force",
+      "citation_text": "Torsion-balance investigations of electrical force in 1785."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Charles-Augustin de Coulomb — mathshistory.st-andrews.ac.uk",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Coulomb/",
+      "citation_text": "Torsion-balance investigations of electrical force in 1785."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-11",
+      "document_title": "샤를 드 쿨롱",
+      "url": "https://namu.wiki/w/%EC%83%A4%EB%A5%BC%20%EB%93%9C%20%EC%BF%A8%EB%A1%B1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse reviewed live canonical polity France; no new geometry or person-place assertion."
+  },
+  "review_context": {
+    "task": "User explicitly approved registration of the 35 persons on 2026-12-11; no other persons authorized.",
+    "production_screen": "Production Person and alias screening found no matching identity; exact existing polity UUIDs reused where available.",
+    "namuwiki_evidence_method": "Exact indexed mirror document title and identity reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%83%A4%EB%A5%BC%20%EB%93%9C%20%EC%BF%A8%EB%A1%B1",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "phfc_status": "Not a completed PHFC-4.3 count; no inferred numeric value asserted."
+  }
+}

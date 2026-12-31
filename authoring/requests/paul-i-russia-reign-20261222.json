@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:paul-i-russia-reign-20261222:v1",
+  "person": {
+    "canonical_name_en": "Paul I of Russia",
+    "display_name_ko": "파벨 1세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-22",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Russia (1547–1917)",
+    "display_name_ko": "러시아(1547~1917년)",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Emperor",
+    "role_display_name_ko": "황제",
+    "start_year": 1796,
+    "start_month": 11,
+    "start_day": 17,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1801,
+    "end_month": 3,
+    "end_day": 23,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Paul I (Pavel Petrovich, 1754–1801) succeeded Catherine II as Emperor of Russia on 6 November 1796 Old Style (17 November New Style); reign ended on the conventional date of his assassination, 11 March 1801 Old Style (23 March New Style), as recorded by the Presidential Library. The assassination took place during the night spanning the date boundary; the conventional reign endpoint is used. The 1797 succession act established a new hereditary order. Reuse the existing Russian historical polity, not a new Russian Empire identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Library — Dynasty of the Romanovs: Paul I",
+      "canonical_url": "https://static.prlib.ru/site_zemskiy_sobor/PavelI.html",
+      "citation_text": "Explicitly dates accession to 6 (17) November 1796; documents the 1797 succession act."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Presidential Library — Birth of Paul I",
+      "canonical_url": "https://www.prlib.ru/news/1303949",
+      "citation_text": "Dates accession to 6 November 1796 Old Style and the assassination to the night of 23 (11) March 1801."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Полное собрание постановлений и распоряжений. 6 ноября 1796 г.-11 марта 1801 г.",
+      "canonical_url": "https://www.prlib.ru/item/677702",
+      "citation_text": "Digitized bibliographic record of the 1915 collected decrees and regulations, explicitly bounded by the conventional Old Style reign dates."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-22",
+      "document_title": "파벨 1세",
+      "url": "https://namu.wiki/w/%ED%8C%8C%EB%B2%A8%201%EC%84%B8"
+    }
+  }
+}

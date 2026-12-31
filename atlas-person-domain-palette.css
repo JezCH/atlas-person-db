@@ -54,11 +54,11 @@
    * Canonical semantic colors above remain unchanged; these tokens exist only
    * to preserve readable Person-name foregrounds on the Graphite canvas. */
   --atlas-person-domain-governance-on-dark: #e6c65a;
-  --atlas-person-domain-military-on-dark: #e06a6a;
+  --atlas-person-domain-military-on-dark: #ed8585;
   --atlas-person-domain-science-on-dark: #78a9e8;
   --atlas-person-domain-technology-on-dark: #a2adb8;
   --atlas-person-domain-commerce-on-dark: #5bc68a;
-  --atlas-person-domain-culture-on-dark: #c07ac7;
+  --atlas-person-domain-culture-on-dark: #d08bd8;
   --atlas-person-domain-religion-on-dark: #f0e7d0;
   --atlas-person-domain-exploration-on-dark: #f29a55;
 }

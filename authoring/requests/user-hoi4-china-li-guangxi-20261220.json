@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-li-guangxi-20261220:v1",
+  "person": {
+    "canonical_name_en": "Li Zongren",
+    "display_name_ko": "리쭝런",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "New Guangxi Clique",
+    "display_name_ko": "신광서군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "New Guangxi Clique political and military leader",
+    "role_display_name_ko": "신광서군벌 정치·군사 지도자",
+    "start_year": 1924,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1949,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Led formation and consolidation of New Guangxi Clique from 1924–25; enduring regional influence through 1949, not uninterrupted governorship or exclusive territorial rule. Identity variants: 李宗仁; 이종인; Li Tsung-jen."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "China Culture — Li Zongren",
+      "canonical_url": "https://en.chinaculture.org/focus/focus/cities/2010-06/03/content_381394.htm",
+      "citation_text": "Li was military governor of Guangxi in 1924–1925; Guangxi remained under his influence from 1925 to 1949."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Li Zongren",
+      "canonical_url": "https://www.cmcarchive.org/figures/li-zongren",
+      "citation_text": "Documents the New Guangxi Clique's 1924–1925 consolidation, Li's military leadership, vice presidency and assumption of acting presidential powers in January 1949."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "리쭝런",
+      "url": "https://namu.wiki/w/%EB%A6%AC%EC%AD%9D%EB%9F%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A6%AC%EC%AD%9D%EB%9F%B0",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

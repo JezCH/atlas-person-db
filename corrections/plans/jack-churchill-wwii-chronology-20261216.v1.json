@@ -1,0 +1,102 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "jack_churchill_wwii_chronology_20261216_v1",
+  "as_of": "2026-12-16",
+  "status": "REVIEWED_EXACT_ACTIVITY_CHRONOLOGY_CORRECTION",
+  "release_order": 3132,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly authorized correction of Jack Churchill's existing single-day wartime Activity. Fresh bounded Production Person read identifies the unique Activity and all existing bindings. The Commando Veterans Archive and Historic UK corroborate recall at war outbreak in 1939, commando service after Dunkirk, capture in 1944 and continued military service in 1945. Scope is representative WWII service, not full career. Existing generic Army Officer Role is verified in live Joseph Stilwell Person read. No new Person, Polity or Role.",
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "jack-churchill-wartime-service-range",
+      "type": "rewrite_activity",
+      "activity_id": "cb56685f-c7b0-4fd0-bc45-bf0d0f8524cb",
+      "baseline_before": {
+        "person_id": "c2d9696d-99e2-4edd-a42e-2ce21d0ff696",
+        "polity_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+        "role_id": "71adebf7-7ec1-4412-ac9d-db023150c926",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1941,
+        "activity_end": 1941,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2
+      },
+      "live_before": "SYNTHESIZE_FROM_EXACT_SAME_SHA_SNAPSHOT_BEFORE_DRY_RUN",
+      "after": {
+        "activity_id": "cb56685f-c7b0-4fd0-bc45-bf0d0f8524cb",
+        "person_id": "c2d9696d-99e2-4edd-a42e-2ce21d0ff696",
+        "polity_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "role_id": "ce99c198-c43c-491a-9d76-af3b1c219efe",
+        "period_basis_id": "3194b4d0-0d2f-57ed-a5fb-d7f008015fa2",
+        "activity_start": 1939,
+        "activity_end": 1945,
+        "activity_start_detail": {
+          "year": 1939,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1945,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "John Malcolm Thorpe Fleming (Jack) Churchill was recalled to the British Army at the outbreak of the Second World War in 1939, served in France and volunteered for the Commandos after Dunkirk in 1940. The Commando Veterans Archive records service with Nos. 2, 3 and 5 Commandos, wounding on 27 December 1941 at Vaagso, appointment to command No. 2 Commando on 1 July 1942, and capture in 1944. He remained a British Army officer while imprisoned and returned to service after escaping in 1945. The 1939–1945 interval represents his WWII military service, including captivity, not uninterrupted field command or the whole military career. He had earlier and later army service outside the chosen interval. Generic Army Officer role covers both infantry and commando phases; UK remains the served polity. Original exact combat date is retained here and both existing sources preserved.",
+        "add_source_links": [
+          {
+            "source_id": "65b7ec2d-5646-4e55-a0c7-3781cbd051f2",
+            "source_locator_key": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Fighting-Jack_Churchill/"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "jack-churchill-wwii-service-chronology-historic-uk",
+      "exact_before": {
+        "source_absent_id": "65b7ec2d-5646-4e55-a0c7-3781cbd051f2"
+      },
+      "exact_after": {
+        "source": {
+          "id": "65b7ec2d-5646-4e55-a0c7-3781cbd051f2",
+          "source_key": "source-claim:jack-churchill:wwii-service-1939-1945:20261216",
+          "source_type": "web_bibliographic_reference",
+          "title": "Historic UK — Fighting Jack Churchill (Miriam Bibby)",
+          "canonical_url": "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Fighting-Jack_Churchill/",
+          "citation_text": "Recall when war broke out; British Expeditionary Force in France, Commando service, capture in Yugoslavia, escape, dispatch to Burma around war's end, and postwar army service.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 1,
+    "asserted_source_count": 1,
+    "production_mutation_authorized": false
+  }
+}

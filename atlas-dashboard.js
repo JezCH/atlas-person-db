@@ -686,9 +686,17 @@
       ["spatial","Spatial",b.spatial],
       ["runtime","Runtime Exclusion",b.runtime]
     ].filter(([, , item]) => shouldRenderBreakdown(item));
-    const domainRows = model.DOMAIN_CODES.map((code) => `<div class="dashboard-domain-row" data-domain="${escapeHtml(code)}">
-      <span class="dashboard-domain-swatch" aria-hidden="true"></span><span>${escapeHtml(domainRegistry.LABELS[code] || code)}</span><b>${value(snapshot.domain_breakdown[code])}</b>
-    </div>`).join("");
+    // All registered Persons are the denominator, not just the classified subset.
+    // Missing domain data must not appear as an invented zero or percentage.
+    const domainTotal = k.persons;
+    const domainRows = model.DOMAIN_CODES.map((code) => {
+      const count = snapshot.domain_breakdown[code];
+      const share = Number.isFinite(count) && Number.isFinite(domainTotal) && domainTotal > 0 ? count / domainTotal * 100 : null;
+      return `<div class="dashboard-domain-row" data-domain="${escapeHtml(code)}">
+        <span class="dashboard-domain-swatch" aria-hidden="true"></span><span>${escapeHtml(domainRegistry.LABELS[code] || code)}</span><b>${value(count)}명 · ${pct(share)}</b>
+        <span class="dashboard-domain-share-track" aria-hidden="true"><i style="width:${share === null ? 0 : Math.min(100,Math.max(0,share)).toFixed(4)}%"></i></span>
+      </div>`;
+    }).join("");
     const domainWorkSegments = [
       ...model.DOMAIN_CODES.map((code) => ({
         key:`domain-${code}`,
@@ -730,6 +738,13 @@
         ${kpiCard({code:"namuwiki",label:"나무위키 검토율",primary:pct(w.namuwiki.percentage),detail:`연결 ${value(w.namuwiki.linked)} · 독립 문서 없음 ${value(w.namuwiki.no_exact_document)} · 관련·파생만 ${value(w.namuwiki.related_or_derivative_only)} · URL 대기 ${value(w.namuwiki.target_url_pending)} · 사유 미기록 ${value(w.namuwiki.reviewed_reason_unrecorded)} · 검증 필요 ${value(w.namuwiki.remaining)}`,drilldown:kd.namuwiki})}
         ${kpiCard({code:"spatial",label:"공간 배치 완료율",primary:pct(w.spatial.percentage),detail:`${value(w.spatial.done)} / ${value(w.spatial.total)} · 잔여 ${value(w.spatial.remaining)}`,drilldown:kd.spatial})}
       </section>
+
+      <nav class="dashboard-distribution-index" aria-label="문명 분포 바로가기">
+        <strong>문명 분포</strong>
+        <button type="button" data-dashboard-section="dashboardDomainDistribution" aria-controls="dashboardDomainDistribution">대표 분야</button>
+        <button type="button" data-dashboard-section="dashboardEraRegionDistribution" aria-controls="dashboardEraRegionDistribution">시대·권역</button>
+        <button type="button" data-dashboard-section="dashboardPolityDistribution" aria-controls="dashboardPolityDistribution">정치체</button>
+      </nav>
 
       <section class="dashboard-panel card">
         <div class="dashboard-panel-head"><div><p class="eyebrow">검토 필요</p><h3>지금 처리할 대상</h3></div><span>기준 원본에서 파생</span></div>
@@ -814,13 +829,14 @@
       </section>
 
       <section class="dashboard-lower-grid">
-        <article class="dashboard-panel card">
-          <div class="dashboard-panel-head"><div><p class="eyebrow">인물 대표 분야</p><h3>대표 분야 분포</h3></div><span>분야 8색 체계 적용</span></div>
+        <article id="dashboardDomainDistribution" class="dashboard-panel card" tabindex="-1" aria-label="대표 분야 분포">
+          <div class="dashboard-panel-head"><div><p class="eyebrow">인물 대표 분야</p><h3>대표 분야 분포</h3></div><span>전체 등록 인물 대비 · 분야 8색 체계 적용</span></div>
           <div class="dashboard-domain-list">${domainRows}</div>
+          <div class="dashboard-progress-meta"><span>전체 인물 <b>${value(domainTotal)}</b>명</span><span>미분류 <b>${value(w.domain.remaining)}</b>명</span><span>— = 원본 확인 불가 또는 분모 없음</span></div>
         </article>
       </section>
 
-      <section class="dashboard-panel card" aria-label="시대별·권역별 활동 분포">
+      <section id="dashboardEraRegionDistribution" class="dashboard-panel card" tabindex="-1" aria-label="시대별·권역별 활동 분포">
         <div class="dashboard-panel-head"><div><p class="eyebrow">시대·권역별 분포</p><h3>시공간 활동 분포</h3></div><span>${heatmap.available ? `배치 ${value(heatmap.placed_activity_count)} · 미해결 ${value(heatmap.unresolved_activity_count)}` : "원본 확인 불가"}</span></div>
         ${heatmapTable(heatmap)}
         <div class="dashboard-progress-meta">
@@ -829,7 +845,7 @@
         </div>
       </section>
 
-      <section class="dashboard-panel card" aria-label="정치체별 인물과 활동 집중도">
+      <section id="dashboardPolityDistribution" class="dashboard-panel card" tabindex="-1" aria-label="정치체별 인물과 활동 집중도">
         <div class="dashboard-panel-head"><div><p class="eyebrow">정치체 집중도</p><h3>정치체별 인물 집중도</h3></div><span>현재 인물 런타임에서 즉시 파생</span></div>
         ${polityConcentrationMarkup(polityConcentration)}
       </section>
@@ -890,6 +906,12 @@
     </section>`;
 
     root.querySelector("#atlasDashboardRefresh")?.addEventListener("click", () => refresh({ force:true }));
+    root.querySelectorAll("[data-dashboard-section]").forEach((button) => button.addEventListener("click", () => {
+      const section = root.querySelector("#" + button.dataset.dashboardSection);
+      if (!section) return;
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:"start",behavior:"instant"});
+    }));
     root.querySelectorAll("[data-dashboard-kpi]").forEach((button) => button.addEventListener("click", () => {
       const item = kd?.[button.dataset.dashboardKpi];
       if (!item?.available || item.route !== "persons") return;

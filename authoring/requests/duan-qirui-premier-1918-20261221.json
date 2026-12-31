@@ -1,0 +1,63 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:duan-qirui-premier-1918-20261221:v1",
+  "person": {
+    "canonical_name_en": "Duan Qirui",
+    "display_name_ko": "돤치루이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-21",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of China",
+    "display_name_ko": "중화민국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Prime Minister",
+    "role_display_name_ko": "국무총리",
+    "start_year": 1918,
+    "start_month": 3,
+    "start_day": 23,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1918,
+    "end_month": 10,
+    "end_day": 10,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Boorman specifies the final premiership from 23 March to 10 October 1918."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Howard L. Boorman, Biographical Dictionary of Republican China — Duan Qirui (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/duan-qirui/",
+      "citation_text": "Documents Duan's interrupted premierships, his Anhui clique leadership and defeat in July 1920, and provisional chief executive tenure 24 November 1924 to 20 April 1926; death 2 November 1936."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Rulers — China, Premiers and Heads of State",
+      "canonical_url": "https://www.rulers.org/rulc2.html",
+      "citation_text": "Chronological office list distinguishes acting premiership, secretary of state, separate premierships and chief executive tenure. Where sources disagree on the appointment day, use month precision."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-21",
+      "document_title": "돤치루이",
+      "url": "https://namu.wiki/w/%EB%8F%A4%EC%B9%98%EB%A3%A8%EC%9D%B4"
+    }
+  }
+}

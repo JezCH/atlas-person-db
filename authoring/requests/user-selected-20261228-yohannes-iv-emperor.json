@@ -1,0 +1,65 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-20261228:yohannes-iv-emperor:v1",
+  "person": {
+    "canonical_name_en": "Yohannes IV",
+    "display_name_ko": "요하네스 4세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-28",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Ethiopia",
+    "display_name_ko": "에티오피아",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "6c370a25-09c3-5897-8516-9aa664abda91"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Emperor",
+    "role_display_name_ko": "황제",
+    "start_year": 1872,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1889,
+    "end_month": 3,
+    "end_day": 10,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Formal imperial reign convention 1872–1889; distinguish 1871 military accession from formal coronation in 1872. Existing Ethiopian Empire designation and UUID retained; Agazi is not a separate 19th-century polity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Africana — Yohannes IV",
+      "canonical_url": "https://encyclopaediaafricana.com/yohannes-iv/",
+      "citation_text": "Emperor of Ethiopia 1872–1889; death 10 March 1889; Kassa before coronation."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-28",
+      "document_title": "요하네스 4세",
+      "url": "https://namu.wiki/w/%EC%9A%94%ED%95%98%EB%84%A4%EC%8A%A4%204%EC%84%B8"
+    }
+  },
+  "review_context": {
+    "user_authorization": "2026-12-28 user explicitly authorized all feasible work for the reviewed named cohort; only Yohannes IV and Ahmadou Ahidjo are new registrations.",
+    "production_screen": "Bounded live Person canonical and material alias searches returned zero; Ching Shih already present; Sardus excluded.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9A%94%ED%95%98%EB%84%A4%EC%8A%A4%204%EC%84%B8",
+    "namuwiki_review": "Exact indexed independent person article with matching office and historical identity; canonical URL uses namu.wiki.",
+    "source_review": "Historical source and documented death reviewed 2026-12-28; protected preflight and exact runtime readback required. No PHFC evaluation claim."
+  }
+}

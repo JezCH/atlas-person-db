@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-han-shandong-20261220:v1",
+  "person": {
+    "canonical_name_en": "Han Fuju",
+    "display_name_ko": "한푸쥐",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Shandong military regime",
+    "display_name_ko": "산둥 군벌 정권",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "3fb00b9a-87d8-4a5d-9282-8bc444306204"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Chairman of Shandong Provincial Government",
+    "role_display_name_ko": "산둥성 정부주석",
+    "start_year": 1930,
+    "start_month": 9,
+    "start_day": null,
+    "end_year": 1938,
+    "end_month": 1,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Provincial leadership from September 1930 until removal in January 1938. Identity variants: 韓復榘; 韩复榘; 한복구; Han Fu-chü."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biographical Dictionary of Republican China — Han Fuju (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/han-fuju/",
+      "citation_text": "Biographical account of Han's regional government in Shandong and end of career in 1938."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Han Fuju — biographical chronology",
+      "canonical_url": "https://en.wikipedia.org/wiki/Han_Fuju",
+      "citation_text": "Corroborates Shandong rule from 1930 to 1938."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "한푸쥐",
+      "url": "https://namu.wiki/w/%ED%95%9C%ED%91%B8%EC%A5%90"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%9C%ED%91%B8%EC%A5%90",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

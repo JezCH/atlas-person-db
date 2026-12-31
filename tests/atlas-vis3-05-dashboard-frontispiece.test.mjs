@@ -29,7 +29,7 @@ test('VIS3-05 grand entrance exists in both loading and live paths, six KPI data
 test('one canonical kit owns neutral frontispiece, tallied folio and mobile treatment',()=>{
  const scope=css.slice(css.indexOf('/* VIS3-04/05'));
  assert.ok(scope.length>2800);
- for(const svg of ['atlas-compass-rosette','atlas-corner-filigree'])
+ for(const svg of ['atlas-identity-seal','atlas-corner-filigree'])
   assert.ok(scope.includes('./assets/ui-ornaments/'+svg+'.svg'),svg);
  assert.match(scope,/\.dashboard-control-center\.atlas-ornament-v3 \.dashboard-frontispiece/);
  assert.match(scope,/\.dashboard-control-center\.atlas-ornament-v3 \.dashboard-ledger-heading/);
@@ -44,18 +44,22 @@ test('one canonical kit owns neutral frontispiece, tallied folio and mobile trea
 test('Vercel publish copies original SVG files into public path without exposing unrelated files',()=>{
  const source=path.join(root,'assets','ui-ornaments');
  const files=fs.readdirSync(source).filter(n=>n.endsWith('.svg')).sort();
- assert.equal(files.length,8);
+ assert.deepEqual(files,[
+  'atlas-astrolabe.svg','atlas-cartouche.svg','atlas-chapter-divider.svg',
+  'atlas-codex-panel.svg','atlas-compass-rosette.svg','atlas-corner-filigree.svg',
+  'atlas-folio-plaque.svg','atlas-identity-seal.svg','atlas-illuminated-initial.svg'
+ ]);
  const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-vis3-05-'));
  try {
   const dir=path.join(fixture,'assets','ui-ornaments');
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(fixture,'index.html'),'<html></html>');
-  fs.copyFileSync(path.join(source,files[0]),path.join(dir,files[0]));
+  for(const name of files) fs.copyFileSync(path.join(source,name),path.join(dir,name));
   fs.writeFileSync(path.join(dir,'skip.txt'),'not public');
   const publicDir=path.join(fixture,'public');
   assert.deepEqual(syncPublicUi({rootDir:fixture,publicDir}),['index.html']);
-  assert.deepEqual(syncPublicUiOrnaments({rootDir:fixture,publicDir}),[files[0]]);
-  assert.equal(fs.readFileSync(path.join(publicDir,'assets','ui-ornaments',files[0]),'utf8'),fs.readFileSync(path.join(source,files[0]),'utf8'));
+  assert.deepEqual(syncPublicUiOrnaments({rootDir:fixture,publicDir}),files);
+  for(const name of files) assert.deepEqual(fs.readFileSync(path.join(publicDir,'assets','ui-ornaments',name)),fs.readFileSync(path.join(source,name)),name);
   assert.equal(fs.existsSync(path.join(publicDir,'assets','ui-ornaments','skip.txt')),false);
  } finally {fs.rmSync(fixture,{recursive:true,force:true});}
 });

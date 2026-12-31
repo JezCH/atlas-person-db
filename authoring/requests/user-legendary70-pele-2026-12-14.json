@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-pele-2026-12-14:v1",
+  "person": {
+    "canonical_name_en": "Pelé",
+    "display_name_ko": "펠레",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "678683e3-4a02-46be-9095-d639147b0fc8",
+    "canonical_name_en": "Mexico",
+    "display_name_ko": "멕시코",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Footballer and three-time World Cup winner",
+    "role_display_name_ko": "축구 선수·월드컵 3회 우승",
+    "start_year": 1970,
+    "end_year": 1970,
+    "start_month": 6,
+    "end_month": 6,
+    "start_day": 21,
+    "end_day": 21,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Pelé (Edson Arantes do Nascimento, 1940–2022) played for Brazil in the final against Italy in Mexico City on 21 June 1970, winning his third World Cup. Mexico denotes the venue, not nationality. The date anchors the final, not his whole career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIFA — Football and the world mourns Pelé",
+      "canonical_url": "https://inside.fifa.com/en/organisation/news/pele-immortal-forever-with-us",
+      "citation_text": "Biographical obituary and third World Cup triumph in Mexico in 1970."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIFA — Iconic images from Estadio Azteca",
+      "canonical_url": "https://www.fifa.com/en/articles/iconic-images-from-estadio-azteca-mexico-city",
+      "citation_text": "21 June 1970 final in Mexico City and Brazil's third title."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "펠레",
+      "url": "https://namu.wiki/w/%ED%8E%A0%EB%A0%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity verified via live catalog; event venue, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 06. Individual historical identity and representative achievement reviewed.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons: English/Korean variants and birth names screened; no matching identities.",
+    "domain_basis": "Existing canonical culture classification for sports (Muhammad Ali boxer and Jigoro Kano); no new taxonomy.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%ED%8E%A0%EB%A0%88",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

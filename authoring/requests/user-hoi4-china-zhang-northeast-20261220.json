@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-zhang-northeast-20261220:v1",
+  "person": {
+    "canonical_name_en": "Zhang Xueliang",
+    "display_name_ko": "장쉐량",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Fengtian Clique",
+    "display_name_ko": "봉천군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "898235d2-d91e-4a08-8db1-64366ba2f89a"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Northeastern regional ruler",
+    "role_display_name_ko": "봉천군벌 계승 통치자",
+    "start_year": 1928,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1931,
+    "end_month": 9,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Succeeded Zhang Zuolin in 1928; recognized Nanjing in December 1928 while retaining regional authority; September 1931 occupation ended effective regional rule. Existing 1936 general activity preserved. Identity variants: 張學良; 장학량; Chang Hsueh-liang."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Manchurian Myth: Nationalism, Resistance, and Collaboration in Modern China",
+      "canonical_url": "https://www.jstor.org/stable/10.1525/j.ctt1pnz27",
+      "citation_text": "Chapter 2, Reform and Reaction: Northeast China under Zhang Xueliang, 1928–1931, documents his regional rule up to Japanese occupation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Reform and Reaction: Northeast China under Zhang Xueliang, 1928–1931",
+      "canonical_url": "https://oup.silverchair-cdn.com/book-minimal/12967/chapter-minimal/166127100",
+      "citation_text": "Chapter abstract dates interruption of Zhang's Northeast administration to September 1931."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-02",
+      "document_title": "장쉐량",
+      "url": "https://namu.wiki/w/%EC%9E%A5%EC%89%90%EB%9F%89"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Exact existing Production Person and reviewed NamuWiki state reused; existing Activity retained.",
+    "namuwiki_evidence_method": "Exact live reviewed NamuWiki link reused.",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-ignaz-semmelweis-20261213:v1",
+  "person": {
+    "canonical_name_en": "Ignaz Semmelweis",
+    "display_name_ko": "이그나츠 제멜바이스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "e176d14c-1bf7-4655-8d23-4be77a5da1b3",
+    "canonical_name_en": "Austrian Empire",
+    "display_name_ko": "오스트리아 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Physician and pioneer of antiseptic hand hygiene",
+    "role_display_name_ko": "의사·손 위생 선구자",
+    "start_year": 1847,
+    "end_year": 1847,
+    "start_month": 5,
+    "end_month": 5,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Ignaz Semmelweis (1818–1865) introduced chlorinated-lime hand disinfection at the Vienna General Hospital in May 1847. The representative activity is the intervention in Vienna under the Austrian Empire; it is not a claim that germ theory was established then or that his entire career occurred in Vienna. Medicine is classified under science."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Science History Institute — Ignaz Semmelweis",
+      "canonical_url": "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/",
+      "citation_text": "Biographical account of Semmelweis's life and handwashing intervention in Vienna in 1847."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Semmelweis University — Semmelweis 200",
+      "canonical_url": "https://semmelweis.hu/english/about-semmelweis-university/semmelweis200/",
+      "citation_text": "Institutional biography and account of his discovery and subsequent work."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "WHO Guidelines on Hand Hygiene in Health Care — Historical perspective",
+      "canonical_url": "https://www.ncbi.nlm.nih.gov/books/NBK144018/?report=classic",
+      "citation_text": "Corroborates the introduction of chlorinated-lime handwashing in May 1847."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "이그나츠 제멜바이스",
+      "url": "https://namu.wiki/w/%EC%9D%B4%EA%B7%B8%EB%82%98%EC%B8%A0%20%EC%A0%9C%EB%A9%9C%EB%B0%94%EC%9D%B4%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no invented territorial assertion or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 03; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 compact live canonical Person identity projection checked against English/Korean names and polity catalog confirmed existing UUIDs.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9D%B4%EA%B7%B8%EB%82%98%EC%B8%A0%20%EC%A0%9C%EB%A9%9C%EB%B0%94%EC%9D%B4%EC%8A%A4",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Idris of Libya",
+    "display_name_ko": "리비아의 이드리스 1세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true,
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "documented_death"
+  },
+  "polity": {
+    "canonical_name_en": "Sanusi authority in Cyrenaica",
+    "display_name_ko": "키레나이카 사누시 정권",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-09-03",
+      "document_title": "이드리스 1세",
+      "url": "https://namu.wiki/w/%EC%9D%B4%EB%93%9C%EB%A6%AC%EC%8A%A4%201%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "The 1917–1922 treaty-era Sanusi governing authority in the Cyrenaican interior is distinct from the independent 1949–1951 Emirate of Cyrenaica, and from generic resistance movements. The US Library of Congress country study describes the Italian-recognized autonomy of the main inland oases. No fixed verified historical boundary or Place UUID is asserted."
+  },
+  "request_id": "authoring:idris-sanusi-emir-1920-1922-20261226:v1",
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Emir",
+    "role_display_name_ko": "에미르",
+    "start_year": 1920,
+    "start_month": 10,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1922,
+    "end_month": 12,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "The October 1920 al-Rajma accord recognized Idris as emir and autonomous ruler of the interior oases; he departed for Egyptian exile in December 1922. This is a bounded effective governing period, not continued nominal title in exile, and not the independent emirate of 1949–1951. Tripolitanian offer in 1922 did not establish effective rule of all Libya."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Idris I — Infoplease (Columbia Encyclopedia)",
+      "canonical_url": "https://www.infoplease.com/encyclopedia/people/history/north-african/idris-i",
+      "citation_text": "Italy recognized Idris as emir of Cyrenaica in 1920; he fled to Egypt in 1922 and became king of Libya in 1951."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Libya: A Country Study — History (Library of Congress country study reproduction)",
+      "canonical_url": "https://data.mongabay.com/reference/country_studies/libya/HISTORY.html",
+      "citation_text": "The 1920 accord recognized Idris's political and religious authority and virtual independence over the inland oases; authority did not extend to all coastal Cyrenaica."
+    }
+  ]
+}

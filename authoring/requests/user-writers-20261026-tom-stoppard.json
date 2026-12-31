@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:tom-stoppard:representative:v1",
+  "person": {
+    "canonical_name_en": "Tom Stoppard",
+    "display_name_ko": "톰 스토파드",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Playwright — National Theatre production of Rosencrantz and Guildenstern Are Dead",
+    "role_display_name_ko": "극작가·로젠크란츠와 길든스턴은 죽었다 국립극장 공연",
+    "start_year": 1967,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1967,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1937–2025. Czech-born British playwright. 1967 National Theatre London production and publication, distinguished from the first 1966 Edinburgh Fringe performance. Death confirmed by WGGB obituary published 3 December 2025."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Theatre Archive — Rosencrantz and Guildenstern Are Dead",
+      "canonical_url": "https://catalogue.nationaltheatre.org.uk/calmview/Record.aspx?id=157&src=CalmView.Performance",
+      "citation_text": "Production archive identifies Stoppard as playwright, Old Vic venue and 1967 production evidence."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Writers’ Guild of Great Britain — Obituary: Sir Tom Stoppard (1937–2025)",
+      "canonical_url": "https://writersguild.org.uk/obituary-sir-tom-stoppard-1937-2025/",
+      "citation_text": "Guild obituary confirms life dates and 1966 Edinburgh followed by National Theatre breakthrough."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "톰 스토파드",
+      "url": "https://namu.wiki/w/%ED%86%B0%20%EC%8A%A4%ED%86%A0%ED%8C%8C%EB%93%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 08c06b79-58de-508a-9ace-2948baa9e9e6 extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2633 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%86%B0%20%EC%8A%A4%ED%86%A0%ED%8C%8C%EB%93%9C",
+    "source_review": "Institutional/academic and exact indexed NamuWiki person article checked on 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}

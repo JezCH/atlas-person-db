@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-diego-maradona-2026-12-14:v1",
+  "person": {
+    "canonical_name_en": "Diego Maradona",
+    "display_name_ko": "디에고 마라도나",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "678683e3-4a02-46be-9095-d639147b0fc8",
+    "canonical_name_en": "Mexico",
+    "display_name_ko": "멕시코",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Footballer and captain of the 1986 World Cup winners",
+    "role_display_name_ko": "축구 선수·1986 월드컵 우승 주장",
+    "start_year": 1986,
+    "end_year": 1986,
+    "start_month": 6,
+    "end_month": 6,
+    "start_day": 29,
+    "end_day": 29,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Diego Armando Maradona (1960–2020) captained Argentina to victory over West Germany in the World Cup final on 29 June 1986 in Mexico City. Mexico is the event venue, not his nationality. The date records the final rather than his full career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIFA — Obituaries 2020",
+      "canonical_url": "https://publications.fifa.com/en/annual-report-2020/obituaries-20/",
+      "citation_text": "Identifies Maradona and his football legacy."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIFA — Watch Diego Maradona, game by game",
+      "canonical_url": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/remembering-maradona-golden-moments-argentina-mexico-1986",
+      "citation_text": "29 June 1986 title in Mexico."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "FIFA — Past FIFA World Cup final classics",
+      "canonical_url": "https://www.fifa.com/en/articles/argentina-france-lionel-messi-kylian-mbappe-england-italy-germany-sweden-brazil-hungary-fifa-world-cup-qatar-2022",
+      "citation_text": "Final opponent and date at Estadio Azteca."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "디에고 마라도나",
+      "url": "https://namu.wiki/w/%EB%94%94%EC%97%90%EA%B3%A0%20%EB%A7%88%EB%9D%BC%EB%8F%84%EB%82%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity verified via live catalog; event venue, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 06. Individual historical identity and representative achievement reviewed.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons: English/Korean variants and birth names screened; no matching identities.",
+    "domain_basis": "Existing canonical culture classification for sports (Muhammad Ali boxer and Jigoro Kano); no new taxonomy.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://d.namu.moe/w/%EB%94%94%EC%97%90%EA%B3%A0%20%EB%A7%88%EB%9D%BC%EB%8F%84%EB%82%98",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

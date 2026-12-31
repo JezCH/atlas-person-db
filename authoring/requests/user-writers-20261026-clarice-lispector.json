@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:clarice-lispector:representative:v1",
+  "person": {
+    "canonical_name_en": "Clarice Lispector",
+    "display_name_ko": "클라리시 리스펙토르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+    "canonical_name_en": "Brazil",
+    "display_name_ko": "브라질",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing The Hour of the Star",
+    "role_display_name_ko": "소설가·별의 시간 출간",
+    "start_year": 1977,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1977,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1920–1977. Final novel A hora da estrela published during author's lifetime in 1977 while resident in Rio de Janeiro; distinguished from posthumous Um sopro de vida (1978). Existing Brazil country identity, not Ukrainian birthplace or fictional setting."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Instituto Moreira Salles — Sobre Clarice Lispector",
+      "canonical_url": "https://ims.com.br/2017/06/01/sobre-clarice-lispector/",
+      "citation_text": "Archive biography documents A hora da estrela (1977), death in Rio on 9 December 1977 and Um sopro de vida (1978)."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Instituto Moreira Salles — O Rio de Clarice Lispector",
+      "canonical_url": "https://site.claricelispector.ims.com.br/2023/12/09/rio-de-clarice-lispector/",
+      "citation_text": "Documents residence in Rio de Janeiro from 1959 until her death."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "클라리스 리스펙터",
+      "url": "https://namu.wiki/w/%ED%81%B4%EB%9D%BC%EB%A6%AC%EC%8A%A4%20%EB%A6%AC%EC%8A%A4%ED%8E%99%ED%84%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity efcd0f70-bffe-5464-86e3-b28b3658404b extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2650 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%81%B4%EB%9D%BC%EB%A6%AC%EC%8A%A4%20%EB%A6%AC%EC%8A%A4%ED%8E%99%ED%84%B0",
+    "source_review": "Institutional and exact indexed NamuWiki sources reviewed on 2026-12-25. Protected preflight and public readback required; no PHFC or visual acceptance claim."
+  }
+}

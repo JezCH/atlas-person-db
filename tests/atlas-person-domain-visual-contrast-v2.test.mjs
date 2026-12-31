@@ -8,14 +8,16 @@ const css=fs.readFileSync(path.join(root,"atlas-person-domain-palette.css"),"utf
 const owner=fs.readFileSync(path.join(root,"atlas-domain-surface-owner.js"),"utf8");
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 
-const DARK_CANVAS="#121518";
+const foundation=fs.readFileSync(path.join(root,"atlas-ui-visual-foundation.css"),"utf8");
+const DARK_CANVAS=foundation.match(/--atlas-canvas:\s*(#[0-9a-f]{6})/i)?.[1];
+const DARK_RAISED=foundation.match(/--atlas-surface-2:\s*(#[0-9a-f]{6})/i)?.[1];
 const ON_DARK=Object.freeze({
   governance:"#e6c65a",
-  military:"#e06a6a",
+  military:"#ed8585",
   science:"#78a9e8",
   technology:"#a2adb8",
   commerce:"#5bc68a",
-  culture:"#c07ac7",
+  culture:"#d08bd8",
   religion:"#f0e7d0",
   exploration:"#f29a55"
 });
@@ -51,12 +53,14 @@ test("science reuses the exact established Academic Blue family",()=>{
 });
 
 test("all eight dark-surface Person-name colors meet WCAG AA against the ATLAS canvas",()=>{
+  assert.ok(DARK_CANVAS && DARK_RAISED);
   for(const [domain,hex] of Object.entries(ON_DARK)){
     assert.match(css,new RegExp(`--atlas-person-domain-${domain}-on-dark:\\s*${hex}`));
     assert.ok(
       contrast(hex,DARK_CANVAS)>=4.5,
       `${domain} contrast must be >= 4.5, got ${contrast(hex,DARK_CANVAS).toFixed(2)}`
     );
+    assert.ok(contrast(hex,DARK_RAISED)>=4.5, `${domain} raised-surface contrast must be >= 4.5`);
   }
 });
 

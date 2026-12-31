@@ -1,0 +1,73 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:mamich-berdey-20261216:v1",
+  "person": {
+    "canonical_name_en": "Mamich-Berdey",
+    "display_name_ko": "마미치베르데이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Mamich-Berdey's Domains",
+    "display_name_ko": "마미치베르데이의 영지",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "general_activity",
+    "role": "Local Prince",
+    "role_display_name_ko": "지방 제후",
+    "start_year": 1554,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1556,
+    "end_month": 3,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Mari hundred-prince (sotennyi kniaz), owner of several hundred-districts on the Malaya Kokshaga, and a leader of the anti-Muscovite uprising after Kazan fell. Tatarica first directly attests his activities in 1554 and records capture in March 1556; this interval describes attested leadership, not the full tenure of his local authority or lifespan. The polity label is a descriptive identifier for his local domains, not an attested sovereign united Mari state or the modern Mari El Republic. His subsequent fate is unknown. Participation as early as 1552 is a scholarly reconstruction rather than the first direct attestation."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Tatarica — Мамич-Берды (Мамышбирде)",
+      "canonical_url": "https://tatarica.org/ru/razdely/istoriya/srednie-veka/personalii/mamich-berdy-mamyshbirde",
+      "citation_text": "I. R. Valiullin: Mari hundred-prince; first notices 1554; capture March 1556; later fate unknown."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Republican Museum of Fine Arts, Mari El — Герои земли марийской",
+      "canonical_url": "https://rmii.ru/node/869",
+      "citation_text": "Museum's indexed exhibition entry identifies him as the owner of several hundred-districts on the Malaya Kokshaga and a leader of the First Cheremis War."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-16",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Middle Volga, Malaya Kokshaga; no verified boundaries or precise seat asserted."
+  },
+  "review_context": {
+    "task": "User-authorized Mamich-Berdey registration",
+    "production_screen": "2026-12-16 bounded public Person search Mamich returned zero; authoritative preflight required.",
+    "namuwiki_evidence_method": "Exact English and Korean name variants checked using external indexes and indexed mirror; no exact person document identified.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false
+  }
+}

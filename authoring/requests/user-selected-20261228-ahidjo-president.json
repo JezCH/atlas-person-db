@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-20261228:ahidjo-president:v1",
+  "person": {
+    "canonical_name_en": "Ahmadou Ahidjo",
+    "display_name_ko": "아마두 아히조",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-28",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Cameroon",
+    "display_name_ko": "카메룬",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1960,
+    "start_month": 5,
+    "start_day": 5,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1982,
+    "end_month": 11,
+    "end_day": 6,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "First president of independent Cameroon. Federation in 1961 and unitary republic in 1972 are constitutional designations of the same continuing state. Resignation announced 4 November; tenure ends 6 November per official presidential heading."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Présidence de la République du Cameroun — Le Premier Président",
+      "canonical_url": "https://www.prc.cm/fr/le-president/le-premier-president",
+      "citation_text": "Official heading gives presidential tenure 5 May 1960–6 November 1982; text gives February 1958 premiership and 4 November 1982 resignation announcement; 1961 federation and 1972 unitary republic."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "John F. Kennedy Presidential Library and Museum — Ahmadou Ahidjo",
+      "canonical_url": "https://jfk.artifacts.archives.gov/people/57/ahmadou-ahidjo%3Bjsessionid%3D6393FA39CDFEA13D6A5636155EEAD9C2",
+      "citation_text": "1924–1989; first president 1960–1982; territorial premiership from 1958."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Larousse — Ahmadou Ahidjo",
+      "canonical_url": "https://www.larousse.fr/encyclopedie/personnage/Ahmadou_Ahidjo/104292",
+      "citation_text": "Premier in 1958; president in 1960, federal republic in 1961, United Republic in 1972; state continuity."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-28",
+      "document_title": "아마두 아히조",
+      "url": "https://namu.wiki/w/%EC%95%84%EB%A7%88%EB%91%90%20%EC%95%84%ED%9E%88%EC%A1%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cameroon canonical-name lookup returned no polity; independent Republic of Cameroon from 1960 is a distinct state from the prior French-administered trust territory. Use canonical resolver and block on ambiguity; no invented coordinates."
+  },
+  "review_context": {
+    "user_authorization": "2026-12-28 user explicitly authorized all feasible work for the reviewed named cohort; only Yohannes IV and Ahmadou Ahidjo are new registrations.",
+    "production_screen": "Bounded live Person canonical and material alias searches returned zero; Ching Shih already present; Sardus excluded.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%95%84%EB%A7%88%EB%91%90%20%EC%95%84%ED%9E%88%EC%A1%B0",
+    "namuwiki_review": "Exact indexed independent person article with matching office and historical identity; canonical URL uses namu.wiki.",
+    "source_review": "Historical source and documented death reviewed 2026-12-28; protected preflight and exact runtime readback required. No PHFC evaluation claim."
+  }
+}

@@ -36,6 +36,14 @@ resume point or exact target
 
 Do not turn a small change into a repository-wide audit, queue replay, release train, or Production investigation unless the change actually crosses those boundaries.
 
+### Choose the execution method and reuse evidence
+
+For a known repeatable operation, use its existing canonical writer, procedure and matching repository skill. For an outcome with no fixed method, derive a compact brief from the request: desired outcome and reason, observable acceptance and regression behavior, available tools and missing capabilities, delegated choices and approval boundaries, and verification. Plan in proportion to complexity or risk; do not require a second approval for ordinary authorized reversible work.
+
+When a verified correction would change a future execution, improve the closest existing procedure, skill or executable guard instead of adding another report or duplicating instructions. For merged code fixes use the existing `skills/atlas-experience-reuse/SKILL.md` candidate/verification workflow; do not automatically promote unverified causes, add model calls, or widen write authority. Judge improvement by actual completion, repeated failures, rework and user intervention, not number of lessons, reviews or PRs.
+
+Method references (on demand): [Agent Skills specification](https://agentskills.io/specification), [Codex development workflows](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex), [skill evaluation](https://developers.openai.com/blog/eval-skills). Existing project-specific gates always prevail.
+
 ## 2. Resume rule for every new conversation
 
 A new worker MUST NOT reconstruct the whole project before continuing a known task.

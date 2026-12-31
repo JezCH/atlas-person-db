@@ -40,7 +40,7 @@ test("UI V7 turns toolbar controls into an instrument rail rather than boxed con
   assert.match(css, /\.spacetime-camera button,/);
   assert.match(css, /background: transparent/);
   assert.match(css, /\.spacetime-precision-content \{/);
-  assert.match(css, /background: rgba\(18,21,24,\.985\)/);
+  assert.match(css, /background: rgba\(20,35,44,\.985\)/);
 });
 
 test("UI V7 converts status pills into a micro telemetry line while retaining warning emphasis", () => {

@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-don-bradman-20261214:v1",
+  "person": {
+    "canonical_name_en": "Don Bradman",
+    "display_name_ko": "돈 브래드먼",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Australian Test cricket captain and batsman",
+    "role_display_name_ko": "크리켓 선수·호주 대표팀 주장",
+    "start_year": 1948,
+    "end_year": 1948,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Sir Donald George Bradman (1908–2001) captained the Australian touring side in England in 1948; his final Test was at The Oval, London. UK is the activity venue, not his nationality."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sport Australia Hall of Fame — Sir Donald Bradman",
+      "canonical_url": "https://sahof.org.au/hall-of-fame-member/donald-bradman/",
+      "citation_text": "Career and final Test at the Oval in 1948."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "State Library of South Australia — Bradman's Biography",
+      "canonical_url": "https://www.slsa.sa.gov.au/bradmans-biography",
+      "citation_text": "Undefeated tour and final Test."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Australian Dictionary of Biography — Sir Donald George Bradman",
+      "canonical_url": "https://adbonline.anu.edu.au/biography/bradman-sir-donald-george-don-32376",
+      "citation_text": "Biographical record and 1948 tour."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "돈 브래드먼",
+      "url": "https://namu.wiki/w/%EB%8F%88%20%EB%B8%8C%EB%9E%98%EB%93%9C%EB%A8%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%8F%88%20%EB%B8%8C%EB%9E%98%EB%93%9C%EB%A8%BC",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

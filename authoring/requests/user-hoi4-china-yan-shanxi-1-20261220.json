@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-yan-shanxi-1-20261220:v1",
+  "person": {
+    "canonical_name_en": "Yan Xishan",
+    "display_name_ko": "옌시산",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Shanxi Clique",
+    "display_name_ko": "산시군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "de_facto_rule",
+    "role": "Shanxi warlord ruler",
+    "role_display_name_ko": "산시군벌 통치자",
+    "start_year": 1911,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1930,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Regional leadership from Xinhai Revolution to defeat in Central Plains War; temporary loss of power is explicitly separated. Identity variants: 閻錫山; 염석산; Yen Hsi-shan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Berkshire Encyclopedia of China — Yan Xishan (1883–1960)",
+      "canonical_url": "https://www.berkshirepublishing.com/ecph-china/2018/01/16/yan-xishan-1883-1960/",
+      "citation_text": "Biographical account of Shanxi warlord Yan Xishan, his regional government and subsequent Republican service."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Yan Xishan",
+      "canonical_url": "https://www.cmcarchive.org/figures/yan-xishan",
+      "citation_text": "Documents regional leadership, defeat in 1930, return to Shanxi military and political affairs in 1932, and premiership in 1949–1950."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "옌시산",
+      "url": "https://namu.wiki/w/%EC%98%8C%EC%8B%9C%EC%82%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%98%8C%EC%8B%9C%EC%82%B0",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

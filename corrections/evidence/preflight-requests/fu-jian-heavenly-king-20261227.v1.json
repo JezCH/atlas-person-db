@@ -1,0 +1,30 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3236,
+  "head_sha": "cf870424f7a4878885aca12df07d5b614b1f79a1",
+  "plan_path": "corrections/plans/fu-jian-heavenly-king-20261227.v1.json",
+  "batch_id": "fu_jian_heavenly_king_20261227_v1",
+  "activity_ids": [
+    "84c74a96-5c37-58c5-a9fe-537c0f436de3"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 1,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 1,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

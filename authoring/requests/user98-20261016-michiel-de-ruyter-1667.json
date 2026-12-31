@@ -64,4 +64,8 @@
     "state": "reviewed_hold",
     "evidence": "Medway campaign and Dutch Republic affiliation documented; do not invent precise personal place coordinates or period PlaceFunction identity."
   }
+,
+  "review_context": {
+    "recovery_20261221": "Previously user-approved registration; original Apply stopped before write at Production runtime readiness. Re-screened current Production identities, no match. Re-submit original request ID and unchanged normalized historical payload through current protected preflight/apply/readback."
+  }
 }

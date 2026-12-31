@@ -478,6 +478,9 @@ async function collect500(client) {
     const extraVisibleLabelPersonIds=visibleLabelPersonIds.filter(id=>!visibleRailPersonIds.includes(id));
     return {
       viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
+      visibleRailGeometry:qa(".spacetime-track-rail").filter(el=>intersects(el.getBoundingClientRect(),dataViewport)).map(el=>({personId:el.dataset.spacetimePerson,activityId:el.dataset.spacetimeActivity,rect:rect(el),label:el.title||null})),
+      visibleNameGeometry:qa(".spacetime-track-label").map(el=>({personId:el.dataset.spacetimePerson,text:el.textContent,rect:rect(el)})),
+      dataViewport,
       zoom:(q("#spacetimeCameraZoomValue")?.textContent||"").trim(),
       spatialStage:qa(".spacetime-status-row span").map(x=>(x.textContent||"").trim()).find(x=>x.endsWith("공간축"))||null,
       placeOpacity:Number(style(placeLayer).opacity),
@@ -606,6 +609,7 @@ async function collectMobile(client) {
     const frame=q(".spacetime-frame"), scroll=q(".spacetime-scroll"), canvas=q(".spacetime-canvas");
     const header=q(".spacetime-region-head"), corner=q(".spacetime-sticky-corner"), minimap=q(".spacetime-minimap");
     const minimapSurface=q(".spacetime-minimap-surface"), emptyInspector=q(".spacetime-sticky-inspector.is-empty");
+    const minimapPanel=q("#spacetimeMinimapPanel"), minimapSummary=minimapPanel?.querySelector("summary");
     const searchLabel=q(".spacetime-controls label"), camera=q(".spacetime-camera"), statusMore=q(".spacetime-status-more");
     const macroLayer=q(".spacetime-region-head-layer.is-macro"), subregionLayer=q(".spacetime-region-head-layer.is-subregion");
     return {
@@ -623,6 +627,9 @@ async function collectMobile(client) {
       cornerWidth:rect(corner).width,
       cornerHeight:rect(corner).height,
       headerHeight:rect(header).height,
+      minimapOpen:Boolean(minimapPanel?.open),
+      minimapPanelRect:minimapPanel ? rect(minimapPanel) : null,
+      minimapSummaryRect:minimapSummary ? rect(minimapSummary) : null,
       minimapRect:rect(minimap),
       minimapSurfaceRect:rect(minimapSurface),
       emptyInspectorRect:emptyInspector ? rect(emptyInspector) : null,
@@ -802,7 +809,19 @@ async function main() {
       uncertaintyCount = await evaluate(client, "document.querySelectorAll('.spacetime-spatial-uncertainty').length");
     }
 
-    const at1500 = await collect1500(client, { macro:at500.macro, sub:at500.sub });
+    // At 1500% the viewport can legitimately land in an unpopulated part
+    // of the historical world (including the uncertainty sampling pan above).
+    // Exercise the real user recovery control, not an injected camera shortcut.
+    let at1500 = await collect1500(client, { macro:at500.macro, sub:at500.sub });
+    if (!at1500.visibleRailPersonIds.length) {
+      const recovery=await evaluate(client,`(()=>{const b=document.querySelector("#spacetimeFocusNearbyPerson"),h=b?.closest("#spacetimeViewportEmptyHint"),s=document.querySelector(".spacetime-scroll");if(!b||h?.hidden||!b.getClientRects().length)return null;const before={left:s.scrollLeft,top:s.scrollTop,zoom:document.querySelector("#spacetimeCameraZoomValue").textContent};b.click();return before})()`);
+      assert(recovery,"Empty 1500% viewport has no accessible nearby-Activity recovery",at1500);
+      await waitFor(client,`(()=>{const h=document.querySelector("#spacetimeViewportEmptyHint");return h?.hidden&&document.querySelectorAll(".spacetime-track-label").length>0})()`,10000);
+      at1500=await collect1500(client,{macro:at500.macro,sub:at500.sub});
+      assert(at1500.zoom===recovery.zoom.trim(),"Nearby recovery altered zoom",at1500);
+      assert(at1500.visibleRailPersonIds.length>0,"Nearby recovery did not reach a real rail",at1500);
+      at1500.emptyViewportRecovered=true;
+    }
     at1500.uncertaintyCount = uncertaintyCount;
     assert(at1500.zoom === "1500%", "Maximum visual zoom is not 1500%", at1500);
     assert(at1500.placeOpacity > 0.99, "Reviewed Place layer is not fully visible at 1500%", at1500);
@@ -1008,12 +1027,26 @@ async function main() {
     assert(mobile.scrollWidth / mobile.scrollClientWidth < 5.5, "Mobile spacetime still opens as an excessively long desktop canvas", mobile);
     assert(mobile.scrollOverflowX === "auto" || mobile.scrollOverflowX === "scroll", "Mobile horizontal movement is not owned by the spacetime viewport", mobile);
     assert(mobile.frameRect.left >= -0.5 && mobile.frameRect.right <= mobile.viewport.width + 0.5, "Mobile spacetime frame escapes the viewport", mobile);
-    assert(mobile.minimapRect.top >= mobile.frameRect.bottom - 0.5, "Mobile minimap overlaps the spacetime data frame", mobile);
-    assert(mobile.minimapRect.left >= mobile.frameRect.left - 0.5 && mobile.minimapRect.right <= mobile.frameRect.right + 0.5, "Mobile minimap escapes the spacetime workspace width", mobile);
-    assert(mobile.scrollClientHeight >= 398 && mobile.scrollClientHeight <= 470, "Mobile spacetime viewport is outside the compact vertical range", mobile);
-    assert(mobile.minimapSurfaceRect.height <= 94, "Mobile minimap surface is taller than the compact contract", mobile);
+    // Canvas-first mobile contract: the collapsed disclosure must occupy no
+    // canvas space, while its real summary remains a reachable 44px control.
+    assert(!mobile.minimapOpen && mobile.minimapRect.height === 0 && mobile.minimapSurfaceRect.height === 0, "Mobile minimap must be collapsed without hidden layout space", mobile);
+    assert(mobile.minimapPanelRect && mobile.minimapPanelRect.top >= mobile.frameRect.bottom - 0.5 && mobile.minimapPanelRect.left >= mobile.frameRect.left - 0.5 && mobile.minimapPanelRect.right <= mobile.frameRect.right + 0.5, "Mobile minimap disclosure overlaps or escapes the workspace", mobile);
+    assert(mobile.minimapSummaryRect?.height >= 44, "Mobile minimap disclosure touch target is too small", mobile);
+    const expectedCanvasHeight = Math.max(240, Math.min(920, mobile.viewport.height - 220));
+    assert(Math.abs(mobile.scrollClientHeight - expectedCanvasHeight) <= 3 && mobile.scrollClientHeight >= mobile.viewport.height * .65, "Mobile canvas-first viewport height drifted", mobile);
     assert(!mobile.emptyInspectorRect || mobile.emptyInspectorRect.height <= 72, "Empty mobile inspector is too tall", mobile);
-    assert(mobile.cameraRect.height <= 40 && mobile.searchRect.height <= 40, "Mobile controls are taller than the compact contract", mobile);
+    assert(mobile.cameraRect.height >= 44 && mobile.searchRect.height >= 44 && mobile.cameraRect.height <= 64 && mobile.searchRect.height <= 64, "Mobile controls violate readable touch target or compact height contract", mobile);
+    // Actually open and close the existing disclosure. Never accept zero
+    // geometry as proof of the expanded minimap's spatial placement.
+    await evaluate(client, 'document.querySelector("#spacetimeMinimapPanel > summary").click()');
+    await waitFor(client, 'document.querySelector("#spacetimeMinimapPanel").open && document.querySelector(".spacetime-minimap-surface").getBoundingClientRect().height > 0 && document.querySelector("#spacetimeMinimapCanvas").width > 0', 10000);
+    const mobileExpanded = await collectMobile(client);
+    assert(mobileExpanded.minimapOpen && mobileExpanded.minimapRect.top >= mobileExpanded.frameRect.bottom - .5, "Expanded mobile minimap overlaps the spacetime data frame", mobileExpanded);
+    assert(mobileExpanded.minimapRect.left >= mobileExpanded.frameRect.left - .5 && mobileExpanded.minimapRect.right <= mobileExpanded.frameRect.right + .5 && mobileExpanded.minimapRect.width > 0, "Expanded mobile minimap escapes the workspace", mobileExpanded);
+    assert(mobileExpanded.minimapSurfaceRect.height > 0 && mobileExpanded.minimapSurfaceRect.height <= 94, "Expanded mobile minimap surface outside compact contract", mobileExpanded);
+    await evaluate(client, 'document.querySelector("#spacetimeMinimapPanel > summary").click()');
+    await waitFor(client, '!document.querySelector("#spacetimeMinimapPanel").open && document.querySelector(".spacetime-minimap").getBoundingClientRect().height === 0', 10000);
+    await evaluate(client, 'window.scrollTo(0,0)');
     assert(mobile.cameraRect.top >= mobile.searchRect.bottom + 2, "Mobile search and zoom controls did not split into separate rows", mobile);
     assert(
       Math.abs(mobile.macroOpacity - at500.macroOpacity) < 0.001,
@@ -1073,6 +1106,7 @@ async function main() {
       ui07_desktop_roundtrip:ui07Desktop,
       ui07_mobile_roundtrip:ui07Mobile,
       mobile,
+      mobile_expanded_minimap:mobileExpanded,
       console_errors:filteredConsoleErrors,
       resource_errors:resourceErrors,
       runtime_exceptions:exceptions,

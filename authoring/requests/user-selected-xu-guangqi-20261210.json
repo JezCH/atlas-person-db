@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-xu-guangqi-20261210:v1",
+  "person": {
+    "canonical_name_en": "Xu Guangqi",
+    "display_name_ko": "서광계",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-10",
+    "life_status_basis": "documented_death",
+    "representative_domain": "science",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "756460ea-0f77-519e-9e91-43dfb694926a",
+    "canonical_name_en": "Ming Dynasty",
+    "display_name_ko": "명나라",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Mathematician and calendar reformer",
+    "role_display_name_ko": "수학자·역법 개혁가",
+    "start_year": 1629,
+    "end_year": 1633,
+    "notes": "Xu Guangqi (徐光啓, 1562–1633), Ming scholar-official and mathematician, was appointed in 1629 to supervise the state calendar reform and worked on it until his death in 1633. The project was completed by successors; no claim that he personally promulgated the Qing Shixian calendar. His 1607 co-translation of Euclid with Matteo Ricci and posthumously published Nongzheng quanshu are separate milestones. Representative activity interval, not lifespan or entire public office tenure.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MacTutor History of Mathematics — Xu Guang-qi",
+      "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Xu_Guangqi/",
+      "citation_text": "Biographical synthesis; appointment to calendar reform in 1629, death in 1633 before completion, and Euclid translation."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Max Planck Research Library — The Transmission of Scientific Knowledge from Europe to China in the Early Modern Period",
+      "canonical_url": "https://www.mprl-series.mpg.de/studies/1/15/index.html",
+      "citation_text": "Independent scholarly account of the Calendar Office and revision under Xu's supervision from 1629."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Academy of Korean Studies — 농정전서",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0080876",
+      "citation_text": "Korean scholarly reference identifies Xu (1562–1633), agricultural writing and the calendar reform project."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-10",
+      "document_title": "서광계",
+      "url": "https://namu.wiki/w/%EC%84%9C%EA%B4%91%EA%B3%84"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse exact existing canonical polity; no new polity, territory, geometry, or ownership claim. P14 untouched."
+  },
+  "review_context": {
+    "task": "Lane A user explicitly approved only Xu Guangqi and Kato Kiyomasa after comparison with existing canonical Persons; no other candidates authorized",
+    "production_screen": "2026-12-10 canonical Person and alias identity surface checked absent; exact existing polity catalog IDs reviewed",
+    "namuwiki_evidence_method": "Exact indexed mirror identity reviewed; canonical host direct access unavailable",
+    "namuwiki_evidence_url": "https://dark.namu.moe/w/%EC%84%9C%EA%B4%91%EA%B3%84",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-12-10",
+    "source_revalidation": "2026-12-10 biographical and independent corroborating sources checked; source-backed year precision only",
+    "phfc_status": "Not a completed PHFC-4.3 count; no legacy grade or inferred numeric value asserted."
+  }
+}

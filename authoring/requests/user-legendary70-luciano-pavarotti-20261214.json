@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-luciano-pavarotti-20261214:v1",
+  "person": {
+    "canonical_name_en": "Luciano Pavarotti",
+    "display_name_ko": "루치아노 파바로티",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+    "canonical_name_en": "Italian Republic",
+    "display_name_ko": "이탈리아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Operatic tenor at his stage debut",
+    "role_display_name_ko": "테너·오페라 무대 데뷔",
+    "start_year": 1961,
+    "end_year": 1961,
+    "start_month": 4,
+    "end_month": 4,
+    "start_day": 29,
+    "end_day": 29,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Luciano Pavarotti (1935–2007) made his operatic stage debut as Rodolfo in Puccini's La bohème on 29 April 1961 in Reggio Emilia, Italy."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fondazione Luciano Pavarotti — Maestro",
+      "canonical_url": "https://www.lucianopavarottifoundation.com/en/maestro/",
+      "citation_text": "Exact debut date, venue and role."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Treccani — Pavarotti, Luciano",
+      "canonical_url": "https://www.treccani.it/enciclopedia/luciano-pavarotti_%28Dizionario-Biografico%29/",
+      "citation_text": "Independent Italian biographical dictionary corroborating debut."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "루치아노 파바로티",
+      "url": "https://namu.wiki/w/%EB%A3%A8%EC%B9%98%EC%95%84%EB%85%B8%20%ED%8C%8C%EB%B0%94%EB%A1%9C%ED%8B%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A3%A8%EC%B9%98%EC%95%84%EB%85%B8%20%ED%8C%8C%EB%B0%94%EB%A1%9C%ED%8B%B0",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

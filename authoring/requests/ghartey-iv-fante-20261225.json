@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:ghartey-iv-fante-president-20261225:v1",
+  "person": {
+    "canonical_name_en": "Ghartey IV",
+    "display_name_ko": "가르테이 4세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Fante Confederation",
+    "display_name_ko": "판테 연맹",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "President",
+    "role_display_name_ko": "대통령",
+    "start_year": 1868,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1872,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Ghartey IV (Robert Johnson Ghartey; Kwamin/Kwamena Akyempong, c.1820–1897) was first president of the nineteenth-century Fante Confederation. Ephirim-Donkor describes leadership 1868–1872 and election in December 1868; Rulers.org gives 1869–18 November 1871 and the monograph records later relegation to the Executive Council. Approximate boundaries reflect differing office chronologies; 1872 is the broader end of leadership, not a claim of uninterrupted formal King-President authority through that year. Not extended to the Confederation's dissolution in 1873. His later Effutu kingship is a separate Activity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Francis Agbodeka — Ghartey IV, Encyclopaedia Africana",
+      "canonical_url": "https://encyclopaediaafricana.com/ghartey-iv/",
+      "citation_text": "Identifies Ghartey IV (c.1820–30 July 1897), first Fante Confederation president and King (Odefa) of Winneba 1872–97. The 1868–73 parenthetical describes the Confederation; its narrative mentions the earlier 1867 formation phase."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Anthony Ephirim-Donkor — The Making of an African King, revised and updated edition (2019)",
+      "canonical_url": "https://www.bloomsbury.com/us/making-of-an-african-king-9780761870708/",
+      "citation_text": "Chapter 6, The Lion King: describes leadership of the Fante Confederation 1868–1872, election as first King-President in December 1868, later relegation to Executive Council, and subsequent kingship of Simpa."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Effutu State — Ghartey IV",
+      "canonical_url": "https://effutustate.net/Ghartey-IV.html",
+      "citation_text": "Records first presidency of the Fante Confederacy, 1872 enstoolment as king after Henry Acquah I, and contemporary correspondence identifying Ghartey IV as King of Winneba in July 1897."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Rulers.org — Ghanaian traditional polities",
+      "canonical_url": "https://mail.rulers.org/ghantrad.html",
+      "citation_text": "Fante Confederation and Effutu royal chronology; lists Ghartey 1869–18 November 1871, distinguishing constitutional change from broader political leadership continuing into 1872."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Fante Confederation was a historical union centered on Mankessim in present-day Ghana, distinct from the constituent royal institutions. No verified Place UUID or reconstructed geometry; explicit hold, not modern Ghana boundaries."
+  }
+}

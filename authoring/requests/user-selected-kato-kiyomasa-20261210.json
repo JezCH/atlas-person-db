@@ -1,0 +1,85 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-kato-kiyomasa-20261210:v1",
+  "person": {
+    "canonical_name_en": "Kato Kiyomasa",
+    "display_name_ko": "가토 기요마사",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-10",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "e029b047-544a-52c7-8897-4e494ac72af4",
+    "canonical_name_en": "Japan",
+    "display_name_ko": "일본",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Daimyo and military commander",
+    "role_display_name_ko": "다이묘·무장",
+    "start_year": 1588,
+    "end_year": 1611,
+    "notes": "Katō Kiyomasa (加藤清正, 1562–1611) received northern Higo in 1588 and remained a daimyo until his death in 1611; his territorial authority expanded in 1600. He was a leading Toyotomi-era military commander and commissioned Kumamoto Castle. The interval represents continuous daimyo activity, not uninterrupted residence in Higo, not continuous warfare, not sovereignty over Japan, and not control of all Higo throughout. Existing Japan umbrella polity follows the precedent of territorial lord Takayama Ukon; no clan/fief polity or geometry created.",
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed"
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Kumamoto Castle official site — History",
+      "canonical_url": "https://castle.kumamoto-guide.jp/en/history/",
+      "citation_text": "Official chronology of Kiyomasa (1562–1611), appointment in 1588 and castle construction."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Japan Tourism Agency — Kato Kiyomasa",
+      "canonical_url": "https://www.mlit.go.jp/tagengo-db/en/R2-01118.html",
+      "citation_text": "Independent government historical description of Kiyomasa's military career, Higo grant in 1588 and succession by his son."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Japan Tourism Agency — Statue of Kato Kiyomasa",
+      "canonical_url": "https://www.mlit.go.jp/tagengo-db/en/R2-02027.html",
+      "citation_text": "Corroborates identity, lifetime and arrival in Higo in 1588."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-10",
+      "document_title": "가토 기요마사",
+      "url": "https://namu.wiki/w/%EA%B0%80%ED%86%A0%20%EA%B8%B0%EC%9A%94%EB%A7%88%EC%82%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Reuse exact existing canonical polity; no new polity, territory, geometry, or ownership claim. P14 untouched."
+  },
+  "review_context": {
+    "task": "Lane A user explicitly approved only Xu Guangqi and Kato Kiyomasa after comparison with existing canonical Persons; no other candidates authorized",
+    "production_screen": "2026-12-10 canonical Person and alias identity surface checked absent; exact existing polity catalog IDs reviewed",
+    "namuwiki_evidence_method": "Exact indexed mirror identity reviewed; canonical host direct access unavailable",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EA%B0%80%ED%86%A0%20%EA%B8%B0%EC%9A%94%EB%A7%88%EC%82%AC",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "existing_polity_identity_checked_at": "2026-12-10",
+    "source_revalidation": "2026-12-10 biographical and independent corroborating sources checked; source-backed year precision only",
+    "phfc_status": "Not a completed PHFC-4.3 count; no legacy grade or inferred numeric value asserted."
+  }
+}

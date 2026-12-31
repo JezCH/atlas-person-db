@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-han-xin-20261213:v1",
+  "person": {
+    "canonical_name_en": "Han Xin",
+    "display_name_ko": "한신",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "34fac2d0-ba70-53e6-8e5a-47a9cd6ddfec",
+    "canonical_name_en": "Western Han",
+    "display_name_ko": "전한",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Military commander",
+    "role_display_name_ko": "군사 지휘관",
+    "start_year": -202,
+    "end_year": -202,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Han Xin (韓信, Marquis of Huaiyin), not Han Xin the King of Han (韓王信), commanded for Liu Bang during the Chu–Han struggle and joined the decisive Gaixia campaign conventionally placed in 202 BCE. The single representative year is approximate because conversions of the ancient Han calendar differ; it is not a full career or kingship interval. Shiji 92 records his later execution. Existing Western Han polity follows the established Han identity; no new polity or territorial claim."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sima Qian, Shiji 92 — Biography of the Marquis of Huaiyin",
+      "canonical_url": "https://zh.wikisource.org/zh-hans/%E5%8F%B2%E8%A8%98/%E5%8D%B7092",
+      "citation_text": "Primary biography of the distinct Han commander, Gaixia coalition, later demotion and execution."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ban Gu, Hanshu 1A — Annals of Gaozu",
+      "canonical_url": "https://zh.wikisource.org/zh-hans/%E6%BC%A2%E6%9B%B8/%E5%8D%B7001%E4%B8%8A",
+      "citation_text": "Records Han Xin's participation in the campaign in the fifth year of Gaozu, with the chronology cross-check."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "War Atlas — Han Xin",
+      "canonical_url": "https://waratlas.app/commander/han-xin/",
+      "citation_text": "Secondary chronological synthesis explicitly explains the 203/202 BCE conversion difference and cites the scholarly translations of Shiji."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "한신",
+      "url": "https://namu.wiki/w/%ED%95%9C%EC%8B%A0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry, place assertion, or political ownership claim."
+  },
+  "review_context": {
+    "task": "User explicitly instructed individual review and registration of the selected 70 historical Persons on 2026-12-13; batch 01, four timeline-ready Persons.",
+    "production_screen": "2026-12-13 live compact canonical Person projection 2486 identities checked; no exact English/Korean identity match; existing polity UUID and military_activity precedents verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed; canonical host link stored.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%9C%EC%8B%A0",
+    "source_revalidation": "2026-12-13 sources checked; bounded year-only representative event, not fabricated full career.",
+    "phfc_status": "Historical eligibility and registration facts reviewed; PHFC-4.3 full factual-cell closure not performed; no numeric score or legacy rank asserted."
+  }
+}

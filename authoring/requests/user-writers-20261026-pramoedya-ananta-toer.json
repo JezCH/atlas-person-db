@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:pramoedya-ananta-toer:representative:v1",
+  "person": {
+    "canonical_name_en": "Pramoedya Ananta Toer",
+    "display_name_ko": "프라무댜 아난타 투르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "2682c74a-3404-42be-93ae-9bcc5875a3b0",
+    "canonical_name_en": "Republic of Indonesia",
+    "display_name_ko": "인도네시아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing Bumi Manusia",
+    "role_display_name_ko": "소설가·인간의 대지 출간",
+    "start_year": 1980,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1980,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1925–2006. Bumi Manusia first published by Hasta Mitra in Jakarta in 1980 after detention on Buru. This is the documented publication event under the Republic of Indonesia, not the colonial-era fictional setting or a claim of support for the Suharto government."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Indonesian Ministry of Primary and Secondary Education — Bumi Manusia",
+      "canonical_url": "https://ensiklopedia.kemendikdasmen.go.id/sastra/artikel/Bumi_Manusia",
+      "citation_text": "Official literary encyclopaedia identifies author and first 1980 Jakarta publication by Hasta Mitra."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "PEN America — Pramoedya Ananta Toer",
+      "canonical_url": "https://pen.org/individual-case/pramoedya-ananta-toer/",
+      "citation_text": "Documents the novelist's Buru Quartet, detention and later city arrest in Jakarta, and death in 2006."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 2682c74a-3404-42be-93ae-9bcc5875a3b0 extracted from live response; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2653 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%EB%AC%B8%ED%95%99",
+    "namuwiki_review": "Indexed English name and Korean 프라무댜/프라무디아/프라모에디아/투르/토에르 variants. Indonesian literature article mentions author, but no independent exact person document found. Do not link general literature page.",
+    "source_review": "Institutional sources and indexed NamuWiki evidence reviewed 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}

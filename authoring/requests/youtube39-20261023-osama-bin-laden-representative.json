@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-youtube39-20261023:osama-bin-laden:representative:v1",
+  "person": {
+    "canonical_name_en": "Osama bin Laden",
+    "display_name_ko": "오사마 빈 라덴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-23",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Islamic Republic of Pakistan",
+    "display_name_ko": "파키스탄 이슬람 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Co-founder of the al-Qaeda terrorist organization",
+    "role_display_name_ko": "테러 조직 알카에다 공동설립자",
+    "start_year": 1988,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1988,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "A historical 1988 founding point, not an exact tenure, government office or affiliation with the Pakistani state. Research places the organization's establishment in Pakistan; the activity owner expresses territorial context only. The group is a terrorist organization. No attack-specific detail or inferred coordinates."
+  },
+  "sources": [
+    {
+      "source_type": "government_reference",
+      "title": "FBI — Osama bin Laden",
+      "canonical_url": "https://www.fbi.gov/history/cases-and-criminals/osama-bin-laden",
+      "citation_text": "Historical biography documents bin Laden's role in the establishment of al-Qaeda in 1988 and his death."
+    },
+    {
+      "source_type": "academic_reference",
+      "title": "The Evolution of Al-Qaeda: Between Regional Conflicts and a Globalist Perspective",
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036157/",
+      "citation_text": "Historical study identifies the establishment of al-Qaeda in Pakistan in 1988; this supports the territorial context of the selected activity."
+    },
+    {
+      "source_type": "government_reference",
+      "title": "Library of Congress — Constitutional Provisions on National and Religious Identity in Selected Countries",
+      "canonical_url": "https://wwws.loc.gov/law/help/national-religious-identity/constitutional-provisions.php",
+      "citation_text": "Article 1 of Pakistan's 1973 Constitution specifies the name Islamic Republic of Pakistan, which applies in 1988; it is not the earlier Dominion of Pakistan."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-23",
+      "document_title": "오사마 빈 라덴",
+      "url": "https://namu.wiki/w/%EC%98%A4%EC%82%AC%EB%A7%88%20%EB%B9%88%20%EB%9D%BC%EB%8D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historical location and official polity name supported by the cited academic and Library of Congress sources. Current public exact catalog returns only Dominion of Pakistan, not the 1988 Islamic Republic. Protected canonical preflight must reject a retired/alias collision or reuse an existing exact identity. No new Place, geometry or unverified spatial binding."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "original_user_scope": "#2589 user-approved 48 persons, unchanged request ID",
+    "reconciliation_20261225": "44 other request paths are already on main with public activities; Peter I is already registered and three older requests are held outside executable authoring for distinct joint/sole period and historical polity review. This candidate alone is not in current public identity list. Correct source-backed 1988 polity context and period basis before protected preflight. No duplicate replay."
+  }
+}

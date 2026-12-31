@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:saamaka-ma-paanza-1739-20261224:v1",
+  "person": {
+    "canonical_name_en": "Ma Paanza",
+    "display_name_ko": "마 파안자",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Saamaka (Saramaka Maroons)",
+    "display_name_ko": "사마카",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Agricultural knowledge transmitter",
+    "role_display_name_ko": "농업기술 전파자",
+    "start_year": 1739,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1739,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Paánza (also Ma Paanza, Pansa; reconstructed life c.1705–1775/1780) escaped enslavement in 1739 and brought rice seed stock to the already-established Saamaka community at the Pikin Lio, later cultivating and sharing seed. Oral history is corroborated by archival chronology and ethnobotanical research; her personal name is not directly attested in the surviving colonial records cited by the researchers. 1739 is the documented historical reconstruction of her arrival, not a one-day term, invention of rice, first-ever rice cultivation, or claimed office. Several rice varieties preserve her name. No invented exact month/day or continuous lifetime activity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Van Andel, Maat & Pinas — Maroon Women in Suriname and French Guiana: Rice, Slavery, Memory (2024; online 2023)",
+      "canonical_url": "https://www.tandfonline.com/doi/full/10.1080/0144039X.2023.2228771",
+      "citation_text": "Section Saamaka: Paanza (1705–1775/1780) reconstructs the 1739 arrival, settlement and distribution of rice seed from archival data, oral history and ethnobotany; explicitly notes her name is not in the archives."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian National Museum of African American History and Culture — Migrating to Freedom",
+      "canonical_url": "https://www.searchablemuseum.com/migrating-to-freedom/",
+      "citation_text": "Identifies Paánza as a Saramaka ancestor who escaped slavery and brought rice to the community in the 1730s."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nationaal Archief — Marrons: vredesverdragen (1760)",
+      "canonical_url": "https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/marrons-vredesverdragen-1760",
+      "citation_text": "Displays the original Saamaka-Dutch peace treaty dated 19 September 1762; corroborates the distinct historical community and later treaty recognition, not a founding date or a claim of modern state sovereignty."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-24",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Van Andel et al. and the Dutch National Archives establish the historical Saamaka community, with settlements in the Upper Suriname River and Pikin Lio; no verified canonical Place UUID or historical boundary binding resolved. Explicit reviewed spatial hold, no guessed coordinates, no current national borders. Same identity for both manifests."
+  }
+}

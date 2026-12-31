@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-freddie-mercury-20261213:v1",
+  "person": {
+    "canonical_name_en": "Freddie Mercury",
+    "display_name_ko": "프레디 머큐리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Queen lead vocalist and Live Aid performer",
+    "role_display_name_ko": "퀸의 보컬·라이브 에이드 공연자",
+    "start_year": 1985,
+    "end_year": 1985,
+    "start_month": 7,
+    "end_month": 7,
+    "start_day": 13,
+    "end_day": 13,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Freddie Mercury (born Farrokh Bulsara, 1946–1991) performed with Queen at Live Aid at Wembley Stadium in London on 13 July 1985. This point records the concert, not his entire musical career or a claim that he organised Live Aid. The representative domain is culture."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Freddie Mercury official website — Biography",
+      "canonical_url": "https://freddiemercury.com/bio/",
+      "citation_text": "Biographical dates, Queen leadership and the 13 July 1985 Wembley performance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Rock & Roll Hall of Fame — Queen",
+      "canonical_url": "https://rockhall.com/inductees/queen/",
+      "citation_text": "Independent institutional record of his role in Queen and the band's musical influence."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "프레디 머큐리",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%A0%88%EB%94%94%20%EB%A8%B8%ED%81%90%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity confirmed in live catalog; no invented territory or geometry."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 04; individually reviewed historical identity and registration facts.",
+    "production_screen": "2026-12-13 live canonical Person identity projection (2499 persons) checked against English/Korean names; polity catalog exact UUID confirmed.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%94%84%EB%A0%88%EB%94%94%20%EB%A8%B8%ED%81%90%EB%A6%AC",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

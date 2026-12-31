@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-maria-callas-20261214:v1",
+  "person": {
+    "canonical_name_en": "Maria Callas",
+    "display_name_ko": "마리아 칼라스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "ba424ce6-8f01-4dca-9f78-61b76aecbc4d",
+    "canonical_name_en": "Italian Republic",
+    "display_name_ko": "이탈리아 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Operatic soprano opening La Scala's season",
+    "role_display_name_ko": "소프라노·라 스칼라 시즌 개막 공연",
+    "start_year": 1951,
+    "end_year": 1951,
+    "start_month": 12,
+    "end_month": 12,
+    "start_day": 7,
+    "end_day": 7,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Maria Callas (1923–1977) opened La Scala's 1951–1952 season on 7 December 1951 in Verdi's I vespri siciliani in Milan. This is the season opening, not a claim that she had never previously sung there."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Maria Callas Foundation — Maria Callas Legacy",
+      "canonical_url": "https://www.mariacallas.fr/maria-callas-legacy",
+      "citation_text": "Exact season-opening date and work."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Maria Callas Estate — About Callas",
+      "canonical_url": "https://www.mariacallasestate.com/index.php/about-callas/",
+      "citation_text": "1951/52 inauguration in Milan."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Maria Callas Museum — Biography",
+      "canonical_url": "https://mariacallasmuseum.gr/en/about-the-divina/",
+      "citation_text": "Biographical and performance chronology."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "마리아 칼라스",
+      "url": "https://namu.wiki/w/%EB%A7%88%EB%A6%AC%EC%95%84%20%EC%B9%BC%EB%9D%BC%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%A7%88%EB%A6%AC%EC%95%84%20%EC%B9%BC%EB%9D%BC%EC%8A%A4",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

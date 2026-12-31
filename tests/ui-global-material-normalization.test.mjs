@@ -110,7 +110,9 @@ test("GLOBAL-M3 inscription typography is globally owned and limited to identity
 
   const start = polity.indexOf("GLOBAL-M3 — Inscription typography");
   assert.ok(start >= 0);
-  const typography = polity.slice(start);
+  const end = polity.indexOf("/* EDITORIAL-POLITY —", start);
+  assert.ok(end > start);
+  const typography = polity.slice(start, end);
   assert.match(typography, /\.polity-browser-title strong,/);
   assert.match(typography, /\.polity-review-card-head h3,/);
   assert.match(typography, /\.polity-dossier-section-head h4/);

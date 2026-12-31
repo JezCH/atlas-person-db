@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-rightful-rulers-20261230:lady-of-cofitachequi:v1",
+  "person": {
+    "canonical_name_en": "Lady of Cofitachequi",
+    "display_name_ko": "코피타체키 여군주",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Cofitachequi Chiefdom",
+    "display_name_ko": "코피타체키 추장국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "general_activity",
+    "role": "Chiefdom ruler",
+    "role_display_name_ko": "추장국 통치자",
+    "start_year": 1540,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1540,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Individual woman ruler attested by the de Soto expedition in 1540. Her personal name and reign boundaries are unknown; representative attested year, not one-day reign or invented term. Mississippian denotes a cultural complex, not a unified state."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "StudySC — Lady of Cofitachequi",
+      "canonical_url": "https://studysc.org/sc-people/lady-of-cofitachequi",
+      "citation_text": "Identifies leader of powerful chiefdom and 1540 encounter."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "South Carolina Public Radio — L is for Lady of Cofitachiqui",
+      "canonical_url": "https://www.southcarolinapublicradio.org/show/south-carolina-from-a-to-z/2020-12-04/l-is-for-lady-of-cofitachiqui",
+      "citation_text": "1540 encounter and rule over her territory."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Current Cofitachequi lookup no exact polity. Sources identify a distinct chiefdom probably near Camden, South Carolina; no exact geographic geometry or coordinate asserted."
+  },
+  "review_context": {
+    "user_authorization": "Explicit user instruction to register reviewed Rightful Rulers candidates; excludes separately review-only Houphouet-Boigny.",
+    "production_screen": "Bounded live canonical/alias searches; existing Frida Kahlo only reused, all four other exact candidates absent.",
+    "namuwiki_review": "Indexed English and Korean names and spellings; Mississippian culture page discusses Cofitachequi chiefdom, not exact person article: https://www.namu.moe/w/%EB%AF%B8%EC%8B%9C%EC%8B%9C%ED%94%BC%20%EB%AC%B8%ED%99%94 . No independent exact Person document established.",
+    "source_review": "Historical source review 2026-12-30. Protected preflight and exact production readback required; no PHFC rating claim."
+  }
+}

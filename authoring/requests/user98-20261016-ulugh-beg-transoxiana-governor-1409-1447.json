@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected98-20261016:ulugh-beg-transoxiana-governor-1409-1447:v1",
+  "request_id": "authoring:user-selected98-20261016:ulugh-beg-transoxiana-governor-1409-1447:v2",
   "person": {
     "canonical_name_en": "Ulugh Beg",
     "display_name_ko": "울루그 베그",
@@ -44,7 +44,8 @@
       "source_type": "web_bibliographic_reference",
       "title": "Stanford University — Practical Astronomy in the Islamicate World: Ulugh Beg's Zij-i Sultani",
       "canonical_url": "https://web.stanford.edu/~fparviz/introduction.html",
-      "citation_text": "Stanford digital critical edition's introduction reports that Shah Rukh granted the province of Mawarannahr/Transoxiana to young Ulugh Beg around 1409, and his father's death in 1447 began his attempted imperial succession."
+      "citation_text": "Academic introduction states Ulugh Beg inherited provincial government under his father Shah Rukh, briefly ascended the Timurid throne following Shah Rukh's 1447 death, and was executed on 27 October 1449.",
+      "locator": "Stanford digital critical edition's introduction reports that Shah Rukh granted the province of Mawarannahr/Transoxiana to young Ulugh Beg around 1409, and his father's death in 1447 began his attempted imperial succession."
     },
     {
       "source_type": "web_bibliographic_reference",
@@ -64,5 +65,9 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Ulugh Beg's Timurid provincial administration is source-linked to Transoxiana/Samarkand, but exact canonical Place and time-bounded function UUIDs were not reviewed. No invented point geometry."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected98-20261016:ulugh-beg-transoxiana-governor-1409-1447:v1",
+    "recovery_20261222": "Original #2516 merged but Production Apply could not run during Vercel 402/runtime readiness interruption. Current public detail confirms exact existing Person 1137412e-532c-472c-a5ec-e32d9e530499, science, reviewed linked NamuWiki, zero activities. Current live Timurid Empire UUID verified programmatically; preserve historical scope and dates, avoid new Person. Reuse exact MacTutor source from live Person and unify identical Stanford URL assertions with activity-specific locators. Protected per-request preflight and public verification required; no PHFC completion claim."
   }
 }

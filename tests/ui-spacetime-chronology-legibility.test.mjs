@@ -27,7 +27,7 @@ test("UI-03A chronology uses readable major year, era and world-region labels wi
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-era-axis > div span")), /font-size: 12px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-year-axis span")), /font-size: 11px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-year-axis span.is-major")), /font-size: 13px/);
-  assert.match(canvas, /--spacetime-label-muted: #a9b2b6/);
+  assert.match(canvas, /--spacetime-label-muted: var\(--atlas-text-secondary\)/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-track-label")), /height: 22px/);
   assert.match(declarationBlock(canvas, canvasSelector(".spacetime-track-label")), /font-size: 14px/);
 });
@@ -41,9 +41,9 @@ test("UI-03A inspector keeps selected activity legible with six navigation actio
 });
 
 test("UI-03A responsive hierarchy and deployed lazy stylesheet versions stay attached", () => {
-  assert.match(mobile, /\.spacetime-region-head-layer\.is-macro \.spacetime-region-head-band strong \{\s*font-size: 9\.5px/);
+  assert.match(mobile, /\.spacetime-region-head-layer\.is-macro \.spacetime-region-head-band strong \{\s*font-size: 11px/);
   assert.match(mobile, /\.spacetime-year-axis span\.is-major \{\s*font-size: 10px/);
-  assert.match(mobile, /\.spacetime-inspector-actions button \{\s*min-width: 0;\s*height: 30px;\s*font-size: 9px/);
+  assert.match(mobile, /\.spacetime-inspector-actions button \{\s*min-width: 0;\s*min-height: 44px;\s*height: auto;\s*font-size: 12px/);
   for (const name of [
     "atlas-person-spacetime-monumental-canvas.css",
     "atlas-person-spacetime-instrument-tools.css",
@@ -65,8 +65,9 @@ test("UI-03 semantic tiers separate region titles and mobile blank canvas offers
   assert.match(canvas, /\.spacetime-region-head-layer \.spacetime-region-head-band small \{\s*display: none/);
   assert.match(view, /data-spacetime-space-stage="/);
   assert.match(view, /id="spacetimeViewportEmptyHint"/);
-  assert.match(view, /emptyHint\.hidden = Boolean\(state\.needle\) \|\| personItems\.length > 0/);
-  assert.match(view, /selectPerson\(mount, nearest\.person_id, \{ focus: true \}\)/);
+  assert.match(view, /emptyHint\.hidden = personItems\.length > 0 \|\| \(Boolean\(state\.needle\) && !state\.projectedTracks\.length\)/);
+  assert.match(view, /recoverEmptyCamera\(activeScroll,projection,visibleTracks,presentation,contentWidth,timelineHeight,false\)/);
+  assert.doesNotMatch(mobile, /@media \(min-width: 761px\) \{ \.spacetime-viewport-empty \{ display: none/);
   assert.match(mobile, /\.spacetime-viewport-empty\[hidden\] \{ display: none !important/);
   assert.match(view, /const CAMERA_DEFAULT_ZOOM = 5/);
 });

@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hafez-muzaffarid-20261218:v1",
+  "person": {
+    "canonical_name_en": "Hafez",
+    "display_name_ko": "하페즈",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-18",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Muzaffarid Dynasty",
+    "display_name_ko": "무자파르 왕조",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Poet",
+    "role_display_name_ko": "시인",
+    "start_year": 1353,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1390,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative literary activity during Mozaffarid rule in Shiraz, including poems associated with Shah Shoja and other patrons. 1353 is the political transition, c. 1390 is the approximate death of the poet, not a precise end of composition. The interval does not assert constant court employment or uninterrupted territorial control (Timur's temporary intervention in 1387). No religious office or sovereignty claimed."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — HAFEZ ii. Hafez’s Life and Times",
+      "canonical_url": "https://www.iranicaonline.org/articles/hafez-ii/",
+      "citation_text": "Biography of the Shiraz poet, early patron Haji Qewam (d. 1353), poems on Abu Eshaq Inju and Shah Shoja, and approximate death in 1390."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Poetry Foundation — Hafez",
+      "canonical_url": "https://www.poetryfoundation.org/poets/hafez",
+      "citation_text": "Persian lyric poet and court poet under Abu Ishak; life dates and poetic career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — MOZAFFARIDS",
+      "canonical_url": "https://www.iranicaonline.org/articles/mozaffarids/",
+      "citation_text": "Conquest of Shiraz in 1353, Mozaffarid political history and eventual suppression by Timur in 1393."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-18",
+      "document_title": "허페즈",
+      "url": "https://namu.wiki/w/%ED%97%88%ED%8E%98%EC%A6%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Distinct historical polity documented in Encyclopaedia Iranica; no geometry or territorial boundary claim is authorized. P14 geometry remains parked."
+  },
+  "review_context": {
+    "task": "User explicitly approved Hafez registration with two historically reviewed polity periods, 2026-12-18",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Bounded public Person and catalog searches 2026-12-18: Hafez/Hafiz/하페즈/허페즈 absent except unrelated Hafez al-Assad; Inju/inj, Muzaffar/Moz/zaffar, Fars yielded no matching polity identity. Protected preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed exact mirror title and identity verified",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%ED%97%88%ED%8E%98%EC%A6%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "source_revalidation": "Iranica biography and both dynasty entries, Poetry Foundation indexed 2026-12-18. No PHFC count persisted."
+  }
+}

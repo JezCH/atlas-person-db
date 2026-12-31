@@ -1,0 +1,76 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-phraya-phichai-20261212:v1",
+  "person": {
+    "canonical_name_en": "Phraya Phichai",
+    "display_name_ko": "프라야 피차이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Thailand",
+    "display_name_ko": "태국",
+    "existing_id": "f2f3a0b5-61c8-4cd8-9ce2-90a097f6defc",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "General and royal guard commander of Taksin",
+    "role_display_name_ko": "탁신 휘하 장군·친위대 지휘관",
+    "start_year": 1767,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1782,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Service under Taksin during the Thonburi period, from the 1767 campaigns to his execution in 1782. The broken-sword episode is a traditional account; conflicting dates for his appointment are not asserted. Reuse the existing Siam/Thailand political identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "KMUTT Library — Top Generals of King Taksin",
+      "canonical_url": "https://www.lib.kmutt.ac.th/chapter-19-the-top-generals-of-king-taksin-the-great/",
+      "citation_text": "Section 19.4 records service, martial arts reputation, appointment and 1782 death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Tourism Authority of Thailand — Phraya Phichai Dap Hak Museum",
+      "canonical_url": "https://www.tourismthailand.org/Attraction/phraya-phichai-dap-hak-museum",
+      "citation_text": "Identifies the commemorated historical figure."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-12",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Two bounded external index searches using Korean name and material spelling variants; no exact historical-person document found. Related-name pages or unrelated results were not counted as a link.",
+    "namuwiki_search_terms": "프라야 피차이 / 피차이 다프학",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

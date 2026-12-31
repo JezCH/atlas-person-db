@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-aretas-iv-20261230:reign:v1",
+  "person": {
+    "canonical_name_en": "Aretas IV",
+    "display_name_ko": "아레타스 4세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7b81d7f9-4200-4deb-ac5f-ebfc7f627c7c",
+    "canonical_name_en": "Nabataean Kingdom",
+    "display_name_ko": "나바테아 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "국왕",
+    "start_year": -9,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 40,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "approximate",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Conventional reign of Aretas IV Philopatris, 9 BCE–40 CE, attested by royal coinage. Year-level chronology only; no claim of exact accession/death dates or ownership of Al-Khazneh."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Münster — Aretas IV, coin ID3770",
+      "canonical_url": "https://archaeologie.uni-muenster.de/ikmk/object?id=ID3770&lang=en",
+      "citation_text": "Royal coin identifies Aretas IV as king of the Nabataeans, c. 9 BCE–40 CE."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "The Jordan Museum — Nabataean Coins: Political, Economic and Social Indicators",
+      "canonical_url": "https://jm-qr-objects.jo/en/objects/%D8%A7%D9%84%D9%86%D9%82%D9%88%D8%AF%20%D8%A7%D9%84%D9%86%D8%A8%D8%B7%D9%8A%D8%A9%3A%20%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A%D8%A9%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9%20%D9%88%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9",
+      "citation_text": "King Aretas IV (9 BC–AD 40) and his extensive coinage."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-30",
+      "document_title": "아레타스 4세",
+      "url": "https://namu.wiki/w/%EC%95%84%EB%A0%88%ED%83%80%EC%8A%A4%204%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Live verified existing Nabataean Kingdom UUID; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "2026-12-30 explicit approval to register Aretas IV",
+    "production_screen": "Exact English and Korean Person searches returned zero; existing Aretas III is distinct.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%95%84%EB%A0%88%ED%83%80%EC%8A%A4%204%EC%84%B8",
+    "source_review": "2026-12-30 museum coin catalogues and exact indexed NamuWiki title."
+  }
+}

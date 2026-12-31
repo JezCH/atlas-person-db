@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-qi-jiguang-20261213:v1",
+  "person": {
+    "canonical_name_en": "Qi Jiguang",
+    "display_name_ko": "척계광",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "756460ea-0f77-519e-9e91-43dfb694926a",
+    "canonical_name_en": "Ming Dynasty",
+    "display_name_ko": "명나라",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "military_activity",
+    "role": "Military commander and reformer",
+    "role_display_name_ko": "군사 지휘관·군제 개혁가",
+    "start_year": 1568,
+    "end_year": 1568,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Qi Jiguang (戚繼光, 1528–1588) was a Ming general and military author. The representative point is his 1568 transfer to the Jizhou defence command, where he strengthened frontier defences and reformed military training. Earlier southeastern anti-wokou service and the Jixiao Xinshu are independently documented but are not asserted to occupy this entire interval. No exact appointment day or territorial sovereignty is inferred."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Academy of Korean Studies — Qi Jiguang, annotated Joseon Annals encyclopedia",
+      "canonical_url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%B2%99%EA%B3%84%EA%B4%91%28%E6%88%9A%E7%B9%BC%E5%85%89%29",
+      "citation_text": "Historical biography identifies his 1568 transfer to Jizhou, northern defence work and military reforms."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Institute of Korean History — Our History Net, Ming military training and Qi Jiguang",
+      "canonical_url": "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_i300010",
+      "citation_text": "Corroborates his anti-wokou career, military manuals and subsequent influence on military training in China, Korea and Japan."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Institute for the Translation of Korean Classics — Lianbing Shiji",
+      "canonical_url": "https://db.cyberseodang.or.kr/front/sabuList/BookMain.do?bnCode=jti_5a1001&titleId=C325",
+      "citation_text": "Historical introduction to the general and his northern-frontier military treatise."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "척계광",
+      "url": "https://namu.wiki/w/%EC%B2%99%EA%B3%84%EA%B4%91"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry, place assertion, or political ownership claim."
+  },
+  "review_context": {
+    "task": "User explicitly instructed individual review and registration of the selected 70 historical Persons on 2026-12-13; batch 01, four timeline-ready Persons.",
+    "production_screen": "2026-12-13 live compact canonical Person projection 2486 identities checked; no exact English/Korean identity match; existing polity UUID and military_activity precedents verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed; canonical host link stored.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%B2%99%EA%B3%84%EA%B4%91",
+    "source_revalidation": "2026-12-13 sources checked; bounded year-only representative event, not fabricated full career.",
+    "phfc_status": "Historical eligibility and registration facts reviewed; PHFC-4.3 full factual-cell closure not performed; no numeric score or legacy rank asserted."
+  }
+}

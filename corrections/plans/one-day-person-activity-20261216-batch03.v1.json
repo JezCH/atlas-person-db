@@ -1,0 +1,395 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "one_day_person_activity_20261216_batch03_v1",
+  "as_of": "2026-12-16",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User requested comprehensive correction of one-day Person activity periods; exact protected baseline, existing source preservation and rollback-only dry-run required.",
+  "baseline": {
+    "source": "2026-12-16 compact census of 2549 Persons / 2973 Activities and four exact public Person details; 16 day/day equal remaining",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "rachmaninoff-russian-career",
+      "type": "rewrite_activity",
+      "activity_id": "97bff59d-3c2a-454f-9daf-effafab37d31",
+      "baseline_before": {
+        "person_id": "a13fc4a2-ed5e-4489-9f3e-8393044ec9e4",
+        "polity_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+        "role_id": "6a798787-21ac-4740-911f-751c29e66e8e",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1901,
+        "activity_end": 1901,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": 1901,
+          "month": 11,
+          "day": 9,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1901,
+          "month": 11,
+          "day": 9,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "97bff59d-3c2a-454f-9daf-effafab37d31",
+        "person_id": "a13fc4a2-ed5e-4489-9f3e-8393044ec9e4",
+        "polity_id": "dd07fc4c-b3ac-59ac-bdf2-9cc190893327",
+        "role_id": "a0247d7d-92db-47d0-a7d6-3e885ed42ccb",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1892,
+        "activity_end": 1917,
+        "activity_start_detail": {
+          "year": 1892,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1917,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Representative Russia-based professional career of the late Romantic composer and pianist from Moscow Conservatory graduation in 1892 until departure from Russia in 1917; he also performed and composed abroad, and this is not an assertion of uninterrupted residence or that the imperial regime survived through the whole of 1917. Complete Piano Concerto No. 2 Moscow premiere on 9 November 1901 (Gregorian), with Alexander Siloti conducting, remains a discrete milestone; earlier partial performance in 1900 is distinct. His later emigre career requires separate historical context.",
+        "add_source_links": [
+          {
+            "source_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151101",
+            "source_locator_key": "https://guides.loc.gov/russian-collections/special-collections/music"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "spaak-foreign-minister-1954-1957",
+      "type": "rewrite_activity",
+      "activity_id": "bfbe4512-eb67-4d7b-ba6c-a4a62fe266fb",
+      "baseline_before": {
+        "person_id": "00d79a18-314c-4d6e-9deb-7bd0c595a96f",
+        "polity_id": "ff5f5bfa-2f12-442c-9621-d2d71c94382f",
+        "role_id": "16fcd5d4-df9a-4d1b-b644-39ea1617676b",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1957,
+        "activity_end": 1957,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1957,
+          "month": 3,
+          "day": 25,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1957,
+          "month": 3,
+          "day": 25,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "bfbe4512-eb67-4d7b-ba6c-a4a62fe266fb",
+        "person_id": "00d79a18-314c-4d6e-9deb-7bd0c595a96f",
+        "polity_id": "ff5f5bfa-2f12-442c-9621-d2d71c94382f",
+        "role_id": "16fcd5d4-df9a-4d1b-b644-39ea1617676b",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start": 1954,
+        "activity_end": 1957,
+        "activity_start_detail": {
+          "year": 1954,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1957,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Belgian Foreign Affairs ministerial term 1954–1957, during which Spaak led European integration preparatory work and signed the EEC and Euratom treaties in Rome on 25 March 1957 on behalf of Belgium. The signature remains a milestone; separate ministerial terms and NATO service are not collapsed into this interval. Use year precision rather than choosing between inconsistent reported day boundaries.",
+        "add_source_links": [
+          {
+            "source_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151102",
+            "source_locator_key": "https://www.belgiumwwii.be/nl/belgie-in-oorlog/personen/spaak-paul-henri.html"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "hillary-everest-campaign",
+      "type": "rewrite_activity",
+      "activity_id": "8e1c28ba-dd82-4d57-9c5b-327130cdc546",
+      "baseline_before": {
+        "person_id": "e096b211-9545-4c5d-99a7-e31944a954ec",
+        "polity_id": "7518462f-9769-413f-a245-cc3825b45d17",
+        "role_id": "d2f39af5-38d4-4d47-9c7e-97b289ba7250",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1953,
+        "activity_end": 1953,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1953,
+          "month": 5,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1953,
+          "month": 5,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "8e1c28ba-dd82-4d57-9c5b-327130cdc546",
+        "person_id": "e096b211-9545-4c5d-99a7-e31944a954ec",
+        "polity_id": "7518462f-9769-413f-a245-cc3825b45d17",
+        "role_id": "d2f39af5-38d4-4d47-9c7e-97b289ba7250",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1953,
+        "activity_end": 1953,
+        "activity_start_detail": {
+          "year": 1953,
+          "month": 3,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1953,
+          "month": 5,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Representative documented core 1953 British Everest Expedition in Nepal, from the March approach from Kathmandu through the May summit and descent; the interval is bounded to the climbing campaign, not the entire mountaineering career or the subsequent return journey. The summit was jointly attained by Edmund Hillary and Tenzing Norgay on 29 May 1953; their descent is documented on 30 May. The Kingdom of Nepal represents the southern approach and expedition location, not either person's nationality or exclusive sovereignty over the border summit.",
+        "add_source_links": [
+          {
+            "source_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151103",
+            "source_locator_key": "https://www.theguardian.com/world/1953/jun/02/everest.nepal"
+          },
+          {
+            "source_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151104",
+            "source_locator_key": "https://www.aucklandmuseum.com/discover/stories/blog/2013/hillarys-everest-diary-entry-for-30-may"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "tenzing-everest-campaign",
+      "type": "rewrite_activity",
+      "activity_id": "1d491501-38aa-4216-870c-4a5a5107f1dc",
+      "baseline_before": {
+        "person_id": "afd81548-4326-4b82-bde4-2e0738f2a958",
+        "polity_id": "7518462f-9769-413f-a245-cc3825b45d17",
+        "role_id": "d2f39af5-38d4-4d47-9c7e-97b289ba7250",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1953,
+        "activity_end": 1953,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1953,
+          "month": 5,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1953,
+          "month": 5,
+          "day": 29,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "1d491501-38aa-4216-870c-4a5a5107f1dc",
+        "person_id": "afd81548-4326-4b82-bde4-2e0738f2a958",
+        "polity_id": "7518462f-9769-413f-a245-cc3825b45d17",
+        "role_id": "d2f39af5-38d4-4d47-9c7e-97b289ba7250",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1953,
+        "activity_end": 1953,
+        "activity_start_detail": {
+          "year": 1953,
+          "month": 3,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1953,
+          "month": 5,
+          "day": null,
+          "granularity": "month",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Representative documented core 1953 British Everest Expedition in Nepal, from the March approach from Kathmandu through the May summit and descent; the interval is bounded to the climbing campaign, not the entire mountaineering career or the subsequent return journey. The summit was jointly attained by Edmund Hillary and Tenzing Norgay on 29 May 1953; their descent is documented on 30 May. The Kingdom of Nepal represents the southern approach and expedition location, not either person's nationality or exclusive sovereignty over the border summit.",
+        "add_source_links": [
+          {
+            "source_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151103",
+            "source_locator_key": "https://www.theguardian.com/world/1953/jun/02/everest.nepal"
+          },
+          {
+            "source_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151104",
+            "source_locator_key": "https://www.aucklandmuseum.com/discover/stories/blog/2013/hillarys-everest-diary-entry-for-30-may"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:rachmaninoff-loc",
+      "exact_before": {
+        "source_absent_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151101"
+      },
+      "exact_after": {
+        "source": {
+          "id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151101",
+          "source_key": "source-claim:date-correction:20261216:rachmaninoff-loc",
+          "source_type": "web_bibliographic_reference",
+          "title": "Library of Congress — Russian Collections: Music",
+          "canonical_url": "https://guides.loc.gov/russian-collections/special-collections/music",
+          "citation_text": "The Rachmaninoff Archive documents the composer's departure from Russia with his family in 1917; his existing Boosey & Hawkes biography documents graduation and early professional career in 1892.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:spaak-cegesoma",
+      "exact_before": {
+        "source_absent_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151102"
+      },
+      "exact_after": {
+        "source": {
+          "id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151102",
+          "source_key": "source-claim:date-correction:20261216:spaak-cegesoma",
+          "source_type": "web_bibliographic_reference",
+          "title": "Belgium WWII (CegeSoma) — Paul-Henri Spaak",
+          "canonical_url": "https://www.belgiumwwii.be/nl/belgie-in-oorlog/personen/spaak-paul-henri.html",
+          "citation_text": "Explicitly identifies his later Foreign Affairs ministerial terms as 1954–1957 and 1961–1966.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:everest-1953-contemporary",
+      "exact_before": {
+        "source_absent_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151103"
+      },
+      "exact_after": {
+        "source": {
+          "id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151103",
+          "source_key": "source-claim:date-correction:20261216:everest-1953-contemporary",
+          "source_type": "web_bibliographic_reference",
+          "title": "The Guardian archive — Hillary of New Zealand and Tenzing reach the top (2 June 1953)",
+          "canonical_url": "https://www.theguardian.com/world/1953/jun/02/everest.nepal",
+          "citation_text": "Contemporary report dates the British expedition's departure from Kathmandu to 10 March 1953 and the joint summit to 29 May.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-correction:everest-hillary-diary",
+      "exact_before": {
+        "source_absent_id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151104"
+      },
+      "exact_after": {
+        "source": {
+          "id": "70f0a7c3-ea8b-44d8-b5ef-8e0e37151104",
+          "source_key": "source-claim:date-correction:20261216:everest-hillary-diary",
+          "source_type": "web_bibliographic_reference",
+          "title": "Auckland Museum — Hillary's Everest diary entry for 30 May",
+          "canonical_url": "https://www.aucklandmuseum.com/discover/stories/blog/2013/hillarys-everest-diary-entry-for-30-may",
+          "citation_text": "Hillary's contemporary diary records his and Tenzing's descent together on 30 May 1953, after the summit.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 4,
+    "production_mutation_authorized": false
+  }
+}

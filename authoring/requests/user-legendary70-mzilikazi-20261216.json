@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-mzilikazi-20261216:v1",
+  "person": {
+    "canonical_name_en": "Mzilikazi",
+    "display_name_ko": "음질리카지",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "73d89d76-b756-4e73-9daf-2b6775f49ff4",
+    "canonical_name_en": "Ndebele Kingdom",
+    "display_name_ko": "은데벨레 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King and founder of the Ndebele Kingdom",
+    "role_display_name_ko": "은데벨레 왕국 창건자·국왕",
+    "start_year": 1840,
+    "end_year": 1868,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "approximate",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Mzilikazi (c.1790–1868) led the Ndebele state before moving north; the selected interval starts circa 1840 with settlement in what became Matabeleland, not the beginning of his leadership. Death in 1868 is documented."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "South African History Online — King Mzilikazi",
+      "canonical_url": "https://sahistory.org.za/people/king-mzilikazi",
+      "citation_text": "Identifies the founder of the Matabele kingdom and death in 1868."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "South African History Online — Matabele Wars 1836–1896",
+      "canonical_url": "https://sahistory.org.za/article/matabele-wars-1836-1896",
+      "citation_text": "Northward settlement, kingdom and succession in 1868."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "South African History Online — Political changes from 1750 to 1835",
+      "canonical_url": "https://sahistory.org.za/article/political-changes-1750-1835",
+      "citation_text": "Dates migration to present southwest Zimbabwe to 1840."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-16",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing canonical polity UUID verified via public polity catalog. No new geometry."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review.",
+    "production_screen": "2537-person live identity projection screened 2026-12-16 with English, Korean and alternate spellings; no matching identity.",
+    "domain_basis": "Founding sovereign: governance.",
+    "namuwiki_evidence_method": "Exact-name and variant Korean/English indexed searches did not establish accessible independent person page; reviewed absence, not proof of nonexistence.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

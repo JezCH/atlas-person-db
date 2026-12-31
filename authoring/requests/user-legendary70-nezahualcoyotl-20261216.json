@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-nezahualcoyotl-20261216:v1",
+  "person": {
+    "canonical_name_en": "Nezahualcoyotl",
+    "display_name_ko": "네사왈코요틀",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-16",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Texcoco",
+    "display_name_ko": "텍스코코",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Tlatoani of Texcoco",
+    "role_display_name_ko": "텍스코코의 틀라토아니(군주)",
+    "start_year": 1431,
+    "end_year": 1472,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Acolmiztli Nezahualcoyotl (c.1402–1472) ruled the Acolhua polity centered at Texcoco from 1431 to 1472. Texcoco was a member of the Triple Alliance; his local rulership is not a claim to the Tenochtitlan throne or sole rule of the Aztec Empire. Use year-level chronology; earlier reconquest is distinct from accession."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopedia of Latin American History and Culture — Nezahualcoyotl (c. 1402–1472)",
+      "canonical_url": "https://encyclopedia-loadbalancer-1-1782916326.us-west-2.elb.amazonaws.com/humanities/encyclopedias-almanacs-transcripts-and-maps/nezahualcoyotl-c-1402-1472",
+      "citation_text": "Identifies the Acolhua polity and reign in Texcoco, 1431–1472."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Government of Texcoco — Historia",
+      "canonical_url": "https://www.texcocoedomex.gob.mx/Historica.html",
+      "citation_text": "Identifies Acolmiztli Nezahualcoyotl as king and ruler of Texcoco."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "PNAS — Ancient palace complex (300–100 BC) discovered in the Valley of Oaxaca, Mexico",
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393206/",
+      "citation_text": "Comparative account of Texcoco's royal palace specifically dates Nezahualcoyotl's accession to 1431."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-16",
+      "document_title": "네사왈코요틀",
+      "url": "https://namu.wiki/w/%EB%84%A4%EC%82%AC%EC%99%88%EC%BD%94%EC%9A%94%ED%8B%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Texcoco is a documented political entity in the Triple Alliance, not identical to Mexico-Tenochtitlan or the alliance as a whole. Searches for Texcoco, Tetzcoco, Acolhua, 텍스코코 and 테스코코 returned no exact existing polity. Spatial display and formal inter-polity relation are not asserted."
+  },
+  "review_context": {
+    "task": "User-selected legendary 70; individual historical review; actual sovereign or local political authority requires distinct historically attested polity rather than false binding.",
+    "production_screen": "Live identity projection screened 2026-12-16, 2542 persons, English/Korean aliases including Ngô Quyền, Nezahualcoyotl, Çilapulapu; no matching identity. Exact polity searches recorded in spatial evidence.",
+    "domain_basis": "Political rule and leadership of a historical community: governance.",
+    "namuwiki_evidence_method": "Exact indexed independent person document found in mirror search; direct original not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%84%A4%EC%82%AC%EC%99%88%EC%BD%94%EC%9A%94%ED%8B%80",
+    "polity_basis": "Existing Human Authoring declared-polity route with reviewed_hold for unverified spatial facts (precedent #2973); no P14 or geometry changes.",
+    "phfc_status": "No PHFC-4.3 closure claimed."
+  }
+}

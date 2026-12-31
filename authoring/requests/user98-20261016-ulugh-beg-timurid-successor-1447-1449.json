@@ -1,7 +1,7 @@
 {
   "schema": "atlas-human-authoring/v1",
   "review_status": "approved",
-  "request_id": "authoring:user-selected98-20261016:ulugh-beg-timurid-succession-1447-1449:v1",
+  "request_id": "authoring:user-selected98-20261016:ulugh-beg-timurid-succession-1447-1449:v2",
   "person": {
     "canonical_name_en": "Ulugh Beg",
     "display_name_ko": "울루그 베그",
@@ -47,10 +47,11 @@
       "citation_text": "Academic introduction states Ulugh Beg inherited provincial government under his father Shah Rukh, briefly ascended the Timurid throne following Shah Rukh's 1447 death, and was executed on 27 October 1449."
     },
     {
-      "source_type": "web_bibliographic_reference",
-      "title": "University of St Andrews MacTutor — Ulugh Beg",
+      "source_type": "academic_reference",
+      "title": "Ulugh Beg — MacTutor History of Mathematics",
       "canonical_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Ulugh_Beg/",
-      "citation_text": "St Andrews mathematicians' biographical record confirms Ulugh Beg's lifespan 1394-1449, rule and astronomical work in Samarkand and the context of succession after Shah Rukh."
+      "citation_text": "MacTutor identifies Ulugh Beg (1394–1449) as a ruler, mathematician, and astronomer whose Samarkand observatory and star catalogue were major achievements in observational astronomy.",
+      "locator": "St Andrews mathematicians' biographical record confirms Ulugh Beg's lifespan 1394-1449, rule and astronomical work in Samarkand and the context of succession after Shah Rukh."
     }
   ],
   "external_references": {
@@ -64,5 +65,9 @@
   "spatial_disposition": {
     "state": "reviewed_hold",
     "evidence": "Ulugh Beg's succession phase had Samarkand political center; no exact person-place-function/Place UUID linked in this stage. No invented coordinates."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected98-20261016:ulugh-beg-timurid-succession-1447-1449:v1",
+    "recovery_20261222": "Original #2516 merged but Production Apply could not run during Vercel 402/runtime readiness interruption. Current public detail confirms exact existing Person 1137412e-532c-472c-a5ec-e32d9e530499, science, reviewed linked NamuWiki, zero activities. Current live Timurid Empire UUID verified programmatically; preserve historical scope and dates, avoid new Person. Reuse exact MacTutor source from live Person and unify identical Stanford URL assertions with activity-specific locators. Protected per-request preflight and public verification required; no PHFC completion claim."
   }
 }

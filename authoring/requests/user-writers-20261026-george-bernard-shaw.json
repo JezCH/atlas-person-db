@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:george-bernard-shaw:representative:v1",
+  "person": {
+    "canonical_name_en": "George Bernard Shaw",
+    "display_name_ko": "조지 버나드 쇼",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Playwright — London production of Pygmalion",
+    "role_display_name_ko": "극작가·피그말리온 런던 공연",
+    "start_year": 1914,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1914,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1856–1950. First English-language London production in April 1914, not the world premiere (Vienna 1913). Irish-born writer's actual London theatrical activity; no nationality inference or one-year career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of Irish Biography — Shaw, George Bernard",
+      "canonical_url": "https://www.dib.ie/biography/shaw-george-bernard-a8004",
+      "citation_text": "Biographical authority establishes playwright Shaw's life dates and theatrical career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Brown University Library — The Quintessential G.B.S.: Plays",
+      "canonical_url": "https://library.brown.edu/exhibits/archive/shaw/plays.html",
+      "citation_text": "First London production of Pygmalion opened at His Majesty's Theatre in April 1914."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "RTÉ Century Ireland — George Bernard Shaw in 1914",
+      "canonical_url": "https://centuryireland.rte.ie/centuryireland/articles/common-sense-and-the-war-george-bernard-shaw-in-1914",
+      "citation_text": "Shaw supervised London production after the play's Vienna and Berlin performances."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-24",
+      "document_title": "조지 버나드 쇼",
+      "url": "https://namu.wiki/w/%EC%A1%B0%EC%A7%80%20%EB%B2%84%EB%82%98%EB%93%9C%20%EC%87%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 08c06b79-58de-508a-9ace-2948baa9e9e6 extracted from live public JSON; source-supported activity, no new coordinates."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly selected for registration, not A-grade waitlist",
+    "production_screen": "Current 2607-person canonical identity projection checked exact normalized English/Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A1%B0%EC%A7%80%20%EB%B2%84%EB%82%98%EB%93%9C%20%EC%87%BC",
+    "apply_gate": "Protected canonical duplicate/source preflight, item-isolated apply and runtime readback; no PHFC or spatial completion claim."
+  }
+}

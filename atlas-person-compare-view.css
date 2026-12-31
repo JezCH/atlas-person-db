@@ -4,7 +4,7 @@
   margin: 0 0 18px;
   border: 1px solid rgba(192,174,136,.37);
   border-radius: 5px;
-  background: #1b2228;
+  background: #1a2d38;
   color: #e5e9e9;
   box-shadow: 0 16px 28px rgba(0,0,0,.12);
 }
@@ -47,7 +47,8 @@
 }
 #personMainView .atlas-compare-head h3 {
   margin: 0;
-  color: #f2e6cc;
+  color: var(--atlas-text-strong);
+  font-family: var(--atlas-font-display);
   font-size: 19px;
   font-weight: 720;
 }

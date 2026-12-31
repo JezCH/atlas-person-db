@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-yan-premier-20261220:v1",
+  "person": {
+    "canonical_name_en": "Yan Xishan",
+    "display_name_ko": "옌시산",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Republic of China",
+    "display_name_ko": "중화민국",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "71bb422d-a182-5615-9eec-d00d92994155"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Premier",
+    "role_display_name_ko": "행정원장",
+    "start_year": 1949,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1950,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Republic of China premiership; separate from provincial power. Identity variants: 閻錫山; 염석산; Yen Hsi-shan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Yan Xishan",
+      "canonical_url": "https://www.cmcarchive.org/figures/yan-xishan",
+      "citation_text": "Documents regional leadership, defeat in 1930, return to Shanxi military and political affairs in 1932, and premiership in 1949–1950."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "옌시산",
+      "url": "https://namu.wiki/w/%EC%98%8C%EC%8B%9C%EC%82%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%98%8C%EC%8B%9C%EC%82%B0",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

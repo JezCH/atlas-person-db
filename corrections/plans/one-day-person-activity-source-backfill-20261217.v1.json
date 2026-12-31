@@ -1,0 +1,209 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "one_day_person_activity_source_backfill_20261217_v1",
+  "as_of": "2026-12-17",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User requested continuation of Activity repair and source verification. Add directly verified match-register citations; preserve exact dates, notes and all old source links. Existing links inaccessible to web retrieval are not declared false or removed.",
+  "baseline": {
+    "source": "2026-12-17 direct Production Person detail and catalog source searches",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "pele-source-backfill",
+      "type": "rewrite_activity",
+      "activity_id": "03d8565a-64ac-492b-a6da-d8bbb4855f70",
+      "baseline_before": {
+        "person_id": "ebae4a22-5bfc-4110-a8a5-1c51bd57fa50",
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "role_id": "2cecab29-c0f6-435a-a3ae-f01591875ab5",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1957,
+        "activity_end": 1971,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1957,
+          "month": 7,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1971,
+          "month": 7,
+          "day": 18,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "03d8565a-64ac-492b-a6da-d8bbb4855f70",
+        "person_id": "ebae4a22-5bfc-4110-a8a5-1c51bd57fa50",
+        "polity_id": "efcd0f70-bffe-5464-86e3-b28b3658404b",
+        "role_id": "2cecab29-c0f6-435a-a3ae-f01591875ab5",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1957,
+        "activity_end": 1971,
+        "activity_start_detail": {
+          "year": 1957,
+          "month": 7,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1971,
+          "month": 7,
+          "day": 18,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Brazil senior national-team playing career, debut 7 July 1957 and final appearance 18 July 1971. Three World Cup titles are career achievements (1958, 1962, 1970); the Mexico City final on 21 June 1970 is a milestone, not the full career. Brazil is the represented national team, not the physical venue of every match; club career is distinct.",
+        "add_source_links": [
+          {
+            "source_id": "ec794535-3481-4d08-ac59-fb48c1b3fc91",
+            "source_locator_key": "https://www.rsssf.org/miscellaneous/pele-intlg.html"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cruyff-source-backfill",
+      "type": "rewrite_activity",
+      "activity_id": "b8caa165-69cb-442e-9cd9-a98176e25eb4",
+      "baseline_before": {
+        "person_id": "75fe8161-4317-4a76-87bb-11834fe167f1",
+        "polity_id": "cde8c7d2-c0bd-5e43-9d2a-ebfdcb7e9b1e",
+        "role_id": "560010f7-1913-4c5a-99e5-028af7ca20c1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "activity_start": 1966,
+        "activity_end": 1977,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 4,
+        "observed_public_start": {
+          "year": 1966,
+          "month": 9,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1977,
+          "month": 10,
+          "day": 26,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "b8caa165-69cb-442e-9cd9-a98176e25eb4",
+        "person_id": "75fe8161-4317-4a76-87bb-11834fe167f1",
+        "polity_id": "cde8c7d2-c0bd-5e43-9d2a-ebfdcb7e9b1e",
+        "role_id": "560010f7-1913-4c5a-99e5-028af7ca20c1",
+        "period_basis_id": "b00e85f9-aa05-5bd1-b5d5-0bc3a2f73d2e",
+        "relation_type_id": "f33d2789-2e65-50c1-af3e-91335bcbd3ca",
+        "activity_start": 1966,
+        "activity_end": 1977,
+        "activity_start_detail": {
+          "year": 1966,
+          "month": 9,
+          "day": 7,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1977,
+          "month": 10,
+          "day": 26,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Netherlands senior national-team playing career; first cap 7 September 1966 against Hungary and last cap 26 October 1977 against Belgium. The 7 July 1974 World Cup final in West Germany is retained as a milestone. The captaincy and runner-up descriptor concerns that tournament, not the entirety of the career. Netherlands is the represented team, not every match venue.",
+        "add_source_links": [
+          {
+            "source_id": "ec794535-3481-4d08-ac59-fb48c1b3fc92",
+            "source_locator_key": "https://www.rsssf.org/miscellaneous/cruijff-intlg.html"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-source-backfill:pele",
+      "exact_before": {
+        "source_absent_id": "ec794535-3481-4d08-ac59-fb48c1b3fc91"
+      },
+      "exact_after": {
+        "source": {
+          "id": "ec794535-3481-4d08-ac59-fb48c1b3fc91",
+          "source_key": "source-claim:date-correction:20261217:pele:rsssf",
+          "source_type": "web_bibliographic_reference",
+          "title": "Edson Arantes do Nascimento (Pelé) — Goals in International Matches",
+          "canonical_url": "https://www.rsssf.org/miscellaneous/pele-intlg.html",
+          "citation_text": "RSSSF match-by-match register records first cap 7 July 1957 and final cap 18 July 1971, with the 1970 final in the same table.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "one-day-source-backfill:cruyff",
+      "exact_before": {
+        "source_absent_id": "ec794535-3481-4d08-ac59-fb48c1b3fc92"
+      },
+      "exact_after": {
+        "source": {
+          "id": "ec794535-3481-4d08-ac59-fb48c1b3fc92",
+          "source_key": "source-claim:date-correction:20261217:cruyff:rsssf",
+          "source_type": "web_bibliographic_reference",
+          "title": "Johan Cruijff — Goals in International Matches",
+          "canonical_url": "https://www.rsssf.org/miscellaneous/cruijff-intlg.html",
+          "citation_text": "RSSSF match register explicitly records first cap 7 September 1966 and last cap 26 October 1977.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 2,
+    "production_mutation_authorized": false
+  }
+}

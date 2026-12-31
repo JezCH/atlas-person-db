@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:thomas-mann:representative:v1",
+  "person": {
+    "canonical_name_en": "Thomas Mann",
+    "display_name_ko": "토마스 만",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "canonical_name_en": "Germany (1871–1945)",
+    "display_name_ko": "독일(1871–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing Buddenbrooks",
+    "role_display_name_ko": "소설가·부덴브로크가의 사람들 출간",
+    "start_year": 1901,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1901,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1875–1955. Buddenbrooks appeared in October 1901, associated with Munich literary life and German publication. Representative publication year under the German Empire, using current canonical German state identity rather than separate Bavaria or later exile locations."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Deutsche Biographie — Mann, Thomas",
+      "canonical_url": "https://www.deutsche-biographie.de/sfz57778.html?language=en",
+      "citation_text": "Scholarly biography establishes publication in October 1901 and literary reception."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Goethe-Institut — Nobel laureate in literature and later democrat",
+      "canonical_url": "https://www.goethe.de/prj/zei/en/art/26508999.html",
+      "citation_text": "Describes Mann's Munich artistic life and publication of the novel in 1901."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "S. Fischer Verlage — Thomas Mann Lebenslauf",
+      "canonical_url": "https://www.thomasmann.de/leben/lebenslauf",
+      "citation_text": "Publisher chronology establishes literary work and publication date."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "토마스 만",
+      "url": "https://namu.wiki/w/%ED%86%A0%EB%A7%88%EC%8A%A4%20%EB%A7%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Programmatically extracted existing polity UUID 4203b03f-524f-5466-b718-37b72ae61e38; no new geometry. Historical activity association, not personal location throughout period."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly approved registration; no A waitlist",
+    "production_screen": "Current 2616 canonical identities, EN/KO/common alias no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%86%A0%EB%A7%88%EC%8A%A4%20%EB%A7%8C",
+    "source_review": "2026-12-25 indexed institutional/academic pages and exact-title indexed NamuWiki mirrors reviewed; no PHFC or UI acceptance claim."
+  }
+}

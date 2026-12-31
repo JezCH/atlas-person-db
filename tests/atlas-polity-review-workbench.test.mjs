@@ -560,7 +560,9 @@ test('Polity surface uses the canonical dark monumental token system without leg
 test('POL-C1 gives canonical Polity cards plaque material without changing card geometry', () => {
   const start = css.indexOf('UI POL-C1 — Polity plaque material');
   assert.ok(start >= 0);
-  const material = css.slice(start);
+  const end = css.indexOf('/* EDITORIAL-POLITY —', start);
+  assert.ok(end > start);
+  const material = css.slice(start, end);
 
   assert.match(material, /\.polity-browser-card\{/);
   assert.match(material, /\.polity-browser-card\[open\]/);
@@ -579,7 +581,9 @@ test('POL-C1 gives canonical Polity cards plaque material without changing card 
 test('POL-C2 refines Polity review cards without changing review geometry', () => {
   const start = css.indexOf('UI POL-C2 — Review card material');
   assert.ok(start >= 0);
-  const material = css.slice(start);
+  const end = css.indexOf('/* EDITORIAL-POLITY —', start);
+  assert.ok(end > start);
+  const material = css.slice(start, end);
 
   assert.match(material, /\.polity-review-filter,/);
   assert.match(material, /\.polity-review-card,/);

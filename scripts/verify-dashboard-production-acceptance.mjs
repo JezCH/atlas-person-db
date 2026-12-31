@@ -719,7 +719,7 @@ function verifyCanonicalContracts(modelState, desktopDom) {
   assert(renderedInteger(cards["런타임 제외 증감"]?.value) === runtimeDelta.excluded_activity_delta, "Rendered Runtime excluded delta differs from model", { dom:runtimeDom,model:runtimeDelta });
   assert(cards["최신 런타임"]?.state === "ready", "Rendered Runtime Delta/Drift card is not in ready state", cards["최신 런타임"]);
 
-  const comparisonLabel=runtimeDelta.compile_key_changed ? "직전과 다른 Compile 활성화" : "같은 Compile 재활성화";
+  const comparisonLabel=runtimeDelta.compile_key_changed ? "직전과 다른 Compile 활성화" : "같은 빌드 재활성화";
   assert((runtimeDom.meta || []).includes(comparisonLabel), "Rendered Runtime activation comparison label differs from model", { dom:runtimeDom,model:runtimeDelta });
   assert((runtimeDom.meta || []).includes("최신 activation = 현재 Runtime projection"), "Rendered Runtime projection-match label is missing", runtimeDom);
 

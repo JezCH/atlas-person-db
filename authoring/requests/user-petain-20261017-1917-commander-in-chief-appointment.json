@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-petain-20261017:1917-commander-in-chief-appointment:v2",
+  "person": {
+    "canonical_name_en": "Philippe Pétain",
+    "display_name_ko": "필리프 페탱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b138f5e4-ff83-40f6-bdb1-83b08c0256cb",
+    "canonical_name_en": "French Republic",
+    "display_name_ko": "프랑스 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "general_activity",
+    "role": "Commander-in-Chief of French armies (Northern and Northeastern fronts)",
+    "role_display_name_ko": "프랑스군 총사령관",
+    "start_year": 1917,
+    "start_month": 5,
+    "start_day": 15,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1917,
+    "end_month": 5,
+    "end_day": 15,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "15 May 1917 exact documented appointment representative point, NOT claim he only served for one day. He held top field command through World War I (at least the 1918 Armistice), including after Allied Supreme Commander Foch's 1918 appointment. Precise eventual end boundary not verified here, so no fabricated full tenure date. Activity domain emphasis: military."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Army Museum — Pétain appointed French Commander-in-Chief",
+      "canonical_url": "https://ww1.nam.ac.uk/timeline/petain-appointed-french-commander-chief/",
+      "citation_text": "15 May 1917 appointment to army commander in chief following Nivelle's replacement."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Archives nationales — Pétain person authority record",
+      "canonical_url": "https://rdf.archives-nationales.culture.gouv.fr/garance/entities/agent/051652/",
+      "citation_text": "French National Archives chronology establishes Second Army from 21 June 1915, Verdun 25 February 1916, commander-in-chief 15 May 1917 and 1920, 1925 later career."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-03",
+      "document_title": "필리프 페탱",
+      "url": "https://namu.wiki/w/%ED%95%84%EB%A6%AC%ED%94%84%20%ED%8E%98%ED%83%B1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Current live exact polity UUID b138f5e4-ff83-40f6-bdb1-83b08c0256cb programmatically extracted. No new polity or place. Existing governance context boundaries preserved."
+  },
+  "review_context": {
+    "original_approved_request_id": "authoring:user-selected-petain-20261017:1917-commander-in-chief-appointment:v1",
+    "recovery_20261222": "Explicitly approved prior distinct Activity request, recovered from #2549 and original #2526. Current live existing Person UUID 46826175-e985-4e8a-ad85-2b01e2fdc088; approved distinct interval/role absent in public detail. Preserve Person and all current Activities, exact existing polity and current reviewed NamuWiki. Reuse same bibliographic assertions and specific locators for shared URLs. No candidate creation, no PHFC completion claim."
+  }
+}

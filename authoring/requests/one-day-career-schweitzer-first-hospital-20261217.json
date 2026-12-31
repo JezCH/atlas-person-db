@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:one-day-career:schweitzer-first-hospital:20261217:v2",
+  "person": {
+    "canonical_name_en": "Albert Schweitzer",
+    "display_name_ko": "알베르트 슈바이처",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-17",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Gabon under French rule",
+    "display_name_ko": "프랑스령 가봉",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "6516a759-3f68-4b5d-8d8d-65e781b7af13"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Physician and medical missionary",
+    "role_code": "physician_and_medical_missionary",
+    "role_display_name_ko": "의사·의료 선교사",
+    "start_year": 1913,
+    "end_year": 1917,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "First Lambaréné hospital phase, established in 1913; medical work continued under wartime restrictions until the Schweitzers were removed to internment in France in 1917. Year precision for both boundaries. Separate from 1924 return, with no assertion of continuous African medical work during 1917–1924. Existing colonial polity and medical missionary role reused; retain all prior Activities."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Maison Albert Schweitzer — 1913: First hospital",
+      "canonical_url": "https://www.schweitzer.org/en/discover/timeline/1913-first-hospital/",
+      "citation_text": "Documents the first Lambaréné hospital established in 1913."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of African Christian Biography — Schweitzer, Albert (B)",
+      "canonical_url": "https://dacb.org/stories/gabon/schweitzer1-albert/",
+      "citation_text": "Medical mission in Gabon began 1913; interned in Europe from 1917, returned to Lambaréné in 1924 and worked there until death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Albert Schweitzer (1875–1965): A reverence for life",
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4291958/",
+      "citation_text": "Documents wartime restrictions, removal to internment in 1917 and 1924 return."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "알베르트 슈바이처",
+      "url": "https://namu.wiki/w/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8%20%EC%8A%88%EB%B0%94%EC%9D%B4%EC%B2%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing colonial Gabon UUID observed in public Person readback after #3152; no new polity or geometry."
+  },
+  "review_context": {
+    "task": "User-authorized one-day Activity correction; add distinct source-supported sustained career without deleting an accurate event",
+    "person_reuse_id": "1d4d0276-7a28-49ff-aecf-0149d4004fb0",
+    "relationship_to_original": "Add disjoint first hospital phase 1913–1917; reuse existing Person, polity and role; no overwrite or gap fill.",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "revision_basis": "Run 50082833558 preflight blocked v1 before mutation because the existing DACB canonical URL had a different citation_text. Reuse exact prior source assertion from applied #3152, no change to dates or other sources."
+  }
+}

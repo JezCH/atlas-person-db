@@ -54,6 +54,7 @@ test("UI-06A year input reuses existing Meanwhile ordinal projection and protect
   assert.match(yearBody, /meanwhileSelectedOrdinal = ordinal/);
   assert.match(yearBody, /meanwhileSelectionSource = "manual"/);
   assert.match(yearBody, /meanwhileRegionCode = ""/);
+  assert.match(yearBody, /if \(focusCamera\) pendingViewportCameraOrdinal = ordinal;/);
   assert.match(view, /meanwhile\.summarize\(\s*compiled\.partitioned\.tracks,\s*meanwhileOrdinal/);
   assert.doesNotMatch(view, /let meanwhileYear = null/);
 });
@@ -82,7 +83,7 @@ test("UI-06A live form reports invalid input without changing historical state, 
     throw new Error("Unexpected DOM selector " + selector);
   } };
   new Function("mount", "parseMeanwhileYearInput", "timelineRange", "setMeanwhileYear", "requestAnimationFrame", view.slice(start,end))(
-    mount,parse,()=>range,async (_mount,year)=>{calls.push(year);return true;},(callback)=>callback()
+    mount,parse,()=>range,async (_mount,year,options)=>{calls.push(year);assert.deepEqual(options,{focusCamera:true});return true;},(callback)=>callback()
   );
   let prevented = 0;
   const event = { preventDefault(){prevented++;} };

@@ -1,0 +1,72 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:preproduction-20261019:mitchell:representative:v2",
+  "person": {
+    "canonical_name_en": "Billy Mitchell",
+    "display_name_ko": "빌리 미첼",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-10-19",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7d09bc56-1ea0-515e-a3e7-9863361b6f15",
+    "canonical_name_en": "United States",
+    "display_name_ko": "미국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Air-power commander and advocate",
+    "role_display_name_ko": "항공전력 지휘관·주창자",
+    "start_year": 1921,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1921,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Commanded the First Provisional Air Brigade during the 1921 battleship bombing trials off Virginia. Representative aviation demonstration, not an independent US Air Force command before that service existed. William Billy Mitchell, not the living gamer or footballer."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "National Museum of the US Air Force — Battleship Trials",
+      "canonical_url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196947/battleship-trials/",
+      "citation_text": "Commanded the First Provisional Air Brigade during the 1921 battleship bombing trials off Virginia."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-19",
+      "document_title": "빌리 미첼",
+      "url": "https://namu.wiki/w/%EB%B9%8C%EB%A6%AC%20%EB%AF%B8%EC%B2%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "2026-12-21 public Production polity read confirms canonical United States UUID 7d09bc56-1ea0-515e-a3e7-9863361b6f15; historical context of prior United States is preserved, no new polity or coordinate."
+  },
+  "review_context": {
+    "registration_state": "NEEDS_PREFLIGHT",
+    "production_access": true,
+    "source_review_only": false,
+    "namuwiki_method": "Exact independent Person article reviewed in external-index or namu.moe mirror; origin fetch not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EB%B9%8C%EB%A6%AC%20%EB%AF%B8%EC%B2%BC",
+    "apply_gate": "User 2026-12-21 requested recovery of interrupted explicitly approved registrations; only these originally approved selected98/selected62 requests are resumed. Protected preflight then item-isolated Apply and readback. No PHFC completion claim.",
+    "original_approved_request_id": "authoring:preproduction-20261019:mitchell:representative:v1",
+    "production_screen": "2026-12-21 current 2579-Person public identity projection checked by English/Korean names and alternate/short forms. No same-person match. Current live polity resolution recorded separately. Canonical protected duplicate and source checks mandatory."
+  }
+}

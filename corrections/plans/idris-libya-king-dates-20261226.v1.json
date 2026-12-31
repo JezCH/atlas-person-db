@@ -1,0 +1,127 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "idris_libya_king_dates_20261226_v1",
+  "as_of": "2026-12-26",
+  "status": "REVIEWED_EXACT_ACTIVITY_CHRONOLOGY_CORRECTION",
+  "release_order": 3225,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly approved date correction on 2026-12-26. Keep existing Person, Kingdom of Libya and Activity identities. 1963 name change is not a new reign. Existing Activity before-state compared to current public person detail and prior restored operation #3090; protected fresh exact baseline and rollback-only preflight required before production.",
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "evidence": {
+    "decision": "Public Production readback 2026-12-26 confirms both year-only boundaries, existing IDs, confidence, chronology and source count. Prior correction plan restore-distinct-italian-libyan-activities-20261207.v1.json confirms legacy_source_key null and original Activity identity; no fabricated protected baseline digest. Fresh protected snapshot required.",
+    "prior_plan": "corrections/plans/restore-distinct-italian-libyan-activities-20261207.v1.json"
+  },
+  "operations": [
+    {
+      "case_id": "idris-king-exact-reign-boundaries",
+      "type": "rewrite_activity",
+      "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+      "baseline_before": {
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 1
+      },
+      "after": {
+        "person_id": "d9efcc97-be96-4987-9954-d314383a1715",
+        "polity_id": "d2686b62-0192-40ef-a95a-b3b652b78b39",
+        "role_id": "8290e1c0-fbc9-5efb-a65a-ca2c5ed432c3",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1951,
+        "activity_end": 1969,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "activity_id": "91e83e2f-a7fd-494e-b2d6-f93c798f597c",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 1951,
+          "month": 12,
+          "day": 24,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1969,
+          "month": 9,
+          "day": 1,
+          "granularity": "day",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Independent Cyrenaica emirate followed by kingship of Libya. Idris proclaimed independence on 24 December 1951; the 1963 constitutional name change did not end his reign. The monarchy was abolished on 1 September 1969. Preserve the existing kingdom identity and all normalized source links.",
+        "add_source_links": [
+          {
+            "source_id": "560d452c-2c45-4889-bf94-9d359ff01ecb",
+            "source_locator_key": "https://www.archontology.org/nations/libya/00_1951_69_s.php"
+          },
+          {
+            "source_id": "8d745e02-f75b-4daf-926a-1c26df835b91",
+            "source_locator_key": "https://www.cambridge.org/core/books/abs/history-of-modern-libya/sanusi-monarchy-as-accidental-state-19511969/9D9CEDF9F4CCC1C7FAEFC208E34F34D6"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-date-correction:idris-0",
+      "exact_before": {
+        "source_absent_id": "560d452c-2c45-4889-bf94-9d359ff01ecb"
+      },
+      "exact_after": {
+        "source": {
+          "id": "560d452c-2c45-4889-bf94-9d359ff01ecb",
+          "source_key": "source-claim:date-correction:20261226:idris-archontology",
+          "source_type": "web_bibliographic_reference",
+          "title": "Archontology — Libya: King: 1951–1969",
+          "canonical_url": "https://www.archontology.org/nations/libya/00_1951_69_s.php",
+          "citation_text": "Chronology of Idris I's kingship beginning 24 December 1951, with the 1963 official title change and termination 1 September 1969.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-date-correction:idris-1",
+      "exact_before": {
+        "source_absent_id": "8d745e02-f75b-4daf-926a-1c26df835b91"
+      },
+      "exact_after": {
+        "source": {
+          "id": "8d745e02-f75b-4daf-926a-1c26df835b91",
+          "source_key": "source-claim:date-correction:20261226:idris-vandewalle",
+          "source_type": "web_bibliographic_reference",
+          "title": "Dirk Vandewalle — A History of Modern Libya, chapter 3: The Sanusi monarchy as accidental state, 1951–1969",
+          "canonical_url": "https://www.cambridge.org/core/books/abs/history-of-modern-libya/sanusi-monarchy-as-accidental-state-19511969/9D9CEDF9F4CCC1C7FAEFC208E34F34D6",
+          "citation_text": "King Idris announced the creation of the United Kingdom of Libya on 24 December 1951.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 1,
+    "production_mutation_authorized": false
+  }
+}

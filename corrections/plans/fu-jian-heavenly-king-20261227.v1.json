@@ -1,0 +1,120 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "fu_jian_heavenly_king_20261227_v1",
+  "as_of": "2026-12-27",
+  "status": "REVIEWED_EXACT_ROLE_CORRECTION",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User expressly approved correction 2026-12-27; preserve canonical Person, Polity, Activity IDs and dates, rebind only this Activity to existing Heavenly King role. Separate alias request requires a supported writer.",
+  "baseline": {
+    "source": "Protected archive 17135295976, run 50094134949; baseline-a.json opened and exact public Activity before-state corroborated",
+    "protected_baseline_digest": "sha256:f277c8b3f0691129edf0747cbf4e9d7e30c7a8d88ee4ac72fa999593a9da4a0f",
+    "protected_snapshot_status": "ARCHIVED_NOT_CURRENT_PREFLIGHT"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "fu-jian-actual-heavenly-king-title",
+      "type": "rewrite_activity",
+      "activity_id": "84c74a96-5c37-58c5-a9fe-537c0f436de3",
+      "baseline_before": {
+        "person_id": "8e6aefc7-3ba4-5419-a64a-5f73479c52b4",
+        "polity_id": "444415c4-3177-5dee-923a-6e86f63fb68d",
+        "role_id": "2a2e0e91-3db2-5d2f-a2f0-c70713ecf77e",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 357,
+        "activity_end": 385,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement-7.json:7:408bba6b798c548a",
+        "source_count": 1,
+        "observed_public_start": {
+          "year": 357,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": 385,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "after": {
+        "person_id": "8e6aefc7-3ba4-5419-a64a-5f73479c52b4",
+        "polity_id": "444415c4-3177-5dee-923a-6e86f63fb68d",
+        "role_id": "fa2de645-3494-52c2-9eed-9d7e63c05566",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 357,
+        "activity_end": 385,
+        "confidence": "legacy_asserted",
+        "chronology_status": "exact_as_recorded",
+        "legacy_source_key": "pending-records-supplement-7.json:7:408bba6b798c548a",
+        "activity_id": "84c74a96-5c37-58c5-a9fe-537c0f436de3",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start_detail": {
+          "year": 357,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": 385,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Fu Jian (苻堅, distinct from 苻健) ruled Former Qin from 357 to 385 under the title Great Qin Heavenly King (大秦天王). He unified most of northern China and was decisively defeated at the Battle of Fei River in 383. His posthumous title Emperor Xuanzhao was conferred by Fu Pi; retain the existing preferred Person name as the posthumous historical designation, but use the actual reigning title Heavenly King for this Activity.",
+        "add_source_links": [
+          {
+            "source_id": "54f6887e-1af6-5bc8-952c-52397888a297",
+            "source_locator_key": "https://zh.wikisource.org/zh-hant/%E5%85%A8%E6%99%89%E6%96%87/%E5%8D%B7%E4%B8%80%E7%99%BE%E4%BA%94%E5%8D%81%E4%B8%80"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "reviewed-role-correction:fu-jian:quanjinwen151",
+      "exact_before": {
+        "source_absent_id": "54f6887e-1af6-5bc8-952c-52397888a297"
+      },
+      "exact_after": {
+        "source": {
+          "id": "54f6887e-1af6-5bc8-952c-52397888a297",
+          "source_key": "source-claim:role-correction:20261227:fu-jian-quanjinwen151",
+          "source_type": "web_bibliographic_reference",
+          "title": "全晉文 卷一百五十一 — 苻堅",
+          "canonical_url": "https://zh.wikisource.org/zh-hant/%E5%85%A8%E6%99%89%E6%96%87/%E5%8D%B7%E4%B8%80%E7%99%BE%E4%BA%94%E5%8D%81%E4%B8%80",
+          "citation_text": "The entry identifies Fu Jian as assuming 大秦天王 in the first year of Shengping (357) and records the posthumous designation 世祖宣昭皇帝 granted by Fu Pi.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 1,
+    "production_mutation_authorized": false
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:august-strindberg:representative:v1",
+  "person": {
+    "canonical_name_en": "August Strindberg",
+    "display_name_ko": "아우구스트 스트린드베리",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "a47f57af-8ac2-4724-81b0-43074c64f84c",
+    "canonical_name_en": "Sweden–Norway",
+    "display_name_ko": "스웨덴-노르웨이 연합",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing The Red Room",
+    "role_display_name_ko": "소설가·붉은 방 출간",
+    "start_year": 1879,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1879,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1849–1912. Published The Red Room in 1879 during Stockholm literary activity and employment at the Royal Library. Sweden was within the union with Norway at that time; preserve user-approved upper-state policy without claiming Norwegian identity."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Strindberg Society — Brief Chronology",
+      "canonical_url": "https://auguststrindberg.se/brief-chronology/",
+      "citation_text": "Records The Red Room publication and immediate success in 1879."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Strindberg Museum — Strindbergs liv",
+      "canonical_url": "https://www.strindbergsmuseet.se/om-strindberg/strindbergs-liv/",
+      "citation_text": "Documents Stockholm Royal Library employment 1874–1881."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MUNCH — August Strindberg (1849–1912)",
+      "canonical_url": "https://www.munch.no/en/edvard-munch/august-strindberg-18491912/",
+      "citation_text": "Biographical identity and major literary works."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "아우구스트 스트린드베리",
+      "url": "https://namu.wiki/w/%EC%95%84%EC%9A%B0%EA%B5%AC%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%8A%B8%EB%A6%B0%EB%93%9C%EB%B2%A0%EB%A6%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID a47f57af-8ac2-4724-81b0-43074c64f84c extracted directly from current response; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicit registration approval, not A waitlist",
+    "production_screen": "Current 2616 canonical identities searched using English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://dark.namu.moe/w/%EC%95%84%EC%9A%B0%EA%B5%AC%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%8A%B8%EB%A6%B0%EB%93%9C%EB%B2%A0%EB%A6%AC",
+    "source_review": "2026-12-25 institutional and academic pages plus exact-title indexed NamuWiki mirrors reviewed. No PHFC or visual acceptance claim."
+  }
+}

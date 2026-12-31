@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-go-seigen-20261214:v1",
+  "person": {
+    "canonical_name_en": "Go Seigen",
+    "display_name_ko": "우칭위안",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "7f146e58-c3e9-5af7-8cb8-346f03cd7cf6",
+    "canonical_name_en": "Empire of Japan",
+    "display_name_ko": "대일본제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Professional Go player and co-pioneer of new fuseki",
+    "role_display_name_ko": "바둑 기사·신포석 공동 개척",
+    "start_year": 1933,
+    "end_year": 1933,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Go Seigen (Wu Qingyuan, 1914–2014), born in China, jointly developed and popularized new fuseki with Kitani Minoru in Japan in 1933, building on earlier experiments by other players. Japan is the activity location and not a claim about nationality."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cardiff University repository — Ian Rapley, Shinfuseki: Go's modern revolution?",
+      "canonical_url": "https://orca.cardiff.ac.uk/id/eprint/183190/",
+      "citation_text": "Peer-reviewed study identifying autumn 1933 and shared contribution."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Nihon Ki-in — Obituary: Go Seigen",
+      "canonical_url": "https://www.nihonkiin.or.jp/english/topics/14/topics2014_12.htm",
+      "citation_text": "Death and professional identity."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "GoBase — Birth of Shin Fuseki, interview with Go Seigen",
+      "canonical_url": "https://gobasearticles.org/miochGoSeigen-III.php",
+      "citation_text": "First-person recollection and 1933 examples."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "우칭위안",
+      "url": "https://namu.wiki/w/%EC%9A%B0%EC%B9%AD%EC%9C%84%EC%95%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9A%B0%EC%B9%AD%EC%9C%84%EC%95%88",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

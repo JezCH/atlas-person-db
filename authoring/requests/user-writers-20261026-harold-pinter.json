@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:harold-pinter:representative:v1",
+  "person": {
+    "canonical_name_en": "Harold Pinter",
+    "display_name_ko": "해럴드 핀터",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "08c06b79-58de-508a-9ace-2948baa9e9e6",
+    "canonical_name_en": "United Kingdom",
+    "display_name_ko": "영국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Playwright — London premiere of The Caretaker",
+    "role_display_name_ko": "극작가·관리인 런던 초연",
+    "start_year": 1960,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1960,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1930–2008. The Caretaker first performed at Arts Theatre, London on 27 April 1960, distinct from 1959 writing year. Representative stage event."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Concord Theatricals — The Caretaker",
+      "canonical_url": "https://www.concordtheatricals.co.uk/p/10661/the-caretaker",
+      "citation_text": "Rights-holder documents London premiere on 27 April 1960 and Pinter's 1930–2008 life dates."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Royal Court Theatre — Harold Pinter",
+      "canonical_url": "https://livingarchive.royalcourttheatre.com/people/harold-pinter/",
+      "citation_text": "Theatre archive places the play in the British playwright's early breakthrough career."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "해럴드 핀터",
+      "url": "https://namu.wiki/w/%ED%95%B4%EB%9F%B4%EB%93%9C%20%ED%95%80%ED%84%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity 08c06b79-58de-508a-9ace-2948baa9e9e6 directly extracted from current live response; no new polity or geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SS/S registration, not waitlist",
+    "production_screen": "Current 2632 identity projection checked English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%95%B4%EB%9F%B4%EB%93%9C%20%ED%95%80%ED%84%B0",
+    "namuwiki_review": "Exact indexed person document title, not fictional or homonymous article.",
+    "source_review": "Institutional, archival or academic sources returned in web search on 2026-12-25; protected preflight and exact public readback required. No full PHFC or visual acceptance claim."
+  }
+}

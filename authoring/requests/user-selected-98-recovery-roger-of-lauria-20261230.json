@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:roger-of-lauria:20261230:v1",
+  "person": {
+    "canonical_name_en": "Roger of Lauria",
+    "display_name_ko": "로저 드 로리아",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "58b89405-2622-456a-a6fc-be7acea6eba6",
+    "canonical_name_en": "Crown of Aragon",
+    "display_name_ko": "아라곤 연합왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Admiral",
+    "role_display_name_ko": "제독",
+    "start_year": 1283,
+    "start_month": 4,
+    "start_day": 20,
+    "start_certainty": "exact",
+    "start_calendar": "julian",
+    "end_year": 1285,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "julian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative naval service phase under Peter III, appointed admiral 20 April 1283, active through 1285 defense of Catalonia. Crown of Aragon royal naval service also involved Sicily; no implication that all of Sicily or southern Italy was annexed by Aragon. Later distinct changes of allegiance not included in this initial phase."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Charles D. Stanton — Admiral of Aragon (20 April 1283)",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/roger-of-lauria-c12501305/admiral-of-aragon-20-april-1283/1A98F201C785AF1AE2CD96766EA375EB",
+      "citation_text": "Scholarly biography establishes Peter of Aragon's appointment of Roger in April 1283."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gran Enciclopèdia Catalana — Roger de Lloria",
+      "canonical_url": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/roger-de-lloria-0",
+      "citation_text": "Biographical entry distinguishes the admiral from his father and documents the Catalan fleet command, 1283–1285 campaigns, and death in 1305."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14 and current user request to complete. Prior evidence HOLD, not an explicit user STOP.",
+    "namuwiki_review": "Variants 로저 드 로리아, 로저 드 라우리아, 로제르 데 류리아, 루제로/루지에로 디 라우리아, Roger of Lauria and Rog er de Lloria screened in external search. Indexed Civilization V great-person list https://m.namu.moe/w/%EB%AC%B8%EB%AA%85%205/%EC%9C%A0%EB%8B%9B/%EB%B9%84%EC%A0%84%ED%88%AC%20%EA%B3%84%ED%86%B5/%EC%9C%84%EC%9D%B8%20%EA%B3%84%ED%86%B5 identifies this admiral, not an independent Person article.",
+    "production_screen": "Fresh 2685-person public identity projection: no exact or meaningful alias match for this identity; canonical preflight required.",
+    "historical_review": "Original #2549 and independently checked scholarly/institutional records; exact existing polity reused."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:legendary-warriors-baek-dong-su-20261212:v1",
+  "person": {
+    "canonical_name_en": "Baek Dong-su",
+    "display_name_ko": "백동수",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-12",
+    "life_status_basis": "documented_death",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Joseon",
+    "display_name_ko": "조선",
+    "existing_id": "5fb816f2-2d44-55f9-a9c4-35e31625df38",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Military officer and martial arts manual compiler",
+    "role_display_name_ko": "무관·무예도보통지 편찬자",
+    "start_year": 1788,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1791,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Served in Jangyongyeong from 1788 and held military training office in 1790–1791; co-compiled the Muyedobotongji published in 1790. This is a documented military activity interval, not his lifespan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "KCI — 백동수의 생애와 무예관",
+      "canonical_url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001813553",
+      "citation_text": "Documents offices from 1788 through 1792 and martial arts work."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "AKS — 무예도보통지",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0019166",
+      "citation_text": "Records co-compilation and completion in 1790."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-12",
+      "document_title": "백동수",
+      "url": "https://namu.wiki/w/%EB%B0%B1%EB%8F%99%EC%88%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Reuse exact existing Production polity identity; no new territory geometry, placement or historical place-function claim."
+  },
+  "review_context": {
+    "task": "Explicit user-selected legendary-warrior 20-person registration; six already-existing identities excluded from write.",
+    "production_screen": "Bounded Korean and English canonical/variant person searches returned no match for this candidate.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical-person document.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EB%B0%B1%EB%8F%99%EC%88%98",
+    "preflight_required": true,
+    "auto_continue_after_preflight": false,
+    "existing_polity_identity_checked_at": "2026-12-12"
+  }
+}

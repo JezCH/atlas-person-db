@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:li-yu-southern-tang-reign-20261221:v1",
+  "person": {
+    "canonical_name_en": "Li Yu (Southern Tang)",
+    "display_name_ko": "이욱",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-21",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Southern Tang",
+    "display_name_ko": "남당",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "Ruler",
+    "role_display_name_ko": "군주",
+    "start_year": 961,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_year": 976,
+    "end_month": 1,
+    "end_day": 1,
+    "end_certainty": "exact",
+    "end_calendar": "source_calendar",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Li Yu (李煜, Li Congjia 李從嘉, Li Houzhu 李後主; 937–978) succeeded his father Li Jing in 961 as the third and final ruler of Southern Tang. His contemporary titulature as Tang guozhu (唐國主) changed to Jiangnan guozhu (江南國主) in 971, without a break in his rule or a new polity identity. Ruler is the normalized generic role; the actual title was guozhu. End date is the China Encyclopedia's explicit conversion of Kaibao 8, lunar month 11, day 27 to 1 January 976; conventional histories label the fall 975 by the Chinese regnal year. Calendar is source_calendar rather than asserting an unverified Julian/Gregorian convention. No extension through captivity or death in 978. His poetry is acknowledged without inventing a separate literary activity interval."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "中國大百科全書·中國歷史 — 南唐",
+      "canonical_url": "https://szzy.7lue.cn/read/fd49474ea4b458f2d0c9cc879fd1d534/3bceeb10863e5851f56ff2cfff22d1a4.md",
+      "citation_text": "Identifies the three rulers, Li Yu's succession in 961, and explicitly converts Kaibao 8, month 11, day 27 to January 1, 976 when Jinling fell and Li Yu was captured."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Johannes L. Kurz — China's Southern Tang Dynasty, 937–976",
+      "canonical_url": "https://www.routledge.com/link/link/p/book/9781138657229",
+      "citation_text": "Scholarly monograph on Southern Tang and the reign of Li Yu, ending with surrender to Song."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "陸游《南唐書》卷三 — 後主本紀",
+      "canonical_url": "https://www.shidianguji.com/zh/book/NA04444/chapter/1kcu7mqbb6jnu",
+      "citation_text": "Primary historical account records Jiangnan guozhu title in Kaibao 4 (971) and institutional reductions in the following year."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "동양고전종합DB — 남당이주사",
+      "canonical_url": "https://db.cyberseodang.or.kr/front/alphaList/BookMain.do?bnCode=jti_5a1001&titleId=C428",
+      "citation_text": "Confirms Li Yu as the last ruler, his father Li Jing, and the literary corpus; uses conventional 937–975 Southern Tang dating."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-21",
+      "document_title": "이욱",
+      "url": "https://namu.wiki/w/%EC%9D%B4%EC%9A%B1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "China Encyclopedia identifies Jinling (modern Nanjing) as Southern Tang's capital and its Jiangnan-centered historical domain. No reviewed canonical Place UUID or approved polity display binding resolved here; preserve explicit reviewed hold rather than invent coordinates or use present-day Chinese boundaries."
+  }
+}

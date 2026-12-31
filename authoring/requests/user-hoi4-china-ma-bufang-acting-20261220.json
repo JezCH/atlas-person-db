@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-ma-bufang-acting-20261220:v1",
+  "person": {
+    "canonical_name_en": "Ma Bufang",
+    "display_name_ko": "마부팡",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Qinghai Ma clique",
+    "display_name_ko": "칭하이 마가군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "e8ab76cf-c305-48e9-a88c-cd4c167b6340"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Acting Chairman of Qinghai Provincial Government",
+    "role_display_name_ko": "칭하이성 정부주석 대행",
+    "start_year": 1936,
+    "start_month": 8,
+    "start_day": null,
+    "end_year": 1938,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Acting chairmanship from August 1936 until formal chairmanship in 1938; existing 1938–1949 military ruler and governor record remains unchanged. Identity variants: 馬步芳; 마보방; Ma Pu-fang."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Peng Hai — Arms of ethnocracy: Hui Muslims and modern China's gun control",
+      "canonical_url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/arms-of-ethnocracy-hui-muslims-and-modern-chinas-gun-control/1CAD86276FCFAF431F1FB82DDE58B369",
+      "citation_text": "Modern Asian Studies documents Ma Lin's succession in 1931 and transfer of effective power to Ma Bufang in 1936."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Surviving State and Society in Northwest China: The Hui Experience in Qinghai Province under the PRC",
+      "canonical_url": "https://www.tandfonline.com/doi/abs/10.1080/13602000802548060",
+      "citation_text": "Identifies Ma Bufang as acting chairman of Qinghai in August 1936 and discusses the power struggle with Ma Lin."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-09-03",
+      "document_title": "마부팡",
+      "url": "https://namu.wiki/w/%EB%A7%88%EB%B6%80%ED%8C%A1"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity reused from bounded Production catalog lookup."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Exact existing Production Person and reviewed NamuWiki state reused; existing Activity retained.",
+    "namuwiki_evidence_method": "Exact live reviewed NamuWiki link reused.",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

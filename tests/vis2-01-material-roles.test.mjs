@@ -23,13 +23,13 @@ test("VIS2-01 M0-M3 are aliases, not a competing palette",()=>{
   has("atlas-material-m2","atlas-surface-2");
   has("atlas-material-m3","atlas-surface-3");
   for(const [name,value] of Object.entries({
-    "--atlas-canvas":"#121518",
-    "--atlas-canvas-deep":"#0e1114",
-    "--atlas-surface-1":"#191d21",
-    "--atlas-surface-2":"#20252a",
-    "--atlas-surface-3":"#262c31",
-    "--atlas-honor-metal":"#9c927d",
-    "--atlas-honor-metal-strong":"#c0ae88"
+    "--atlas-canvas":"#14232c",
+    "--atlas-canvas-deep":"#0b1922",
+    "--atlas-surface-1":"#1a2d38",
+    "--atlas-surface-2":"#223944",
+    "--atlas-surface-3":"#2b414d",
+    "--atlas-honor-metal":"#bba47a",
+    "--atlas-honor-metal-strong":"#e2ca91"
   }))assert.ok(foundation.includes(name+": "+value+";"),"Protected color changed: "+name);
 });
 

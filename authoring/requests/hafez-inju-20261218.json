@@ -1,0 +1,83 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:hafez-inju-20261218:v1",
+  "person": {
+    "canonical_name_en": "Hafez",
+    "display_name_ko": "하페즈",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-18",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Inju Dynasty",
+    "display_name_ko": "인주 왕조",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Poet",
+    "role_display_name_ko": "시인",
+    "start_year": 1343,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_year": 1353,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Shams al-Din Mohammad Hafez of Shiraz (c. 1315–1390; Hafiz, Hafez-e Shirazi, 허페즈) wrote under the patronage of Abu Eshaq Inju and his vizier Haji Qewam. Approximate 1343 beginning refers to the patron's established rule in Fars, not a verified first poem or formal appointment. End in 1353 marks the loss of Shiraz, not the final extinction of all Inju claims."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — HAFEZ ii. Hafez’s Life and Times",
+      "canonical_url": "https://www.iranicaonline.org/articles/hafez-ii/",
+      "citation_text": "Biography of the Shiraz poet, early patron Haji Qewam (d. 1353), poems on Abu Eshaq Inju and Shah Shoja, and approximate death in 1390."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Poetry Foundation — Hafez",
+      "canonical_url": "https://www.poetryfoundation.org/poets/hafez",
+      "citation_text": "Persian lyric poet and court poet under Abu Ishak; life dates and poetic career."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Iranica — INJU DYNASTY",
+      "canonical_url": "https://www.iranicaonline.org/articles/inju-dynasty/",
+      "citation_text": "Inju dynasty and Abu Eshaq's undisputed control of Fars in 1343; loss of Shiraz in 1353. The ruler retained a contested claim outside Shiraz until 1357."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-18",
+      "document_title": "허페즈",
+      "url": "https://namu.wiki/w/%ED%97%88%ED%8E%98%EC%A6%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Distinct historical polity documented in Encyclopaedia Iranica; no geometry or territorial boundary claim is authorized. P14 geometry remains parked."
+  },
+  "review_context": {
+    "task": "User explicitly approved Hafez registration with two historically reviewed polity periods, 2026-12-18",
+    "registration_state": "NEEDS_PROTECTED_PREFLIGHT",
+    "production_screen": "Bounded public Person and catalog searches 2026-12-18: Hafez/Hafiz/하페즈/허페즈 absent except unrelated Hafez al-Assad; Inju/inj, Muzaffar/Moz/zaffar, Fars yielded no matching polity identity. Protected preflight remains authoritative.",
+    "namuwiki_evidence_method": "Indexed exact mirror title and identity verified",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%ED%97%88%ED%8E%98%EC%A6%88",
+    "preflight_required": true,
+    "auto_continue_after_preflight": true,
+    "source_revalidation": "Iranica biography and both dynasty entries, Poetry Foundation indexed 2026-12-18. No PHFC count persisted."
+  }
+}

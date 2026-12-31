@@ -1,0 +1,78 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:soshangane-gaza-1821-1858-20261226:v1",
+  "person": {
+    "canonical_name_en": "Soshangane",
+    "display_name_ko": "소샹가네",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Kingdom of Gaza",
+    "display_name_ko": "가자 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "국왕",
+    "start_year": 1821,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "unspecified_historical",
+    "end_year": 1858,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "unspecified_historical",
+    "confidence": "likely",
+    "chronology_status": "reviewed",
+    "notes": "Soshangane kaZikode (also Soshangana, Sotsangane, Manukuza, Manukosi) broke away from Zwide's Ndwandwe around 1820 and established the Gaza kingdom in southern Mozambique. Liesegang explicitly dates formation around 1821 and the founder's death to 1858; later sources sometimes differ (1856), but the specialist chronology and independent historical research support 1858. Approximate start represents gradual state formation rather than a dated coronation. His reign involved conquest, tribute, administration and shifting capitals; succession conflict between Mawewe and Mzila followed his death. No exact day or fixed modern territorial boundaries inferred."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gerhard Liesegang — Notes on the Internal Structure of the Gaza Kingdom",
+      "canonical_url": "https://ir.uz.ac.zw/xmlui/bitstream/handle/10646/3686/Liesegang_Notes_on_the_internal_structure_of_The_Gaza_Kingdom.pdf?isAllowed=y&sequence=1",
+      "citation_text": "Outline of political history dates Gaza's formation to about 1821, names its first king Sotsangane or Manukuza, and gives his death in 1858 after 36–38 years of rule."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Gerhard Liesegang — Aspects of Gaza Nguni history 1821–1897",
+      "canonical_url": "https://www.africabib.org/rec.php?RID=188436006",
+      "citation_text": "Bibliographic abstract identifies death in 1858 and the subsequent succession conflict between Mawewe and Mzila."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Five Hundred Years Rediscovered — Rediscovering the Ndwandwe Kingdom",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/five-hundred-years-rediscovered/rediscovering-the-ndwandwe-kingdom/BA03843A183BCC5D93A486506AB3C710",
+      "citation_text": "Independent scholarly synthesis identifies the Ndwandwe group led by Soshangane kaZikode breaking away around 1820 and forming Gaza in southern and central Mozambique."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Bounding the frontiers: An assessment of the Gaza’s relations with the Hlengwe of Zimbabwe (1835–1895)",
+      "canonical_url": "https://newcontree.org.za/index.php/nc/article/view/247/986",
+      "citation_text": "Historical research places Gaza's migration into southern Mozambique in 1821 and documents Soshangane as Gaza ruler and recipient of tribute."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-26",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Gaza historical identity in southern and central Mozambique and adjoining regions supported by Liesegang and independent research. Fresh Production screening of 3148 Activities and person name variants found no match. No verified canonical Place UUID or time-specific territorial geometry resolved; no modern country boundaries substituted."
+  }
+}

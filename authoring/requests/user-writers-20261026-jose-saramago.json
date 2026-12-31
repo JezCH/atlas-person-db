@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:jose-saramago:representative:v1",
+  "person": {
+    "canonical_name_en": "José Saramago",
+    "display_name_ko": "주제 사라마구",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc",
+    "canonical_name_en": "Portugal",
+    "display_name_ko": "포르투갈",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing Memorial do Convento",
+    "role_display_name_ko": "소설가·수도원의 비망록 출간",
+    "start_year": 1982,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1982,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1922–2010. Portuguese literary activity before later residence in Lanzarote. First publication of Memorial do Convento 1982, not its fictional early eighteenth-century setting."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "José Saramago Foundation — Convent Memorial",
+      "canonical_url": "https://www.josesaramago.org/en/book/convent-memorial/",
+      "citation_text": "Identifies first publication in 1982 and its significance."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Portuguese Directorate-General for Books, Archives and Libraries — Biography",
+      "canonical_url": "https://livro.dglab.gov.pt/sites/DGLB/Portugues/autores/Paginas/PesquisaAutores1.aspx?AutorId=13740",
+      "citation_text": "Official author biography identifies life dates and Portuguese literary career."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "주제 사라마구",
+      "url": "https://namu.wiki/w/%EC%A3%BC%EC%A0%9C%20%EC%82%AC%EB%9D%BC%EB%A7%88%EA%B5%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 356c77d1-f2e1-5ad8-8716-e06d9fb3cdcc extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2633 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%A3%BC%EC%A0%9C%20%EC%82%AC%EB%9D%BC%EB%A7%88%EA%B5%AC",
+    "source_review": "Institutional/academic and exact indexed NamuWiki person article checked on 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}

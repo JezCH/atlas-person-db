@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-china-yuan-zhili-20261220:v1",
+  "person": {
+    "canonical_name_en": "Yuan Shikai",
+    "display_name_ko": "위안스카이",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Qing Dynasty",
+    "display_name_ko": "청나라",
+    "polity_type": "historical_polity",
+    "historicity": "historical",
+    "existing_id": "93c4f1a8-672d-55f6-96ea-31b31d2dd8e5"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "term",
+    "role": "Viceroy of Zhili and Beiyang trade commissioner",
+    "role_display_name_ko": "직례총독·북양대신",
+    "start_year": 1901,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1907,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Appointed in 1901 and transferred to the Grand Council in 1907; not the entire span of his late Qing service. Identity variants: 袁世凱; 袁世凯; 원세개; Yuan Shih-k'ai."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Japan Center for Asian Historical Records — Yuan Shikai",
+      "canonical_url": "https://www.jacar.go.jp/english/exhibition/nichiro/cloud_enseigai.htm",
+      "citation_text": "Institutional biography and chronology identify Yuan's appointment in Zhili in 1901, provisional presidency in 1912, monarchical attempt and death in 1916."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "University of Washington Press — Manchus and Han, Cixi and the Peculiar Institution",
+      "canonical_url": "https://uw.manifoldapp.org/read/untitled-88783134-3ba9-49ab-95e5-0b51ee6d035b/section/4421d2d9-99c6-4804-9691-8422bf6b4515",
+      "citation_text": "Describes Yuan as Zhili governor-general and his transfer to Beijing and appointment to the Grand Council in 1907."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "위안스카이",
+      "url": "https://namu.wiki/w/%EC%9C%84%EC%95%88%EC%8A%A4%EC%B9%B4%EC%9D%B4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused after bounded live catalog check."
+  },
+  "review_context": {
+    "task": "User explicitly selected three historical persons for registration after review of eleven distinct activities; 2026-12-20.",
+    "production_screen": "Live bounded canonical person and alternative-name searches returned no exact existing identity; Republic of China, Qing Dynasty and Yunnan Clique exact catalog IDs verified; Fengtian Clique and Empire of China absent from bounded search.",
+    "namuwiki_evidence_method": "Exact indexed mirror person article checked.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%9C%84%EC%95%88%EC%8A%A4%EC%B9%B4%EC%9D%B4",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count claimed."
+  }
+}

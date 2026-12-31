@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-franz-liszt-20261214:v1",
+  "person": {
+    "canonical_name_en": "Franz Liszt",
+    "display_name_ko": "프란츠 리스트",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "2dc72079-950c-49b7-bf95-1107f0990c66",
+    "canonical_name_en": "Austria-Hungary",
+    "display_name_ko": "오스트리아-헝가리",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Composer and founding president of the Academy of Music",
+    "role_display_name_ko": "작곡가·부다페스트 음악원 초대 원장",
+    "start_year": 1875,
+    "end_year": 1875,
+    "start_month": 5,
+    "end_month": 5,
+    "start_day": 21,
+    "end_day": 21,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Franz Liszt (1811–1886) was appointed president of the Academy of Music in Budapest on 21 May 1875. The activity is a documented appointment in the Hungarian part of Austria-Hungary, not a claim that he was solely responsible for establishing the academy."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Liszt Ferenc Academy of Music — The Music Academy of Liszt and Erkel",
+      "canonical_url": "https://uni.lisztacademy.hu/history/the-music-academy-of-liszt-and-erkel-114457",
+      "citation_text": "Exact appointment date and institutional history."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Liszt Ferenc Academy of Music — Honorary Presidents and Professors",
+      "canonical_url": "https://uni.lisztacademy.hu/about-us/honorary-presidents-and-professors-114453",
+      "citation_text": "Founding president identity."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Klassik Stiftung Weimar — Liszt House",
+      "canonical_url": "https://www.klassik-stiftung.de/en/liszt-house/",
+      "citation_text": "Biographical context and death year."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "프란츠 리스트",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%9E%80%EC%B8%A0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing historical polity catalog identity checked; activity location, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70; batch 07; individual historical review.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons screened against English/Korean name variants, no matching identity (Humabon substring false positive only).",
+    "domain_basis": "Existing culture category for sports, music and humanitarian public achievements, including prior Henry Dunant.",
+    "namuwiki_evidence_method": "Indexed mirror exact historical person identity; not direct original access.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%ED%94%84%EB%9E%80%EC%B8%A0%20%EB%A6%AC%EC%8A%A4%ED%8A%B8",
+    "phfc_status": "No PHFC full cell closure or inferred score claimed."
+  }
+}

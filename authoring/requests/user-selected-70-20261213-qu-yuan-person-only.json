@@ -1,0 +1,60 @@
+{
+  "schema": "atlas-human-person-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-70-20261213:qu-yuan:chronology-unresolved:v1",
+  "person": {
+    "canonical_name_en": "Qu Yuan",
+    "display_name_ko": "굴원",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "historical_certainty"
+  },
+  "representative_domain": "culture",
+  "timeline_disposition": {
+    "disposition": "chronology_unresolved",
+    "reason": "Qu Yuan is a historically meaningful figure in the Chu literary tradition. Martin Kern (2024) accepts a plausible historical core around the Chu court while rejecting confident traditional dates; Stephen Owen and recent Early China research identify serious problems in retrojecting the later biography and poetic personae into a single dated life. Conventional 278 BCE death is not a verified personal Activity. Preserve the #3117 historical chronology HOLD as chronology_unresolved, no artificial time rail, reign, or attribution of the entire Chuci.",
+    "basis_code": "person_specific_chronology_unresolved",
+    "traditional_year": null,
+    "traditional_year_alternative": null,
+    "review_evidence": {
+      "authority_scope": "timeline_disposition_review_evidence_only",
+      "reviewed_at": "2026-12-26",
+      "traditional_community": "State of Chu (traditional historical-literary context; no Activity asserted)",
+      "sources": [
+        "https://www.cambridge.org/core/journals/early-china/article/abs/was-suicide-the-only-ending-plural-qu-yuan-figures-and-sima-qians-choice/3EEAF12A6C26D1A676BD24C6C888A60E",
+        "https://mkern.scholar.princeton.edu/sites/g/files/toruqf2716/files/documents/Reconstructing%20Qu%20Yuan_0.pdf"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Meihui Liu — Was Suicide the Only Ending?: Plural “Qu Yuan” Figures and Sima Qian’s Choice, Early China (2026)",
+      "canonical_url": "https://www.cambridge.org/core/journals/early-china/article/abs/was-suicide-the-only-ending-plural-qu-yuan-figures-and-sima-qians-choice/3EEAF12A6C26D1A676BD24C6C888A60E",
+      "citation_text": "Examines heterogeneous poetic personae and the problematic biographical construction; does not establish a dated personal activity."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Martin Kern — Reconstructing Qu Yuan (2024)",
+      "canonical_url": "https://mkern.scholar.princeton.edu/sites/g/files/toruqf2716/files/documents/Reconstructing%20Qu%20Yuan_0.pdf",
+      "citation_text": "Notes uncertainty of traditional life dates and accepts the possibility of a historical figure at the Chu court; separates historical core from later cultural memory."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-26",
+      "document_title": "굴원",
+      "url": "https://namu.wiki/w/%EA%B5%B4%EC%9B%90"
+    }
+  },
+  "review_context": {
+    "user_authorization": "#3117 explicitly approved 70; chronology HOLD retained as canonical person-only disposition under #1705; no ordinary Activity",
+    "production_screen": "2665 public identities checked with English/Korean/original-script aliases; no match",
+    "namuwiki_review": "Exact person article indexed at https://www.namu.moe/w/%EA%B5%B4%EC%9B%90?from=%EB%A9%B1%EB%9D%BC%EC%88%98; article not used to settle historical chronology.",
+    "source_review": "Institutional and scholarly indexed evidence reviewed 2026-12-26. No claim of complete PHFC or exact chronology.",
+    "transport_recovery_20261226": "Protected Apply 51891335639 failed in runtime ancestry gate before preflight or writer; no canonical write. Fresh identity read confirms absent. Retry exact immutable Person-only requests on current main, no semantic fields changed, no security gate bypass."
+  }
+}

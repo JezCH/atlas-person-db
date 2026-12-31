@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:astrid-lindgren:representative:v1",
+  "person": {
+    "canonical_name_en": "Astrid Lindgren",
+    "display_name_ko": "아스트리드 린드그렌",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "93613017-b4c4-5f82-8e96-3ce6b2d3a61e",
+    "canonical_name_en": "Sweden",
+    "display_name_ko": "스웨덴",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Children's author publishing Pippi Longstocking",
+    "role_display_name_ko": "아동문학 작가·말괄량이 삐삐 출간",
+    "start_year": 1945,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1945,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1907–2002. First Swedish publication of Pippi Longstocking in 1945; representative creative milestone, not fictional chronology or entire career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Astrid Lindgren — About Astrid Lindgren",
+      "canonical_url": "https://www.astridlindgren.com/se-en-gb/about-astrid-lindgren",
+      "citation_text": "Confirms birth and death and first Pippi book in 1945."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Astrid Lindgren Memorial Award — Astrid Lindgren",
+      "canonical_url": "https://alma.se/en/the-award/astrid-lindgren",
+      "citation_text": "Establishes publication in Sweden at the Christmas season in 1945."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Astrid Lindgren — Milestones",
+      "canonical_url": "https://www.astridlindgren.com/gb/about-astrid-lindgren/milestones",
+      "citation_text": "Chronology of Stockholm life and writing."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "아스트리드 린드그렌",
+      "url": "https://namu.wiki/w/%EC%95%84%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%93%9C%20%EB%A6%B0%EB%93%9C%EA%B7%B8%EB%A0%8C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID 93613017-b4c4-5f82-8e96-3ce6b2d3a61e extracted directly from current response; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicit registration approval, not A waitlist",
+    "production_screen": "Current 2616 canonical identities searched using English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://m.namu.moe/w/%EC%95%84%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%93%9C%20%EB%A6%B0%EB%93%9C%EA%B7%B8%EB%A0%8C",
+    "source_review": "2026-12-25 institutional and academic pages plus exact-title indexed NamuWiki mirrors reviewed. No PHFC or visual acceptance claim."
+  }
+}

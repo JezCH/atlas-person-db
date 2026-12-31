@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-wei-qing-20261213:v1",
+  "person": {
+    "canonical_name_en": "Wei Qing",
+    "display_name_ko": "위청",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-13",
+    "life_status_basis": "historical_certainty",
+    "representative_domain": "military",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "34fac2d0-ba70-53e6-8e5a-47a9cd6ddfec",
+    "canonical_name_en": "Western Han",
+    "display_name_ko": "전한",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "serves",
+    "period_basis": "military_activity",
+    "role": "Grand general",
+    "role_display_name_ko": "대장군",
+    "start_year": -119,
+    "end_year": -119,
+    "start_month": null,
+    "start_day": null,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "unspecified_historical",
+    "end_calendar": "unspecified_historical",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Wei Qing (衛青) was a historical Western Han general under Emperor Wu. The representative point is the 119 BCE Mobei campaign, not his complete office tenure or lifespan. Shiji records his earlier military service and later death. Distinguish the historical Xiongnu from later European Huns; do not conflate Wei Qing's command with Huo Qubing's separate command."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sima Qian, Shiji 111 — Biographies of General Wei and the Swift Cavalry (Korean translation, National Institute of Korean History)",
+      "canonical_url": "https://db.history.go.kr/ancient/level.do?levelId=ko_020r_0330_0010",
+      "citation_text": "Biographical primary-source chapter records the Han generals' separate campaigns against the Xiongnu and their institutional roles."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dongbuk Asian History Foundation — Chinese historical records on the Han campaigns",
+      "canonical_url": "https://contents.nahf.or.kr/item/level.do?levelId=jo.d_0001_0110_0360",
+      "citation_text": "Annotated historical record of the Han expeditions, providing the wider chronology."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Turkic Atlas — Wei Qing",
+      "canonical_url": "https://turkicatlas.org/persons/wei-qing/",
+      "citation_text": "Chronology of the major campaigns, including 119 BCE; corroborates the representative military date."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-13",
+      "document_title": "위청",
+      "url": "https://namu.wiki/w/%EC%9C%84%EC%B2%AD"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing canonical polity reused; no new geometry, place assertion, or political ownership claim."
+  },
+  "review_context": {
+    "task": "User explicitly instructed individual review and registration of the selected 70 historical Persons on 2026-12-13; batch 01, four timeline-ready Persons.",
+    "production_screen": "2026-12-13 live compact canonical Person projection 2486 identities checked; no exact English/Korean identity match; existing polity UUID and military_activity precedents verified.",
+    "namuwiki_evidence_method": "Exact indexed mirror document reviewed; canonical host link stored.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9C%84%EC%B2%AD",
+    "source_revalidation": "2026-12-13 sources checked; bounded year-only representative event, not fabricated full career.",
+    "phfc_status": "Historical eligibility and registration facts reviewed; PHFC-4.3 full factual-cell closure not performed; no numeric score or legacy rank asserted."
+  }
+}

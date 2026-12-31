@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-liu-sichuan-20261220:v1",
+  "person": {
+    "canonical_name_en": "Liu Xiang",
+    "display_name_ko": "류샹",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Sichuan Clique",
+    "display_name_ko": "쓰촨군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "term",
+    "role": "Chairman of Sichuan Provincial Government",
+    "role_display_name_ko": "쓰촨성 정부주석",
+    "start_year": 1935,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1938,
+    "end_month": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Conservative documented chairmanship; earlier fragmented military authority not extrapolated to the entire province. Identity variants: 劉湘; 刘湘; 유상; Liu Hsiang."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Biographical Dictionary of Republican China — Liu Xiang (X-Boorman)",
+      "canonical_url": "https://xboorman.enpchina.eu/biographie/liu-xiang/",
+      "citation_text": "Documents Liu Xiang's Sichuan military and political leadership and Nationalist central intervention from 1935."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Generals of World War II — Liu Xiang",
+      "canonical_url": "https://generals.dk/general/Liu_Xiang/_/China.html",
+      "citation_text": "Dates chairmanship of Sichuan provincial government to 1935–1938."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "류샹",
+      "url": "https://namu.wiki/w/%EB%A5%98%EC%83%B9"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Exact indexed NamuWiki mirror document reviewed.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%A5%98%EC%83%B9",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "atlas-protected-correction-preflight/v2",
+  "mode": "dry_run",
+  "pr_number": 3218,
+  "head_sha": "69a9b5da12a0716570ddfc769bde9c831ec8b3cb",
+  "plan_path": "corrections/plans/subyear-person-activity-20261226-batch01.v1.json",
+  "batch_id": "subyear_person_activity_20261226_batch01_v1",
+  "activity_ids": [
+    "ddb3c05a-c847-43ca-a412-0344d0a4a73c",
+    "8770eecc-22b6-4888-8cd8-5e2c00a560c3",
+    "dd76d14b-bf60-456e-9bed-1b18c47630b9"
+  ],
+  "expected_count_delta": {
+    "activities": 0,
+    "activity_sources": 3,
+    "chronology_claims": 0,
+    "relationship_descriptions": 0,
+    "polity_relations": 0,
+    "polity_relation_sources": 0,
+    "sources": 3,
+    "polity_sources": 0,
+    "governance_contexts": 0,
+    "governance_context_names": 0,
+    "governance_periods": 0,
+    "governance_sources": 0,
+    "designations": 0,
+    "designation_names": 0,
+    "designation_sources": 0,
+    "identity_relations": 0,
+    "identity_relation_sources": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-legendary70-jesse-owens-2026-12-14:v1",
+  "person": {
+    "canonical_name_en": "Jesse Owens",
+    "display_name_ko": "제시 오언스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-14",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "4203b03f-524f-5466-b718-37b72ae61e38",
+    "canonical_name_en": "Germany (1871–1945)",
+    "display_name_ko": "독일(1871–1945)",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Athlete and four-time Berlin Olympic gold medallist",
+    "role_display_name_ko": "육상 선수·베를린 올림픽 4관왕",
+    "start_year": 1936,
+    "end_year": 1936,
+    "start_month": null,
+    "end_month": null,
+    "start_day": null,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "James Cleveland Owens (1913–1980) won four gold medals in the 1936 Berlin Olympics: 100 m, 200 m, long jump, and 4x100 m relay. The historical Germany polity denotes the host in the Nazi period, not Owens' nationality or endorsement of the regime. Year granularity records the Olympic achievement, not his full career."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Smithsonian National Postal Museum — Jesse Owens at the 1936 Summer Olympics",
+      "canonical_url": "https://postalmuseum.si.edu/exhibition/playing-to-win-the-olympics/jesse-owens-at-the-1936-summer-olympics",
+      "citation_text": "Berlin 1936 and the four gold medal events."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Team USA — Jesse Owens",
+      "canonical_url": "https://www.teamusa.com/hall-of-fame/hall-of-fame-members/jesse-owens",
+      "citation_text": "Identity and four Olympic gold medals."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "US Holocaust Memorial Museum — African American Athletes",
+      "canonical_url": "https://www.ushmm.org/exhibition/olympics/?content=aa_athletes&lang=en",
+      "citation_text": "Historical context of the 1936 Nazi Olympics."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-14",
+      "document_title": "제시 오언스",
+      "url": "https://namu.wiki/w/%EC%A0%9C%EC%8B%9C%20%EC%98%A4%EC%96%B8%EC%8A%A4"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity verified via live catalog; event venue, not nationality."
+  },
+  "review_context": {
+    "task": "User-selected 70, batch 06. Individual historical identity and representative achievement reviewed.",
+    "production_screen": "2026-12-14 live identity projection 2506 persons: English/Korean variants and birth names screened; no matching identities.",
+    "domain_basis": "Existing canonical culture classification for sports (Muhammad Ali boxer and Jigoro Kano); no new taxonomy.",
+    "namuwiki_evidence_method": "Exact indexed mirror document identified and identity corroborated; direct original not claimed.",
+    "namuwiki_evidence_url": "https://namu.moe/w/%EC%A0%9C%EC%8B%9C%20%EC%98%A4%EC%96%B8%EC%8A%A4",
+    "phfc_status": "No completed PHFC-4.3 cell closure or inferred score claimed."
+  }
+}

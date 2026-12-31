@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:naguib-mahfouz:representative:v1",
+  "person": {
+    "canonical_name_en": "Naguib Mahfouz",
+    "display_name_ko": "나기브 마흐푸즈",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-24",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "b0996783-df13-4b40-baa5-d5864af3c5f5",
+    "canonical_name_en": "Republic of Egypt",
+    "display_name_ko": "이집트 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing the Cairo Trilogy",
+    "role_display_name_ko": "소설가·카이로 3부작 출간",
+    "start_year": 1956,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1957,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1911–2006. Publication years of the Cairo Trilogy, not fictional chronology or entire career. Cairo in the Republic of Egypt before the 1958 United Arab Republic."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Egypt State Information Service — Naguib Mahfouz",
+      "canonical_url": "https://sis.gov.eg/en/egypt/egyptian-figures/naguib-mahfouz/",
+      "citation_text": "Official biographical work list dates the Cairo Trilogy to 1956–57."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Penguin Random House — Naguib Mahfouz",
+      "canonical_url": "https://www.penguinrandomhouse.com/authors/18698/naguib-mahfouz/",
+      "citation_text": "Publisher confirms first Arabic publication years and 1988 Nobel Prize."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge University Press — The Revolution of Form: Naguib Mahfouz",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/specters-of-world-literature/revolution-of-form-naguib-mahfouz-from-the-suez-crisis-to-the-arab-spring/77B80A48A6CA5FE7E2904E258093A9C2",
+      "citation_text": "Scholarly chapter establishes Cairo-centered literary career and the trilogy's 1956–57 publication."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-24",
+      "document_title": "나기브 마흐푸즈",
+      "url": "https://namu.wiki/w/%EB%82%98%EA%B8%B0%EB%B8%8C%20%EB%A7%88%ED%9D%90%ED%91%B8%EC%A6%88"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity b0996783-df13-4b40-baa5-d5864af3c5f5 extracted from live public JSON; source-supported activity, no new coordinates."
+  },
+  "review_context": {
+    "user_authorization": "#2619 SS cohort explicitly selected for registration, not A-grade waitlist",
+    "production_screen": "Current 2607-person canonical identity projection checked exact normalized English/Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%82%98%EA%B8%B0%EB%B8%8C%20%EB%A7%88%ED%9D%90%ED%91%B8%EC%A6%88",
+    "apply_gate": "Protected canonical duplicate/source preflight, item-isolated apply and runtime readback; no PHFC or spatial completion claim."
+  }
+}

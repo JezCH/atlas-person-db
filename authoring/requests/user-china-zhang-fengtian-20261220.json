@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-china-zhang-fengtian-20261220:v1",
+  "person": {
+    "canonical_name_en": "Zhang Zuolin",
+    "display_name_ko": "장쭤린",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Fengtian Clique",
+    "display_name_ko": "봉천군벌",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "de_facto_rule",
+    "role": "Fengtian warlord ruler",
+    "role_display_name_ko": "봉천군벌 통치자",
+    "start_year": 1916,
+    "start_month": null,
+    "start_day": null,
+    "end_year": 1928,
+    "end_month": 6,
+    "end_day": 4,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Regional de facto leadership beginning in Fengtian in 1916, expanding to the other northeastern provinces thereafter; not a claim of complete control of all Manchuria from 1916. Identity variants: 張作霖; 张作霖; 장작림; Chang Tso-lin."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Chronicles of Modern China — Zhang Zuolin",
+      "canonical_url": "https://www.cmcarchive.org/figures/zhang-zuolin",
+      "citation_text": "Biography traces Zhang's rise in Manchuria, Fengtian clique, 1927 military government and death in June 1928."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Zhang Zuolin — historical biography",
+      "canonical_url": "https://en.wikipedia.org/wiki/Zhang_Zuolin",
+      "citation_text": "Biographical summary dates Zhang's rule in Manchuria from 1916 to 1928 and identifies his Fengtian faction and national leadership."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-20",
+      "document_title": "장쭤린",
+      "url": "https://namu.wiki/w/%EC%9E%A5%EC%AD%A4%EB%A6%B0"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Historically documented regional military-political regime centered on Manchuria; no independently reviewed canonical spatial geometry or placement established. Explicit spatial hold."
+  },
+  "review_context": {
+    "task": "User explicitly selected three historical persons for registration after review of eleven distinct activities; 2026-12-20.",
+    "production_screen": "Live bounded canonical person and alternative-name searches returned no exact existing identity; Republic of China, Qing Dynasty and Yunnan Clique exact catalog IDs verified; Fengtian Clique and Empire of China absent from bounded search.",
+    "namuwiki_evidence_method": "Exact indexed mirror person article checked.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9E%A5%EC%AD%A4%EB%A6%B0",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count claimed."
+  }
+}

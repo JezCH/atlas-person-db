@@ -1,0 +1,66 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-hoi4-china-ma-hushan-khotan-20261220:v1",
+  "person": {
+    "canonical_name_en": "Ma Hushan",
+    "display_name_ko": "마후산",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-20",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Khotan Ma regime",
+    "display_name_ko": "호탄 마가정권",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "de_facto_rule",
+    "role": "Khotan Ma regime ruler",
+    "role_display_name_ko": "호탄 마가정권 통치자",
+    "start_year": 1934,
+    "start_month": 7,
+    "start_day": null,
+    "end_year": 1937,
+    "end_month": 10,
+    "end_day": null,
+    "start_certainty": "exact",
+    "end_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Iranica identifies Khotan-based Dungānestan in these months; distinct from ancient Kingdom of Khotan and from the whole of Xinjiang. Identity variants: 馬虎山; 马虎山; 마호산; Ma Hu-shan."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Eric Schluessel — Khotan iii. History in the Islamic Period, Encyclopaedia Iranica",
+      "canonical_url": "https://www.iranicaonline.org/articles/khotan-parent/khotan-iii-history-in-the-islamic-period/",
+      "citation_text": "Dates Ma Hushan's Khotan-based Dungānestan regime to July 1934–October 1937 and gives his life dates 1910–1954."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-20",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Cited historical research establishes regional political or military authority, not an independent sovereign country or game-derived boundary. Exact canonical map placement has not been established; explicit spatial hold."
+  },
+  "review_context": {
+    "task": "2026-12-20 user-approved historical review and registration of HOI4 Chinese warlord starting-leader cohort, not game-derived historical chronology.",
+    "production_screen": "Bounded Production Person search on 2026-12-20 returned no exact canonical identity. Canonical polity catalog checked.",
+    "namuwiki_evidence_method": "Searches of Korean variants, Chinese characters and indexed NamuWiki mirrors found related Ma clique material but no exact independent Person document.",
+    "phfc_status": "No completed PHFC-4.3 factual-cell count asserted."
+  }
+}

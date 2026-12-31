@@ -1,0 +1,45 @@
+{
+  "schema": "atlas-correction-manifest/v2",
+  "review_status": "approved",
+  "request_id": "polity-retirement:finland-grand-duchy-duplicate:2026-12-14:v1",
+  "release_order": 3120,
+  "evidence": {
+    "user_direction": "Explicit user approval to complete Finland continuity merge and retire redundant polity under country-first policy (#2954).",
+    "correction_pr": 3119,
+    "production_run": 49125628652,
+    "readback": "Protected correction dry_run committed=false and apply committed=true. Public Finland search returned survivor with 6 activities, Nordenstam original UUID on survivor and Grand Duchy temporal designation; obsolete row has zero activities and two exact preferred names. Retain original reviewed_hold spatial receipt in canonical retirement archive; protected retirement dry-run must prove no other external reference and exact owned count before delete."
+  },
+  "operations": [
+    {
+      "type": "retire_polity_if_orphan",
+      "case_id": "finland-grand-duchy-after-continuity-merge",
+      "review_reason": "REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE",
+      "expected_polity": {
+        "id": "b0df04c1-c1ae-41bc-9d01-3809ae0ed58e",
+        "canonical_key": "Grand Duchy of Finland",
+        "polity_type": "historical_polity",
+        "historicity": "historical"
+      },
+      "survivor_polity_id": "2481a11e-8ff7-445d-a669-bc8f728d4316",
+      "expected_preferred_names": [
+        {
+          "locale": "en",
+          "name": "Grand Duchy of Finland",
+          "is_preferred": true
+        },
+        {
+          "locale": "ko",
+          "name": "핀란드 대공국",
+          "is_preferred": true
+        }
+      ],
+      "expected_owned_reference_total": 2,
+      "expected_external_reference_total": 0,
+      "expected_spatial_registration_disposition": {
+        "state": "reviewed_hold",
+        "evidence": "Autonomous Grand Duchy of Finland (1809–1917) under Russian imperial sovereignty; North Europe. Existing modern Finland identity is not reused for this autonomous polity. Exact polity query returned no result; no geometry or display binding asserted.",
+        "authoring_request_id": "authoring:johan-mauritz-nordenstam-20261213:v1"
+      }
+    }
+  ]
+}
