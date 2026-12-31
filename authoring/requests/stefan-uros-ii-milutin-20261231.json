@@ -1,0 +1,70 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:stefan-uros-ii-milutin:reign:20261231:v1",
+  "person": {
+    "canonical_name_en": "Stefan Uroš II Milutin",
+    "display_name_ko": "스테판 우로시 2세 밀루틴",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-31",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "9a26d673-abe1-4d66-b691-3afdaf01a586",
+    "canonical_name_en": "Serbian Empire",
+    "display_name_ko": "세르비아 제국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "rules",
+    "period_basis": "reign",
+    "role": "King",
+    "role_display_name_ko": "왕",
+    "start_year": 1282,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "julian",
+    "end_year": 1321,
+    "end_month": 10,
+    "end_day": 29,
+    "end_certainty": "exact",
+    "end_calendar": "julian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Conventional royal reign of Stefan Uroš II Milutin after Dragutin's abdication in 1282, to death 29 October 1321 (contemporary Julian calendar). No assertion of exclusive rule over Dragutin's separate lands; scholarship discusses possible collegial rulership before 1299. Medieval Kingdom of Serbia, not the later 1346 imperial title or modern 1882 kingdom. Existing medieval polity identity reused under #1593/#1596; prior royal temporal designation coverage prerequisite #3261."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stefan Uroš II Milutin Nemanjić (1282–1321)",
+      "canonical_url": "https://www.mdpi.com/2673-8392/2/1/9",
+      "citation_text": "Scholarly encyclopedia article identifies Milutin as king from 1282 to death on October 29, 1321, noting debate over early shared authority."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Government of Serbia — Brief data on King Milutin (1282–1321) and his time",
+      "canonical_url": "https://www.srbija.gov.rs/kosovo-metohija/en/16240",
+      "citation_text": "Historical overview documents his royal reign 1282–1321 and the October 29 death date in the historical ecclesiastical tradition."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-31",
+      "document_title": "스테판 우로시 2세 밀루틴",
+      "url": "https://namu.wiki/w/%EC%8A%A4%ED%85%8C%ED%8C%90%20%EC%9A%B0%EB%A1%9C%EC%8B%9C%202%EC%84%B8%20%EB%B0%80%EB%A3%A8%ED%8B%B4"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit user registration approval 2026-12-31; Jigme Singye Wangchuck is review only, excluded as living.",
+    "production_screen": "2696 identity census: no Milutin or alternative title match; modern Kingdom and medieval state are separate.",
+    "namuwiki_review": "Exact independent person article indexed at https://www.namu.moe/w/%EC%8A%A4%ED%85%8C%ED%8C%90%20%EC%9A%B0%EB%A1%9C%EC%8B%9C%202%EC%84%B8%20%EB%B0%80%EB%A3%A8%ED%8B%B4",
+    "polity_dependency": "Do not merge until #3261 protected correction and runtime verified; confirm final activity displays Kingdom of Serbia. No new polity."
+  }
+}
