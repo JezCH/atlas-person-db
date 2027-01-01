@@ -7,3 +7,5 @@
 @media(max-width:600px){.pc-shell{padding:8px}.pc-frame{grid-template-columns:59px minmax(0,1fr);height:58vh}.pc-controls{gap:6px}.pc-controls select{max-width:145px}.pc-controls input{width:92px}.pc-controls button{padding:5px 8px}.pc-tick,.pc-corner{font-size:9px}}
 
 .pc-mark-label{position:absolute;left:3px;right:3px;line-height:16px;text-align:center;pointer-events:none;white-space:nowrap}.pc-mark-label[hidden]{display:none!important}
+
+.pc-mark.is-observed{background:#425d70;border-color:#90acbd;color:#e1edf3}.pc-mark.is-observed.is-approximate{background:repeating-linear-gradient(135deg,#405665 0 3px,#536f80 3px 6px);border-style:dashed}.pc-mark.is-observed.is-at-year{background-color:#557b91;border-color:#b6d4e2}.pc-mark.is-observed.is-selected{border-color:#f1ce86;opacity:1}
