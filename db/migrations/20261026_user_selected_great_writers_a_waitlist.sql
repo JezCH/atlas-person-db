@@ -1,0 +1,46 @@
+-- USER-WRITERS-A-QUEUE-20261026: 15 user-selected waitlist identities only.
+-- Existing candidate/person identities and bindings are never overwritten.
+-- Repeated bootstrap remains idempotent; no Person/Activity write.
+WITH seed(candidate_id,name,representative_domain,priority,review_metadata,person_id) AS (
+  VALUES
+  ('user-writers-a-20261026-kurt-vonnegut', 'Kurt Vonnegut', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"커트 보니것","lookup_names":["Kurt Vonnegut","커트 보니것"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-goncalves-dias', 'Goncalves Dias', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"곤사우베스 지아스","lookup_names":["Goncalves Dias","곤사우베스 지아스","Gonçalves Dias"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-jm-synge', 'J. M. Synge', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"J. M. 싱","lookup_names":["J. M. Synge","J. M. 싱"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-richard-brinsley-sheridan', 'Richard Brinsley Sheridan', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"리처드 브린즐리 셰리든","lookup_names":["Richard Brinsley Sheridan","리처드 브린즐리 셰리든"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-dylan-thomas', 'Dylan Thomas', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"딜런 토머스","lookup_names":["Dylan Thomas","딜런 토머스"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-karen-blixen', 'Karen Blixen', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"카렌 블릭센","lookup_names":["Karen Blixen","카렌 블릭센","Isak Dinesen"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-george-chapman', 'George Chapman', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"조지 채프먼","lookup_names":["George Chapman","조지 채프먼"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-john-webster', 'John Webster', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"존 웹스터","lookup_names":["John Webster","존 웹스터"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-thomas-middleton', 'Thomas Middleton', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"토머스 미들턴","lookup_names":["Thomas Middleton","토머스 미들턴"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-noel-coward', 'Noël Coward', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"노엘 카워드","lookup_names":["Noël Coward","노엘 카워드"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-terence-rattigan', 'Terence Rattigan', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"테런스 래티건","lookup_names":["Terence Rattigan","테런스 래티건"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-constantine-cavafy', 'Constantine Cavafy', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"콘스탄티노스 카바피스","lookup_names":["Constantine Cavafy","콘스탄티노스 카바피스"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-nikos-kazantzakis', 'Nikos Kazantzakis', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"니코스 카잔차키스","lookup_names":["Nikos Kazantzakis","니코스 카잔차키스"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-sadegh-hedayat', 'Sadegh Hedayat', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"사데크 헤다야트","lookup_names":["Sadegh Hedayat","사데크 헤다야트"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid),
+  ('user-writers-a-20261026-antonio-machado', 'Antonio Machado', 'culture', 'A', '{"review_state":"WAITLIST_USER_SELECTED","origin":"user_selected_chat_20261026","source_issue":2619,"display_name_ko":"안토니오 마차도","lookup_names":["Antonio Machado","안토니오 마차도"],"user_authorized_for_registration":false,"grade":"A","grade_semantics":"advisory_priority_not_PHFC_4_3","instruction":"queue_only_no_authoring_apply"}'::jsonb, NULL::uuid)
+), new_seed AS (
+ SELECT s.* FROM seed s
+ WHERE NOT EXISTS (SELECT 1 FROM atlas_v2.person_registration_candidates c WHERE c.candidate_id=s.candidate_id)
+), incoming_keys AS (
+ SELECT DISTINCT s.candidate_id, regexp_replace(translate(lower(replace(replace(replace(v.alias_name, 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss')), 'áàäâãåāăąǎǟȧạảấầẩẫậắằẳẵặçćčĉċďđéèëêēěĕėęěẹẻẽếềểễệğģĝġíìïîīĭįıǐịỉĩłĺļľŀñńņňóòöôõōŏőǒøọỏốồổỗộớờởỡợŕŗřśšşŝťţŧúùüûūŭůűųǔụủũứừửữựýÿŷỳỵỷỹžźż', 'aaaaaaaaaaaaaaaaaaaaaaaacccccddeeeeeeeeeeeeeeeeeeggggiiiiiiiiiiiilllllnnnnoooooooooooooooooooooorrrsssstttuuuuuuuuuuuuuuuuuuyyyyyyyzzz'), '[^a-z0-9가-힣]+', '', 'g') AS identity_key
+ FROM new_seed s CROSS JOIN LATERAL (
+   SELECT s.name AS alias_name UNION ALL
+   SELECT s.review_metadata->>'display_name_ko' UNION ALL
+   SELECT jsonb_array_elements_text(s.review_metadata->'lookup_names')
+ ) v
+ WHERE v.alias_name IS NOT NULL
+), existing_aliases AS (
+ SELECT c.name AS alias_name FROM atlas_v2.person_registration_candidates c
+ UNION ALL SELECT c.review_metadata->>'display_name_ko' FROM atlas_v2.person_registration_candidates c
+ UNION ALL SELECT btrim(part) FROM atlas_v2.person_registration_candidates c CROSS JOIN LATERAL regexp_split_to_table(c.name, E'\\s*[|/]\\s*') AS part
+ UNION ALL SELECT jsonb_array_elements_text(CASE WHEN jsonb_typeof(c.review_metadata->'lookup_names')='array' THEN c.review_metadata->'lookup_names' ELSE '[]'::jsonb END) FROM atlas_v2.person_registration_candidates c
+ UNION ALL SELECT p.canonical_key FROM atlas_v2.persons p
+ UNION ALL SELECT pn.name FROM atlas_v2.person_names pn
+), existing_keys AS (
+ SELECT DISTINCT regexp_replace(translate(lower(replace(replace(replace(a.alias_name, 'æ', 'ae'), 'œ', 'oe'), 'ß', 'ss')), 'áàäâãåāăąǎǟȧạảấầẩẫậắằẳẵặçćčĉċďđéèëêēěĕėęěẹẻẽếềểễệğģĝġíìïîīĭįıǐịỉĩłĺļľŀñńņňóòöôõōŏőǒøọỏốồổỗộớờởỡợŕŗřśšşŝťţŧúùüûūŭůűųǔụủũứừửữựýÿŷỳỵỷỹžźż', 'aaaaaaaaaaaaaaaaaaaaaaaacccccddeeeeeeeeeeeeeeeeeeggggiiiiiiiiiiiilllllnnnnoooooooooooooooooooooorrrsssstttuuuuuuuuuuuuuuuuuuyyyyyyyzzz'), '[^a-z0-9가-힣]+', '', 'g') AS identity_key FROM existing_aliases a WHERE a.alias_name IS NOT NULL
+)
+INSERT INTO atlas_v2.person_registration_candidates(candidate_id,name,representative_domain,priority,review_metadata,person_id)
+SELECT s.candidate_id,s.name,s.representative_domain,s.priority,s.review_metadata,s.person_id
+FROM new_seed s
+WHERE NOT EXISTS (SELECT 1 FROM incoming_keys i JOIN existing_keys e USING(identity_key) WHERE i.candidate_id=s.candidate_id AND i.identity_key<>'')
+ON CONFLICT (candidate_id) DO NOTHING;

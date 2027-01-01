@@ -1,0 +1,67 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "person": {
+    "canonical_name_en": "Idris of Libya",
+    "display_name_ko": "리비아의 이드리스 1세",
+    "person_type": "historical",
+    "historicity": "historical",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true,
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-26",
+    "life_status_basis": "documented_death"
+  },
+  "polity": {
+    "canonical_name_en": "Sanusi authority in Cyrenaica",
+    "display_name_ko": "키레나이카 사누시 정권",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-09-03",
+      "document_title": "이드리스 1세",
+      "url": "https://namu.wiki/w/%EC%9D%B4%EB%93%9C%EB%A6%AC%EC%8A%A4%201%EC%84%B8"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "The 1917–1922 treaty-era Sanusi governing authority in the Cyrenaican interior is distinct from the independent 1949–1951 Emirate of Cyrenaica, and from generic resistance movements. The US Library of Congress country study describes the Italian-recognized autonomy of the main inland oases. No fixed verified historical boundary or Place UUID is asserted."
+  },
+  "request_id": "authoring:idris-sanusi-leadership-1916-1920-20261226:v1",
+  "activity": {
+    "relation_type": "governs",
+    "period_basis": "general_activity",
+    "role": "Sanusi political leader",
+    "role_display_name_ko": "사누시 세력 지도자",
+    "start_year": 1916,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1920,
+    "end_month": 10,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Idris succeeded to leadership in 1916 and negotiated the 1917 accords with Italy and Britain. This is the political leadership phase before formal recognition as Emir of Cyrenaica in October 1920, not the duration of his religious leadership of the order. No sovereign claim to all Libya or all Cyrenaica."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Libyan Heritage House — Omar al Mukhtar and the Period of Accords 1917–1923",
+      "canonical_url": "https://libyanheritagehouse.org/omar-al-mukhtar-and-the-period-of-accords",
+      "citation_text": "Idris succeeded to leadership of the Sanusi order in 1916; the 1917 accords retained Sanusi authority outside coastal areas. He left for Egypt in December 1922."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Idris of Libya — Islam Museum",
+      "canonical_url": "https://islam.museum/en/person/idris-senussi/",
+      "citation_text": "Idris succeeded Ahmed Sharif in 1916, negotiated with Italy and Britain, was recognized as emir of Cyrenaica in 1920 and deposed as king on 1 September 1969."
+    }
+  ]
+}

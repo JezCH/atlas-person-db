@@ -1,0 +1,66 @@
+{
+  "schema": "atlas-human-person-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:imru-al-qais:chronology-unresolved:v1",
+  "person": {
+    "canonical_name_en": "Imru' al-Qais",
+    "display_name_ko": "임루 알카이스",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "historical_certainty"
+  },
+  "representative_domain": "culture",
+  "timeline_disposition": {
+    "disposition": "chronology_unresolved",
+    "reason": "Historically meaningful pre-Islamic Arabic poet Imru' al-Qays ibn Hujr, traditionally associated with Kindah. Later biographical narratives contain legendary material and conflicting dates (542, 545, circa 550 and later estimates). No narrowly defensible person-specific dated literary activity is established by the reviewed evidence. Register identity only, preserving previous chronology HOLD; no invented reign, date rail, death anchor or sovereign affiliation.",
+    "basis_code": "person_specific_chronology_unresolved",
+    "traditional_year": null,
+    "traditional_year_alternative": null,
+    "review_evidence": {
+      "authority_scope": "timeline_disposition_review_evidence_only",
+      "reviewed_at": "2026-12-25",
+      "traditional_community": "Kindah (traditional affiliation, not a canonical Activity)",
+      "sources": [
+        "https://risale.az/en/journals/89",
+        "https://doi.org/10.1163/1570064054909163",
+        "https://www.cambridge.org/core/books/abs/pouring-water-on-time/on-flora-fauna-and-nature/9129E32A56866875815A711DE050BE0D"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Risale — Imru' al-Qays bin Hujr in the early Middle Ages Arabic sources",
+      "canonical_url": "https://risale.az/en/journals/89",
+      "citation_text": "States that birth and death dates are not known exactly, based on later Arabic literary sources."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Ibrahim Mumayiz — Imru' al-Qays and Byzantium, Journal of Arabic Literature",
+      "canonical_url": "https://doi.org/10.1163/1570064054909163",
+      "citation_text": "Scholarly reconstruction rejects legendary accounts and proposes death in 542."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Mansour Ajami — Pouring Water on Time, On Flora, Fauna, and Nature",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/pouring-water-on-time/on-flora-fauna-and-nature/9129E32A56866875815A711DE050BE0D",
+      "citation_text": "Identifies Imru' al-Qays's literary contribution and uses a different conventional death year, 545."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SSS/SS/S approved registration cohort, not A waitlist",
+    "production_screen": "Fresh 2661 live identity records, English/Korean aliases no exact match.",
+    "source_review": "Scholarly and institutional web sources directly checked on 2026-12-25; no invented personal dates.",
+    "route": "Canonical person-only authoring per #1705; retired static registry must not be recreated.",
+    "namuwiki_review": "Indexed Arabic poetry navigation on Al-Ma'arri page lists 임루 알 카이스; no independently verified exact-person article. Related only. https://m.namu.moe/w/%EC%95%8C%EB%A7%88%EC%95%84%EB%A6%AC"
+  }
+}

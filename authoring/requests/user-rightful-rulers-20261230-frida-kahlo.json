@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-rightful-rulers-20261230:frida-kahlo:v1",
+  "person": {
+    "canonical_name_en": "Frida Kahlo",
+    "display_name_ko": "프리다 칼로",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "678683e3-4a02-46be-9095-d639147b0fc8",
+    "canonical_name_en": "Mexico",
+    "display_name_ko": "멕시코",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Painter",
+    "role_display_name_ko": "화가",
+    "start_year": 1925,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1954,
+    "end_month": 7,
+    "end_day": 13,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Existing Person 448f77dc-f960-4ac5-9038-49e96cf964da, existing culture domain and linked NamuWiki. Mexican painter began painting in 1925 and continued until death in 1954; national affiliation and representative artistic activity, not uninterrupted physical residence in Mexico (foreign travel documented). Preserve existing identity; verify canonical timeline disposition and Activity projection."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "MoMA — Frida Kahlo",
+      "canonical_url": "https://www.moma.org/artists/2963-frida-kahlo",
+      "citation_text": "Mexican painter began painting in 1925; 1907–1954."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Philadelphia Museum of Art — Frida Kahlo",
+      "canonical_url": "https://www.philamuseum.org/exhibitions/frida-kahlo",
+      "citation_text": "Career from early works to death in 1954."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Scholastic Art — Frida Kahlo",
+      "canonical_url": "https://art.scholastic.com/pages/topics/art-on-demand/artists/frida-kahlo.html?language=english",
+      "citation_text": "Death July 13, 1954 in Coyoacan."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-10-04",
+      "document_title": "프리다 칼로",
+      "url": "https://namu.wiki/w/%ED%94%84%EB%A6%AC%EB%8B%A4%20%EC%B9%BC%EB%A1%9C"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity UUID confirmed through bounded Production polity search. No geographic assertions."
+  },
+  "review_context": {
+    "user_authorization": "Explicit user instruction to register reviewed Rightful Rulers candidates; excludes separately review-only Houphouet-Boigny.",
+    "production_screen": "Bounded live canonical/alias searches; existing Frida Kahlo only reused, all four other exact candidates absent.",
+    "namuwiki_review": "Exact existing Production external-reference disposition reused; no overwrite.",
+    "source_review": "Historical source review 2026-12-30. Protected preflight and exact production readback required; no PHFC rating claim."
+  }
+}

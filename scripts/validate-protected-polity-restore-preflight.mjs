@@ -29,7 +29,14 @@ export function validateCandidate(r,p){
   const m=requireManifest(p);
   ensure(m.requestId===r.request_id&&equal(sorted(m.operations.map(o=>o.expected_retirement.retired_polity_id)),sorted(r.polity_ids)),"TARGETS_DRIFT");
   ensure(unique(m.operations.map(o=>o.case_id)),"CASE_REUSED");
-  ensure(m.operations.every(o=>o.expected_retirement.survivor_polity_id!==null&&o.expected_retirement.review_reason==="REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE"&&o.redirect_restore_review==="USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME"),"REDIRECT_SCOPE");
+  // Both legacy null-survivor retirements and reviewed redirects can represent
+  // the same mistaken historical-name merge. Null-survivor review is explicit,
+  // rollback-only, and never expands the canonical writer's apply authority.
+  ensure(m.operations.every(o=>o.expected_retirement.review_reason==="REVIEWED_SAME_IDENTITY_STATE_FORM_MERGE"&&(
+    o.expected_retirement.survivor_polity_id===null
+      ? o.redirect_restore_review==null&&p.evidence?.null_survivor_restore_review==="USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME"
+      : o.redirect_restore_review==="USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME"
+  )),"REDIRECT_SCOPE");
   ensure(unique(m.operations.flatMap(o=>o.restore_preferred_names.map(n=>n.id))),"NAME_ID_REUSED");
   return m;
 }

@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:le-notre:20261230:v1",
+  "person": {
+    "canonical_name_en": "André Le Nôtre",
+    "display_name_ko": "앙드레 르 노트르",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Landscape Architect",
+    "role_display_name_ko": "조경가",
+    "start_year": 1661,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1662,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Initial Versailles garden design and landscape work in 1661–1662; a representative early project interval, not the end of his subsequent Versailles activities. Domain technology follows architecture and landscape design. Distinct from Louis Le Vau and Charles Le Brun."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Château de Versailles — Le Nôtre",
+      "canonical_url": "https://www.chateauversailles.fr/le-notre",
+      "citation_text": "The palace chronology identifies initial work on the Versailles estate in 1661–1662."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Château de Versailles — André Le Nôtre",
+      "canonical_url": "https://en.chateauversailles.fr/discover/history/great-characters/andre-notre",
+      "citation_text": "Biographical account identifies the landscape designer and his distinct garden design work."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14; current instruction 2026-12-30 to complete registration. Prior evidence HOLD resolved by bounded source and indexed NamuWiki review, not a user STOP.",
+    "namuwiki_review": "Search 앙드레 르 노트르, 앙드레 르노트르, 르 노트르, 르노트르, André Le Nôtre. Indexed https://www.namu.moe/w/%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%9C%A0 identifies garden designer in historical section, not separate Person. Non-Namu AI wiki excluded.",
+    "production_screen": "Fresh 2685-person public identity list on 2026-12-30: no matching exact identity or meaningful alias; protected canonical preflight required.",
+    "historical_review": "Original #2549 review and new institution-specific evidence; no speculative polity or timeline."
+  }
+}

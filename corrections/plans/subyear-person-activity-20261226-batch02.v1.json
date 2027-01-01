@@ -1,0 +1,209 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "subyear_person_activity_20261226_batch02_v1",
+  "as_of": "2026-12-26",
+  "status": "DRAFT_REVIEWED_PUBLIC_CANDIDATES_PROTECTED_PREFLIGHT_REQUIRED",
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User explicitly requested comprehensive sub-year Activity correction; batch 02, exact protected preflight required.",
+  "baseline": {
+    "source": "2026-12-26 exact public Person detail and reviewed historical sources; legacy_source_key null is proposed precondition pending protected verification.",
+    "protected_baseline_digest": null,
+    "protected_snapshot_status": "PENDING"
+  },
+  "execution_rules": {
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "semantic_identity_change_forbidden": false,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true,
+    "production_executable": false,
+    "production_mutation_authorized": false
+  },
+  "operations": [
+    {
+      "case_id": "guan-zhong",
+      "type": "rewrite_activity",
+      "activity_id": "54e17962-03d5-478a-bf13-a9ccd07f89c1",
+      "baseline_before": {
+        "person_id": "6799637f-6746-4f3b-b5c6-40d17120b166",
+        "polity_id": "79eaf8d4-e24a-548a-907b-0c1a8f022351",
+        "role_id": "10687cef-870b-48df-b67a-80b810314aed",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "activity_start": -685,
+        "activity_end": -685,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 2,
+        "observed_public_start": {
+          "year": -685,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "observed_public_end": {
+          "year": -685,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        }
+      },
+      "after": {
+        "activity_id": "54e17962-03d5-478a-bf13-a9ccd07f89c1",
+        "person_id": "6799637f-6746-4f3b-b5c6-40d17120b166",
+        "polity_id": "79eaf8d4-e24a-548a-907b-0c1a8f022351",
+        "role_id": "10687cef-870b-48df-b67a-80b810314aed",
+        "period_basis_id": "e78bcf72-81e3-5db8-a76a-8c2ca9c6d745",
+        "relation_type_id": "0fc4827f-8543-52f7-9e9a-3173b0c698a7",
+        "activity_start": -685,
+        "activity_end": -645,
+        "activity_start_detail": {
+          "year": -685,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "unspecified_historical"
+        },
+        "activity_end_detail": {
+          "year": -645,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "unspecified_historical"
+        },
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Appointed chief minister under Duke Huan of Qi in 685 BCE. The chronology published by the Anhui Guanzi Research Society documents the subsequent reform and diplomatic career, illness in 646 BCE and conventional death in 645 BCE. Use c.645 BCE as the approximate terminal year of the representative ministerial activity; ancient chronological disagreements preclude an exact retirement or death date. Preserve the 685 BCE appointment and both existing references.",
+        "add_source_links": [
+          {
+            "source_id": "e5fbef6a-9132-44d0-81f7-202612260011",
+            "source_locator_key": "https://www.chinaguanzi.com/show.asp?id=5207"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "manco-inca",
+      "type": "rewrite_activity",
+      "activity_id": "d7266d3b-9ce7-49b2-9ad3-ca255361f7bc",
+      "baseline_before": {
+        "person_id": "d580e225-a21d-42c7-aceb-f38dcfd193e7",
+        "polity_id": "2d3fb0b3-508c-52d6-997b-8e9d18c02937",
+        "role_id": "eb038c60-f699-421d-8941-3c8a90459d0c",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "activity_start": 1533,
+        "activity_end": 1533,
+        "confidence": "well_established",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "source_count": 3,
+        "observed_public_start": {
+          "year": 1533,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "observed_public_end": {
+          "year": 1533,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        }
+      },
+      "after": {
+        "activity_id": "d7266d3b-9ce7-49b2-9ad3-ca255361f7bc",
+        "person_id": "d580e225-a21d-42c7-aceb-f38dcfd193e7",
+        "polity_id": "2d3fb0b3-508c-52d6-997b-8e9d18c02937",
+        "role_id": "eb038c60-f699-421d-8941-3c8a90459d0c",
+        "period_basis_id": "b5ebe21e-4e81-5678-8e0e-7f66ff56992b",
+        "relation_type_id": "7ca4de8f-01d4-542c-acc1-a06848c6742c",
+        "activity_start": 1533,
+        "activity_end": 1536,
+        "activity_start_detail": {
+          "year": 1533,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "exact",
+          "calendar": "gregorian"
+        },
+        "activity_end_detail": {
+          "year": 1536,
+          "month": null,
+          "day": null,
+          "granularity": "year",
+          "certainty": "approximate",
+          "calendar": "gregorian"
+        },
+        "confidence": "likely",
+        "chronology_status": "reviewed",
+        "legacy_source_key": null,
+        "notes_policy": "REPLACE_WITH_REVIEWED_NOTES",
+        "reviewed_notes": "Recognized as Inca ruler in 1533 under Spanish occupation; formal royal inauguration in March 1534 according to MacCormack. Heaney's Oxford Research Encyclopedia identifies his revolt in 1536. Record the representative occupation-era rulership phase to c.1536, when his relationship with the Spanish changed to open resistance, not the end of his claim to Inca kingship or his entire reign. Subsequent independent Vilcabamba rulership must be reviewed against its own canonical polity and dating evidence; no assertion of independent imperial control during this interval. Preserve the original three sources.",
+        "add_source_links": [
+          {
+            "source_id": "e5fbef6a-9132-44d0-81f7-202612260012",
+            "source_locator_key": "https://academic.oup.com/edited-volume/61800/chapter-abstract/546397602"
+          }
+        ]
+      }
+    }
+  ],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "subyear-correction:guan-zhong",
+      "exact_before": {
+        "source_absent_id": "e5fbef6a-9132-44d0-81f7-202612260011"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e5fbef6a-9132-44d0-81f7-202612260011",
+          "source_key": "source-claim:date-correction:20261226:guan-zhong",
+          "source_type": "web_bibliographic_reference",
+          "title": "Anhui Guanzi Research Society — Visual analysis of Guan Zhong's life and activities (chronological table)",
+          "canonical_url": "https://www.chinaguanzi.com/show.asp?id=5207",
+          "citation_text": "Table 1 records appointment as Qi minister in 685 BCE, illness in 646 BCE, death in 645 BCE and intervening governmental activity.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_source",
+      "decision_id": "subyear-correction:manco-inca",
+      "exact_before": {
+        "source_absent_id": "e5fbef6a-9132-44d0-81f7-202612260012"
+      },
+      "exact_after": {
+        "source": {
+          "id": "e5fbef6a-9132-44d0-81f7-202612260012",
+          "source_key": "source-claim:date-correction:20261226:manco-inca",
+          "source_type": "web_bibliographic_reference",
+          "title": "Christopher Heaney — The Conquests of Peru, Oxford Research Encyclopedia of Latin American History (2016)",
+          "canonical_url": "https://academic.oup.com/edited-volume/61800/chapter-abstract/546397602",
+          "citation_text": "The abstract identifies Manco Inca's 1536 revolt against Spanish conquest and the continuation of independent Inca resistance in Vilcabamba.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "result": {
+    "rewrite_activity_count": 2,
+    "production_mutation_authorized": false
+  }
+}

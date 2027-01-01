@@ -1,0 +1,68 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:yun-dong-ju:representative:v1",
+  "person": {
+    "canonical_name_en": "Yun Dong-ju",
+    "display_name_ko": "윤동주",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1742fd4e-6e63-4210-9081-fcb166b42d6f",
+    "canonical_name_en": "Korea under Japanese Rule",
+    "display_name_ko": "일제강점기 조선",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet compiling the manuscript Sky, Wind, Stars and Poetry",
+    "role_display_name_ko": "시인·하늘과 바람과 별과 시 자필 시집 편찬",
+    "start_year": 1941,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1941,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1917–1945. During the Yonhi College period he attempted to issue his selected poems in 1941 and left three handwritten copies. Posthumous 1948 publication is not personal activity. Colonial Korea context, not birth in Manchuria or later Japanese imprisonment; no claim to colonial allegiance."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "한국학중앙연구원 한국민족문화대백과사전 — 윤동주",
+      "canonical_url": "https://encykorea.aks.ac.kr/Article/E0042294",
+      "citation_text": "Documents 1941 selected manuscript, attempted publication and three handwritten copies; posthumous publication in 1948."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "윤동주",
+      "url": "https://namu.wiki/w/%EC%9C%A4%EB%8F%99%EC%A3%BC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 1742fd4e-6e63-4210-9081-fcb166b42d6f extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2645 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%9C%A4%EB%8F%99%EC%A3%BC",
+    "source_review": "2026-12-25 indexed institutional source results and exact indexed NamuWiki person article verified; protected preflight and public detail readback required. No PHFC or visual acceptance claim."
+  }
+}

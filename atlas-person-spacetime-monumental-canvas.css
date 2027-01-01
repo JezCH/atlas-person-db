@@ -420,8 +420,9 @@
   border-radius: 2px;
   background: rgba(19,23,26,.88);
   box-shadow: none;
-  color: #a9b0b2;
-  font-size: 10px;
+  color: #ddd7cb;
+  font-size: 12px;
+  line-height: 14px;
 }
 
 .spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-activity-glyph:hover {
@@ -770,3 +771,13 @@
   box-shadow: inset 0 -1px 0 var(--atlas-honor-metal-strong),
     0 0 0 1px var(--atlas-material-hairline-strong);
 }
+
+/* Political context remains distinct from the Person domain palette. */
+.spacetime-frame[data-spacetime-visual="chronology-v6"] .spacetime-canvas.has-person-selection .spacetime-activity-glyph:not(.is-selected) { opacity: .85 !important; }
+
+/* Search remains a filter, but its results no longer occupy the chart after selection. */
+.spacetime-search-results > summary.spacetime-search-results-head {cursor:pointer;display:flex;min-height:32px;margin-bottom:0;}
+.spacetime-search-results > summary.spacetime-search-results-head::before {content:"▸";color:var(--atlas-text-secondary);flex:none;}
+.spacetime-search-results[open] > summary.spacetime-search-results-head::before {content:"▾";}
+.spacetime-search-results[open] > summary.spacetime-search-results-head {margin-bottom:6px;}
+.spacetime-search-results > summary.spacetime-search-results-head strong {margin-right:auto;}

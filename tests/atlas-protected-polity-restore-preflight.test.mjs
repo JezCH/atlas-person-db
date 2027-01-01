@@ -30,3 +30,20 @@ test("workflow uses immutable blob, protected exact head and literal dry_run for
  assert.match(w,/PREFLIGHT_CANDIDATE_HEAD_MOVED/);
  assert.match(w,/PREFLIGHT_MIXED_WITH_MUTATION_FORBIDDEN/);
 });
+
+test("explicit reviewed null-survivor restoration is rollback-only and exact",()=>{
+ const a=fixture(), op=a.p.operations[0];
+ op.expected_retirement.survivor_polity_id=null;
+ delete op.redirect_restore_review;
+ a.x.result.operations[0].prior_retirement.survivor_polity_id=null;
+ assert.throws(()=>validateCandidate(a.r,a.p),/REDIRECT_SCOPE/);
+ a.p.evidence={null_survivor_restore_review:"USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME"};
+ assert.equal(validateResponse(a.r,a.p,a.x,a.deployment).committed,false);
+ for(const change of [
+   b=>b.p.operations[0].expected_retirement.review_reason="REVIEWED_UNREFERENCED_ORPHAN_CLEANUP",
+   b=>b.p.operations[0].redirect_restore_review="USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME",
+   b=>b.x.result.operations[0].prior_retirement.survivor_polity_id=id(2),
+   b=>b.x.committed=true,
+   b=>b.x.result.operations[0].prior_retirement_names[0].name="Other State"
+ ]){const b=clone(a);change(b);assert.throws(()=>validateResponse(b.r,b.p,b.x,b.deployment));}
+});

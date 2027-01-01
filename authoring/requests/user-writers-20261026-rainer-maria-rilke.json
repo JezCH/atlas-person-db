@@ -1,0 +1,74 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:rainer-maria-rilke:representative:v1",
+  "person": {
+    "canonical_name_en": "Rainer Maria Rilke",
+    "display_name_ko": "라이너 마리아 릴케",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "240d846f-049d-4b86-8f7e-4666d456e35e",
+    "canonical_name_en": "Switzerland",
+    "display_name_ko": "스위스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet completing the Duino Elegies and writing Sonnets to Orpheus at Muzot",
+    "role_display_name_ko": "시인·뮤조에서 두이노의 비가와 오르페우스에 바치는 소네트 완성",
+    "start_year": 1922,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1922,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1875–1926. Foundation chronology specifically dates completion and writing at Muzot to February 1922. Not 1923 publication year, Austrian birthplace or initial 1912 Duino composition."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fondation Rilke — Rainer Maria Rilke",
+      "canonical_url": "https://www.fondation-rilke.ch/rainer-maria-rilke/",
+      "citation_text": "Chronology explicitly locates the two major works' completion and composition at Muzot in February 1922; records death in 1926."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Fondation Rilke — Discover",
+      "canonical_url": "https://www.fondationrilke.ch/en/decouvrir",
+      "citation_text": "Identifies 1875–1926 poet and final creative residence in Valais, Switzerland."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "라이너 마리아 릴케",
+      "url": "https://namu.wiki/w/%EB%9D%BC%EC%9D%B4%EB%84%88%20%EB%A7%88%EB%A6%AC%EC%95%84%20%EB%A6%B4%EC%BC%80"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 240d846f-049d-4b86-8f7e-4666d456e35e extracted from live response, no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2633 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EB%9D%BC%EC%9D%B4%EB%84%88%20%EB%A7%88%EB%A6%AC%EC%95%84%20%EB%A6%B4%EC%BC%80",
+    "source_review": "Institutional/academic and exact indexed NamuWiki person article checked on 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}

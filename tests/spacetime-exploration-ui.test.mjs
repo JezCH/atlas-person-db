@@ -15,9 +15,12 @@ test("exploration remains on the single production renderer", () => {
 });
 
 test("search and direct selection preserve camera context", () => {
-  assert.match(view, /renderSearchResults\(searchItems, needle\)/);
+  assert.match(view, /renderSearchResults\(searchItems, needle, collapsedSearchQuery === query\)/);
+  assert.match(view, /<details id="spacetimeSearchResults"/);
+  assert.match(view, /if \(options\.fromSearch && selectedPersonId\) collapsedSearchQuery = query;/);
+  assert.match(view, /query = event\.target\.value \|\| "";\s*collapsedSearchQuery = null;/);
   assert.match(view, /if \(event\.isComposing\) return;/);
-  assert.match(view, /selectPerson\(mount, first\.person_id, \{ focus: true \}\)/);
+  assert.match(view, /selectPerson\(mount, first\.person_id, \{ focus: true, fromSearch: true \}\)/);
   assert.match(view, /target\.dataset\.spacetimePerson, \{ focus: false \}/);
   assert.match(css, /\.spacetime-search-results\{/);
 });

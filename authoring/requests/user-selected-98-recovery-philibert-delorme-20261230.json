@@ -1,0 +1,69 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-selected-98-20261014:philibert-delorme:20261230:v1",
+  "person": {
+    "canonical_name_en": "Philibert de l'Orme",
+    "display_name_ko": "필리베르 드 로르메",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-30",
+    "life_status_basis": "documented_death",
+    "representative_domain": "technology",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "1eaa48b6-dc60-49d6-91c4-49db556f4ddf",
+    "canonical_name_en": "France",
+    "display_name_ko": "프랑스",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Architect",
+    "role_display_name_ko": "건축가",
+    "start_year": 1561,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "julian",
+    "end_year": 1567,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "julian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative architectural theory period bounded by Nouvelles inventions (1561) and Le premier tome de l'architecture (1567), both published during his French career. Does not claim uninterrupted employment at a particular royal building site or use the posthumous 1576 edition."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Université de Tours — Le premier tome de l'architecture",
+      "canonical_url": "https://architectura.univ-tours.fr/en/livres-notice/ensba_les1653c490/",
+      "citation_text": "Academic architecture bibliography documents the 1561 first work and the 1567 first publication of the broader treatise."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Institut national d'histoire de l'art — L'Orme, Philibert de",
+      "canonical_url": "https://agorha.inha.fr/ark%3A/54721/48e29223-b185-4a0a-b8cc-9fd43c372a16",
+      "citation_text": "National art-history authority identifies the French architect and dates death to 1570."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-30",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "Explicit selected 98 roster 2026-10-14 and current user request to complete. Prior evidence HOLD, not an explicit user STOP.",
+    "namuwiki_review": "Indexed variants 필리베르 드 로르메, 필리베르 들로름, 필리베르 델로름, Philibert Delorme. Related Civilization VI mod list https://www.namu.moe/w/%EB%AC%B8%EB%AA%85%206/%EB%AA%A8%EB%93%9C%20%EC%9C%84%EC%9D%B8 names the architect; results for unrelated Philibert de Chandée, Sérurier and others excluded. No independent exact Person target.",
+    "production_screen": "Fresh 2685-person public identity projection: no exact or meaningful alias match for this identity; canonical preflight required.",
+    "historical_review": "Original #2549 and independently checked scholarly/institutional records; exact existing polity reused."
+  }
+}

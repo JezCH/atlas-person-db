@@ -1,0 +1,80 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:stanislaw-lem:representative:v1",
+  "person": {
+    "canonical_name_en": "Stanisław Lem",
+    "display_name_ko": "스타니스와프 렘",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Polish People's Republic",
+    "display_name_ko": "폴란드 인민공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing Solaris",
+    "role_display_name_ko": "소설가·솔라리스 출간",
+    "start_year": 1961,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1961,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1921–2006. First Polish publication of Solaris in 1961. Author's Polish literary career based in Kraków. Existing public catalogue has Second and Third Polish Republic but no PRL match; distinct contemporary historical constitutional identity requires canonical duplicate/tombstone preflight. No new geography."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanisław Lem official website — Biography",
+      "canonical_url": "https://lem.pl/en/home/biography",
+      "citation_text": "Chronology lists Solaris among 1961 works and death on 27 March 2006."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Stanisław Lem official website — Solaris",
+      "canonical_url": "https://www.lem.pl/ksiazki/beletrystyka/solaris",
+      "citation_text": "Records first publication in 1961 by Wydawnictwo MON."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Sejm Library — Constitution of the Polish People's Republic, 1952",
+      "canonical_url": "https://libr.sejm.gov.pl/tek01/txt/kpol/e1976-0.html",
+      "citation_text": "Constitution adopted on 22 July 1952 documents the official Polish People's Republic identity for the 1957 and 1961 activities. Existing Second and Third Polish Republic identities are not the contemporary constitutional context. No claim of a new country at every regime change."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "스타니스와프 렘",
+      "url": "https://namu.wiki/w/%EC%8A%A4%ED%83%80%EB%8B%88%EC%8A%A4%EC%99%80%ED%94%84%20%EB%A0%98"
+    }
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Fresh exact English/Polish/Korean PRL searches yielded no matching public identity. Official 1952 Sejm constitutional text documents the historical constitutional context; current Second and Third Republic records represent different historical contexts. Protected canonical duplicate/retirement gate must resolve or block. Reuse the same PRL across both manifests. No geographic assertion or new coordinate."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit S registration, not A waitlist",
+    "production_screen": "Current 2653 identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%EC%8A%A4%ED%83%80%EB%8B%88%EC%8A%A4%EC%99%80%ED%94%84%20%EB%A0%98",
+    "namuwiki_review": "Exact indexed person title verified.",
+    "source_review": "Institutional sources and indexed NamuWiki evidence reviewed 2026-12-25. Protected preflight and public detail readback required; no PHFC or visual acceptance claim."
+  }
+}

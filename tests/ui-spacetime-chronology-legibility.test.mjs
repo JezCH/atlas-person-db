@@ -65,8 +65,9 @@ test("UI-03 semantic tiers separate region titles and mobile blank canvas offers
   assert.match(canvas, /\.spacetime-region-head-layer \.spacetime-region-head-band small \{\s*display: none/);
   assert.match(view, /data-spacetime-space-stage="/);
   assert.match(view, /id="spacetimeViewportEmptyHint"/);
-  assert.match(view, /emptyHint\.hidden = Boolean\(state\.needle\) \|\| personItems\.length > 0/);
-  assert.match(view, /selectPerson\(mount, nearest\.person_id, \{ focus: true \}\)/);
+  assert.match(view, /emptyHint\.hidden = personItems\.length > 0 \|\| \(Boolean\(state\.needle\) && !state\.projectedTracks\.length\)/);
+  assert.match(view, /recoverEmptyCamera\(activeScroll,projection,visibleTracks,presentation,contentWidth,timelineHeight,false\)/);
+  assert.doesNotMatch(mobile, /@media \(min-width: 761px\) \{ \.spacetime-viewport-empty \{ display: none/);
   assert.match(mobile, /\.spacetime-viewport-empty\[hidden\] \{ display: none !important/);
   assert.match(view, /const CAMERA_DEFAULT_ZOOM = 5/);
 });

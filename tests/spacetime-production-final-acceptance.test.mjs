@@ -75,10 +75,15 @@ test("Production visual acceptance covers the compact 390px mobile presentation 
   assert.match(verifier, /mobile\.bodyScrollWidth <= mobile\.viewport\.width \+ 1/);
   assert.match(verifier, /Math\.abs\(mobile\.cornerWidth - 80\)/);
   assert.match(verifier, /mobile\.canvasWidth >= 1500 && mobile\.canvasWidth <= 1600/);
-  assert.match(verifier, /mobile\.scrollClientHeight >= 398 && mobile\.scrollClientHeight <= 470/);
-  assert.match(verifier, /mobile\.minimapSurfaceRect\.height <= 94/);
+  assert.match(verifier, /Math\.abs\(mobile\.scrollClientHeight - expectedCanvasHeight\) <= 3/);
+  assert.match(verifier, /mobile\.scrollClientHeight >= mobile\.viewport\.height \* \.65/);
+  assert.match(verifier, /!mobile\.minimapOpen && mobile\.minimapRect\.height === 0 && mobile\.minimapSurfaceRect\.height === 0/);
+  assert.match(verifier, /mobileExpanded\.minimapSurfaceRect\.height > 0 && mobileExpanded\.minimapSurfaceRect\.height <= 94/);
+  assert.match(verifier, /mobileExpanded\.minimapRect\.top >= mobileExpanded\.frameRect\.bottom/);
+  assert.match(verifier, /#spacetimeMinimapPanel > summary"\)\.click\(\)/);
   assert.match(verifier, /mobile\.emptyInspectorRect\.height <= 72/);
-  assert.match(verifier, /mobile\.cameraRect\.height <= 40 && mobile\.searchRect\.height <= 40/);
+  assert.match(verifier, /mobile\.cameraRect\.height >= 44 && mobile\.searchRect\.height >= 44/);
+  assert.match(verifier, /mobile\.cameraRect\.height <= 64 && mobile\.searchRect\.height <= 64/);
   assert.match(verifier, /mobile\.cameraRect\.top >= mobile\.searchRect\.bottom \+ 2/);
   assert.match(verifier, /Math\.abs\(mobile\.macroOpacity - at500\.macroOpacity\) < 0\.001/);
   assert.match(verifier, /mobile\.subregionOpacity === 0/);
@@ -524,7 +529,7 @@ test("actual virtualized canvas refresh preserves keyboard focus when a focused 
     visibleRailLabelItems:()=>[{person_id:"p1"}],
     packTrackLabels:()=>({placed:[],deferred:[]}),
     renderOverflowNameList:()=>({count:0,person_ids:[],html:""}),
-    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>"",renderActivityGlyphs:()=>"",
+    renderRails:()=>"",renderSpatialUncertainty:()=>"",renderLabels:()=>scroll.scrollLeft>=10?"moved-label":"initial-label",renderActivityGlyphs:()=>({html:"",rows:[],rects:[]}),
     cameraInsets:()=>({}),
     requestAnimationFrame:(fn)=>{queuedFrame=fn;return 1;}
   });
@@ -547,6 +552,13 @@ test("actual virtualized canvas refresh preserves keyboard focus when a focused 
   queuedFrame();
   assert.equal(replacementCount,2,"changed viewport causes actual DOM label replacement");
   assert.deepEqual(focused,[{person:"p1",preventScroll:true}]);
+  const retained=nodes[0];
+  document.activeElement=retained;
+  scroll.scrollLeft=12;
+  scrollHandler();
+  queuedFrame();
+  assert.equal(replacementCount,2,"unchanged markup must not recreate focused label");
+  assert.equal(nodes[0],retained);
   const loader=read("atlas-main-authority-nav.js");
   const shell=read("index.html");
   assert.match(loader,/canvasfocus=20261121-a11y-v1&virtualfocus=20261121-uncertainty-v1/);

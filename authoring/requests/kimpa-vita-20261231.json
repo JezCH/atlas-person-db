@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:kimpa-vita-20261231:v1",
+  "person": {
+    "canonical_name_en": "Kimpa Vita",
+    "display_name_ko": "킴파 비타",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-31",
+    "life_status_basis": "documented_death",
+    "representative_domain": "religion",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "eb4fcc9c-f155-5d06-9117-b1a181255e72",
+    "canonical_name_en": "Kingdom of Kongo",
+    "display_name_ko": "콩고 왕국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Founder of the Antonian Movement",
+    "role_display_name_ko": "안토니오파 창시자",
+    "start_year": 1704,
+    "start_month": 8,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_year": 1706,
+    "end_month": 7,
+    "end_day": 2,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative prophetic mission from August 1704 (month of foundational vision described by Thornton; no exact launch day asserted) to execution on 2 July 1706. Religious movement seeking restoration and reunification of Kongo; not a monarch or royal office holder. Baptismal name Dona Beatriz."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "John K. Thornton — The Kongolese Saint Anthony, Chapter 1: A Land in Turmoil",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/kongolese-saint-anthony/land-in-turmoil/BA934D1837E2292CC4F1C87B5F636670",
+      "citation_text": "Cambridge University Press monograph identifies the foundational August 1704 vision and her religious mission to restore the Kingdom of Kongo."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of African Christian Biography — Kimpa Vita (C)",
+      "canonical_url": "https://dacb.org/stories/congo/kimpa2-vita/",
+      "citation_text": "Identifies Dona Beatriz as founder of the Antonians, describes the movement in Kongo and records death on July 2, 1706."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Centre for the Critical Study of Apocalyptic and Millenarian Movements — Kimpa Vita",
+      "canonical_url": "https://www.cdamm.org/articles/kimpa-vita",
+      "citation_text": "Scholarly account places her religious movement in the political and religious circumstances of the early eighteenth-century Kingdom of Kongo."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-31",
+      "review_reason": "related_or_derivative_only"
+    }
+  },
+  "review_context": {
+    "user_authorization": "2026-12-31 user explicitly approved registration after Kimpa Vita review, with Milutin requested for review only.",
+    "production_screen": "Fresh 2695 Person identity projection: no Kimpa Vita or Dona Beatriz match. Existing Kongo polity confirmed from Afonso I public Activity.",
+    "namuwiki_review": "External indexed searches of 킴파 비타, 김파 비타, 킴파비타 and Kimpa Vita on NamuWiki/mirrors returned related Congo history article https://m.namu.moe/w/%EC%BD%A9%EA%B3%A0%EB%AF%BC%EC%A3%BC%EA%B3%B5%ED%99%94%EA%B5%AD/%EC%97%AD%EC%82%AC naming 베아트리스 킴파 비타, not independent person article.",
+    "historical_review": "Cambridge, DACB and CDAMM checked; August marks foundational vision rather than exact formal establishment, so approximate month precision. No new polity or Milutin registration."
+  }
+}

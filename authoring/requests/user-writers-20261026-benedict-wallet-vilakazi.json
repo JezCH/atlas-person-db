@@ -1,0 +1,79 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:benedict-wallet-vilakazi:representative:v1",
+  "person": {
+    "canonical_name_en": "Benedict Wallet Vilakazi",
+    "display_name_ko": "베네딕트 월렛 빌라카지",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "87a3aa3b-f453-4915-bf4a-9e8c19842af2",
+    "canonical_name_en": "South Africa",
+    "display_name_ko": "남아프리카 공화국",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Poet publishing Inkondlo kaZulu",
+    "role_display_name_ko": "시인·줄루어 시집 Inkondlo kaZulu 출간",
+    "start_year": 1935,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1935,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1906–1947. First poetry collection published in 1935; South Africa existing continuity identity corresponds to the Union of South Africa at the time, not the later republic designation."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Wits University Press — Inkondlo kaZulu",
+      "canonical_url": "https://archivewitspress.co.za/catalogue/inkondlo-kazulu/",
+      "citation_text": "Publisher identifies first isiZulu poetry book and author life dates."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Dictionary of African Christian Biography — Vilakazi, Benedict Wallet",
+      "canonical_url": "https://dacb.org/stories/southafrica/vilakazi-benedict/",
+      "citation_text": "Documents 1935 first collection, author's original name, academic career and 1947 death."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Cambridge University Press — Amal’ezulu, Introduction",
+      "canonical_url": "https://www.cambridge.org/core/books/abs/amalezulu/introduction/C95C505CF017FC6A23F9F6C3DA2D8B86",
+      "citation_text": "Identifies Inkondlo kaZulu as his first collection published in 1935."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2026-12-25",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Exact existing polity 87a3aa3b-f453-4915-bf4a-9e8c19842af2 verified via public detail; no new geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicitly approved writer cohort, not A waitlist",
+    "production_screen": "2656 live identities checked with English, Korean and common aliases; no match.",
+    "namuwiki_review": "Indexed site:namu.wiki and site:namu.moe searches, name variants: Benedict Wallet Vilakazi, B. W. Vilakazi, 빌라카지, 베네딕트 월렛/왈렛 빌라카지. No independent exact-person document surfaced. No invented link; not a claim of exhaustive site contents.",
+    "source_review": "Institutional and primary/academic sources reviewed 2026-12-25. Protected preflight and public detail readback required."
+  }
+}

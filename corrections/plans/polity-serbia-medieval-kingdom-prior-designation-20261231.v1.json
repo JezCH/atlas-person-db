@@ -1,0 +1,100 @@
+{
+  "schema": "atlas-stage2-correction-v2-execution-plan/v1",
+  "batch_id": "serbia_medieval_kingdom_prior_designation_20261231_v1",
+  "as_of": "2026-12-31",
+  "status": "REVIEWED_STATE_FORM_COVERAGE",
+  "release_order": 3261,
+  "contract": "stage2/contracts/correction-v2-current.v1.json",
+  "decision_authority": "User-approved Milutin registration, country-first #1895 and applied #1593/#1596 medieval Serbian continuity decision. Preserve the distinct modern Kingdom UUID and existing Dušan state-form label.",
+  "execution_rules": {
+    "production_executable": false,
+    "production_mutation_authorized": false,
+    "exact_live_before_snapshot_required": true,
+    "preserve_all_existing_normalized_source_links_and_locators": true,
+    "territory_geometry_mutation_forbidden": true,
+    "physical_person_merge_forbidden": true
+  },
+  "evidence": {
+    "decision": "Public detail on 2026-12-31 shows existing medieval identity 9a26d673 with Dušan 1331–1346 labelled Kingdom and 1346–1355 Empire; modern Kingdom 63c4d67f only Peter I. #1593 originally set 1331–1346 designation only. Cambridge Vásáry documents 1217 coronation as king; Cambridge Djokić https://www.cambridge.org/core/books/abs/concise-history-of-serbia/empire-c11701459/D8DD1C6481FED34AFB34350304B2AE7A documents continuous Nemanjić kingdom and subsequent imperial phase. Serbian government and scholarly encyclopedia confirm Milutin 1282–1321. Add the missing 1217–1330 year-resolution label only, contiguous with existing 1331–1346 designation; not a claim that state ended in 1330. No new Polity, no existing Activity change, no geometry or deletion."
+  },
+  "operations": [],
+  "stage2_assertions": [
+    {
+      "type": "assert_source",
+      "decision_id": "serbia-vasary-1217-royal-status",
+      "exact_before": {
+        "source_absent_id": "a127ec04-06e8-4cb0-9dbc-e42e52b80101"
+      },
+      "exact_after": {
+        "source": {
+          "id": "a127ec04-06e8-4cb0-9dbc-e42e52b80101",
+          "source_key": "bibliographic:vasary:cumans-and-tatars-serbian-scene",
+          "source_type": "academic_reference",
+          "title": "István Vásáry — Cumans and Tatars on the Serbian scene",
+          "canonical_url": "https://www.cambridge.org/core/books/abs/cumans-and-tatars/cumans-and-tatars-on-the-serbian-scene/542857DCEB4E0E0C11D60F0AB1CD3C17",
+          "citation_text": "Cambridge University Press, Cumans and Tatars (2005), chapter 6, pp. 99–113. Establishes Stefan Nemanjić's coronation as king of Serbia in 1217 and the continuing Serbian kingdom under his successors.",
+          "sha256": null,
+          "bytes": null
+        }
+      }
+    },
+    {
+      "type": "assert_polity_designation",
+      "decision_id": "serbia-medieval-kingdom-prior-1217-1330",
+      "exact_before": {
+        "designation_absent_id": "a127ec04-06e8-4cb0-9dbc-e42e52b80102"
+      },
+      "exact_after": {
+        "designation": {
+          "id": "a127ec04-06e8-4cb0-9dbc-e42e52b80102",
+          "polity_id": "9a26d673-abe1-4d66-b691-3afdaf01a586",
+          "designation_type": "state_form",
+          "valid_from_year": 1217,
+          "valid_from_month": null,
+          "valid_from_day": null,
+          "valid_from_granularity": "year",
+          "valid_from_certainty": "exact",
+          "valid_from_calendar": "unspecified_historical",
+          "valid_to_year": 1330,
+          "valid_to_month": null,
+          "valid_to_day": null,
+          "valid_to_granularity": "year",
+          "valid_to_certainty": "exact",
+          "valid_to_calendar": "unspecified_historical",
+          "confidence": "reviewed",
+          "notes": "Backfill only the previously missing year-resolution label coverage before the existing 1331–1346 Kingdom of Serbia designation. 1217 coronation is documented. 1330 is the end of this coverage segment, not dissolution or regime change. Same continuous medieval Serbian polity under the Nemanjić dynasty; distinct from modern 1882–1918 Kingdom."
+        },
+        "names": [
+          {
+            "id": "a127ec04-06e8-4cb0-9dbc-e42e52b80103",
+            "polity_designation_id": "a127ec04-06e8-4cb0-9dbc-e42e52b80102",
+            "locale": "en",
+            "name": "Kingdom of Serbia",
+            "is_preferred": true
+          },
+          {
+            "id": "a127ec04-06e8-4cb0-9dbc-e42e52b80104",
+            "polity_designation_id": "a127ec04-06e8-4cb0-9dbc-e42e52b80102",
+            "locale": "ko",
+            "name": "세르비아 왕국",
+            "is_preferred": true
+          }
+        ],
+        "source_links": [
+          {
+            "polity_designation_id": "a127ec04-06e8-4cb0-9dbc-e42e52b80102",
+            "source_id": "a127ec04-06e8-4cb0-9dbc-e42e52b80101",
+            "source_locator_key": "https://www.cambridge.org/core/books/abs/cumans-and-tatars/cumans-and-tatars-on-the-serbian-scene/542857DCEB4E0E0C11D60F0AB1CD3C17"
+          }
+        ]
+      }
+    }
+  ],
+  "polity_relation_assertions": [],
+  "results": {
+    "activity_relinks": 0,
+    "designation_additions": 1,
+    "physical_deletions": 0,
+    "production_mutation_authorized": false
+  }
+}

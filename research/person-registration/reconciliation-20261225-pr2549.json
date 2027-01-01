@@ -1,0 +1,84 @@
+{
+  "source_pr": 2549,
+  "original_head": "b75cecab893b342fa91c11eaef170b956c1c0cbf",
+  "base_main": "e0bcc89058fad083b76d1fb189afcc8ef112cd7a",
+  "original_request_paths": 113,
+  "already_on_main": 92,
+  "protected_apply_candidates": [
+    "authoring/requests/selected62-remaining30-20261018-hegel.json",
+    "authoring/requests/selected62-remaining30-20261018-kalidasa-person-only.json",
+    "authoring/requests/selected62-remaining30-20261018-le-corbusier.json",
+    "authoring/requests/user-core40-20261019-goethe-faust-part-one-1808.json"
+  ],
+  "archived_without_replay": [
+    {
+      "original_path": "authoring/requests/cultural20-20261019-hilbert-1899.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/cultural20-20261019-riemann-1854.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/preproduction-20261019-erasmus.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/preproduction-20261019-lawrence.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/preproduction-20261019-santos-dumont.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-20261019-ferdowsi-representative.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-boltzmann.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-cantor.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-frege.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-lagrange.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-laplace.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-noether.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/selected62-remaining30-20261018-poincare.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/user-civ11-20261016-al-mamun-abbasid-813-833.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/user-core40-20261019-euler-berlin-academy-1741-1766.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/user-core40-20261019-euler-petersburg-second-1766-1783.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    },
+    {
+      "original_path": "authoring/requests/user-petain-20261017-1940-vichy-state-head.json",
+      "reason": "Existing Person already present; legacy proposed point/role/owner overlap or requires separate semantic correction review; original manifest preserved, not executable."
+    }
+  ],
+  "notes": "Do not delete or overwrite existing main requests, bindings, or original historical records. Kalidasa person-only. Goethe, Hegel and Le Corbusier have distinct proposed non-overlapping periods; canonical protected preflight still mandatory. Existing Person domain and NamuWiki preserved. Remaining archive does not establish exact Activity terminality."
+}

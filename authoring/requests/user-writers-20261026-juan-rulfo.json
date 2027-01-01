@@ -1,0 +1,75 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:user-writers-20261026:juan-rulfo:representative:v1",
+  "person": {
+    "canonical_name_en": "Juan Rulfo",
+    "display_name_ko": "후안 룰포",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2026-12-25",
+    "life_status_basis": "documented_death",
+    "representative_domain": "culture",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "existing_id": "678683e3-4a02-46be-9095-d639147b0fc8",
+    "canonical_name_en": "Mexico",
+    "display_name_ko": "멕시코",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "intellectual_activity",
+    "role": "Novelist publishing Pedro Páramo",
+    "role_display_name_ko": "소설가·페드로 파라모 출간",
+    "start_year": 1955,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "exact",
+    "start_calendar": "gregorian",
+    "end_year": 1955,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "1917–1986. Pedro Páramo published 1955; 1953 El llano en llamas is separate. Representative literary activity in Mexico, not fictional chronology."
+  },
+  "sources": [
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Secretaría de Cultura de México — Las historias de Juan Rulfo, presentes en el séptimo arte",
+      "canonical_url": "https://www.gob.mx/cultura/prensa/las-historias-de-juan-rulfo-presentes-en-el-septimo-arte",
+      "citation_text": "Official biographical record identifies life dates and the 1955 publication."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Secretaría de Educación Pública — Juan Rulfo",
+      "canonical_url": "https://www.gob.mx/sep/es/acciones-y-programas/juan-rulfo",
+      "citation_text": "Official account confirms Mexican literary career and Pedro Páramo in 1955."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "linked",
+      "checked_at": "2026-12-25",
+      "document_title": "후안 룰포",
+      "url": "https://namu.wiki/w/%ED%9B%84%EC%95%88%20%EB%A3%B0%ED%8F%AC"
+    }
+  },
+  "spatial_disposition": {
+    "state": "existing_polity",
+    "evidence": "Existing polity 678683e3-4a02-46be-9095-d639147b0fc8 directly extracted from current live response; no new polity or geometry."
+  },
+  "review_context": {
+    "user_authorization": "#2619 explicit SS/S registration, not waitlist",
+    "production_screen": "Current 2632 identity projection checked English/Korean/common aliases; no match.",
+    "namuwiki_evidence_url": "https://www.namu.moe/w/%ED%9B%84%EC%95%88%20%EB%A3%B0%ED%8F%AC",
+    "namuwiki_review": "Exact indexed person document title, not fictional or homonymous article.",
+    "source_review": "Institutional, archival or academic sources returned in web search on 2026-12-25; protected preflight and exact public readback required. No full PHFC or visual acceptance claim."
+  }
+}

@@ -42,6 +42,11 @@ const {
   createCorrectionPersonTimelineV2Service
 } = require("./atlas-correction-person-timeline-v2-service.js");
 
+const {
+  OPERATION_TYPE: PERSON_ALIAS_OPERATION_TYPE,
+  createCorrectionPersonAliasV2Service
+} = require("./atlas-correction-person-alias-v2-service.js");
+
 function operationTypes(rawManifest) {
   return Array.isArray(rawManifest?.operations)
     ? rawManifest.operations.map((operation) => String(operation?.type || "").trim())
@@ -60,6 +65,7 @@ function createCorrectionManifestV2DispatchService({ client } = {}) {
   const personNamuWikiReviewService = createCorrectionPersonNamuWikiReviewV2Service({ client });
   const personNamuWikiReferenceService = createCorrectionPersonNamuWikiReferenceV2Service({ client });
   const personTimelineService = createCorrectionPersonTimelineV2Service({ client });
+  const personAliasService = createCorrectionPersonAliasV2Service({ client });
 
   return Object.freeze({
     execute(rawManifest, options) {
@@ -74,6 +80,7 @@ function createCorrectionManifestV2DispatchService({ client } = {}) {
       const hasPersonNamuWikiReview = types.includes(PERSON_NAMUWIKI_REVIEW_OPERATION_TYPE);
       const hasPersonNamuWikiReference = types.includes(PERSON_NAMUWIKI_REFERENCE_OPERATION_TYPE);
       const hasPersonTimeline = types.includes(PERSON_TIMELINE_OPERATION_TYPE);
+      const hasPersonAlias = types.includes(PERSON_ALIAS_OPERATION_TYPE);
 
       if (hasPolityRetire && !types.every((type) => type === POLITY_RETIRE_OPERATION_TYPE)) {
         throw new Error("CORRECTION_V2_POLITY_RETIRE_MIXED_OPERATION_FAMILY_FORBIDDEN");
@@ -106,6 +113,10 @@ function createCorrectionManifestV2DispatchService({ client } = {}) {
         throw new Error("CORRECTION_V2_PERSON_TIMELINE_MIXED_OPERATION_FAMILY_FORBIDDEN");
       }
 
+      if (hasPersonAlias && !types.every((type) => type === PERSON_ALIAS_OPERATION_TYPE)) {
+        throw new Error("CORRECTION_V2_PERSON_ALIAS_MIXED_OPERATION_FAMILY_FORBIDDEN");
+      }
+      if (hasPersonAlias) return personAliasService.execute(rawManifest, options);
       if (hasPolityRetire) return polityRetireService.execute(rawManifest, options);
       if (hasPolityName) return polityNameService.execute(rawManifest, options);
       if (hasPolityRestore) return polityRestoreService.execute(rawManifest, options);
@@ -132,6 +143,7 @@ module.exports = Object.freeze({
   PERSON_NAMUWIKI_REVIEW_OPERATION_TYPE,
   PERSON_NAMUWIKI_REFERENCE_OPERATION_TYPE,
   PERSON_TIMELINE_OPERATION_TYPE,
+  PERSON_ALIAS_OPERATION_TYPE,
   operationTypes,
   createCorrectionManifestV2DispatchService
 });
