@@ -13,9 +13,10 @@
     "request_id": "polity-restore:romania-kingdom-distinct-national-name:2027-01-01:v1",
     "release_order": 3263,
     "evidence": {
-      "user_direction": "2027-01-01 user directs correction under current #1895 national-name rule. 1881 law officially proclaims Kingdom: https://history.state.gov/historicaldocuments/frus1881/d602; 1947 law no.363 explicitly replaces it with People's Republic: https://legislatie.juridice.ro/act/e82d97feaa1e.",
+      "user_direction": "2027-01-01 user directs correction under current #1895 national-name rule. 1881 law officially proclaims Kingdom: https://history.state.gov/historicaldocuments/frus1881/d602; 1947 law no.363 explicitly replaces it with People's Republic: https://legislatie.juridice.ro/act/e82d97feaa1e. User repeated explicit completion request on 2027-01-01; this does not waive independent review or authorize paid Work/Codex.",
       "retirement_proof": "Actual protected archive 11697859340 (2026-10-11), raw.retirements and retirement_names: exact original null-survivor retirement. #1286 immutable reviewed retirement request owned reference total 2, external 0; run 35496650906 success. September run artifact expired, original preferred-name row UUIDs not recovered. Proposed reconstruction uses new technical name-row IDs only, NOT new Polity UUID; exact archived name strings and original polity UUID preserved. Requires explicit review of name-row reconstruction, separate protected verification and exact live tombstone; no execution before that gate.",
-      "source_proof": "Original activity and designation source b3e7b14a-4e53-4306-bc1c-5ba989a7598a verified in actual 2026-10-11 source inventory; already exists, no fabricated historical source."
+      "source_proof": "Original activity and designation source b3e7b14a-4e53-4306-bc1c-5ba989a7598a verified in actual 2026-10-11 source inventory; already exists, no fabricated historical source.",
+      "null_survivor_restore_review": "USER_CONFIRMED_DISTINCT_HISTORICAL_NATIONAL_NAME"
     },
     "operations": [
       {
@@ -300,14 +301,19 @@
         "ko": "루마니아 연합공국",
         "period": "1862-02-05 to 1866-07-12",
         "evidence": "https://www.archontology.org/nations/romania/01_polity.php",
-        "status": "No current target Activity; no speculative person registration."
+        "status": "Distinct pre-1866 domestic official national name; now an actual existing Carol Activity crosses boundary (May 22 to July 1866). Requires canonical register or original retirement restore if live tombstone exists. Public exact United Principalities query empty; no assumption of historical tombstone absence.",
+        "evidence_detail": {
+          "source": "https://www.archontology.org/nations/romania/01_polity.php",
+          "constitutional_boundary": "30 Jun/12 Jul 1866 official name adoption in Archontology; entry into force/publication 1/13 Jul per constitutional scholarship and Official Gazette. Retain exact event distinction, choose one documented effective convention before final atomic split.",
+          "corroboration": "https://studia.law.ubbcluj.ro/index.php/iurisprudentia/article/download/36/66?inline=1"
+        }
       },
       {
         "name": "Romania",
         "ko": "루마니아",
         "period": "1866-07-12 to 1881-03-26; again from 1989-12-29",
         "existing_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
-        "decision": "Reuse existing historical Romania owner for Carol's actual 1866–1881 national name; recurrence identity scope after 1989 requires reviewed distinction, no active post-1989 activity. Do not invent separate 'Principality of Romania' as official title.",
+        "decision": "Reuse existing Romania owner for Carol after the 1866 official name adoption only. Do not assign pre-adoption May–July tenure to later title. Modern recurrence scope still separate review, no registered post-1989 Activity.",
         "evidence": "https://www.archontology.org/nations/romania/01_polity.php"
       },
       {
@@ -322,15 +328,44 @@
         "ko": "루마니아 사회주의 공화국",
         "period": "1965-08-21 to 1989-12-29",
         "status": "distinct identity missing in live search; exact protected name check; #3106",
-        "source": "https://www.cdep.ro/ords/pls/legis/legis_pck.htp_act?ida=39268"
+        "source": "https://digitallibrary.un.org/record/860974/files/1965-E.pdf#page=247",
+        "source_note": "UN Yearbook constitutional translation, official Romanian gazette 21 Aug 1965. Previously supplied cdep URL inaccessible on current source read; do not rely on that URL alone."
       }
     ],
     "activity_relinks": [
       {
+        "activity_id": "386411f3-3ecf-4861-9c26-77d03b68d217",
+        "person_id": "4b73b9a2-153a-4e43-8034-cc087fd6c32b",
+        "decision": "Newly established existing Activity crosses national-name boundary. Split into United Romanian Principalities (22 May 1866 accession to 12/13 July adoption/effectiveness boundary) and existing Romania (thereafter to 26 March 1881 proclamation of kingdom). Preserve original Activity UUID on Romania fragment, retain both existing sources on all fragments; source-backed date precision only. No speculative new Person. Exact protected split writer and target identity resolution required.",
+        "existing_sources": [
+          {
+            "source_id": "11ff8851-5d1b-47a2-ac1d-1c49f81b79b9",
+            "source_locator_key": "https://legislatie.just.ro/Public/DetaliiDocument/26844"
+          },
+          {
+            "source_id": "5add07a9-a8fa-4cc9-a437-81ed8b95376c",
+            "source_locator_key": "https://agerpres.ro/documentare/2019/04/18/documentar-180-de-ani-de-la-nasterea-lui-carol-i-domnitor-1866-1881-si-rege-1881-1914-al-romaniei--295150"
+          }
+        ],
+        "boundary_sources": [
+          "https://www.archontology.org/nations/romania/01_polity.php",
+          "https://history.state.gov/historicaldocuments/frus1881/d602",
+          "https://biblioteca-digitala.ro/reviste/carte/Primul-Razboi-Mondial-Marea-Unire_Vol-6_incoronarea-suveranilor-Romaniei-Mari_2022.pdf#page=39",
+          "https://studia.law.ubbcluj.ro/index.php/iurisprudentia/article/download/36/66?inline=1"
+        ]
+      },
+      {
         "activity_id": "ab6427b4-5ee6-4fc4-aaf6-0402a3c943ec",
         "person_id": "8d602ee8-f8bd-4d17-a9a6-f011ab6e8c2e",
-        "decision": "split at documented 1965-08-21 official-name boundary; separate July first/general secretary role change if verified; preserve original UUID on one successor fragment and original source link on every fragment. Confirm exact party office dates, do not equate party leadership and head of state.",
-        "source_id": "e5bed928-08fc-4dc5-8348-c51b32781d9e"
+        "decision": "Three historically warranted fragments: Romanian Workers' Party first secretary in Romanian People's Republic from 22 March 1965 to July party title transition; Romanian Communist Party general secretary still in Romanian People's Republic from July to 21 August 1965; same general-secretary role in Socialist Republic from 21 August 1965 to 22 December 1989. Party congress report dated 25 July records election, verify actual sitting day before exact-day split; 26 July diplomatic transcript proves both general secretary title and People's Republic state name. Keep original UUID on final fragment, preserve original normalized source on all; exact existing/new role resolution required. Do not claim first secretary is identical to formally elected general secretary.",
+        "source_id": "e5bed928-08fc-4dc5-8348-c51b32781d9e",
+        "primary_evidence": [
+          "https://www.bundesstiftung-aufarbeitung.de/sites/default/files/shop/vadrum.pdf#page=27",
+          "https://bibliotecadeva.ro/periodice/scanteia/1965/07/scanteia_1965_07_6690.pdf#page=1",
+          "https://phpisn.ethz.ch/kms2.isn.ethz.ch/serviceengine/Files/PHP/16325/ipublicationdocument_singledocument/81c1d7ef-ad59-4080-8365-c1bb3d21d10a/en/650726_stenographic_transcript.pdf#page=1",
+          "https://digitallibrary.un.org/record/860974/files/1965-E.pdf#page=247",
+          "https://www.archontology.org/nations/romania/00_1947_89_s.php"
+        ]
       },
       {
         "activity_id": "a4eafd20-d051-486e-ade8-0f2d21466dd4",
@@ -351,13 +386,38 @@
         "source_id": "e5bed928-08fc-4dc5-8348-c51b32781d9e"
       }
     ],
-    "source_prerequisite": "Add primary official-name source records via canonical source writer, then existing-source IDs for #3106 only after verified release. Do not substitute Wikipedia alone. Preserve all 7 original Romania Activity-source pairs."
+    "source_prerequisite": "Existing 1866 Constitution source 11ff8851-5d1b-47a2-ac1d-1c49f81b79b9 verified in protected census and current Carol detail. Reuse it for retained Romania direct provenance and united-principalities boundary evidence (no duplicate). Exact source URLs for 1881, 1947, 1965, July 1965 and head-of-state office dates stored here; current public catalog lookup returned 404, so new Source UUIDs must be resolved by supported writer/protected live exact URL screen rather than guessed. Preserve all 7 original source pairs and exact locators.",
+    "existing_constitution_direct_source_candidate": {
+      "type": "assert_polity_source_link",
+      "decision_id": "romania-existing-1866-constitution-direct-provenance",
+      "exact_before": {
+        "link_absent": {
+          "polity_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
+          "source_id": "11ff8851-5d1b-47a2-ac1d-1c49f81b79b9"
+        }
+      },
+      "exact_after": {
+        "link": {
+          "polity_id": "bc585200-e306-45cc-ae5d-eb21935c7821",
+          "source_id": "11ff8851-5d1b-47a2-ac1d-1c49f81b79b9"
+        },
+        "source_canonical_url": "https://legislatie.just.ro/Public/DetaliiDocument/26844"
+      }
+    },
+    "target_mapping_check": {
+      "original_activity_count": 6,
+      "original_normalized_source_pairs": 7,
+      "expected_activity_count_after_split": 9,
+      "expected_original_source_pairs_minimum_after_split": 11,
+      "explanation": "Carol original 1 splits into 2 (+1); party leadership original 1 into 3 (+2); other four retain IDs. Preserve 2 Carol source pairs on new fragment and 1 Ceausescu source pair on each of two new fragments (+4). New independently verified sources additional. Expected count excludes any later separate approved addition."
+    }
   },
   "blockers": [
     "Original pre-retirement name row IDs expired with September workflow artifact; proposal new metadata row UUIDs require independent acceptance or recover original IDs.",
     "#3126 raw restore protected-preflight capability remains draft; do not bypass required review.",
     "#3106 missing historical national-name registration service remains draft; no new republic identity via unsupported write.",
-    "Current source archive is historical; exact live before-state and authoritative source verification mandatory."
+    "Current live readback still six generic-owner Activities; original October source census and current public detail consistent, but live protected exact snapshot required; catalog endpoint 404.",
+    "Independent review for exact #3106 e0c70f2a0573ac2e191c8f6af8b2d3ce835d23ce and #3126 28b87188ef8787e92d0108683fdb30022c62bcad remains unavailable. CI passed; no Work/Codex or paid review, no user waiver. Do not merge without independent review."
   ],
   "production_executable": false
 }
