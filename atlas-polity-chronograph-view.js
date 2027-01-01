@@ -4,9 +4,9 @@
   function mount(root,{onSelect,onReady}={}){
     if(!root?.ownerDocument)return null;
     const doc=root.ownerDocument;
-    root.innerHTML='<section class="pc-shell" aria-label="정치체 시공간도"><div class="pc-title"><strong>세계 정치체 시공간도</strong><span data-pc-coverage role="status"></span></div><div class="pc-controls" hidden><label>권역 <select data-pc-region aria-label="권역 이동"></select></label><form data-pc-year-form><label>연도 <input data-pc-year type="number" step="1" placeholder="기원전은 음수" aria-label="이동할 역사 연도"></label><button type="submit">이동</button></form><div class="pc-zoom"><button data-pc-minus type="button" aria-label="축소">−</button><button data-pc-fit type="button">전체</button><button data-pc-plus type="button" aria-label="확대">+</button></div></div><p data-pc-note class="pc-note"></p><div class="pc-frame" hidden><div class="pc-corner">연대 / 권역</div><div class="pc-header"><div data-pc-header></div></div><div class="pc-axis" aria-hidden="true" data-pc-axis></div><div class="pc-scroll" tabindex="0" role="region" aria-label="시간과 지역을 탐색하는 연대표"><div class="pc-world" data-pc-world></div></div></div><div class="pc-caption" hidden>세로 길이: 확인된 존속 구간 · 빗금: 추정 연대 · 대표 권역은 영토 범위가 아님 · 연 단위 종료 경계 포함</div></section>';
+    root.innerHTML='<section class="pc-shell" aria-label="정치체 시공간도"><div class="pc-title"><strong>세계 정치체 시공간도</strong><span data-pc-coverage role="status"></span></div><div class="pc-controls" hidden><label>권역 <select data-pc-region aria-label="권역 이동"></select></label><form data-pc-year-form><label>연도 <input data-pc-year type="number" step="1" placeholder="기원전은 음수" aria-label="이동할 역사 연도"></label><button type="submit">이동</button></form><div class="pc-zoom"><button data-pc-minus type="button" aria-label="축소">−</button><button data-pc-fit type="button">전체</button><button data-pc-plus type="button" aria-label="확대">+</button></div></div><p data-pc-note class="pc-note"></p><div class="pc-frame" hidden><div class="pc-corner">연대 / 권역</div><div class="pc-header"><div data-pc-header></div></div><div class="pc-axis" aria-hidden="true" data-pc-axis></div><div class="pc-scroll" tabindex="0" role="region" aria-label="시간과 지역을 탐색하는 연대표"><div class="pc-world" data-pc-world></div></div></div><div class="pc-caption" hidden>금색: 출처 검증 존속기간 · 청회색: 기존 시공간표 활동 기록 (건국·멸망 아님) · 빗금: 추정 연대 · 권역은 영토 범위가 아님</div></section>';
     const $=s=>root.querySelector(s),controls=$(".pc-controls"),frame=$(".pc-frame"),scroll=$(".pc-scroll"),world=$("[data-pc-world]"),header=$("[data-pc-header]"),axis=$("[data-pc-axis]"),note=$("[data-pc-note]"),coverage=$("[data-pc-coverage]"),caption=$(".pc-caption"),region=$("[data-pc-region]"),yearInput=$("[data-pc-year]");
-    let index=null,indexError=false,rows=null,layout=null,selected="",matches=new Set(),zoom=1,fitMin=.05,baseW=160,baseH=1,width=0,height=0,focusYear=null,raf=0,initialized=false;
+    let index=null,persons=null,dataError=false,dataGeneration=0,rows=null,layout=null,selected="",matches=new Set(),zoom=1,fitMin=.05,baseW=160,baseH=1,width=0,height=0,focusYear=null,raf=0,initialized=false;
     const marks=new Map(),grid=new Map(),measure=doc.createElement("canvas").getContext("2d");
     function el(tag,cls,txt){const n=doc.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
     function removeAll(map){for(const n of map.values())n.remove();map.clear()}
@@ -36,9 +36,9 @@
       for(const p of layout.segments){
         if(p.leaf<first||p.leaf>last||y(p.end)<st||y(p.start)>st+sh)continue;
         wantedMarks.add(p.key);let n=marks.get(p.key);if(!n){n=el("button","pc-mark");n.type="button";n.addEventListener("click",()=>onSelect?.(p.id));marks.set(p.key,n);world.append(n)}
-        const w=lw/p.lanes,h=(p.end-p.start)*yearPx,desc=p.name+" · "+model.yearLabel(p.startYear)+" – "+model.yearLabel(p.endYear)+(p.ongoing?" (확인 시점까지 존속)":"")+(p.approximate?" · 추정":"")+(p.placement==="representative"?" · 대표 권역":"");
+        const w=lw/p.lanes,h=(p.end-p.start)*yearPx,desc=p.name+" · "+(p.basis==="activity_observation"?"공유 활동 기록: ":"검증 존속기간: ")+model.yearLabel(p.startYear)+" – "+model.yearLabel(p.endYear)+(p.ongoing?" (확인 시점까지 존속)":"")+(p.approximate?" · 추정":"")+(p.placement==="representative"?" · 대표 권역":"");
         n.title=desc;n.setAttribute("aria-label",desc);n.setAttribute("aria-pressed",String(p.id===selected));
-        n.classList.toggle("is-selected",p.id===selected);n.classList.toggle("is-approximate",p.approximate);n.classList.toggle("is-dimmed",!matches.has(p.id));n.classList.toggle("is-at-year",focusYear!==null&&p.start<=focusYear&&focusYear<p.end);
+        n.classList.toggle("is-observed",p.basis==="activity_observation");n.classList.toggle("is-selected",p.id===selected);n.classList.toggle("is-approximate",p.approximate);n.classList.toggle("is-dimmed",!matches.has(p.id));n.classList.toggle("is-at-year",focusYear!==null&&p.start<=focusYear&&focusYear<p.end);
         n.style.left=x(p)-Math.max(.5,w-2)/2+"px";n.style.top=y(p.start)+"px";n.style.width=Math.max(.5,w-2)+"px";n.style.height=Math.max(.5,h)+"px";
         if(measure)measure.font="600 12px sans-serif";const labelWidth=measure?measure.measureText(p.name).width:p.name.length*13;
         const visibleHeight=Math.min(y(p.end),st+sh)-Math.max(y(p.start),st);
@@ -54,11 +54,11 @@
     function update(nextRows,matchedIds,selectedId,ready){
       if(!ready){root.hidden=true;return {active:false}}
       root.hidden=false;
-      if(rows!==nextRows){rows=nextRows;layout=model.build(rows,index);initialized=false;removeAll(marks);removeAll(grid)}
+      if(rows!==nextRows){rows=nextRows;try{layout=model.build(rows,index,{persons})}catch{dataError=true;layout=model.build(rows,null)}initialized=false;removeAll(marks);removeAll(grid)}
       const nextSelected=String(selectedId||"").toLowerCase(),selectionChanged=selected!==nextSelected;selected=nextSelected;matches=new Set(matchedIds||[]);
-      coverage.textContent=layout.placed.size+" / "+layout.total+" 정치체 배치 · 미확정 "+layout.unresolved.size+" · 식별 오류 "+layout.rejected.length;
-      const active=Boolean(index&&layout.segments.length);controls.hidden=frame.hidden=caption.hidden=!active;
-      note.textContent=indexError?"권역 자료를 읽지 못했습니다. 아래 목록에서 모든 정치체를 열람할 수 있습니다.":!index?"권역 자료 확인 중입니다.":!active?"검증된 정치체 존속 구간이 아직 공개되지 않았습니다. 아래 목록의 관측 활동 연대는 국가의 건국·멸망 연대가 아닙니다.":"검증된 존속 구간만 표시합니다. 미확정·선택 상세는 아래에서 열람할 수 있습니다.";
+      coverage.textContent=layout.placed.size+" / "+layout.total+" 정치체 배치 · 활동 근거 "+layout.observed.size+" · 검증 존속 "+layout.verified.size+" · 미배치/부분 "+layout.unresolved.size+(layout.missingCatalog.size?" · 목록 불일치 "+layout.missingCatalog.size:"")+(layout.rejected.length?" · 식별 오류 "+layout.rejected.length:"");
+      const active=Boolean(!dataError&&index&&persons&&layout.segments.length);controls.hidden=frame.hidden=caption.hidden=!active;
+      note.textContent=dataError?"공용 시공간 데이터를 읽지 못했습니다. 아래 목록에서 모든 정치체를 열람할 수 있습니다.":!index||!persons?"기존 시공간표 공용 데이터 확인 중입니다.":!active?"공용 활동 기록 중 배치 가능한 구간이 없습니다. 아래 전체 목록은 유지합니다.":"기존 시공간 인물표와 동일한 활동·권역 자료에서 즉시 계산합니다. 활동 구간은 정치체 존속기간이 아니며 기록 사이 공백을 임의로 연결하지 않습니다. 미배치·부분 배치 및 선택 상세는 아래에서 열람할 수 있습니다.";
       if(active){
         if(!initialized){initialized=true;region.replaceChildren();const placeholder=el("option","","권역 선택");placeholder.value="";region.append(placeholder);for(const b of layout.leaves){const o=el("option","",b.label);o.value=b.code;region.append(o)}zoom=1;size();focus(layout.segments.find(p=>p.id===selected)||layout.segments[0])}
         else if(selectionChanged)focus(layout.segments.find(p=>p.id===selected));
@@ -71,8 +71,18 @@
     yearInput.addEventListener("input",()=>yearInput.setCustomValidity(""));
     $("[data-pc-minus]").addEventListener("click",()=>setZoom(zoom/1.5));$("[data-pc-plus]").addEventListener("click",()=>setZoom(zoom*1.5));$("[data-pc-fit]").addEventListener("click",()=>{setZoom(fitMin);scroll.scrollLeft=0;scroll.scrollTop=0;schedule()});
     scroll.addEventListener("scroll",schedule,{passive:true});if(typeof ResizeObserver==="function")new ResizeObserver(()=>{if(layout?.segments.length){size();schedule()}}).observe(scroll);
-    fetch("./atlas-polity-spatial-index.json",{cache:"no-cache",credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("spatial_index");return r.json()}).then(v=>{if(v?.schema!=="atlas-polity-spatial-index/v2")throw Error("spatial_schema");index=v;rows=null;onReady?.()}).catch(()=>{indexError=true;rows=null;onReady?.()});
-    root.hidden=true;return {update};
+    async function refresh({force=false}={}){
+      const generation=++dataGeneration,store=window.ATLAS_CLIENT_DATA_STORE;
+      try{
+        if(!store?.loadPersons||!store?.loadSpatialIndex)throw Error("shared_data_store");
+        const [p,i]=await Promise.all([store.loadPersons({force}),store.loadSpatialIndex({force})]);
+        if(generation!==dataGeneration)return;
+        if(!Array.isArray(p?.persons))throw Error("shared_persons");
+        persons=p.persons;index=i;dataError=false;
+      }catch{if(generation!==dataGeneration)return;dataError=true;persons=null;index=null}
+      rows=null;onReady?.();
+    }
+    root.hidden=true;return {update,refresh};
   }
   return Object.freeze({mount});
 });

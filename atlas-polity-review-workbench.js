@@ -373,7 +373,7 @@
       visibleLimit = PAGE_SIZE;
       render();
       try {
-        const payload = await READER.listPolities();
+        const [payload] = await Promise.all([READER.listPolities(),chronograph?.refresh?.({force:currentGeneration>1})]);
         if (currentGeneration !== generation) return;
         live = {
           status: "ready",

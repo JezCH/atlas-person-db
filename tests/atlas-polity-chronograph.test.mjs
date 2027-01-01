@@ -15,3 +15,17 @@ test("Discontinuous existence not joined; ongoing reviewed as-of; invalid region
 test("Multi-region ID counted once; duplicate identity rejected; partial unresolved remains recoverable",()=>{const a=row(1,[period(1,1,10),period(2,1,10,{subregion_code:"china",region_code:"east-asia",placement_source_refs:refs}),period(3,0,1)]),b=row(2,[period(4,1,2)]);const r=M.build([a,b,b],index([a,b]));assert.equal(r.total,2);assert.equal(r.placed.size,1);assert.equal(r.segments.length,2);assert.equal(r.unresolved.size,2);assert.equal(r.duplicates.size,1)});
 
 test("Century grid uses historical years, not ordinal-offset years",()=>{assert.deepEqual(M.ticksBetween(-201,201,100),[-200,-100,0,99,199]);assert.deepEqual(M.ticksBetween(-1,2,1),[-1,0,1,2]);assert.deepEqual(M.ticksBetween(50,120,100),[99]);});
+
+const sharedIndex=rows=>({schema:"atlas-polity-spatial-index/v2",polity_geography:index(rows).polity_geography,polity_subregions:index(rows).polity_subregions,place_function_records:[],review_queue:[],activity_spatial_overrides:[]});
+const activity=(n,p,s,e)=>({id:id(n),polity:{id:p.id},start:{year:s,certainty:"exact"},end:{year:e,certainty:"exact"}});
+test("Shared Person Runtime enables chart; merge overlaps but retain gaps, orphans, invalid activities",()=>{
+ const a=row(1),b=row(2),c=row(3),persons=[{id:id(200),activity_summaries:[activity(101,a,1,4),activity(102,a,3,6),activity(103,a,10,11),activity(104,b,0,1)]}];
+ const r=M.build([a,b,c],sharedIndex([a,b,c]),{persons});assert.equal(r.placed.size,1);assert.equal(r.observed.size,1);assert.equal(r.verified.size,0);assert.equal(r.unresolved.size,2);assert.deepEqual(r.segments.map(s=>[s.startYear,s.endYear,s.basis]),[[1,6,"activity_observation"],[10,11,"activity_observation"]]);
+});
+test("Verified existence never converts uncovered observations into lifespan",()=>{
+ const a=row(1,[period(1,4,6)]),persons=[{id:id(200),activity_summaries:[activity(101,a,1,9)]}];
+ const r=M.build([a],sharedIndex([a]),{persons});assert.deepEqual(r.segments.map(s=>[s.startYear,s.endYear,s.basis]),[[1,3,"activity_observation"],[4,6,"verified_existence"],[7,9,"activity_observation"]]);
+});
+test("Shared activity duplicate and uncatalogued polity reported instead of silently promoted",()=>{
+ const a=row(1),b=row(2),x=activity(101,a,1,2),persons=[{id:id(200),activity_summaries:[x,x,activity(102,b,1,2)]}];const r=M.build([a],sharedIndex([a,b]),{persons});assert.equal(r.placed.size,0);assert.equal(r.unresolved.get(a.id).has("duplicate_activity_identity"),true);assert.equal(r.missingCatalog.has(b.id),true);
+});
