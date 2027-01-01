@@ -1,0 +1,84 @@
+{
+  "schema": "atlas-human-authoring/v1",
+  "review_status": "approved",
+  "request_id": "authoring:sandile-kangqika:rharhabe-leadership:20270101:v1",
+  "person": {
+    "canonical_name_en": "Mgolombane Sandile kaNgqika",
+    "display_name_ko": "음골롬바네 산딜레",
+    "person_type": "historical",
+    "historicity": "historical",
+    "life_status": "deceased",
+    "life_status_checked_at": "2027-01-01",
+    "life_status_basis": "documented_death",
+    "representative_domain": "governance",
+    "representative_domain_reviewed": true
+  },
+  "polity": {
+    "canonical_name_en": "Rharhabe Xhosa",
+    "display_name_ko": "라라베 코사",
+    "polity_type": "historical_polity",
+    "historicity": "historical"
+  },
+  "spatial_disposition": {
+    "state": "reviewed_hold",
+    "evidence": "Oxford DNB https://doi.org/10.1093/ref:odnb/53768 and Darwin Correspondence Project https://darwinproject.ac.uk/view/nameregs/nameregs_6688 document the Ngqika chiefdom in the eastern Cape region. Territory changed with colonial annexation in 1847 and 1866. No fabricated historical geometry or canonical Place UUID. Existing spatial review path required."
+  },
+  "activity": {
+    "relation_type": "active_in",
+    "period_basis": "general_activity",
+    "role": "Paramount chief and resistance leader",
+    "role_display_name_ko": "최고 추장·항쟁 지도자",
+    "start_year": 1842,
+    "start_month": null,
+    "start_day": null,
+    "start_certainty": "approximate",
+    "start_calendar": "gregorian",
+    "end_year": 1878,
+    "end_month": null,
+    "end_day": null,
+    "end_certainty": "exact",
+    "end_calendar": "gregorian",
+    "confidence": "well_established",
+    "chronology_status": "reviewed",
+    "notes": "Representative leadership from installation as chief (Oxford DNB 1842; other accounts circa 1840 or 1841) through death in 1878. Sandile headed the Ngqika Xhosa and held paramount leadership of the Rharhabe branch, not sovereignty over all Xhosa. Deposed in 1850 and subsequently restored; British territorial annexations in 1847 and 1866 curtailed independent authority. This is an overall leadership and resistance activity span, not uninterrupted sovereign reign or assertion of continued territorial sovereignty."
+  },
+  "sources": [
+    {
+      "source_type": "academic_reference",
+      "title": "J. B. Peires — Sandile (c. 1820–1878), chief of the Ngqika Xhosa, Oxford Dictionary of National Biography",
+      "canonical_url": "https://doi.org/10.1093/ref:odnb/53768",
+      "citation_text": "Scholarly biography gives installation in 1842, leadership through death in 1878 and colonial annexation after the 1846–47 war."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Darwin Correspondence Project — Sandile",
+      "canonical_url": "https://darwinproject.ac.uk/view/nameregs/nameregs_6688",
+      "citation_text": "Based on Dictionary of South African Biography, records assumption of paramount chief duties circa 1840, resistance and annexation of remaining land in 1866."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Encyclopaedia Africana — Sandile",
+      "canonical_url": "https://encyclopaediaafricana.com/sandile/",
+      "citation_text": "Identifies him as Rarabe paramount chief, describes 1850 deposition and later restoration, and records death in 1878."
+    },
+    {
+      "source_type": "web_bibliographic_reference",
+      "title": "Long March to Freedom — Chief Sandile kaNgqika",
+      "canonical_url": "https://lmtf.q.org.za/BronzeStatues/Statue/618aa9f1faf6d2fddee410cb",
+      "citation_text": "Identifies the leader of amaRharhabe Xhosa, the western Xhosa branch; documents his resistance to colonial conquest."
+    }
+  ],
+  "external_references": {
+    "namuwiki": {
+      "status": "not_found",
+      "checked_at": "2027-01-01",
+      "review_reason": "no_exact_document"
+    }
+  },
+  "review_context": {
+    "user_authorization": "2027-01-01 continuation '완료하고 Kabyle Fatma N\\u0027Soumer 검토해' after explicit Sandile registration recommendation; interpreted as approval of Sandile, review-only for Fatma.",
+    "screen": "2698 Person identity census; Sandile aliases absent; bounded Xhosa/Rharhabe/Ngqika/Gaika/Ciskei polity queries all empty. No replacement for any retired identity authorized; canonical resolver required.",
+    "historical_review": "Preserve actual western Xhosa representative polity, not modern South Africa, Cape Colony, or an invented pan-Xhosa empire. No assertion of uninterrupted sovereign reign.",
+    "namuwiki_review": "External indexed queries for site:namu.wiki and site:namu.moe 산딜레 코사 returned no exact independently titled person article."
+  }
+}
