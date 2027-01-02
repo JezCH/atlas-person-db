@@ -1,6 +1,6 @@
 {
   "schema": "atlas-polity-spatial-index/v2",
-  "generated_at": "2026-12-06T10:22:29.000Z",
+  "generated_at": "2027-01-02T03:54:00.000Z",
   "policy": {
     "primary": "Use reviewed broad polity geography when the polity has an unambiguous horizontal placement.",
     "ambiguous_fallback": "When broad polity geography is transregional, compile placement from reviewed temporal polity-place functions instead of a special-purpose capital field.",
@@ -1238,7 +1238,15 @@
     "91357c31-5939-484f-8e3e-9e34c5b6664a": "americas",
     "2204ec89-91c9-46ef-bfaa-9b6adc5c516c": "east-asia",
     "65c6da7b-c221-41c4-bb9e-3fab9fe60559": "europe",
-    "d7c7b394-e0ad-4346-a70a-5be3ee6e51d4": "americas"
+    "d7c7b394-e0ad-4346-a70a-5be3ee6e51d4": "americas",
+    "551de7cf-567f-42dd-86ea-000f7bd8abfb": "africa",
+    "5e28d52a-3157-47f6-a60f-d6bd0d37326b": "africa",
+    "6516a759-3f68-4b5d-8d8d-65e781b7af13": "africa",
+    "8cdec92c-f190-456d-a819-8306d9e60baa": "africa",
+    "9ab1e98c-dd37-476e-96e7-dad0c4310bf6": "africa",
+    "b71854b8-fec2-4ba6-acc0-1820cfc1d74b": "southeast-asia",
+    "c704228f-25e7-4198-85bb-e0b8e2ad9014": "americas",
+    "dfda84bc-8de7-45e7-86a4-5ba8fc27decb": "east-asia"
   },
   "place_function_records": [
     {
@@ -2935,7 +2943,15 @@
     "e1548cb1-f89d-538b-9fb2-bad02ad87f8e": "japan",
     "e3ca4f3c-3504-4830-b141-f4cdd0157763": "himalayas",
     "f67af5a4-a2f5-492d-9220-92fe401bc167": "western-siberia",
-    "46534f7e-9247-5644-b5ad-9525c3d4f5d6": "japan"
+    "46534f7e-9247-5644-b5ad-9525c3d4f5d6": "japan",
+    "551de7cf-567f-42dd-86ea-000f7bd8abfb": "central-africa",
+    "5e28d52a-3157-47f6-a60f-d6bd0d37326b": "west-africa",
+    "6516a759-3f68-4b5d-8d8d-65e781b7af13": "central-africa",
+    "8cdec92c-f190-456d-a819-8306d9e60baa": "west-africa",
+    "9ab1e98c-dd37-476e-96e7-dad0c4310bf6": "southern-africa",
+    "b71854b8-fec2-4ba6-acc0-1820cfc1d74b": "maritime-southeast-asia",
+    "c704228f-25e7-4198-85bb-e0b8e2ad9014": "caribbean",
+    "dfda84bc-8de7-45e7-86a4-5ba8fc27decb": "china"
   },
   "activity_spatial_overrides": [
     {

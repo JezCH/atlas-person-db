@@ -1,0 +1,48 @@
+{
+  "schema": "atlas-reviewed-spatial-bindings/v1",
+  "shard_id": "zzzzzzzzzzzzzzzzzz-20270102-shared-eight-runtime-residuals",
+  "baseline": "Exact main and live Production 2257f38b351dc041edc0d784d4b923934a4cc7fe; eight exact live canonical UUIDs. Existing approved registration manifests reviewed_hold pending geographic display binding; broad single existing ATLAS leaf proven independently, not territorial boundary, coordinates, canonical Place creation, political identity change or lifespan. Original authoring receipts preserved. Evidence: Gabonese Republic: authoring/requests/one-day-career-schweitzer-gabon-republic-20261217.json; Gabon / Lambaréné, Britannica https://www.britannica.com/place/Gabon | Gabon under French rule: authoring/requests/one-day-career-schweitzer-colonial-gabon-20261217.json; Lambaréné and former French colony, Britannica https://www.britannica.com/place/Gabon ; existing Cambridge History of Africa source in manifest | Côte d'Ivoire: authoring/requests/user-houphouet-boigny-20261230-independent-head-of-state.json; AfricaMuseum https://independance.africamuseum.be/en/exhibition/context/contexte-17pays-africains/country-cote-ivoire ; Library of Congress https://www.loc.gov/item/2008700203/ | Côte d'Ivoire (French Community): authoring/requests/user-houphouet-boigny-20261230-autonomous-head-of-government.json; AfricaMuseum and Library of Congress (same as independent Côte d'Ivoire), distinct identities retained | Southern Tang: authoring/requests/li-yu-southern-tang-reign-20261221.json; China Heritage https://chinaheritage.net/annual/2017/chronology/ ; Cambridge History of China vol.5 part 1 https://assets.cambridge.org/97805218/12481/excerpt/9780521812481_excerpt.pdf ; Jiangnan and Nanjing/Nanchang both within same ATLAS leaf | Lapulapu's Mactan chiefdom: authoring/requests/user-legendary70-lapulapu-20261216.json; NHCP national historic registry https://philhistoricsites.nhcp.gov.ph/registry_database/lapulapu-2/ and NQC https://www.nqc.gov.ph/en/cebu-historic-sites-under-conservation/ | First Empire of Haiti: authoring/requests/user-approved-core35-jean-jacques-dessalines-20261211.json; Britannica https://www.britannica.com/biography/Jean-Jacques-Dessalines ; Hispaniola / former Saint-Domingue | Rharhabe Xhosa: authoring/requests/mgolombane-sandile-kangqika-20270101.json; Dictionary of South African English https://dsae.co.za/entry/rharhabe/e05968 ; historical Eastern Cape, existing approved ODNB and Darwin evidence",
+  "reviewed_at": "2027-01-02T03:54:00.000Z",
+  "bindings": [
+    {
+      "polity_id": "551de7cf-567f-42dd-86ea-000f7bd8abfb",
+      "region_code": "africa",
+      "subregion_code": "central-africa"
+    },
+    {
+      "polity_id": "6516a759-3f68-4b5d-8d8d-65e781b7af13",
+      "region_code": "africa",
+      "subregion_code": "central-africa"
+    },
+    {
+      "polity_id": "5e28d52a-3157-47f6-a60f-d6bd0d37326b",
+      "region_code": "africa",
+      "subregion_code": "west-africa"
+    },
+    {
+      "polity_id": "8cdec92c-f190-456d-a819-8306d9e60baa",
+      "region_code": "africa",
+      "subregion_code": "west-africa"
+    },
+    {
+      "polity_id": "dfda84bc-8de7-45e7-86a4-5ba8fc27decb",
+      "region_code": "east-asia",
+      "subregion_code": "china"
+    },
+    {
+      "polity_id": "b71854b8-fec2-4ba6-acc0-1820cfc1d74b",
+      "region_code": "southeast-asia",
+      "subregion_code": "maritime-southeast-asia"
+    },
+    {
+      "polity_id": "c704228f-25e7-4198-85bb-e0b8e2ad9014",
+      "region_code": "americas",
+      "subregion_code": "caribbean"
+    },
+    {
+      "polity_id": "9ab1e98c-dd37-476e-96e7-dad0c4310bf6",
+      "region_code": "africa",
+      "subregion_code": "southern-africa"
+    }
+  ]
+}
